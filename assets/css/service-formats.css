@@ -11,18 +11,17 @@
 
 /* Website formats inherit the homepage's service rows, including their responsive order. */
 .delivery-formats .format-row-group { background: transparent; }
+.format-rows .offer-copy p:first-child,
+.format-rows .offer-copy strong { color: var(--ink); }
+.format-rows .offer-copy strong { font-weight: 600; }
 .format-rows .format-timing {
   color: var(--muted);
   font-size: clamp(15px, .95vw, 18px);
   line-height: 1.35;
 }
-.format-rows .offer-price .format-individual {
-  font-size: clamp(17px, 1.2vw, 24px);
-  line-height: 1.25;
-  white-space: normal;
-}
+.format-rows .offer-price strong { white-space: normal; }
 @media (min-width: 760px) {
-  .format-rows .offer-price { inline-size: 8.6em; min-inline-size: 0; }
+  .format-rows .offer-price { inline-size: 12.5em; min-inline-size: 0; }
 }
 @media (min-width: 1100px) {
   .delivery-formats .format-rows {
