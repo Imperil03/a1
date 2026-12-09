@@ -1,4 +1,4 @@
-"""Content and artwork for the website formats, with a shared service-card renderer."""
+"""Approved website formats and the shared, progressively enhanced format picker."""
 from html import escape
 from pathlib import Path
 from typing import NamedTuple
@@ -42,29 +42,71 @@ FORMATS = (
 )
 
 
-def render_format_card(item, title_html, artwork):
-    """Render the common card with a trusted heading/link and an inline illustration."""
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>'
+PLAYBACK = """<button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>"""
+
+
+def render_terms(item):
     price = escape(item.price)
     if item.price.startswith("От "):
         price = f'<small>От</small> {escape(item.price.removeprefix("От "))}'
     timing = f'<span>{escape(item.timing)}</span>' if item.timing else ""
-    return f"""
-          <li class="delivery-format">
-            <h3 class="format-name">{title_html}</h3>
-            <div class="format-art" aria-hidden="true">{artwork}</div>
-            <div class="format-detail">
-              <p>{escape(item.audience)}</p>
-              <p>{escape(item.features)}</p>
+    return f'<p class="format-terms"><strong>{price}</strong>{timing}</p>'
+
+
+def render_format_picker(items, group_id, label, title_for, artwork_for):
+    """Use native radios for selection. JS adds compact navigation and playback controls."""
+    group = escape(group_id)
+    label = escape(label)
+    options, panels = [], []
+    for row, item in enumerate(items, 1):
+        key = escape(item.scene)
+        panel = f"{group}-{key}"
+        title = escape(item.title)
+        options.append(f'<option value="{key}">{title}</option>')
+        artwork = artwork_for(item).replace("{{id}}", panel)
+        panels.append(f"""
+        <input class="format-radio" type="radio" name="{group}" id="{panel}-choice"
+               value="{key}" aria-controls="{panel}" style="--format-row: {row}"{" checked" if row == 1 else ""}>
+        <label class="format-choice" for="{panel}-choice" style="--format-row: {row}">
+          <span>{title}</span>{ARROW}
+        </label>
+        <article class="format-panel" id="{panel}" aria-labelledby="{panel}-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true">{artwork}</div>
+            {PLAYBACK}
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="{panel}-title">{title_for(item)}</h3>
+              <div class="format-detail"><p>{escape(item.audience)}</p><p>{escape(item.features)}</p></div>
             </div>
-            <p class="format-terms"><strong>{price}</strong>{timing}</p>
-          </li>"""
+            {render_terms(item)}
+          </div>
+        </article>""")
+    return f"""
+    <fieldset class="format-picker" data-format-picker aria-label="{label}">
+      <div class="format-picker-grid" style="--format-count: {len(panels)}; --compact-rows: {(len(panels) + 1) // 2}">
+        <div class="format-compact" hidden>
+          <select aria-label="{label}">{"".join(options)}</select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>{"".join(panels)}
+      </div>
+    </fieldset>"""
 
 
-def render_web_format_cards(prefix, linked_name=None):
+def render_web_format_picker(prefix, linked_name=None):
     art_dir = Path(__file__).with_name("service_format_art")
-    cards = []
-    for item in FORMATS:
-        artwork = (art_dir / f"{item.scene}.svg").read_text(encoding="utf-8").strip()
-        title = linked_name(prefix, item.slug, item.title) if linked_name else escape(item.title)
-        cards.append(render_format_card(item, title, artwork))
-    return "".join(cards)
+    media = escape(prefix + "assets/service-development/showcase/")
+
+    def artwork(item):
+        source = (art_dir / f"{item.scene}.svg").read_text(encoding="utf-8")
+        return source.strip().replace("{{media}}", media)
+
+    def heading(item):
+        return linked_name(prefix, item.slug, item.title) if linked_name else escape(item.title)
+
+    return render_format_picker(FORMATS, "site-format", "Выбор формата сайта", heading, artwork)

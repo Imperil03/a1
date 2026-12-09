@@ -1,36 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--corporate" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="fmt-corp-arcade" viewBox="0 0 146 83" preserveAspectRatio="xMidYMid slice">
-      <path d="M0 0h146v83H0z" fill="var(--ui-wash, #f4f1ed)"/>
-      <path d="M12 83V49a33 33 0 0 1 66 0v34H64V49a19 19 0 0 0-38 0v34Z" fill="var(--ui-lilac, #ded6e0)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M36 83V45a32 32 0 0 1 64 0v38H88V45a20 20 0 0 0-40 0v38Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M61 83V41a31 31 0 0 1 62 0v42h-11V41a20 20 0 0 0-40 0v42Z" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M77 83V43a17 17 0 0 1 17-17" stroke="var(--ui-line, #b4a9b5)"/>
-      <circle cx="131" cy="14" r="4" fill="var(--ui-clay, #c35424)"/>
-    </symbol>
+    <linearGradient id="{{id}}-shade" x1="0" y1="1" x2=".7" y2="0">
+      <stop stop-color="#1c0c11" stop-opacity=".60"/><stop offset=".64" stop-color="#1c0c11" stop-opacity=".08"/><stop offset="1" stop-color="#1c0c11" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="{{id}}-phone-shade" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#1c1015" stop-opacity=".14"/><stop offset="1" stop-color="#1c1015" stop-opacity=".62"/>
+    </linearGradient>
+    <clipPath id="{{id}}-glass"><rect x="5" y="5" width="161" height="305" rx="17"/></clipPath>
   </defs>
-  <rect x="17" y="17" width="327" height="171" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M17 35h327" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="29" cy="26" r="1.6"/><circle cx="35" cy="26" r="1.6"/><circle cx="41" cy="26" r="1.6"/></g>
-  <path d="M313 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M31 47h19" stroke="var(--ui-ink, #514357)"/><circle cx="55" cy="47" r="1.6" fill="var(--ui-clay, #c35424)"/>
-  <path d="M234 47h21m9 0h25m9 0h20" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M32 69h82v5H32zm0 11h62v5H32z" fill="var(--ui-ink, #514357)"/>
-  <path d="M32 98h93m-93 6h78m-78 6h58" stroke="var(--ui-line, #b4a9b5)"/>
-  <rect x="32" y="123" width="43" height="12" rx="3" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M46 129h13m-3-2.5 3 2.5-3 2.5" stroke="var(--ui-clay, #c35424)"/>
-  <use href="#fmt-corp-arcade" x="159" y="58" width="168" height="86"/>
-  <path d="M32 154h294m-199 8v16m95-16v16" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M33 165h39m67 0h38m57 0h40" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M33 172h64m42 0h55m40 0h60" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g class="format-device">
-    <rect x="305" y="66" width="87" height="134" rx="9" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-    <path d="M339 72h19" stroke="var(--ui-line, #b4a9b5)"/>
-    <path d="M313 82h13m49 0h8m-8 3h8" stroke="var(--ui-mid, #8a7b8b)"/>
-    <path d="M313 94h57v3.5h-57zm0 7h41v3.5h-41z" fill="var(--ui-ink, #514357)"/>
-    <use href="#fmt-corp-arcade" x="313" y="112" width="71" height="46"/>
-    <path d="M314 168h62m-62 5h47" stroke="var(--ui-line, #b4a9b5)"/>
-    <rect x="314" y="181" width="26" height="6" rx="2" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-    <path d="M337 195h23" stroke="var(--ui-line, #b4a9b5)"/>
+  <rect width="920" height="500" fill="#a64523"/>
+  <image class="corp-pan" href="{{media}}architecture.webp" x="-17" y="-10" width="954" height="521" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="920" height="500" fill="url(#{{id}}-shade)"/>
+  <g fill="#fff9eb">
+    <text x="36" y="52" font-size="39" font-weight="680" letter-spacing="-1.5">A1</text>
+    <g class="film-small-nav" font-size="17" font-weight="500">
+      <text x="575" y="43">Услуги</text><text x="675" y="43">Кейсы</text><text x="772" y="43">Контакты</text>
+    </g>
+    <path d="M38 68h844" stroke="#fff4e5" stroke-opacity=".54"/>
+    <text x="30" y="374" font-size="122" font-weight="490" letter-spacing="-4.7">Проекты</text>
+    <text x="39" y="426" font-size="21" font-weight="490">О компании</text>
+    <path d="M183 426l12-12m-12 0h12v12" stroke="#fff9eb" stroke-width="2"/>
+  </g>
+  <g class="corp-device">
+    <g transform="translate(625 101)">
+      <rect class="film-phone-edge" width="171" height="315" rx="22" fill="#241d20"/>
+      <g clip-path="url(#{{id}}-glass)">
+        <rect x="5" y="5" width="161" height="305" fill="#faf3e5"/>
+        <g class="corp-mobile-page">
+          <image href="{{media}}architecture.webp" x="5" y="5" width="161" height="235" preserveAspectRatio="xMaxYMid slice"/>
+          <rect x="5" y="5" width="161" height="235" fill="url(#{{id}}-phone-shade)"/>
+          <text x="15" y="51" fill="#fff7e9" font-size="21" font-weight="650">A1</text>
+          <path d="M140 42h13m-13 5h13" stroke="#fff7e9" stroke-width="1.5"/>
+          <text x="13" y="208" fill="#fff7e9" font-size="38" font-weight="500" letter-spacing="-1.4">Проекты</text>
+          <rect x="5" y="238" width="161" height="114" fill="#faf3e5"/>
+          <text x="16" y="269" fill="#35252c" font-size="17" font-weight="550">О компании</text>
+          <path d="M17 282h137" stroke="#c9b5a6"/>
+          <text x="16" y="305" fill="#5b4543" font-size="13">Услуги</text><path d="m143 303 8-8m-8 0h8v8" stroke="#944520" stroke-width="1.4"/>
+        </g>
+      </g>
+      <rect x="67" y="9" width="37" height="5" rx="2.5" fill="#2a2021"/>
+    </g>
   </g>
 </svg>

@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../assets/css/service-page.css?v=70a5303b72">
     <link rel="stylesheet" href="../../assets/css/service-content.css?v=d5d861de05">
     <link rel="stylesheet" href="../../assets/css/service-delivery.css?v=b4881aa15f">
-    <link rel="stylesheet" href="../../assets/css/service-formats.css?v=7a3ab94314">
+    <link rel="stylesheet" href="../../assets/css/service-formats.css?v=157671e34f">
     <link rel="stylesheet" href="../../assets/css/service-demand.css?v=8c03b36bf5">
     <link rel="stylesheet" href="../../assets/css/service-proof.css?v=b6bab4c0f8">
     <script defer src="../../assets/js/navigation.js?v=964b2639da"></script>
@@ -25,7 +25,7 @@
     <script defer src="../../assets/js/hero-dotfield-glitch.js?v=901e0d1617"></script>
     <script defer src="../../assets/js/home-cases.js?v=f101b1c10a"></script>
     <script defer src="../../assets/js/service-content.js?v=8f5ab6ca54"></script>
-    <script defer src="../../assets/js/service-formats.js?v=ea4eef8931"></script>
+    <script defer src="../../assets/js/service-formats.js?v=9f73361424"></script>
     <script defer src="../../assets/js/service-demand.js?v=661734ee61"></script>
     <script defer src="../../assets/js/service-proof.js?v=728969f2de"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=d0a87d40f6"></script>
@@ -165,273 +165,342 @@
         <h2 class="service-content__title" id="site-types-title" data-service-reveal>Какой сайт нужен вашему бизнесу?</h2>
         <p class="sc-intro-copy">Разрабатываем сайты разного масштаба — от компактных лендингов до интернет-магазинов и сложных веб-сервисов. Подбираем формат с учётом ваших задач, бюджета и планов развития.</p>
       </div>
-      <ul class="delivery-formats__index">
-          <li class="delivery-format">
-            <h3 class="format-name">Корпоративный сайт</h3>
-            <div class="format-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+
+    <fieldset class="format-picker" data-format-picker aria-label="Выбор формата сайта">
+      <div class="format-picker-grid" style="--format-count: 6; --compact-rows: 3">
+        <div class="format-compact" hidden>
+          <select aria-label="Выбор формата сайта"><option value="corporate">Корпоративный сайт</option><option value="shop">Интернет-магазин</option><option value="catalog">Сайт-каталог</option><option value="landing">Лендинг</option><option value="profile">Сайт-визитка</option><option value="portal">Веб-сервисы и порталы</option></select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <input class="format-radio" type="radio" name="site-format" id="site-format-corporate-choice"
+               value="corporate" aria-controls="site-format-corporate" style="--format-row: 1" checked>
+        <label class="format-choice" for="site-format-corporate-choice" style="--format-row: 1">
+          <span>Корпоративный сайт</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </label>
+        <article class="format-panel" id="site-format-corporate" aria-labelledby="site-format-corporate-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--corporate" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="fmt-corp-arcade" viewBox="0 0 146 83" preserveAspectRatio="xMidYMid slice">
-      <path d="M0 0h146v83H0z" fill="var(--ui-wash, #f4f1ed)"/>
-      <path d="M12 83V49a33 33 0 0 1 66 0v34H64V49a19 19 0 0 0-38 0v34Z" fill="var(--ui-lilac, #ded6e0)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M36 83V45a32 32 0 0 1 64 0v38H88V45a20 20 0 0 0-40 0v38Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M61 83V41a31 31 0 0 1 62 0v42h-11V41a20 20 0 0 0-40 0v42Z" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M77 83V43a17 17 0 0 1 17-17" stroke="var(--ui-line, #b4a9b5)"/>
-      <circle cx="131" cy="14" r="4" fill="var(--ui-clay, #c35424)"/>
-    </symbol>
+    <linearGradient id="site-format-corporate-shade" x1="0" y1="1" x2=".7" y2="0">
+      <stop stop-color="#1c0c11" stop-opacity=".60"/><stop offset=".64" stop-color="#1c0c11" stop-opacity=".08"/><stop offset="1" stop-color="#1c0c11" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="site-format-corporate-phone-shade" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#1c1015" stop-opacity=".14"/><stop offset="1" stop-color="#1c1015" stop-opacity=".62"/>
+    </linearGradient>
+    <clipPath id="site-format-corporate-glass"><rect x="5" y="5" width="161" height="305" rx="17"/></clipPath>
   </defs>
-  <rect x="17" y="17" width="327" height="171" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M17 35h327" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="29" cy="26" r="1.6"/><circle cx="35" cy="26" r="1.6"/><circle cx="41" cy="26" r="1.6"/></g>
-  <path d="M313 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M31 47h19" stroke="var(--ui-ink, #514357)"/><circle cx="55" cy="47" r="1.6" fill="var(--ui-clay, #c35424)"/>
-  <path d="M234 47h21m9 0h25m9 0h20" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M32 69h82v5H32zm0 11h62v5H32z" fill="var(--ui-ink, #514357)"/>
-  <path d="M32 98h93m-93 6h78m-78 6h58" stroke="var(--ui-line, #b4a9b5)"/>
-  <rect x="32" y="123" width="43" height="12" rx="3" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M46 129h13m-3-2.5 3 2.5-3 2.5" stroke="var(--ui-clay, #c35424)"/>
-  <use href="#fmt-corp-arcade" x="159" y="58" width="168" height="86"/>
-  <path d="M32 154h294m-199 8v16m95-16v16" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M33 165h39m67 0h38m57 0h40" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M33 172h64m42 0h55m40 0h60" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g class="format-device">
-    <rect x="305" y="66" width="87" height="134" rx="9" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-    <path d="M339 72h19" stroke="var(--ui-line, #b4a9b5)"/>
-    <path d="M313 82h13m49 0h8m-8 3h8" stroke="var(--ui-mid, #8a7b8b)"/>
-    <path d="M313 94h57v3.5h-57zm0 7h41v3.5h-41z" fill="var(--ui-ink, #514357)"/>
-    <use href="#fmt-corp-arcade" x="313" y="112" width="71" height="46"/>
-    <path d="M314 168h62m-62 5h47" stroke="var(--ui-line, #b4a9b5)"/>
-    <rect x="314" y="181" width="26" height="6" rx="2" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-    <path d="M337 195h23" stroke="var(--ui-line, #b4a9b5)"/>
+  <rect width="920" height="500" fill="#a64523"/>
+  <image class="corp-pan" href="../../assets/service-development/showcase/architecture.webp" x="-17" y="-10" width="954" height="521" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="920" height="500" fill="url(#site-format-corporate-shade)"/>
+  <g fill="#fff9eb">
+    <text x="36" y="52" font-size="39" font-weight="680" letter-spacing="-1.5">A1</text>
+    <g class="film-small-nav" font-size="17" font-weight="500">
+      <text x="575" y="43">Услуги</text><text x="675" y="43">Кейсы</text><text x="772" y="43">Контакты</text>
+    </g>
+    <path d="M38 68h844" stroke="#fff4e5" stroke-opacity=".54"/>
+    <text x="30" y="374" font-size="122" font-weight="490" letter-spacing="-4.7">Проекты</text>
+    <text x="39" y="426" font-size="21" font-weight="490">О компании</text>
+    <path d="M183 426l12-12m-12 0h12v12" stroke="#fff9eb" stroke-width="2"/>
   </g>
-</svg></div>
-            <div class="format-detail">
-              <p>Для компаний с несколькими направлениями деятельности, услугами или сложным продуктом.</p>
-              <p>Страницы услуг, информация о компании, кейсы, каталог продукции, формы обращения.</p>
-            </div>
-            <p class="format-terms"><strong><small>От</small> 100 000 ₽</strong><span>Срок — от 8 недель.</span></p>
-          </li>
-          <li class="delivery-format">
-            <h3 class="format-name">Интернет-магазин</h3>
-            <div class="format-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="fmt-store-canopy" viewBox="0 0 86 76">
-      <path d="M43 3v15" stroke="var(--ui-mid, #8a7b8b)"/>
-      <rect x="39.5" y="17" width="7" height="5" rx="1" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M12 52c4-17 16-30 31-30s27 13 31 30c-15 7-47 7-62 0Z" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M13 52c16-5 44-5 60 0m-50-6c5-10 10-16 17-20" stroke="var(--ui-mid, #8a7b8b)"/>
-      <ellipse cx="43" cy="55" rx="19" ry="2" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-    </symbol>
-    <symbol id="fmt-store-fold" viewBox="0 0 86 76">
-      <path d="M43 3v14" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M32 20q11-6 22 0l15 31q-25 9-52 0Z" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="m33 21-9 30m14-31-5 33m10-34v35m5-34 5 33m0-32 9 30" stroke="var(--ui-line, #b4a9b5)"/>
-      <path d="M17 51q26-4 52 0" stroke="var(--ui-mid, #8a7b8b)"/>
-    </symbol>
-  </defs>
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M34 49h54v4H34z" fill="var(--ui-ink, #514357)"/>
-  <path d="M102 51h23m8 0h17" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M277 37v159" stroke="var(--ui-rule, #d3cdd0)"/>
-  <rect x="34" y="65" width="109" height="83" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <rect x="151" y="65" width="111" height="83" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <use href="#fmt-store-canopy" x="45" y="69" width="88" height="78"/>
-  <use href="#fmt-store-fold" x="163" y="69" width="88" height="78"/>
-  <path d="M35 158h55m62 0h61" stroke="var(--ui-ink, #514357)"/>
-  <path d="M35 165h33m84 0h37" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M35 180h21m96 0h21" stroke="var(--ui-mid, #8a7b8b)"/>
-  <g stroke="var(--ui-mid, #8a7b8b)"><circle cx="134" cy="178" r="6"/><circle cx="254" cy="178" r="6"/><path d="M131.5 178h5m-2.5-2.5v5m117.5-2.5h5m-2.5-2.5v5"/></g>
-  <g stroke="var(--ui-ink, #514357)"><path d="M292 52h15l1.3 12h-17.6Zm3.5 1v-4a4 4 0 0 1 8 0v4"/><path d="M316 56h57"/></g>
-  <path d="M291 72h94m-94 38h94m-94 39h94" stroke="var(--ui-rule, #d3cdd0)"/>
-  <rect x="292" y="79" width="29" height="23" rx="2" fill="var(--ui-wash, #f4f1ed)"/>
-  <use href="#fmt-store-fold" x="293" y="79" width="27" height="23"/>
-  <path d="M329 86h42m-42 7h24" stroke="var(--ui-mid, #8a7b8b)"/>
-  <g class="format-cart-item" opacity="0">
-    <rect x="292" y="117" width="29" height="23" rx="2" fill="var(--ui-tint, #f7e4d8)"/>
-    <use href="#fmt-store-canopy" x="293" y="117" width="27" height="23"/>
-    <path d="M329 124h36m-36 7h23" stroke="var(--ui-mid, #8a7b8b)"/>
-    <path d="m372 128 3 3 6-7" stroke="var(--ui-clay, #c35424)"/>
-  </g>
-  <rect x="292" y="163" width="93" height="18" rx="3" fill="var(--ui-tint, #f7e4d8)"/>
-  <path d="M309 172h35m19 0h10m-3.5-3.5 3.5 3.5-3.5 3.5" stroke="var(--ui-clay, #c35424)"/>
-</svg></div>
-            <div class="format-detail">
-              <p>Для онлайн-продаж, управления ассортиментом и автоматизации обработки заказов.</p>
-              <p>Каталог, фильтры, корзина, онлайн-оплата, доставка и интеграции.</p>
-            </div>
-            <p class="format-terms"><strong><small>От</small> 150 000 ₽</strong><span>Срок — от 12 недель.</span></p>
-          </li>
-          <li class="delivery-format">
-            <h3 class="format-name">Сайт-каталог</h3>
-            <div class="format-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="fmt-flange" viewBox="0 0 84 74">
-      <path d="M23 12 61 12 75 28v19L59 62H25L10 47V28Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <circle cx="42" cy="37" r="16" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <circle cx="42" cy="37" r="21" stroke="var(--ui-line, #b4a9b5)"/>
-      <g fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"><circle cx="24" cy="22" r="2.3"/><circle cx="60" cy="22" r="2.3"/><circle cx="24" cy="52" r="2.3"/><circle cx="60" cy="52" r="2.3"/></g>
-    </symbol>
-    <symbol id="fmt-channel" viewBox="0 0 84 74">
-      <path d="M12 17h60v39H58V31H26v25H12Z" fill="var(--ui-lilac, #ded6e0)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M17 21h50v30m-50-30v30" stroke="var(--ui-line, #b4a9b5)"/>
-      <path d="M12 63h60m-60-3v6m60-6v6" stroke="var(--ui-line, #b4a9b5)"/>
-    </symbol>
-    <symbol id="fmt-flange-round" viewBox="0 0 84 74">
-      <circle cx="42" cy="37" r="28" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/><circle cx="42" cy="37" r="16" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <g fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"><circle cx="42" cy="15" r="2.5"/><circle cx="64" cy="37" r="2.5"/><circle cx="42" cy="59" r="2.5"/><circle cx="20" cy="37" r="2.5"/></g>
-    </symbol>
-  </defs>
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M35 49h17m-17 6h17m-12-9v6m7 0v6" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M61 52h30" stroke="var(--ui-ink, #514357)"/>
-  <path d="M119 36v160" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M34 72h61m-61 43h61m-61 44h61" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g stroke="var(--ui-line, #b4a9b5)"><rect x="35" y="82" width="7" height="7" rx="1.4"/><rect x="35" y="97" width="7" height="7" rx="1.4"/><path d="M48 86h43m-43 15h32"/></g>
-  <g class="format-filter-check"><rect x="35" y="82" width="7" height="7" rx="1.4" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/><path d="m36.4 85.5 1.5 1.5 2.7-3.1" stroke="var(--ui-clay, #c35424)"/></g>
-  <path d="M35 127h40m-40 15h61" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M47 142h32" stroke="var(--ui-clay, #c35424)"/><g fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"><circle cx="47" cy="142" r="2.7"/><circle cx="79" cy="142" r="2.7"/></g>
-  <circle cx="39" cy="172" r="3.2" fill="var(--ui-lilac, #ded6e0)"/><circle cx="51" cy="172" r="3.2" fill="var(--ui-stone, #e9e5e2)"/><circle cx="63" cy="172" r="3.2" fill="var(--ui-tint, #f7e4d8)"/>
-  <path d="M133 49h79v4h-79z" fill="var(--ui-ink, #514357)"/>
-  <path d="M341 51h29m4-2 3 3 3-3" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="133" y="64" width="122" height="92" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <rect x="263" y="64" width="123" height="92" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <g class="format-part-before"><use href="#fmt-flange" x="150" y="68" width="88" height="78"/></g>
-  <g class="format-part-after" opacity="0"><use href="#fmt-flange-round" x="150" y="68" width="88" height="78"/></g>
-  <use href="#fmt-channel" x="280" y="68" width="88" height="78"/>
-  <path d="M143 148h11m-11-2v4m5-4v4m6-4v4m119-2h11m-11-2v4m5-4v4m6-4v4" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M134 167h68m62 0h55" stroke="var(--ui-ink, #514357)"/>
-  <path d="M134 175h46m84 0h56" stroke="var(--ui-line, #b4a9b5)"/>
-</svg></div>
-            <div class="format-detail">
-              <p>Для производителей, поставщиков и компаний с большим ассортиментом продукции, которым не обязательно принимать оплату через сайт.</p>
-              <p>Категории продукции, карточки товаров, характеристики, фильтры и запрос стоимости.</p>
-            </div>
-            <p class="format-terms"><strong><small>От</small> 150 000 ₽</strong><span>Срок — по согласованию.</span></p>
-          </li>
-          <li class="delivery-format">
-            <h3 class="format-name">Лендинг</h3>
-            <div class="format-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="fmt-promo-view"><rect x="21" y="36" width="378" height="160" rx="2"/></clipPath>
-  </defs>
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <g clip-path="url(#fmt-promo-view)">
-    <g class="format-promo-scroll">
-      <path d="M21 36h378v132H21Z" fill="var(--ui-wash, #f4f1ed)"/>
-      <path d="M36 47h18m6 0h4m195 0h21m9 0h21m9 0h16" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M36 72h119v6H36zm0 13h83v6H36z" fill="var(--ui-ink, #514357)"/>
-      <path d="M37 103h109m-109 6h84" stroke="var(--ui-line, #b4a9b5)"/>
-      <rect x="36" y="129" width="52" height="15" rx="3" fill="var(--ui-tint, #f7e4d8)"/>
-      <path d="M49 136.5h14m7 0h8m-3-3 3 3-3 3" stroke="var(--ui-clay, #c35424)"/>
-      <path d="M204 127C219 111 235 57 258 55c32-3 49 91 74 85 19-4 29-49 45-74l8 13c-14 27-25 68-47 76-33 12-52-67-73-66-19 0-34 44-48 56Z" fill="var(--ui-tint, #f7e4d8)"/>
-      <g stroke="var(--ui-clay, #c35424)">
-        <path d="M204 127c15-16 31-70 54-72 32-3 49 91 74 85 19-4 29-49 45-74"/>
-        <path d="M206 130c15-17 31-69 53-69 31-2 48 86 74 82 19-4 29-48 45-75"/>
-        <path d="M208 133c15-18 31-66 52-66 30-1 48 82 74 78 20-4 29-47 46-75"/>
-        <path d="M210 136c15-18 31-62 51-63 29-1 47 79 74 74 20-4 29-47 46-75"/>
-        <path d="M212 139c15-18 31-59 50-60 28-1 46 75 74 71 21-5 29-46 47-76"/>
-        <path d="M214 142c15-17 31-57 49-58 25-1 46 72 74 69 22-6 30-47 47-77"/>
-        <path d="M217 145c14-12 29-56 48-56 21-1 40 78 73 66 22-8 33-49 47-76"/>
+  <g class="corp-device">
+    <g transform="translate(625 101)">
+      <rect class="film-phone-edge" width="171" height="315" rx="22" fill="#241d20"/>
+      <g clip-path="url(#site-format-corporate-glass)">
+        <rect x="5" y="5" width="161" height="305" fill="#faf3e5"/>
+        <g class="corp-mobile-page">
+          <image href="../../assets/service-development/showcase/architecture.webp" x="5" y="5" width="161" height="235" preserveAspectRatio="xMaxYMid slice"/>
+          <rect x="5" y="5" width="161" height="235" fill="url(#site-format-corporate-phone-shade)"/>
+          <text x="15" y="51" fill="#fff7e9" font-size="21" font-weight="650">A1</text>
+          <path d="M140 42h13m-13 5h13" stroke="#fff7e9" stroke-width="1.5"/>
+          <text x="13" y="208" fill="#fff7e9" font-size="38" font-weight="500" letter-spacing="-1.4">Проекты</text>
+          <rect x="5" y="238" width="161" height="114" fill="#faf3e5"/>
+          <text x="16" y="269" fill="#35252c" font-size="17" font-weight="550">О компании</text>
+          <path d="M17 282h137" stroke="#c9b5a6"/>
+          <text x="16" y="305" fill="#5b4543" font-size="13">Услуги</text><path d="m143 303 8-8m-8 0h8v8" stroke="#944520" stroke-width="1.4"/>
+        </g>
       </g>
-      <path d="M35 168h350" stroke="var(--ui-rule, #d3cdd0)"/>
-      <path d="M36 182h51v3H36z" fill="var(--ui-ink, #514357)"/>
-      <path d="M113 182h73m-73 6h55m98-6h74m-74 6h54" stroke="var(--ui-line, #b4a9b5)"/>
-      <path d="M36 207h348" stroke="var(--ui-rule, #d3cdd0)"/>
-      <path d="M36 217h29m47 0h55m99 0h44" stroke="var(--ui-mid, #8a7b8b)"/>
+      <rect x="67" y="9" width="37" height="5" rx="2.5" fill="#2a2021"/>
     </g>
   </g>
-  <path class="format-promo-thumb" d="M395 46v21" stroke="var(--ui-mid, #8a7b8b)"/>
 </svg></div>
-            <div class="format-detail">
-              <p>Для продвижения отдельной услуги, продукта, мероприятия или рекламного предложения.</p>
-              <p>Презентация предложения, преимущества, условия, формы заявки и аналитика.</p>
+            <button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="site-format-corporate-title">Корпоративный сайт</h3>
+              <div class="format-detail"><p>Для компаний с несколькими направлениями деятельности, услугами или сложным продуктом.</p><p>Страницы услуг, информация о компании, кейсы, каталог продукции, формы обращения.</p></div>
+            </div>
+            <p class="format-terms"><strong><small>От</small> 100 000 ₽</strong><span>Срок — от 8 недель.</span></p>
+          </div>
+        </article>
+        <input class="format-radio" type="radio" name="site-format" id="site-format-shop-choice"
+               value="shop" aria-controls="site-format-shop" style="--format-row: 2">
+        <label class="format-choice" for="site-format-shop-choice" style="--format-row: 2">
+          <span>Интернет-магазин</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </label>
+        <article class="format-panel" id="site-format-shop" aria-labelledby="site-format-shop-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--shop" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="site-format-shop-photo"><path d="M354 64h566v436H354z"/></clipPath>
+    <clipPath id="site-format-shop-thumb"><rect x="37" y="288" width="79" height="68" rx="3"/></clipPath>
+    <linearGradient id="site-format-shop-edge" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#3b242d" stop-opacity="0"/><stop offset="1" stop-color="#3b242d" stop-opacity=".15"/></linearGradient>
+  </defs>
+  <rect width="920" height="500" fill="#fbf5e9"/>
+  <g fill="#30252a">
+    <text x="34" y="44" font-size="32" font-weight="660" letter-spacing="-1.2">A1</text>
+    <g class="film-small-nav" font-size="16" font-weight="500"><text x="134" y="40">Каталог</text><text x="234" y="40">Доставка</text></g>
+    <text x="785" y="40" font-size="17" font-weight="560">Корзина</text>
+  </g>
+  <path d="M0 62h920" stroke="#cfc6bb"/>
+  <path d="M861 26h17l2 16h-21zm4 2v-5a4.5 4.5 0 0 1 9 0v5" stroke="#30252a" stroke-width="1.8" stroke-linejoin="round"/>
+  <g class="shop-bag-mark"><circle cx="881" cy="23" r="8" fill="#bc481e"/><path d="m877.5 23 2.4 2.4 4.5-5" stroke="white" stroke-width="1.4"/></g>
+  <g clip-path="url(#site-format-shop-photo)">
+    <image class="shop-product-photo" href="../../assets/service-development/showcase/luminaire.webp" x="331" y="54" width="607" height="461" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <text x="30" y="184" fill="#32242a" font-size="86" font-weight="480" letter-spacing="-3.4">Каталог</text>
+  <path d="M37 213h272" stroke="#c8bdb1"/>
+  <g><circle cx="46" cy="249" r="8" fill="#bd4b23"/><circle cx="46" cy="249" r="12" stroke="#483234"/><circle cx="77" cy="249" r="8" fill="#ded2bc"/><circle cx="107" cy="249" r="8" fill="#5d4b48"/></g>
+  <g clip-path="url(#site-format-shop-thumb)"><image href="../../assets/service-development/showcase/luminaire.webp" x="37" y="288" width="79" height="68" preserveAspectRatio="xMidYMid slice"/></g>
+  <path d="M132 345h171" stroke="#c8bdb1"/>
+  <text x="132" y="324" fill="#69574f" font-size="16">Характеристики</text>
+  <rect x="37" y="391" width="196" height="52" rx="5" fill="#382830"/>
+  <text x="55" y="424" fill="#fff8ec" font-size="19" font-weight="550">В корзину</text>
+  <path d="M191 417h17m-8.5-8.5v17" stroke="#ffdfbd" stroke-width="1.6"/>
+  <g class="shop-transfer">
+    <rect x="0" y="0" width="67" height="56" rx="4" fill="#fff9ee"/>
+    <image href="../../assets/service-development/showcase/luminaire.webp" x="3" y="3" width="61" height="50" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g class="shop-drawer">
+    <path d="M573 64h24v436h-24z" fill="url(#site-format-shop-edge)"/>
+    <path d="M597 64h323v436H597z" fill="#fff9ef"/>
+    <text x="622" y="127" font-size="36" font-weight="540" letter-spacing="-1.1" fill="#382830">Корзина</text>
+    <path d="M622 148h266" stroke="#d7cbbf"/>
+    <image href="../../assets/service-development/showcase/luminaire.webp" x="622" y="172" width="142" height="123" preserveAspectRatio="xMidYMid slice"/>
+    <g stroke="#68544f" stroke-width="1.7"><path d="M786 231h9m54 0h10m-5-5v10"/></g>
+    <text x="821" y="237" fill="#382830" text-anchor="middle" font-size="19">1</text>
+    <path d="M622 319h266" stroke="#d7cbbf"/>
+    <text x="622" y="356" fill="#59473f" font-size="18">Доставка</text>
+    <rect x="622" y="393" width="190" height="46" rx="5" fill="#b4421c"/>
+    <text x="640" y="422" fill="#fff7ee" font-size="17" font-weight="550">Онлайн-оплата</text>
+    <path d="m776 420 10-10m-10 0h10v10" stroke="#fff7ee" stroke-width="1.6"/>
+  </g>
+</svg></div>
+            <button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="site-format-shop-title">Интернет-магазин</h3>
+              <div class="format-detail"><p>Для онлайн-продаж, управления ассортиментом и автоматизации обработки заказов.</p><p>Каталог, фильтры, корзина, онлайн-оплата, доставка и интеграции.</p></div>
+            </div>
+            <p class="format-terms"><strong><small>От</small> 150 000 ₽</strong><span>Срок — от 12 недель.</span></p>
+          </div>
+        </article>
+        <input class="format-radio" type="radio" name="site-format" id="site-format-catalog-choice"
+               value="catalog" aria-controls="site-format-catalog" style="--format-row: 3">
+        <label class="format-choice" for="site-format-catalog-choice" style="--format-row: 3">
+          <span>Сайт-каталог</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </label>
+        <article class="format-panel" id="site-format-catalog" aria-labelledby="site-format-catalog-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--catalog" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs><clipPath id="site-format-catalog-results"><rect x="243" y="145" width="644" height="270" rx="5"/></clipPath></defs>
+  <rect width="920" height="500" fill="#eeedf1"/>
+  <rect width="920" height="54" fill="#2c2535"/>
+  <g fill="#faf7f1"><text x="33" y="37" font-size="30" font-weight="650" letter-spacing="-1">A1</text><g class="film-small-nav" font-size="16"><text x="643" y="34">Каталог</text><text x="764" y="34">Контакты</text></g></g>
+  <path d="m867 35 9-9m-9 0h9v9" stroke="#eee3ed" stroke-width="1.7"/>
+  <text x="29" y="119" fill="#2d2732" font-size="57" font-weight="520" letter-spacing="-2.1">Каталог продукции</text>
+  <path d="M33 145h180m-180 153h180" stroke="#c3bfc7"/>
+  <g fill="#342d39"><text x="34" y="183" font-size="24" font-weight="580">Фильтры</text><text x="34" y="221" font-size="16">Категории</text></g>
+  <g fill="none" stroke="#6c6373" stroke-width="1.7"><path d="M175 171h24m-24 8h24m-18-12v7m10 1v7"/></g>
+  <g><circle cx="50" cy="255" r="11" fill="#b7b9c3"/><circle cx="96" cy="255" r="11" fill="#b89168"/><circle cx="142" cy="255" r="11" fill="#c36b36"/></g>
+  <circle class="catalog-ring" cx="50" cy="255" r="16" stroke="#392d40" stroke-width="1.7"/>
+  <text x="34" y="337" fill="#594d5d" font-size="17">Характеристики</text>
+  <path d="M37 369h161" stroke="#b9b2bc"/><path d="M62 369h99" stroke="#5c4b64" stroke-width="2"/>
+  <g fill="#eeedf1" stroke="#5c4b64"><circle cx="62" cy="369" r="4"/><circle cx="161" cy="369" r="4"/></g>
+  <g clip-path="url(#site-format-catalog-results)">
+    <g class="catalog-track">
+      <image href="../../assets/service-development/showcase/profile-silver.webp" x="243" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+      <image href="../../assets/service-development/showcase/profile-bronze.webp" x="571" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+      <image href="../../assets/service-development/showcase/profile-copper.webp" x="899" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  </g>
+  <path d="M243 431h644" stroke="#c3bfc7"/>
+  <text x="244" y="466" font-size="20" fill="#3c3441">Запрос стоимости</text>
+  <path d="M454 457h19m-7-7 7 7-7 7" stroke="#a8441b" stroke-width="2"/>
+</svg></div>
+            <button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="site-format-catalog-title">Сайт-каталог</h3>
+              <div class="format-detail"><p>Для производителей, поставщиков и компаний с большим ассортиментом продукции, которым не обязательно принимать оплату через сайт.</p><p>Категории продукции, карточки товаров, характеристики, фильтры и запрос стоимости.</p></div>
+            </div>
+            <p class="format-terms"><strong><small>От</small> 150 000 ₽</strong><span>Срок — по согласованию.</span></p>
+          </div>
+        </article>
+        <input class="format-radio" type="radio" name="site-format" id="site-format-landing-choice"
+               value="landing" aria-controls="site-format-landing" style="--format-row: 4">
+        <label class="format-choice" for="site-format-landing-choice" style="--format-row: 4">
+          <span>Лендинг</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </label>
+        <article class="format-panel" id="site-format-landing" aria-labelledby="site-format-landing-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--landing" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="site-format-landing-top" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#200818" stop-opacity=".78"/><stop offset="1" stop-color="#200818" stop-opacity="0"/></linearGradient>
+    <clipPath id="site-format-landing-page"><path d="M0 67h920v433H0z"/></clipPath>
+    <clipPath id="site-format-landing-detail"><path d="M535 513h385v185H535z"/></clipPath>
+  </defs>
+  <rect width="920" height="500" fill="#260915"/>
+  <g clip-path="url(#site-format-landing-page)">
+    <g class="landing-scroll">
+      <image href="../../assets/service-development/showcase/audio.webp" width="920" height="500" preserveAspectRatio="xMidYMid slice"/>
+      <g fill="#fff2dc">
+        <text x="34" y="199" font-size="27" font-weight="450">Презентация</text>
+        <text x="22" y="368" font-size="205" font-weight="630" letter-spacing="-8">A1</text>
+      </g>
+      <g stroke="#ff8b56" stroke-width="2.6" stroke-linecap="round">
+        <path d="M42 420v5m7-12v19m7-25v30m7-22v16m7-28v39m7-32v25m7-19v12m7-26v37m7-29v22m7-16v10m7-13v15m7-10v6"/>
+      </g>
+      <g transform="translate(154 422)" stroke="#fff2dc" stroke-width="1.5"><circle r="19"/><path d="M0-7v14m-5-5 5 5 5-5"/></g>
+      <path d="M0 500h920v215H0z" fill="#f5ded1"/>
+      <text x="35" y="585" fill="#351627" font-size="52" font-weight="520" letter-spacing="-1.9">Преимущества</text>
+      <path d="M39 612h405" stroke="#a17a79"/>
+      <g clip-path="url(#site-format-landing-detail)"><image href="../../assets/service-development/showcase/audio.webp" x="109" y="345" width="960" height="540" preserveAspectRatio="xMaxYMid slice"/></g>
+    </g>
+  </g>
+  <rect width="920" height="84" fill="url(#site-format-landing-top)"/>
+  <g stroke="#ff9665" stroke-width="2.4"><path d="M39 38h10l6-12 8 23 8-18 6 7h11"/></g>
+  <g class="film-small-nav" fill="#fff2dc" font-size="17"><text x="617" y="43">Преимущества</text><text x="788" y="43">Контакты</text></g>
+  <path d="M38 67h844" stroke="#f3d7cf" stroke-opacity=".38"/>
+</svg></div>
+            <button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="site-format-landing-title">Лендинг</h3>
+              <div class="format-detail"><p>Для продвижения отдельной услуги, продукта, мероприятия или рекламного предложения.</p><p>Презентация предложения, преимущества, условия, формы заявки и аналитика.</p></div>
             </div>
             <p class="format-terms"><strong><small>От</small> 60 000 ₽</strong><span>Срок — от 5 недель.</span></p>
-          </li>
-          <li class="delivery-format">
-            <h3 class="format-name">Сайт-визитка</h3>
-            <div class="format-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M36 50h21" stroke="var(--ui-ink, #514357)"/><circle cx="62" cy="50" r="1.5" fill="var(--ui-clay, #c35424)"/>
-  <path d="M310 50h20m9 0h16m9 0h19" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="43" y="65" width="101" height="117" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <path d="M56 169v-47a37 37 0 0 1 74 0v47Z" fill="var(--ui-lilac, #ded6e0)"/>
-  <circle cx="94" cy="112" r="17" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M63 168c3-19 14-32 31-32s28 13 31 32Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M74 157c4-8 9-13 16-15" stroke="var(--ui-rule, #d3cdd0)"/>
-  <circle cx="128" cy="76" r="4" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-  <path d="M165 73h111v5H165zm0 12h73v4h-73z" fill="var(--ui-ink, #514357)"/>
-  <path d="M166 102h181m-181 7h150" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M166 123h207" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g stroke="var(--ui-mid, #8a7b8b)"><path d="M166 138h13v9h-13zm1 1 5.5 4 5.5-4"/><path d="M187 140h74m-74 6h46"/></g>
-  <g class="format-contact-line">
-    <rect x="161" y="155" width="192" height="23" rx="3" fill="var(--ui-tint, #f7e4d8)"/>
-    <path d="m170 160 3-1 2 4-2 2c1 2 2 3 4 4l2-2 4 2-1 3c-6 1-14-6-12-12Z" stroke="var(--ui-clay, #c35424)"/>
-    <path d="M190 164h68m-68 5h42" stroke="var(--ui-mid, #8a7b8b)"/>
-    <path d="m334 169 5-5m-5 0h5v5" stroke="var(--ui-clay, #c35424)"/>
+          </div>
+        </article>
+        <input class="format-radio" type="radio" name="site-format" id="site-format-profile-choice"
+               value="profile" aria-controls="site-format-profile" style="--format-row: 5">
+        <label class="format-choice" for="site-format-profile-choice" style="--format-row: 5">
+          <span>Сайт-визитка</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </label>
+        <article class="format-panel" id="site-format-profile" aria-labelledby="site-format-profile-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--profile" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="site-format-profile-work"><path d="M27 180h540v295H27z"/></clipPath>
+    <clipPath id="site-format-profile-print"><path d="M581 180h312v295H581z"/></clipPath>
+  </defs>
+  <rect width="920" height="500" fill="#faf5e9"/>
+  <g fill="#252338"><path d="M30 48V22h8v26zm13 0V16h8v32zm13 0V30h8v18Z"/>
+    <text class="film-small-nav" x="700" y="41" font-size="17" font-weight="530">Контакты</text></g>
+  <g stroke="#2c2a42" stroke-width="1.7" stroke-linejoin="round"><rect x="836" y="24" width="30" height="21" rx="2"/><path d="m837 26 14 10 14-10"/></g>
+  <path d="M27 64h866" stroke="#b1a99e"/>
+  <text x="23" y="148" fill="#22202c" font-size="85" font-weight="490" letter-spacing="-3.3">Примеры работ</text>
+  <path d="M856 144v-25m-14 13 14 13 14-13" stroke="#282649" stroke-width="2.6"/>
+  <g clip-path="url(#site-format-profile-work)">
+    <image class="profile-pan" href="../../assets/service-development/showcase/folio.webp" x="11" y="164" width="574" height="326" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <g clip-path="url(#site-format-profile-print)">
+    <image href="../../assets/service-development/showcase/folio.webp" x="557" y="110" width="774" height="515" preserveAspectRatio="xMinYMid slice"/>
+  </g>
+  <g class="profile-contact">
+    <rect x="548" y="189" width="328" height="255" rx="4" fill="#252d82"/>
+    <text x="570" y="249" fill="#fff8e6" font-size="42" font-weight="490" letter-spacing="-1.5">Контакты</text>
+    <path d="M571 270h282m-282 66h282" stroke="#d7dcff" stroke-opacity=".46"/>
+    <text x="572" y="312" fill="#fff8e6" font-size="23">Telegram</text>
+    <text x="572" y="386" fill="#fff8e6" font-size="23">Позвонить</text>
+    <g stroke="#fff8e6" stroke-width="2"><path d="m830 309 13-13m-13 0h13v13m-13 74 13-13m-13 0h13v13"/></g>
   </g>
 </svg></div>
-            <div class="format-detail">
-              <p>Компактный сайт для небольших компаний и специалистов.</p>
-              <p>Информация о компании, основные услуги, примеры работ и контакты.</p>
+            <button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="site-format-profile-title">Сайт-визитка</h3>
+              <div class="format-detail"><p>Компактный сайт для небольших компаний и специалистов.</p><p>Информация о компании, основные услуги, примеры работ и контакты.</p></div>
             </div>
             <p class="format-terms"><strong><small>От</small> 60 000 ₽</strong><span>Срок — от 4 недель.</span></p>
-          </li>
-          <li class="delivery-format">
-            <h3 class="format-name">Веб-сервисы и порталы</h3>
-            <div class="format-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M75 36v160" stroke="var(--ui-rule, #d3cdd0)"/>
-  <circle cx="47" cy="55" r="9" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-line, #b4a9b5)"/>
-  <circle cx="47" cy="52.5" r="2.5" stroke="var(--ui-mid, #8a7b8b)"/><path d="M42 60a5 5 0 0 1 10 0" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="32" y="76" width="30" height="21" rx="4" fill="var(--ui-tint, #f7e4d8)"/>
-  <g stroke="var(--ui-mid, #8a7b8b)">
-    <rect x="42" y="82" width="10" height="9" rx="1.4"/><path d="M42 85h10m-8-5v3m5-3v3"/>
-    <path d="M42 110h10m-10 4h7m-7 4h9"/>
-    <rect x="42" y="134" width="10" height="8" rx="1"/><path d="m43 135 4 3 4-3"/>
+          </div>
+        </article>
+        <input class="format-radio" type="radio" name="site-format" id="site-format-portal-choice"
+               value="portal" aria-controls="site-format-portal" style="--format-row: 6">
+        <label class="format-choice" for="site-format-portal-choice" style="--format-row: 6">
+          <span>Веб-сервисы и порталы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </label>
+        <article class="format-panel" id="site-format-portal" aria-labelledby="site-format-portal-title">
+          <div class="format-stage">
+            <div class="format-film" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--portal" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs><clipPath id="site-format-portal-cover"><rect x="20" y="363" width="135" height="103" rx="5"/></clipPath></defs>
+  <rect width="920" height="500" fill="#f9f7f0"/>
+  <path d="M0 0h177v500H0z" fill="#302239"/>
+  <text x="25" y="58" fill="#fff4e4" font-size="41" font-weight="670" letter-spacing="-1.5">A1</text>
+  <path d="M24 84h130" stroke="#705972"/>
+  <rect x="13" y="113" width="151" height="40" rx="5" fill="#614569"/>
+  <g stroke="#fbeadc" stroke-width="1.6" stroke-linejoin="round">
+    <rect x="26" y="126" width="15" height="14" rx="2"/><path d="M26 131h15m-11-8v5m7-5v5"/>
+    <path d="m26 179 4-4h5l3 3h5v11H26z"/><circle cx="33" cy="228" r="4"/><path d="M26 240q7-10 14 0"/>
   </g>
-  <circle cx="47" cy="174" r="3" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M90 50h90v4H90z" fill="var(--ui-ink, #514357)"/>
-  <path d="M92 67h36m10 0h23" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="m254 62-3 3 3 3m12-6 3 3-3 3" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="90" y="79" width="192" height="101" rx="3" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M91 98h190m-190 23h190m-190 28h190m-151-69v99m38-99v99m38-99v99m38-99v99" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M103 89h12m26 0h12m26 0h12m26 0h12m26 0h12" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="95" y="103" width="29" height="11" rx="2" fill="var(--ui-lilac, #ded6e0)"/>
-  <rect x="172" y="128" width="29" height="16" rx="2" fill="var(--ui-stone, #e9e5e2)"/>
-  <rect x="211" y="155" width="28" height="16" rx="2" fill="var(--ui-lilac, #ded6e0)"/>
-  <g class="format-booking">
-    <rect x="134" y="102" width="29" height="15" rx="2" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-    <path d="M140 108h15m-15 4h9" stroke="var(--ui-clay, #c35424)"/>
+  <g fill="#fff2e6" font-size="17"><text x="52" y="139">Календарь</text><text x="52" y="188">Проекты</text><text x="52" y="238">Команда</text></g>
+  <g clip-path="url(#site-format-portal-cover)"><image href="../../assets/service-development/showcase/architecture.webp" x="20" y="363" width="135" height="103" preserveAspectRatio="xMaxYMid slice"/></g>
+  <text x="206" y="68" fill="#36273b" font-size="44" font-weight="550" letter-spacing="-1.5">Личный кабинет</text>
+  <g stroke="#52425c" stroke-width="1.8"><circle cx="831" cy="47" r="8"/><path d="m837 54 7 7"/></g>
+  <circle cx="875" cy="49" r="14" fill="#e8d7eb"/><path d="m868 50 4 4 9-11" stroke="#5d3d67" stroke-width="1.8"/>
+  <path d="M209 88h680" stroke="#d9d2ce"/>
+  <text x="210" y="129" fill="#49364e" font-size="22" font-weight="540">Бронирование</text>
+  <g stroke="#7c6b80" stroke-width="1.6"><path d="m836 115-6 6 6 6m27-12 6 6-6 6"/></g>
+  <rect x="244" y="153" width="642" height="281" rx="5" fill="#fffdf8" stroke="#d6ccd1"/>
+  <path d="M245 191h640m-640 61h640m-640 61h640m-640 61h640M372 154v279m128-279v279m128-279v279m128-279v279" stroke="#dfd8da"/>
+  <g fill="#66546c" text-anchor="middle" font-size="16" font-weight="550">
+    <text x="309" y="179">Пн</text><text x="437" y="179">Вт</text><text x="565" y="179">Ср</text><text x="693" y="179">Чт</text><text x="821" y="179">Пт</text>
   </g>
-  <path d="M294 46v136" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M307 53h61v3h-61z" fill="var(--ui-ink, #514357)"/>
-  <path d="M312 75v77" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g stroke="var(--ui-mid, #8a7b8b)" fill="var(--ui-paper, #fffefa)"><circle cx="312" cy="79" r="3"/><circle cx="312" cy="113" r="3"/></g>
-  <circle cx="312" cy="148" r="3" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-  <path d="M324 77h46m-46 34h51m-51 34h38" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M324 84h29m-29 35h37m-37 33h25" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g fill="#71646d" text-anchor="end" font-size="12"><text x="236" y="224">10:00</text><text x="236" y="285">12:00</text><text x="236" y="346">14:00</text><text x="236" y="407">16:00</text></g>
+  <rect x="380" y="319" width="112" height="45" rx="5" fill="#e5d8ea"/><text x="390" y="346" fill="#493950" font-size="15">Аналитика</text>
+  <rect x="637" y="258" width="110" height="43" rx="5" fill="#dce5d2"/><text x="647" y="284" fill="#444f3c" font-size="15">Контент</text>
+  <rect x="766" y="200" width="112" height="44" rx="5" fill="#e7ded5"/><text x="777" y="227" fill="#5a473c" font-size="15">Запуск</text>
+  <g class="portal-booking">
+    <rect x="253" y="200" width="111" height="46" rx="5" fill="#bd461e"/>
+    <text x="264" y="228" fill="#fff9ed" font-size="17" font-weight="540">Дизайн</text>
+  </g>
+  <g class="portal-cursor" stroke-linejoin="round"><path d="m0 0 3 21 5-6 6 9 4-2-6-9 8-1Z" fill="#322137" stroke="#fff8e9" stroke-width="1.4"/></g>
+  <g class="portal-confirm"><rect x="574" y="382" width="258" height="42" rx="5" fill="#37263d"/><path d="m591 403 5 5 9-11" stroke="#ffa06c" stroke-width="2"/><text x="617" y="410" font-size="18" fill="#fff7ec">Бронирование</text></g>
 </svg></div>
-            <div class="format-detail">
-              <p>Индивидуальная разработка для нестандартных бизнес-задач и автоматизации процессов.</p>
-              <p>Личные кабинеты, системы бронирования, калькуляторы, корпоративные порталы и образовательные платформы.</p>
+            <button class="format-playback" type="button" hidden aria-label="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="format-pause-icon" d="M9 6v12m6-12v12"/>
+              <path class="format-play-icon" d="m8 5 11 7-11 7z"/></svg>
+          </button>
+          </div>
+          <div class="format-caption">
+            <div class="format-copy">
+              <h3 class="format-name" id="site-format-portal-title">Веб-сервисы и порталы</h3>
+              <div class="format-detail"><p>Индивидуальная разработка для нестандартных бизнес-задач и автоматизации процессов.</p><p>Личные кабинеты, системы бронирования, калькуляторы, корпоративные порталы и образовательные платформы.</p></div>
             </div>
             <p class="format-terms"><strong>Стоимость и сроки рассчитываются индивидуально.</strong></p>
-          </li></ul>
+          </div>
+        </article>
+      </div>
+    </fieldset>
       <div class="delivery-estimate">
         <details class="sc-service-cost-factors">
           <summary><h3 id="service-pricing-title">От чего зависит стоимость разработки?</h3></summary>

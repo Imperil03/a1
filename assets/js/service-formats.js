@@ -1,41 +1,86 @@
-/* Hover is handled in CSS. On touch screens, preview one visible illustration at a time. */
+/* Native radio buttons own selection, including when scripts are disabled. */
 (() => {
-  if (!("IntersectionObserver" in window)) return;
-  const touchMotion = window.matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  document.querySelectorAll(".delivery-formats__index").forEach(grid => {
-    const scenes = [...grid.querySelectorAll(".format-art")];
-    const visible = new Set();
-    let active = null;
+  document.querySelectorAll("[data-format-picker]").forEach(picker => {
+    const choices = [...picker.querySelectorAll(".format-radio")];
+    const panels = [...picker.querySelectorAll(".format-panel")];
+    const compact = picker.querySelector(".format-compact");
+    const select = compact?.querySelector("select");
+    if (!select || !choices.length || choices.length !== panels.length) return;
 
-    function select(scene) {
-      if (active === scene) return;
-      active?.removeAttribute("data-preview");
-      active = scene;
-      active?.setAttribute("data-preview", "");
+    const buttons = panels.map(panel => panel.querySelector(".format-playback"));
+    let current = null;
+    let visible = false;
+    let animated = !motionPreference.matches;
+    let paused = motionPreference.matches;
+
+    function updateClock() {
+      picker.toggleAttribute("data-running", animated && !paused && visible && !document.hidden);
     }
 
-    const observer = new IntersectionObserver(entries => {
-      if (!touchMotion.matches) return;
-      for (const entry of entries) {
-        if (entry.intersectionRatio >= .7) visible.add(entry.target);
-        else visible.delete(entry.target);
+    function updatePlayback() {
+      picker.toggleAttribute("data-animated", animated);
+      picker.toggleAttribute("data-user-paused", paused);
+      const label = paused ? "Воспроизвести анимацию" : "Приостановить анимацию";
+      for (const button of buttons) {
+        button.hidden = false;
+        button.setAttribute("aria-label", label);
+        button.title = label;
       }
-      if (!visible.has(active)) select(scenes.find(scene => visible.has(scene)) ?? null);
-    }, { threshold: .7 });
-
-    function sync() {
-      observer.disconnect();
-      visible.clear();
-      select(null);
-      if (touchMotion.matches) scenes.forEach(scene => observer.observe(scene));
+      updateClock();
     }
-    grid.addEventListener("click", event => {
-      if (!touchMotion.matches) return;
-      const scene = event.target.closest(".delivery-format")?.querySelector(".format-art");
-      if (scene) select(scene);
+
+    const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === current) visible = entry.isIntersecting;
+      }
+      updateClock();
+    }) : null;
+
+    function syncSelection() {
+      const index = choices.findIndex(choice => choice.checked);
+      if (index < 0) return;
+      select.value = choices[index].value;
+      panels.forEach((panel, i) => {
+        panel.toggleAttribute("inert", i !== index);
+        panel.classList.toggle("is-current", i === index);
+      });
+      const stage = panels[index].querySelector(".format-stage");
+      if (stage === current) return;
+      if (paused) {
+        animated = false;
+        picker.removeAttribute("data-animated");
+      }
+      observer?.disconnect();
+      current = stage;
+      visible = !observer;
+      observer?.observe(current);
+      updateClock();
+    }
+
+    picker.addEventListener("change", event => {
+      if (event.target === select) choices[select.selectedIndex].checked = true;
+      else if (!choices.includes(event.target)) return;
+      syncSelection();
     });
-    touchMotion.addEventListener("change", sync);
-    sync();
+    picker.addEventListener("click", event => {
+      if (!event.target.closest(".format-playback")) return;
+      paused = !paused;
+      if (!paused) animated = true;
+      updatePlayback();
+    });
+    motionPreference.addEventListener("change", event => {
+      animated = !event.matches;
+      paused = event.matches;
+      updatePlayback();
+    });
+    document.addEventListener("visibilitychange", updateClock);
+    window.addEventListener("pageshow", syncSelection);
+
+    picker.setAttribute("data-enhanced", "");
+    compact.hidden = false;
+    syncSelection();
+    updatePlayback();
   });
 })();

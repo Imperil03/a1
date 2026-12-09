@@ -1,42 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="fmt-flange" viewBox="0 0 84 74">
-      <path d="M23 12 61 12 75 28v19L59 62H25L10 47V28Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <circle cx="42" cy="37" r="16" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <circle cx="42" cy="37" r="21" stroke="var(--ui-line, #b4a9b5)"/>
-      <g fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"><circle cx="24" cy="22" r="2.3"/><circle cx="60" cy="22" r="2.3"/><circle cx="24" cy="52" r="2.3"/><circle cx="60" cy="52" r="2.3"/></g>
-    </symbol>
-    <symbol id="fmt-channel" viewBox="0 0 84 74">
-      <path d="M12 17h60v39H58V31H26v25H12Z" fill="var(--ui-lilac, #ded6e0)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <path d="M17 21h50v30m-50-30v30" stroke="var(--ui-line, #b4a9b5)"/>
-      <path d="M12 63h60m-60-3v6m60-6v6" stroke="var(--ui-line, #b4a9b5)"/>
-    </symbol>
-    <symbol id="fmt-flange-round" viewBox="0 0 84 74">
-      <circle cx="42" cy="37" r="28" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/><circle cx="42" cy="37" r="16" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"/>
-      <g fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-mid, #8a7b8b)"><circle cx="42" cy="15" r="2.5"/><circle cx="64" cy="37" r="2.5"/><circle cx="42" cy="59" r="2.5"/><circle cx="20" cy="37" r="2.5"/></g>
-    </symbol>
-  </defs>
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M35 49h17m-17 6h17m-12-9v6m7 0v6" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M61 52h30" stroke="var(--ui-ink, #514357)"/>
-  <path d="M119 36v160" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M34 72h61m-61 43h61m-61 44h61" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g stroke="var(--ui-line, #b4a9b5)"><rect x="35" y="82" width="7" height="7" rx="1.4"/><rect x="35" y="97" width="7" height="7" rx="1.4"/><path d="M48 86h43m-43 15h32"/></g>
-  <g class="format-filter-check"><rect x="35" y="82" width="7" height="7" rx="1.4" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/><path d="m36.4 85.5 1.5 1.5 2.7-3.1" stroke="var(--ui-clay, #c35424)"/></g>
-  <path d="M35 127h40m-40 15h61" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M47 142h32" stroke="var(--ui-clay, #c35424)"/><g fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"><circle cx="47" cy="142" r="2.7"/><circle cx="79" cy="142" r="2.7"/></g>
-  <circle cx="39" cy="172" r="3.2" fill="var(--ui-lilac, #ded6e0)"/><circle cx="51" cy="172" r="3.2" fill="var(--ui-stone, #e9e5e2)"/><circle cx="63" cy="172" r="3.2" fill="var(--ui-tint, #f7e4d8)"/>
-  <path d="M133 49h79v4h-79z" fill="var(--ui-ink, #514357)"/>
-  <path d="M341 51h29m4-2 3 3 3-3" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="133" y="64" width="122" height="92" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <rect x="263" y="64" width="123" height="92" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
-  <g class="format-part-before"><use href="#fmt-flange" x="150" y="68" width="88" height="78"/></g>
-  <g class="format-part-after" opacity="0"><use href="#fmt-flange-round" x="150" y="68" width="88" height="78"/></g>
-  <use href="#fmt-channel" x="280" y="68" width="88" height="78"/>
-  <path d="M143 148h11m-11-2v4m5-4v4m6-4v4m119-2h11m-11-2v4m5-4v4m6-4v4" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M134 167h68m62 0h55" stroke="var(--ui-ink, #514357)"/>
-  <path d="M134 175h46m84 0h56" stroke="var(--ui-line, #b4a9b5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--catalog" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs><clipPath id="{{id}}-results"><rect x="243" y="145" width="644" height="270" rx="5"/></clipPath></defs>
+  <rect width="920" height="500" fill="#eeedf1"/>
+  <rect width="920" height="54" fill="#2c2535"/>
+  <g fill="#faf7f1"><text x="33" y="37" font-size="30" font-weight="650" letter-spacing="-1">A1</text><g class="film-small-nav" font-size="16"><text x="643" y="34">Каталог</text><text x="764" y="34">Контакты</text></g></g>
+  <path d="m867 35 9-9m-9 0h9v9" stroke="#eee3ed" stroke-width="1.7"/>
+  <text x="29" y="119" fill="#2d2732" font-size="57" font-weight="520" letter-spacing="-2.1">Каталог продукции</text>
+  <path d="M33 145h180m-180 153h180" stroke="#c3bfc7"/>
+  <g fill="#342d39"><text x="34" y="183" font-size="24" font-weight="580">Фильтры</text><text x="34" y="221" font-size="16">Категории</text></g>
+  <g fill="none" stroke="#6c6373" stroke-width="1.7"><path d="M175 171h24m-24 8h24m-18-12v7m10 1v7"/></g>
+  <g><circle cx="50" cy="255" r="11" fill="#b7b9c3"/><circle cx="96" cy="255" r="11" fill="#b89168"/><circle cx="142" cy="255" r="11" fill="#c36b36"/></g>
+  <circle class="catalog-ring" cx="50" cy="255" r="16" stroke="#392d40" stroke-width="1.7"/>
+  <text x="34" y="337" fill="#594d5d" font-size="17">Характеристики</text>
+  <path d="M37 369h161" stroke="#b9b2bc"/><path d="M62 369h99" stroke="#5c4b64" stroke-width="2"/>
+  <g fill="#eeedf1" stroke="#5c4b64"><circle cx="62" cy="369" r="4"/><circle cx="161" cy="369" r="4"/></g>
+  <g clip-path="url(#{{id}}-results)">
+    <g class="catalog-track">
+      <image href="{{media}}profile-silver.webp" x="243" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+      <image href="{{media}}profile-bronze.webp" x="571" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+      <image href="{{media}}profile-copper.webp" x="899" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  </g>
+  <path d="M243 431h644" stroke="#c3bfc7"/>
+  <text x="244" y="466" font-size="20" fill="#3c3441">Запрос стоимости</text>
+  <path d="M454 457h19m-7-7 7 7-7 7" stroke="#a8441b" stroke-width="2"/>
 </svg>

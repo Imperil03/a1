@@ -1,36 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
-  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M75 36v160" stroke="var(--ui-rule, #d3cdd0)"/>
-  <circle cx="47" cy="55" r="9" fill="var(--ui-wash, #f4f1ed)" stroke="var(--ui-line, #b4a9b5)"/>
-  <circle cx="47" cy="52.5" r="2.5" stroke="var(--ui-mid, #8a7b8b)"/><path d="M42 60a5 5 0 0 1 10 0" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="32" y="76" width="30" height="21" rx="4" fill="var(--ui-tint, #f7e4d8)"/>
-  <g stroke="var(--ui-mid, #8a7b8b)">
-    <rect x="42" y="82" width="10" height="9" rx="1.4"/><path d="M42 85h10m-8-5v3m5-3v3"/>
-    <path d="M42 110h10m-10 4h7m-7 4h9"/>
-    <rect x="42" y="134" width="10" height="8" rx="1"/><path d="m43 135 4 3 4-3"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--portal" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <defs><clipPath id="{{id}}-cover"><rect x="20" y="363" width="135" height="103" rx="5"/></clipPath></defs>
+  <rect width="920" height="500" fill="#f9f7f0"/>
+  <path d="M0 0h177v500H0z" fill="#302239"/>
+  <text x="25" y="58" fill="#fff4e4" font-size="41" font-weight="670" letter-spacing="-1.5">A1</text>
+  <path d="M24 84h130" stroke="#705972"/>
+  <rect x="13" y="113" width="151" height="40" rx="5" fill="#614569"/>
+  <g stroke="#fbeadc" stroke-width="1.6" stroke-linejoin="round">
+    <rect x="26" y="126" width="15" height="14" rx="2"/><path d="M26 131h15m-11-8v5m7-5v5"/>
+    <path d="m26 179 4-4h5l3 3h5v11H26z"/><circle cx="33" cy="228" r="4"/><path d="M26 240q7-10 14 0"/>
   </g>
-  <circle cx="47" cy="174" r="3" stroke="var(--ui-line, #b4a9b5)"/>
-  <path d="M90 50h90v4H90z" fill="var(--ui-ink, #514357)"/>
-  <path d="M92 67h36m10 0h23" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="m254 62-3 3 3 3m12-6 3 3-3 3" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="90" y="79" width="192" height="101" rx="3" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M91 98h190m-190 23h190m-190 28h190m-151-69v99m38-99v99m38-99v99m38-99v99" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M103 89h12m26 0h12m26 0h12m26 0h12m26 0h12" stroke="var(--ui-mid, #8a7b8b)"/>
-  <rect x="95" y="103" width="29" height="11" rx="2" fill="var(--ui-lilac, #ded6e0)"/>
-  <rect x="172" y="128" width="29" height="16" rx="2" fill="var(--ui-stone, #e9e5e2)"/>
-  <rect x="211" y="155" width="28" height="16" rx="2" fill="var(--ui-lilac, #ded6e0)"/>
-  <g class="format-booking">
-    <rect x="134" y="102" width="29" height="15" rx="2" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-    <path d="M140 108h15m-15 4h9" stroke="var(--ui-clay, #c35424)"/>
+  <g fill="#fff2e6" font-size="17"><text x="52" y="139">Календарь</text><text x="52" y="188">Проекты</text><text x="52" y="238">Команда</text></g>
+  <g clip-path="url(#{{id}}-cover)"><image href="{{media}}architecture.webp" x="20" y="363" width="135" height="103" preserveAspectRatio="xMaxYMid slice"/></g>
+  <text x="206" y="68" fill="#36273b" font-size="44" font-weight="550" letter-spacing="-1.5">Личный кабинет</text>
+  <g stroke="#52425c" stroke-width="1.8"><circle cx="831" cy="47" r="8"/><path d="m837 54 7 7"/></g>
+  <circle cx="875" cy="49" r="14" fill="#e8d7eb"/><path d="m868 50 4 4 9-11" stroke="#5d3d67" stroke-width="1.8"/>
+  <path d="M209 88h680" stroke="#d9d2ce"/>
+  <text x="210" y="129" fill="#49364e" font-size="22" font-weight="540">Бронирование</text>
+  <g stroke="#7c6b80" stroke-width="1.6"><path d="m836 115-6 6 6 6m27-12 6 6-6 6"/></g>
+  <rect x="244" y="153" width="642" height="281" rx="5" fill="#fffdf8" stroke="#d6ccd1"/>
+  <path d="M245 191h640m-640 61h640m-640 61h640m-640 61h640M372 154v279m128-279v279m128-279v279m128-279v279" stroke="#dfd8da"/>
+  <g fill="#66546c" text-anchor="middle" font-size="16" font-weight="550">
+    <text x="309" y="179">Пн</text><text x="437" y="179">Вт</text><text x="565" y="179">Ср</text><text x="693" y="179">Чт</text><text x="821" y="179">Пт</text>
   </g>
-  <path d="M294 46v136" stroke="var(--ui-rule, #d3cdd0)"/>
-  <path d="M307 53h61v3h-61z" fill="var(--ui-ink, #514357)"/>
-  <path d="M312 75v77" stroke="var(--ui-rule, #d3cdd0)"/>
-  <g stroke="var(--ui-mid, #8a7b8b)" fill="var(--ui-paper, #fffefa)"><circle cx="312" cy="79" r="3"/><circle cx="312" cy="113" r="3"/></g>
-  <circle cx="312" cy="148" r="3" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
-  <path d="M324 77h46m-46 34h51m-51 34h38" stroke="var(--ui-mid, #8a7b8b)"/>
-  <path d="M324 84h29m-29 35h37m-37 33h25" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g fill="#71646d" text-anchor="end" font-size="12"><text x="236" y="224">10:00</text><text x="236" y="285">12:00</text><text x="236" y="346">14:00</text><text x="236" y="407">16:00</text></g>
+  <rect x="380" y="319" width="112" height="45" rx="5" fill="#e5d8ea"/><text x="390" y="346" fill="#493950" font-size="15">Аналитика</text>
+  <rect x="637" y="258" width="110" height="43" rx="5" fill="#dce5d2"/><text x="647" y="284" fill="#444f3c" font-size="15">Контент</text>
+  <rect x="766" y="200" width="112" height="44" rx="5" fill="#e7ded5"/><text x="777" y="227" fill="#5a473c" font-size="15">Запуск</text>
+  <g class="portal-booking">
+    <rect x="253" y="200" width="111" height="46" rx="5" fill="#bd461e"/>
+    <text x="264" y="228" fill="#fff9ed" font-size="17" font-weight="540">Дизайн</text>
+  </g>
+  <g class="portal-cursor" stroke-linejoin="round"><path d="m0 0 3 21 5-6 6 9 4-2-6-9 8-1Z" fill="#322137" stroke="#fff8e9" stroke-width="1.4"/></g>
+  <g class="portal-confirm"><rect x="574" y="382" width="258" height="42" rx="5" fill="#37263d"/><path d="m591 403 5 5 9-11" stroke="#ffa06c" stroke-width="2"/><text x="617" y="410" font-size="18" fill="#fff7ec">Бронирование</text></g>
 </svg>
