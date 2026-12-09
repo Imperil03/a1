@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--corporate" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--corporate" width="920" height="500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="{{id}}-shade" x1="0" y1="1" x2=".7" y2="0">
       <stop stop-color="#1c0c11" stop-opacity=".60"/><stop offset=".64" stop-color="#1c0c11" stop-opacity=".08"/><stop offset="1" stop-color="#1c0c11" stop-opacity="0"/>
@@ -8,37 +8,41 @@
     </linearGradient>
     <clipPath id="{{id}}-glass"><rect x="5" y="5" width="161" height="305" rx="17"/></clipPath>
   </defs>
-  <rect width="920" height="500" fill="#a64523"/>
-  <image class="corp-pan" href="{{media}}architecture.webp" x="-17" y="-10" width="954" height="521" preserveAspectRatio="xMidYMid slice"/>
-  <rect width="920" height="500" fill="url(#{{id}}-shade)"/>
-  <g fill="#fff9eb">
-    <text x="36" y="52" font-size="39" font-weight="680" letter-spacing="-1.5">A1</text>
-    <g class="film-small-nav" font-size="17" font-weight="500">
-      <text x="575" y="43">Услуги</text><text x="675" y="43">Кейсы</text><text x="772" y="43">Контакты</text>
+  <rect width="100%" height="100%" fill="#a64523"/>
+  <image class="corp-pan" href="{{media}}architecture.webp" x="-2%" y="-2%" width="104%" height="104%" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="100%" height="100%" fill="url(#{{id}}-shade)"/>
+  <line x1="4.13%" x2="95.87%" y1="13.6%" y2="13.6%" stroke="#fff4e5" stroke-opacity=".54"/>
+  <svg class="film-layer" x="4.13%" width="100%" height="100%" viewBox="38 0 920 500" preserveAspectRatio="xMinYMid meet">
+    <g fill="#fff9eb">
+      <text x="36" y="52" font-size="39" font-weight="680" letter-spacing="-1.5">A1</text>
+      <text x="30" y="374" font-size="122" font-weight="490" letter-spacing="-4.7">Проекты</text>
+      <text x="39" y="426" font-size="21" font-weight="490">О компании</text>
+      <path d="M183 426l12-12m-12 0h12v12" stroke="#fff9eb" stroke-width="2"/>
     </g>
-    <path d="M38 68h844" stroke="#fff4e5" stroke-opacity=".54"/>
-    <text x="30" y="374" font-size="122" font-weight="490" letter-spacing="-4.7">Проекты</text>
-    <text x="39" y="426" font-size="21" font-weight="490">О компании</text>
-    <path d="M183 426l12-12m-12 0h12v12" stroke="#fff9eb" stroke-width="2"/>
-  </g>
-  <g class="corp-device">
-    <g transform="translate(625 101)">
-      <rect class="film-phone-edge" width="171" height="315" rx="22" fill="#241d20"/>
-      <g clip-path="url(#{{id}}-glass)">
-        <rect x="5" y="5" width="161" height="305" fill="#faf3e5"/>
-        <g class="corp-mobile-page">
-          <image href="{{media}}architecture.webp" x="5" y="5" width="161" height="235" preserveAspectRatio="xMaxYMid slice"/>
-          <rect x="5" y="5" width="161" height="235" fill="url(#{{id}}-phone-shade)"/>
-          <text x="15" y="51" fill="#fff7e9" font-size="21" font-weight="650">A1</text>
-          <path d="M140 42h13m-13 5h13" stroke="#fff7e9" stroke-width="1.5"/>
-          <text x="13" y="208" fill="#fff7e9" font-size="38" font-weight="500" letter-spacing="-1.4">Проекты</text>
-          <rect x="5" y="238" width="161" height="114" fill="#faf3e5"/>
-          <text x="16" y="269" fill="#35252c" font-size="17" font-weight="550">О компании</text>
-          <path d="M17 282h137" stroke="#c9b5a6"/>
-          <text x="16" y="305" fill="#5b4543" font-size="13">Услуги</text><path d="m143 303 8-8m-8 0h8v8" stroke="#944520" stroke-width="1.4"/>
+  </svg>
+  <svg class="film-layer" width="100%" height="100%" viewBox="0 0 920 500" preserveAspectRatio="xMaxYMid meet">
+    <g fill="#fff9eb"><g class="film-small-nav" font-size="17" font-weight="500">
+        <text x="575" y="43">Услуги</text><text x="675" y="43">Кейсы</text><text x="772" y="43">Контакты</text>
+    </g></g>
+    <g class="corp-device">
+      <g transform="translate(625 101)">
+        <rect class="film-phone-edge" width="171" height="315" rx="22" fill="#241d20"/>
+        <g clip-path="url(#{{id}}-glass)">
+          <rect x="5" y="5" width="161" height="305" fill="#faf3e5"/>
+          <g class="corp-mobile-page">
+            <image href="{{media}}architecture.webp" x="5" y="5" width="161" height="235" preserveAspectRatio="xMaxYMid slice"/>
+            <rect x="5" y="5" width="161" height="235" fill="url(#{{id}}-phone-shade)"/>
+            <text x="15" y="51" fill="#fff7e9" font-size="21" font-weight="650">A1</text>
+            <path d="M140 42h13m-13 5h13" stroke="#fff7e9" stroke-width="1.5"/>
+            <text x="13" y="208" fill="#fff7e9" font-size="38" font-weight="500" letter-spacing="-1.4">Проекты</text>
+            <rect x="5" y="238" width="161" height="114" fill="#faf3e5"/>
+            <text x="16" y="269" fill="#35252c" font-size="17" font-weight="550">О компании</text>
+            <path d="M17 282h137" stroke="#c9b5a6"/>
+            <text x="16" y="305" fill="#5b4543" font-size="13">Услуги</text><path d="m143 303 8-8m-8 0h8v8" stroke="#944520" stroke-width="1.4"/>
+          </g>
         </g>
+        <rect x="67" y="9" width="37" height="5" rx="2.5" fill="#2a2021"/>
       </g>
-      <rect x="67" y="9" width="37" height="5" rx="2.5" fill="#2a2021"/>
     </g>
-  </g>
+  </svg>
 </svg>

@@ -1,26 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--catalog" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
-  <defs><clipPath id="{{id}}-results"><rect x="243" y="145" width="644" height="270" rx="5"/></clipPath></defs>
-  <rect width="920" height="500" fill="#eeedf1"/>
-  <rect width="920" height="54" fill="#2c2535"/>
-  <g fill="#faf7f1"><text x="33" y="37" font-size="30" font-weight="650" letter-spacing="-1">A1</text><g class="film-small-nav" font-size="16"><text x="643" y="34">Каталог</text><text x="764" y="34">Контакты</text></g></g>
-  <path d="m867 35 9-9m-9 0h9v9" stroke="#eee3ed" stroke-width="1.7"/>
-  <text x="29" y="119" fill="#2d2732" font-size="57" font-weight="520" letter-spacing="-2.1">Каталог продукции</text>
-  <path d="M33 145h180m-180 153h180" stroke="#c3bfc7"/>
-  <g fill="#342d39"><text x="34" y="183" font-size="24" font-weight="580">Фильтры</text><text x="34" y="221" font-size="16">Категории</text></g>
-  <g fill="none" stroke="#6c6373" stroke-width="1.7"><path d="M175 171h24m-24 8h24m-18-12v7m10 1v7"/></g>
-  <g><circle cx="50" cy="255" r="11" fill="#b7b9c3"/><circle cx="96" cy="255" r="11" fill="#b89168"/><circle cx="142" cy="255" r="11" fill="#c36b36"/></g>
-  <circle class="catalog-ring" cx="50" cy="255" r="16" stroke="#392d40" stroke-width="1.7"/>
-  <text x="34" y="337" fill="#594d5d" font-size="17">Характеристики</text>
-  <path d="M37 369h161" stroke="#b9b2bc"/><path d="M62 369h99" stroke="#5c4b64" stroke-width="2"/>
-  <g fill="#eeedf1" stroke="#5c4b64"><circle cx="62" cy="369" r="4"/><circle cx="161" cy="369" r="4"/></g>
-  <g clip-path="url(#{{id}}-results)">
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--catalog" width="920" height="500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <rect width="100%" height="100%" fill="#eeedf1"/>
+  <rect width="100%" height="10.8%" fill="#2c2535"/>
+  <svg class="film-layer" x="3.59%" width="100%" height="100%" viewBox="33 0 920 500" preserveAspectRatio="xMinYMid meet">
+    <text x="33" y="37" fill="#faf7f1" font-size="30" font-weight="650" letter-spacing="-1">A1</text>
+    <text x="29" y="119" fill="#2d2732" font-size="57" font-weight="520" letter-spacing="-2.1">Каталог продукции</text>
+    <path d="M33 145h180m-180 153h180" stroke="#c3bfc7"/>
+    <g fill="#342d39"><text x="34" y="183" font-size="24" font-weight="580">Фильтры</text><text x="34" y="221" font-size="16">Категории</text></g>
+    <g fill="none" stroke="#6c6373" stroke-width="1.7"><path d="M175 171h24m-24 8h24m-18-12v7m10 1v7"/></g>
+    <g><circle cx="50" cy="255" r="11" fill="#b7b9c3"/><circle cx="96" cy="255" r="11" fill="#b89168"/><circle cx="142" cy="255" r="11" fill="#c36b36"/></g>
+    <circle class="catalog-ring" cx="50" cy="255" r="16" stroke="#392d40" stroke-width="1.7"/>
+    <text x="34" y="337" fill="#594d5d" font-size="17">Характеристики</text>
+    <path d="M37 369h161" stroke="#b9b2bc"/><path d="M62 369h99" stroke="#5c4b64" stroke-width="2"/>
+    <g fill="#eeedf1" stroke="#5c4b64"><circle cx="62" cy="369" r="4"/><circle cx="161" cy="369" r="4"/></g>
+  </svg>
+  <svg class="film-layer" width="100%" height="100%" viewBox="0 0 920 500" preserveAspectRatio="xMaxYMid meet">
+    <g class="film-small-nav" fill="#faf7f1" font-size="16"><text x="643" y="34">Каталог</text><text x="764" y="34">Контакты</text></g>
+    <path d="m867 35 9-9m-9 0h9v9" stroke="#eee3ed" stroke-width="1.7"/>
+  </svg>
+  <svg class="film-window catalog-results" x="26.41%" y="29%" width="70%" height="54%">
     <g class="catalog-track">
-      <image href="{{media}}profile-silver.webp" x="243" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
-      <image href="{{media}}profile-bronze.webp" x="571" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
-      <image href="{{media}}profile-copper.webp" x="899" y="145" width="316" height="270" preserveAspectRatio="xMidYMid slice"/>
+      <image style="--tile-index:0" href="{{media}}profile-silver.webp" x="0%" width="49%" height="100%" preserveAspectRatio="xMidYMid slice"/>
+      <image style="--tile-index:1" href="{{media}}profile-bronze.webp" x="51%" width="49%" height="100%" preserveAspectRatio="xMidYMid slice"/>
+      <image style="--tile-index:2" href="{{media}}profile-copper.webp" x="102%" width="49%" height="100%" preserveAspectRatio="xMidYMid slice"/>
+      <image style="--tile-index:3" href="{{media}}profile-silver.webp" x="153%" width="49%" height="100%" preserveAspectRatio="xMidYMid slice"/>
     </g>
-  </g>
-  <path d="M243 431h644" stroke="#c3bfc7"/>
-  <text x="244" y="466" font-size="20" fill="#3c3441">Запрос стоимости</text>
-  <path d="M454 457h19m-7-7 7 7-7 7" stroke="#a8441b" stroke-width="2"/>
+  </svg>
+  <line x1="26.41%" x2="96.41%" y1="86.2%" y2="86.2%" stroke="#c3bfc7"/>
+  <svg class="film-layer" x="26.41%" width="100%" height="100%" viewBox="243 0 920 500" preserveAspectRatio="xMinYMid meet">
+    <text x="244" y="466" font-size="20" fill="#3c3441">Запрос стоимости</text>
+    <path d="M454 457h19m-7-7 7 7-7 7" stroke="#a8441b" stroke-width="2"/>
+  </svg>
 </svg>

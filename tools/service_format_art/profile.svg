@@ -1,27 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--profile" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="{{id}}-work"><path d="M27 180h540v295H27z"/></clipPath>
-    <clipPath id="{{id}}-print"><path d="M581 180h312v295H581z"/></clipPath>
-  </defs>
-  <rect width="920" height="500" fill="#faf5e9"/>
-  <g fill="#252338"><path d="M30 48V22h8v26zm13 0V16h8v32zm13 0V30h8v18Z"/>
-    <text class="film-small-nav" x="700" y="41" font-size="17" font-weight="530">Контакты</text></g>
-  <g stroke="#2c2a42" stroke-width="1.7" stroke-linejoin="round"><rect x="836" y="24" width="30" height="21" rx="2"/><path d="m837 26 14 10 14-10"/></g>
-  <path d="M27 64h866" stroke="#b1a99e"/>
-  <text x="23" y="148" fill="#22202c" font-size="85" font-weight="490" letter-spacing="-3.3">Примеры работ</text>
-  <path d="M856 144v-25m-14 13 14 13 14-13" stroke="#282649" stroke-width="2.6"/>
-  <g clip-path="url(#{{id}}-work)">
-    <image class="profile-pan" href="{{media}}folio.webp" x="11" y="164" width="574" height="326" preserveAspectRatio="xMidYMid slice"/>
-  </g>
-  <g clip-path="url(#{{id}}-print)">
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--profile" width="920" height="500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+  <rect width="100%" height="100%" fill="#faf5e9"/>
+  <line x1="2.93%" x2="97.07%" y1="12.8%" y2="12.8%" stroke="#b1a99e"/>
+  <svg class="film-layer" x="2.93%" width="100%" height="100%" viewBox="27 0 920 500" preserveAspectRatio="xMinYMid meet">
+    <path d="M30 48V22h8v26zm13 0V16h8v32zm13 0V30h8v18Z" fill="#252338"/>
+    <text x="23" y="148" fill="#22202c" font-size="85" font-weight="490" letter-spacing="-3.3">Примеры работ</text>
+  </svg>
+  <svg class="film-layer" width="100%" height="100%" viewBox="0 0 920 500" preserveAspectRatio="xMaxYMid meet">
+    <text class="film-small-nav" x="700" y="41" font-size="17" font-weight="530" fill="#252338">Контакты</text>
+    <g stroke="#2c2a42" stroke-width="1.7" stroke-linejoin="round"><rect x="836" y="24" width="30" height="21" rx="2"/><path d="m837 26 14 10 14-10"/></g>
+    <path d="M856 144v-25m-14 13 14 13 14-13" stroke="#282649" stroke-width="2.6"/>
+  </svg>
+  <svg class="film-window profile-work" x="2.93%" y="36%" width="58.70%" height="59%">
+    <image class="profile-pan" href="{{media}}folio.webp" x="-3%" y="-5%" width="106%" height="110%" preserveAspectRatio="xMidYMid slice"/>
+  </svg>
+  <svg class="film-window profile-print" x="63.15%" y="36%" width="33.91%" height="59%" viewBox="581 180 312 295" preserveAspectRatio="xMidYMid slice">
     <image href="{{media}}folio.webp" x="557" y="110" width="774" height="515" preserveAspectRatio="xMinYMid slice"/>
-  </g>
-  <g class="profile-contact">
-    <rect x="548" y="189" width="328" height="255" rx="4" fill="#252d82"/>
-    <text x="570" y="249" fill="#fff8e6" font-size="42" font-weight="490" letter-spacing="-1.5">Контакты</text>
-    <path d="M571 270h282m-282 66h282" stroke="#d7dcff" stroke-opacity=".46"/>
-    <text x="572" y="312" fill="#fff8e6" font-size="23">Telegram</text>
-    <text x="572" y="386" fill="#fff8e6" font-size="23">Позвонить</text>
-    <g stroke="#fff8e6" stroke-width="2"><path d="m830 309 13-13m-13 0h13v13m-13 74 13-13m-13 0h13v13"/></g>
-  </g>
+  </svg>
+  <svg class="film-layer" width="100%" height="100%" viewBox="0 0 920 500" preserveAspectRatio="xMaxYMid meet">
+    <g class="profile-contact">
+      <rect x="548" y="189" width="328" height="255" rx="4" fill="#252d82"/>
+      <text x="570" y="249" fill="#fff8e6" font-size="42" font-weight="490" letter-spacing="-1.5">Контакты</text>
+      <path d="M571 270h282m-282 66h282" stroke="#d7dcff" stroke-opacity=".46"/>
+      <text x="572" y="312" fill="#fff8e6" font-size="23">Telegram</text>
+      <text x="572" y="386" fill="#fff8e6" font-size="23">Позвонить</text>
+      <g stroke="#fff8e6" stroke-width="2"><path d="m830 309 13-13m-13 0h13v13m-13 74 13-13m-13 0h13v13"/></g>
+    </g>
+  </svg>
 </svg>

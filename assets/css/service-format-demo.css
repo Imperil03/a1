@@ -76,6 +76,8 @@
 .format-stage {
   position: relative;
   isolation: isolate;
+  container-type: size;
+  inline-size: 100%;
   aspect-ratio: 920 / 500;
   overflow: hidden;
   border-radius: 13px;
@@ -89,6 +91,43 @@
   fill: none;
   stroke: none;
 }
+/* Photos and surfaces fill the canvas. Interface layers keep the proportions of
+   the original 920 × 500 design and anchor to their edge of the viewport. */
+.format-artboard .film-layer,
+.format-artboard .film-window {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: none;
+}
+.format-artboard .film-layer { overflow: visible; }
+.format-artboard .film-window { overflow: hidden; }
+.format-artboard .shop-gallery { width: 61.52%; height: 87.2%; }
+.shop-primary-frame, .shop-gallery .shop-product-photo { width: min(100%, 131cqh); }
+.shop-gallery-divider, .shop-detail-photo { x: min(100%, 131cqh); }
+.shop-detail-photo { width: max(0px, calc(100% - 131cqh)); }
+.format-artboard .catalog-results { width: 70%; height: 54%; --catalog-step: 51%; --catalog-tile: 49%; }
+.catalog-results image {
+  x: calc(var(--tile-index) * var(--catalog-step));
+  width: var(--catalog-tile);
+  height: 100%;
+}
+@container (min-aspect-ratio: 5 / 2) {
+  .format-artboard .catalog-results { --catalog-step: 34%; --catalog-tile: 32%; }
+}
+.format-artboard .landing-detail { width: 41.85%; height: 37%; }
+.format-artboard .profile-work { width: 58.70%; height: 59%; }
+.format-artboard .profile-print { width: 33.91%; height: 59%; }
+.format-artboard .portal-cover { width: 14.67%; height: 20.6%; }
+.format-artboard .portal-calendar {
+  width: 69.78%;
+  height: 56.2%;
+}
+.portal-calendar .portal-day-labels { font-size: 3.2cqh; }
+.portal-calendar .portal-event-label { font-size: 3cqh; }
+.portal-calendar .portal-booking text { font-size: 3.4cqh; }
+.portal-calendar .portal-pointer { width: 3.5%; height: 9.6%; }
+.catalog-track, .landing-scroll, .portal-booking, .portal-cursor { transform-box: view-box; }
 .format-playback {
   position: absolute;
   z-index: 2;
@@ -275,10 +314,10 @@
   40%, 74% { transform: translateX(0); }
 }
 @keyframes format-swatch { 0%, 5%, 96%, 100% { transform: translateX(0); } 23%, 70% { transform: translateX(46px); } }
-@keyframes format-materials { 0%, 8%, 96%, 100% { transform: translateX(0); } 33%, 70% { transform: translateX(-328px); } }
+@keyframes format-materials { 0%, 8%, 96%, 100% { transform: translateX(0); } 33%, 70% { transform: translateX(calc(-1 * var(--catalog-step))); } }
 @keyframes format-campaign-scroll {
   0%, 7%, 100% { transform: translateY(0); }
-  37%, 69% { transform: translateY(-135px); }
+  37%, 69% { transform: translateY(-27%); }
 }
 @keyframes format-print { 0%, 100% { transform: scale(1); } 55%, 72% { transform: scale(1.09) translateX(-9px); } }
 @keyframes format-contacts {
@@ -287,32 +326,20 @@
 }
 @keyframes format-reservation {
   0%, 19%, 100% { transform: translate(0, 0); }
-  47%, 81% { transform: translate(256px, 61px); }
+  47%, 81% { transform: translate(40%, 21.7%); }
 }
 @keyframes format-drag {
-  0% { opacity: 0; transform: translate(433px, 363px); }
-  12%, 19% { opacity: 1; transform: translate(325px, 232px); }
-  47%, 53% { opacity: 1; transform: translate(581px, 293px); }
-  63%, 100% { opacity: 0; transform: translate(614px, 316px); }
+  0% { opacity: 0; transform: translate(29.4%, 74.7%); }
+  12%, 19% { opacity: 1; transform: translate(12.6%, 28.1%); }
+  47%, 53% { opacity: 1; transform: translate(52.6%, 49.8%); }
+  63%, 100% { opacity: 0; transform: translate(57.7%, 58%); }
 }
 @keyframes format-booked { 0%, 46%, 89%, 100% { opacity: 0; } 54%, 76% { opacity: 1; } }
 
-/* Fit the complete chooser below the sticky section navigation. Keep the film's original aspect ratio. */
+/* Keep the site's gutters. Only the demonstration height follows the viewport. */
 #format-preview { scroll-margin-block-start: calc(var(--service-anchor-gap, 64px) - 20px); }
 @media (min-width: 900px) {
-  .service-format-test .delivery-formats {
-    --demo-menu: clamp(216px, 22vw, 342px);
-    --demo-gap: clamp(25px, 3vw, 54px);
-    --demo-film: min(80vh, 820px);
-    --demo-film: min(80svh, 820px);
-  }
-  .service-format-test .delivery-formats .sc-container {
-    max-inline-size: calc(var(--type-gutter) * 2 + var(--demo-menu) + var(--demo-gap) + var(--demo-film));
-  }
-  .format-picker-grid {
-    grid-template-columns: minmax(0, var(--demo-menu)) minmax(0, 1fr);
-    column-gap: var(--demo-gap);
-  }
+  .format-stage { max-block-size: 43vh; max-block-size: 43svh; }
   .format-choice { min-block-size: clamp(44px, 7.6svh, 76px); padding-block: .45em; font-size: clamp(19px, 1.5vw, 26px); }
   .format-panel { container-type: inline-size; }
   .format-caption { padding-block-start: clamp(15px, 3cqi, 25px); column-gap: clamp(16px, 3cqi, 27px); }
@@ -352,9 +379,7 @@
   .format-terms strong:only-child, .format-terms span { font-size: 16px; }
 }
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 511px) {
-  .service-format-test .delivery-formats .sc-container {
-    max-inline-size: calc(78svh + var(--type-gutter) * 2);
-  }
+  .format-stage { max-block-size: 42vh; max-block-size: 42svh; }
   .format-caption {
     grid-template-columns: minmax(0, 1fr) minmax(162px, .6fr);
     grid-template-areas: "name terms" "detail detail";
@@ -378,5 +403,5 @@
   .format-terms span { font-size: 15px; }
 }
 @media (max-width: 599px) and (max-height: 620px) {
-  .format-stage { max-inline-size: 44svh; margin-inline: auto; }
+  .format-stage { max-block-size: 24vh; max-block-size: 24svh; }
 }

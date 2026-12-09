@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--landing" viewBox="0 0 920 500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" class="format-artboard format-artboard--landing" width="920" height="500" fill="none" font-family="Onest, Arial, sans-serif" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="{{id}}-top" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#200818" stop-opacity=".78"/><stop offset="1" stop-color="#200818" stop-opacity="0"/></linearGradient>
-    <clipPath id="{{id}}-page"><path d="M0 67h920v433H0z"/></clipPath>
-    <clipPath id="{{id}}-detail"><path d="M535 513h385v185H535z"/></clipPath>
   </defs>
-  <rect width="920" height="500" fill="#260915"/>
-  <g clip-path="url(#{{id}}-page)">
-    <g class="landing-scroll">
-      <image href="{{media}}audio.webp" width="920" height="500" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="100%" height="100%" fill="#1c010f"/>
+  <g class="landing-scroll">
+    <image href="{{media}}audio.webp" width="100%" height="100%" preserveAspectRatio="xMaxYMid meet"/>
+    <svg class="film-layer" x="3.8%" width="100%" height="100%" viewBox="35 0 920 500" preserveAspectRatio="xMinYMid meet">
       <g fill="#fff2dc">
         <text x="34" y="199" font-size="27" font-weight="450">Презентация</text>
         <text x="22" y="368" font-size="205" font-weight="630" letter-spacing="-8">A1</text>
@@ -16,14 +14,23 @@
         <path d="M42 420v5m7-12v19m7-25v30m7-22v16m7-28v39m7-32v25m7-19v12m7-26v37m7-29v22m7-16v10m7-13v15m7-10v6"/>
       </g>
       <g transform="translate(154 422)" stroke="#fff2dc" stroke-width="1.5"><circle r="19"/><path d="M0-7v14m-5-5 5 5 5-5"/></g>
-      <path d="M0 500h920v215H0z" fill="#f5ded1"/>
+    </svg>
+    <rect y="100%" width="100%" height="43%" fill="#f5ded1"/>
+    <svg class="film-layer" x="3.8%" width="100%" height="100%" viewBox="35 0 920 500" preserveAspectRatio="xMinYMid meet">
       <text x="35" y="585" fill="#351627" font-size="52" font-weight="520" letter-spacing="-1.9">Преимущества</text>
       <path d="M39 612h405" stroke="#a17a79"/>
-      <g clip-path="url(#{{id}}-detail)"><image href="{{media}}audio.webp" x="109" y="345" width="960" height="540" preserveAspectRatio="xMaxYMid slice"/></g>
-    </g>
+    </svg>
+    <svg class="film-window landing-detail" x="58.15%" y="102.6%" width="41.85%" height="37%" viewBox="535 513 385 185" preserveAspectRatio="xMidYMid slice">
+      <image href="{{media}}audio.webp" x="109" y="345" width="960" height="540" preserveAspectRatio="xMaxYMid slice"/>
+    </svg>
   </g>
-  <rect width="920" height="84" fill="url(#{{id}}-top)"/>
-  <g stroke="#ff9665" stroke-width="2.4"><path d="M39 38h10l6-12 8 23 8-18 6 7h11"/></g>
-  <g class="film-small-nav" fill="#fff2dc" font-size="17"><text x="617" y="43">Преимущества</text><text x="788" y="43">Контакты</text></g>
-  <path d="M38 67h844" stroke="#f3d7cf" stroke-opacity=".38"/>
+  <rect width="100%" height="13.4%" fill="#260915"/>
+  <rect width="100%" height="16.8%" fill="url(#{{id}}-top)"/>
+  <svg class="film-layer" x="4.13%" width="100%" height="100%" viewBox="38 0 920 500" preserveAspectRatio="xMinYMid meet">
+    <g stroke="#ff9665" stroke-width="2.4"><path d="M39 38h10l6-12 8 23 8-18 6 7h11"/></g>
+  </svg>
+  <svg class="film-layer" width="100%" height="100%" viewBox="0 0 920 500" preserveAspectRatio="xMaxYMid meet">
+    <g class="film-small-nav" fill="#fff2dc" font-size="17"><text x="617" y="43">Преимущества</text><text x="788" y="43">Контакты</text></g>
+  </svg>
+  <line x1="4.13%" x2="95.87%" y1="13.4%" y2="13.4%" stroke="#f3d7cf" stroke-opacity=".38"/>
 </svg>
