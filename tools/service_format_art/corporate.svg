@@ -1,0 +1,29 @@
+<svg viewBox="0 0 540 238" aria-hidden="true" focusable="false">
+  <defs>
+    <image id="fmt-clinic" href="{{media}}clinic-page.webp" width="944" height="409"/>
+    <symbol id="fmt-clinic-logo" viewBox="6 10 140 49"><use href="#fmt-clinic"/></symbol>
+    <symbol id="fmt-clinic-heading" viewBox="29 119 470 99" preserveAspectRatio="xMinYMid meet"><use href="#fmt-clinic"/></symbol>
+    <symbol id="fmt-clinic-photo" viewBox="541 150 375 248" preserveAspectRatio="xMidYMid slice"><use href="#fmt-clinic"/></symbol>
+    <clipPath id="fmt-clinic-window"><rect x="29" y="37" width="412" height="179" rx="2"/></clipPath>
+  </defs>
+  <g class="format-window">
+    <rect x="25" y="15" width="420" height="206" rx="9" fill="#fffcf8" stroke="#c9c0b8"/>
+    <g fill="#ae9ea9"><circle cx="38" cy="26" r="2.3"/><circle cx="46" cy="26" r="2.3"/><circle cx="54" cy="26" r="2.3"/></g>
+    <rect x="135" y="23" width="170" height="6" rx="3" fill="#e9e4df"/>
+    <path d="M427 24h6m-6 4h6" stroke="#a898a1" stroke-width="1.2"/>
+    <g clip-path="url(#fmt-clinic-window)">
+      <use href="#fmt-clinic" transform="translate(29 37) scale(.437)"/>
+    </g>
+  </g>
+  <g class="format-phone format-window">
+    <rect x="406" y="72" width="90" height="157" rx="13" fill="#2b2030"/>
+    <rect x="411" y="77" width="80" height="147" rx="9" fill="#e9e4da"/>
+    <rect x="437" y="80" width="28" height="4" rx="2" fill="#302736"/>
+    <use href="#fmt-clinic-logo" x="417" y="89" width="35" height="10"/>
+    <path d="M477 92h7m-7 3h7" stroke="#5d514e" stroke-width="1"/>
+    <use href="#fmt-clinic-heading" x="416" y="105" width="69" height="16"/>
+    <use href="#fmt-clinic-photo" x="416" y="125" width="70" height="68"/>
+    <path d="M417 200h57m-57 4h45" stroke="#9d9186" stroke-width="2"/>
+    <rect x="417" y="211" width="29" height="5" rx="2" fill="#554239"/>
+  </g>
+</svg>

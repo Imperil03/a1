@@ -1,0 +1,31 @@
+<svg viewBox="0 0 500 228" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fmt-area-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ff995c" stop-opacity=".25"/><stop offset="1" stop-color="#ff995c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="7" width="486" height="214" rx="10" fill="#35223e" stroke="#77657b"/>
+  <path d="M73 8v212" stroke="#59445f"/>
+  <g fill="#f78750"><rect x="23" y="26" width="8" height="8" rx="2"/><rect x="33" y="26" width="8" height="8" rx="2"/><rect x="23" y="36" width="8" height="8" rx="2"/><rect x="33" y="36" width="8" height="8" rx="2"/></g>
+  <rect x="18" y="60" width="44" height="21" rx="4" fill="#59415f"/>
+  <g stroke="#d3bdd3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M24 75V69m4 6v-9m4 9v-5m6 1h16M24 97h9v7h-9zm13 3h15M24 124h9m-9-4h7m6 2h14M24 146l3-4 3 2 3-5m4 4h15"/>
+  </g>
+  <circle cx="29" cy="197" r="6" fill="#8b708c"/><path d="M40 197h15" stroke="#ae94ac" stroke-width="2.5"/>
+  <g fill="#493250"><rect x="87" y="22" width="119" height="47" rx="5"/><rect x="214" y="22" width="118" height="47" rx="5"/><rect x="340" y="22" width="137" height="47" rx="5"/></g>
+  <g stroke="#d8c5d8" stroke-width="4"><path d="M98 38h29m98 0h40m87 0h34"/></g>
+  <g stroke="#9b829d" stroke-width="2.5"><path d="M98 51h46m81 0h43m84 0h48"/></g>
+  <g fill="none" stroke="#ee9a71" stroke-width="1.6"><path d="m161 53 8-7 6 2 9-10 8 1"/><path d="M292 53v-7m5 7V40m5 13V43m5 10V36"/><circle cx="451" cy="45" r="9" stroke="#8c728c"/><path d="M451 36a9 9 0 0 1 8 13"/></g>
+  <rect x="87" y="78" width="248" height="127" rx="5" fill="#2e1d37"/>
+  <rect x="343" y="78" width="134" height="127" rx="5" fill="#2e1d37"/>
+  <path d="M100 92h52m204 0h41" stroke="#cbafca" stroke-width="3"/>
+  <g stroke="#523d58" stroke-width=".8"><path d="M100 115h220m-220 25h220m-220 25h220m-220 24h220m36-74h108m-108 25h108m-108 25h108m-108 24h108"/></g>
+  <path d="m101 179 24-9 17 5 26-13 19 3 23-13 22 3 23-13 17 3 24-12 22-2" fill="none" stroke="#8a6f8f" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="m101 174 24-15 17 5 26-26 19 10 23-14 22 6 23-22 17 9 24-20 22-4v86H101Z" fill="url(#fmt-area-fill)"/>
+  <path class="portal-trace" pathLength="1" d="m101 174 24-15 17 5 26-26 19 10 23-14 22 6 23-22 17 9 24-20 22-4" stroke="#ff995c" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle class="portal-point" cx="318" cy="103" r="4" fill="#ffb387"/>
+  <g class="portal-bars" fill="#967998">
+    <rect x="359" y="159" width="12" height="30" rx="2"/><rect x="377" y="139" width="12" height="50" rx="2"/><rect x="395" y="147" width="12" height="42" rx="2"/>
+    <rect x="413" y="124" width="12" height="65" rx="2"/><rect x="431" y="132" width="12" height="57" rx="2"/><rect x="449" y="108" width="12" height="81" rx="2" fill="#f78a53"/>
+  </g>
+</svg>
