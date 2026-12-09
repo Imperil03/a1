@@ -1,19 +1,24 @@
-<svg viewBox="0 0 360 168" aria-hidden="true" focusable="false">
-  <defs><clipPath id="fmt-portrait-crop"><rect x="35" y="41" width="91" height="101" rx="3"/></clipPath></defs>
-  <g class="format-window">
-    <rect x="16" y="12" width="328" height="143" rx="7" fill="#fbf8f2" stroke="#c9c1b7"/>
-    <path d="M17 32h326" stroke="#e0d7cd"/>
-    <circle cx="30" cy="22" r="2" fill="#be562c"/><path d="M36 22h29m209 0h15m7 0h17" stroke="#a69798" stroke-width="2.4"/>
-    <g clip-path="url(#fmt-portrait-crop)"><image href="{{media}}portrait.webp" x="35" y="41" width="91" height="101" preserveAspectRatio="xMidYMid slice"/></g>
-    <rect x="146" y="53" width="117" height="7" rx="1" fill="#3d2c40"/>
-    <rect x="146" y="65" width="72" height="7" rx="1" fill="#3d2c40"/>
-    <path d="M146 85h135m-135 6h103" stroke="#a89c9c" stroke-width="2.7"/>
-    <g class="profile-contacts">
-      <rect x="146" y="104" width="173" height="30" rx="4" fill="#eae1d9"/>
-      <rect x="151" y="109" width="21" height="20" rx="3" fill="#cc4b17"/>
-      <g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M155 115h13v9h-13zm0 0 6.5 4.8 6.5-4.8" stroke="#fff6f0" stroke-width="1.2"/></g>
-      <path d="M181 117h60m-60 5h39" stroke="#8f7977" stroke-width="2.2"/>
-      <path d="M300 122l6-6m-6 0h6v6" stroke="#755e5f" stroke-width="1.4" fill="none"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
+  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
+  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
+  <path d="M36 50h21" stroke="var(--ui-ink, #514357)"/><circle cx="62" cy="50" r="1.5" fill="var(--ui-clay, #c35424)"/>
+  <path d="M310 50h20m9 0h16m9 0h19" stroke="var(--ui-mid, #8a7b8b)"/>
+  <rect x="43" y="65" width="101" height="117" rx="3" fill="var(--ui-wash, #f4f1ed)"/>
+  <path d="M56 169v-47a37 37 0 0 1 74 0v47Z" fill="var(--ui-lilac, #ded6e0)"/>
+  <circle cx="94" cy="112" r="17" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
+  <path d="M63 168c3-19 14-32 31-32s28 13 31 32Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
+  <path d="M74 157c4-8 9-13 16-15" stroke="var(--ui-rule, #d3cdd0)"/>
+  <circle cx="128" cy="76" r="4" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
+  <path d="M165 73h111v5H165zm0 12h73v4h-73z" fill="var(--ui-ink, #514357)"/>
+  <path d="M166 102h181m-181 7h150" stroke="var(--ui-line, #b4a9b5)"/>
+  <path d="M166 123h207" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g stroke="var(--ui-mid, #8a7b8b)"><path d="M166 138h13v9h-13zm1 1 5.5 4 5.5-4"/><path d="M187 140h74m-74 6h46"/></g>
+  <g class="format-contact-line">
+    <rect x="161" y="155" width="192" height="23" rx="3" fill="var(--ui-tint, #f7e4d8)"/>
+    <path d="m170 160 3-1 2 4-2 2c1 2 2 3 4 4l2-2 4 2-1 3c-6 1-14-6-12-12Z" stroke="var(--ui-clay, #c35424)"/>
+    <path d="M190 164h68m-68 5h42" stroke="var(--ui-mid, #8a7b8b)"/>
+    <path d="m334 169 5-5m-5 0h5v5" stroke="var(--ui-clay, #c35424)"/>
   </g>
 </svg>

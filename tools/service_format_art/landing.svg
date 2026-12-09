@@ -1,28 +1,35 @@
-<svg viewBox="0 0 360 168" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
   <defs>
-    <clipPath id="fmt-promo-crop"><rect x="19" y="32" width="322" height="119" rx="2"/></clipPath>
-    <image id="fmt-boat" href="{{media}}boat.webp" width="183" height="123"/>
+    <clipPath id="fmt-promo-view"><rect x="21" y="36" width="378" height="160" rx="2"/></clipPath>
   </defs>
-  <g class="format-window">
-    <rect x="16" y="12" width="328" height="143" rx="7" fill="#fffaf4" stroke="#cbbfb5"/>
-    <g fill="#ac969e"><circle cx="29" cy="22" r="1.8"/><circle cx="35.5" cy="22" r="1.8"/><circle cx="42" cy="22" r="1.8"/></g>
-    <path d="M254 22h17m7 0h14m7 0h13" stroke="#ad9ea1" stroke-width="2"/>
-    <g clip-path="url(#fmt-promo-crop)">
-      <g class="landing-scroll">
-        <rect x="19" y="32" width="322" height="116" fill="#cf470e"/>
-        <circle cx="269" cy="83" r="60" fill="#ee8850"/>
-        <g fill="none" stroke="#ffb180" stroke-width=".75"><circle cx="269" cy="83" r="74"/><circle cx="269" cy="83" r="85"/></g>
-        <path d="M33 57h85v8H33zm0 13h70v8H33z" fill="#fff3df"/>
-        <path d="M33 89h63m-63 6h48" stroke="#ffc6a2" stroke-width="2.6"/>
-        <rect x="33" y="111" width="39" height="12" rx="3" fill="#321f36"/>
-        <path d="M49 117h7m-3-2.5 3 2.5-3 2.5" stroke="#fff4ec" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <use href="#fmt-boat" x="143" y="34" width="183" height="123"/>
-        <rect x="19" y="147" width="322" height="58" fill="#f4eadc"/>
-        <path d="M33 160h78m-78 7h49" stroke="#4f3736" stroke-width="3.4"/>
-        <path d="M33 179h57m-57 5h45" stroke="#a99a8b" stroke-width="2"/>
-        <g fill="none" stroke="#b19980"><path d="M159 179v-21h35m-35 21h63"/><path d="m172 171 9-7 17 2 13-5 10 5"/><path d="M246 179v-21h35m-35 21h63"/><path d="m256 170 6-6 27-2 12 5"/></g>
+  <rect x="20" y="17" width="380" height="180" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
+  <path d="M20 35h380" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g fill="var(--ui-line, #b4a9b5)"><circle cx="32" cy="26" r="1.6"/><circle cx="38" cy="26" r="1.6"/><circle cx="44" cy="26" r="1.6"/></g>
+  <path d="M369 26h15" stroke="var(--ui-line, #b4a9b5)"/>
+  <g clip-path="url(#fmt-promo-view)">
+    <g class="format-promo-scroll">
+      <path d="M21 36h378v132H21Z" fill="var(--ui-wash, #f4f1ed)"/>
+      <path d="M36 47h18m6 0h4m195 0h21m9 0h21m9 0h16" stroke="var(--ui-mid, #8a7b8b)"/>
+      <path d="M36 72h119v6H36zm0 13h83v6H36z" fill="var(--ui-ink, #514357)"/>
+      <path d="M37 103h109m-109 6h84" stroke="var(--ui-line, #b4a9b5)"/>
+      <rect x="36" y="129" width="52" height="15" rx="3" fill="var(--ui-tint, #f7e4d8)"/>
+      <path d="M49 136.5h14m7 0h8m-3-3 3 3-3 3" stroke="var(--ui-clay, #c35424)"/>
+      <path d="M204 127C219 111 235 57 258 55c32-3 49 91 74 85 19-4 29-49 45-74l8 13c-14 27-25 68-47 76-33 12-52-67-73-66-19 0-34 44-48 56Z" fill="var(--ui-tint, #f7e4d8)"/>
+      <g stroke="var(--ui-clay, #c35424)">
+        <path d="M204 127c15-16 31-70 54-72 32-3 49 91 74 85 19-4 29-49 45-74"/>
+        <path d="M206 130c15-17 31-69 53-69 31-2 48 86 74 82 19-4 29-48 45-75"/>
+        <path d="M208 133c15-18 31-66 52-66 30-1 48 82 74 78 20-4 29-47 46-75"/>
+        <path d="M210 136c15-18 31-62 51-63 29-1 47 79 74 74 20-4 29-47 46-75"/>
+        <path d="M212 139c15-18 31-59 50-60 28-1 46 75 74 71 21-5 29-46 47-76"/>
+        <path d="M214 142c15-17 31-57 49-58 25-1 46 72 74 69 22-6 30-47 47-77"/>
+        <path d="M217 145c14-12 29-56 48-56 21-1 40 78 73 66 22-8 33-49 47-76"/>
       </g>
+      <path d="M35 168h350" stroke="var(--ui-rule, #d3cdd0)"/>
+      <path d="M36 182h51v3H36z" fill="var(--ui-ink, #514357)"/>
+      <path d="M113 182h73m-73 6h55m98-6h74m-74 6h54" stroke="var(--ui-line, #b4a9b5)"/>
+      <path d="M36 207h348" stroke="var(--ui-rule, #d3cdd0)"/>
+      <path d="M36 217h29m47 0h55m99 0h44" stroke="var(--ui-mid, #8a7b8b)"/>
     </g>
-    <path class="landing-thumb" d="M338 40v24" stroke="#48323a" stroke-width="2" stroke-linecap="round"/>
   </g>
+  <path class="format-promo-thumb" d="M395 46v21" stroke="var(--ui-mid, #8a7b8b)"/>
 </svg>

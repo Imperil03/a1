@@ -1,29 +1,36 @@
-<svg viewBox="0 0 540 238" aria-hidden="true" focusable="false">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 214" fill="none" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
   <defs>
-    <image id="fmt-clinic" href="{{media}}clinic-page.webp" width="944" height="409"/>
-    <symbol id="fmt-clinic-logo" viewBox="6 10 140 49"><use href="#fmt-clinic"/></symbol>
-    <symbol id="fmt-clinic-heading" viewBox="29 119 470 99" preserveAspectRatio="xMinYMid meet"><use href="#fmt-clinic"/></symbol>
-    <symbol id="fmt-clinic-photo" viewBox="541 150 375 248" preserveAspectRatio="xMidYMid slice"><use href="#fmt-clinic"/></symbol>
-    <clipPath id="fmt-clinic-window"><rect x="29" y="37" width="412" height="179" rx="2"/></clipPath>
+    <symbol id="fmt-corp-arcade" viewBox="0 0 146 83" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 0h146v83H0z" fill="var(--ui-wash, #f4f1ed)"/>
+      <path d="M12 83V49a33 33 0 0 1 66 0v34H64V49a19 19 0 0 0-38 0v34Z" fill="var(--ui-lilac, #ded6e0)" stroke="var(--ui-mid, #8a7b8b)"/>
+      <path d="M36 83V45a32 32 0 0 1 64 0v38H88V45a20 20 0 0 0-40 0v38Z" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
+      <path d="M61 83V41a31 31 0 0 1 62 0v42h-11V41a20 20 0 0 0-40 0v42Z" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-mid, #8a7b8b)"/>
+      <path d="M77 83V43a17 17 0 0 1 17-17" stroke="var(--ui-line, #b4a9b5)"/>
+      <circle cx="131" cy="14" r="4" fill="var(--ui-clay, #c35424)"/>
+    </symbol>
   </defs>
-  <g class="format-window">
-    <rect x="25" y="15" width="420" height="206" rx="9" fill="#fffcf8" stroke="#c9c0b8"/>
-    <g fill="#ae9ea9"><circle cx="38" cy="26" r="2.3"/><circle cx="46" cy="26" r="2.3"/><circle cx="54" cy="26" r="2.3"/></g>
-    <rect x="135" y="23" width="170" height="6" rx="3" fill="#e9e4df"/>
-    <path d="M427 24h6m-6 4h6" stroke="#a898a1" stroke-width="1.2"/>
-    <g clip-path="url(#fmt-clinic-window)">
-      <use href="#fmt-clinic" transform="translate(29 37) scale(.437)"/>
-    </g>
-  </g>
-  <g class="format-phone format-window">
-    <rect x="406" y="72" width="90" height="157" rx="13" fill="#2b2030"/>
-    <rect x="411" y="77" width="80" height="147" rx="9" fill="#e9e4da"/>
-    <rect x="437" y="80" width="28" height="4" rx="2" fill="#302736"/>
-    <use href="#fmt-clinic-logo" x="417" y="89" width="35" height="10"/>
-    <path d="M477 92h7m-7 3h7" stroke="#5d514e" stroke-width="1"/>
-    <use href="#fmt-clinic-heading" x="416" y="105" width="69" height="16"/>
-    <use href="#fmt-clinic-photo" x="416" y="125" width="70" height="68"/>
-    <path d="M417 200h57m-57 4h45" stroke="#9d9186" stroke-width="2"/>
-    <rect x="417" y="211" width="29" height="5" rx="2" fill="#554239"/>
+  <rect x="17" y="17" width="327" height="171" rx="7" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-line, #b4a9b5)"/>
+  <path d="M17 35h327" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g fill="var(--ui-line, #b4a9b5)"><circle cx="29" cy="26" r="1.6"/><circle cx="35" cy="26" r="1.6"/><circle cx="41" cy="26" r="1.6"/></g>
+  <path d="M313 26h15" stroke="var(--ui-line, #b4a9b5)"/>
+  <path d="M31 47h19" stroke="var(--ui-ink, #514357)"/><circle cx="55" cy="47" r="1.6" fill="var(--ui-clay, #c35424)"/>
+  <path d="M234 47h21m9 0h25m9 0h20" stroke="var(--ui-mid, #8a7b8b)"/>
+  <path d="M32 69h82v5H32zm0 11h62v5H32z" fill="var(--ui-ink, #514357)"/>
+  <path d="M32 98h93m-93 6h78m-78 6h58" stroke="var(--ui-line, #b4a9b5)"/>
+  <rect x="32" y="123" width="43" height="12" rx="3" stroke="var(--ui-mid, #8a7b8b)"/>
+  <path d="M46 129h13m-3-2.5 3 2.5-3 2.5" stroke="var(--ui-clay, #c35424)"/>
+  <use href="#fmt-corp-arcade" x="159" y="58" width="168" height="86"/>
+  <path d="M32 154h294m-199 8v16m95-16v16" stroke="var(--ui-rule, #d3cdd0)"/>
+  <path d="M33 165h39m67 0h38m57 0h40" stroke="var(--ui-mid, #8a7b8b)"/>
+  <path d="M33 172h64m42 0h55m40 0h60" stroke="var(--ui-rule, #d3cdd0)"/>
+  <g class="format-device">
+    <rect x="305" y="66" width="87" height="134" rx="9" fill="var(--ui-paper, #fffefa)" stroke="var(--ui-mid, #8a7b8b)"/>
+    <path d="M339 72h19" stroke="var(--ui-line, #b4a9b5)"/>
+    <path d="M313 82h13m49 0h8m-8 3h8" stroke="var(--ui-mid, #8a7b8b)"/>
+    <path d="M313 94h57v3.5h-57zm0 7h41v3.5h-41z" fill="var(--ui-ink, #514357)"/>
+    <use href="#fmt-corp-arcade" x="313" y="112" width="71" height="46"/>
+    <path d="M314 168h62m-62 5h47" stroke="var(--ui-line, #b4a9b5)"/>
+    <rect x="314" y="181" width="26" height="6" rx="2" fill="var(--ui-tint, #f7e4d8)" stroke="var(--ui-clay, #c35424)"/>
+    <path d="M337 195h23" stroke="var(--ui-line, #b4a9b5)"/>
   </g>
 </svg>
