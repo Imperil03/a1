@@ -2,7 +2,11 @@
 
 <html data-surface="warm" lang="ru"
   ><head
-    ><meta charset="utf-8" /><meta content="width=device-width, initial-scale=1" name="viewport" /><meta
+    ><meta charset="utf-8" /><script>
+      if (new URLSearchParams(location.search).get("test") === "") {
+        location.replace("service-format-test.html" + location.search + (location.hash || "#format-preview"));
+      }
+    </script><meta content="width=device-width, initial-scale=1" name="viewport" /><meta
       content="noindex, nofollow"
       name="robots" /><meta content="#fcfbf9" name="theme-color" /><title
       >A1-Интернет Эксперт — агентство интернет-маркетинга</title
