@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../../assets/css/service-content.css?v=d5d861de05">
     <link rel="stylesheet" href="../../assets/css/service-delivery.css?v=b4881aa15f">
     <link rel="stylesheet" href="../../assets/css/service-formats.css?v=6d7f0e6bf3">
-    <link rel="stylesheet" href="../../assets/css/service-demand.css?v=6f2821668e">
+    <link rel="stylesheet" href="../../assets/css/service-demand.css?v=a92f556215">
     <link rel="stylesheet" href="../../assets/css/service-proof.css?v=b6bab4c0f8">
     <script defer src="../../assets/js/navigation.js?v=964b2639da"></script>
     <script defer src="../../assets/js/heading-reveal.js?v=bfc9787af9"></script>
@@ -26,7 +26,7 @@
     <script defer src="../../assets/js/home-cases.js?v=f101b1c10a"></script>
     <script defer src="../../assets/js/service-content.js?v=8f5ab6ca54"></script>
     <script defer src="../../assets/js/offer-stack.js?v=424b5f25a7"></script>
-    <script defer src="../../assets/js/service-demand.js?v=bd1a51d4c8"></script>
+    <script defer src="../../assets/js/service-demand.js?v=1729f75695"></script>
     <script defer src="../../assets/js/service-proof.js?v=728969f2de"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=d0a87d40f6"></script>
     <script defer src="../../assets/js/cta-motion.js?v=1"></script>
@@ -238,45 +238,67 @@
     </header>
     <p class="demand-example-label">Как это работает: условный пример сайта металлообрабатывающей компании</p>
     <div class="demand-composition" data-marketing-example>
-      <div class="demand-decisions">
-          <article class="demand-decision" data-point="1">
-            <span class="demand-number" aria-hidden="true">1</span>
-            <div><h3>Находим востребованные направления</h3><p>Изучая поисковый спрос, выявляем услуги, под которые стоит создать отдельные страницы. Например, лазерную резку нержавеющей стали. Это помогает охватить больше целевых запросов.</p></div>
-          </article>
-          <article class="demand-decision" data-point="2">
-            <span class="demand-number" aria-hidden="true">2</span>
-            <div><h3>Помогаем покупателю принять решение</h3><p>Заказчику важно знать, с какими материалами работает компания и от чего зависит стоимость работ. Предусматриваем ответы на эти вопросы на странице услуги.</p></div>
-          </article>
-          <article class="demand-decision" data-point="3">
-            <span class="demand-number" aria-hidden="true">3</span>
-            <div><h3>Упрощаем обращение в компанию</h3><p>В металлообработке для расчёта стоимости часто нужен чертёж. Добавляем возможность отправить его прямо с сайта, чтобы сократить путь от выбора услуги до заявки.</p></div>
-          </article>
-      </div>
-      <div class="demand-visual" role="img" aria-label="Условный пример страницы лазерной резки нержавеющей стали: отдельная страница, информация о материалах и расчёте стоимости, действие для отправки чертежа.">
-        <div class="demand-browser">
-          <div class="demand-bar"><span class="demand-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demand-address">/lazernaya-rezka/nerzhaveyushchaya-stal/</span></div>
-          <div class="demand-masthead">
-            <span class="demand-brand">МЕТАЛЛ <b>/</b> ПРО</span>
-            <div class="demand-nav"><span>Услуги</span><span>О компании</span><span>Контакты</span></div>
+        <article class="demand-pair">
+          <div class="demand-decision"><div class="demand-copy">
+            <h3 id="approach-search">Находим востребованные направления</h3><p>Изучая поисковый спрос, выявляем услуги, под которые стоит создать отдельные страницы. Например, лазерную резку нержавеющей стали. Это помогает охватить больше целевых запросов.</p>
+          </div></div>
+          <figure class="demand-visual" data-example="search" aria-labelledby="approach-search">
+          <div class="demand-query-source">
+            <p class="demand-object-label">Что ищут потенциальные клиенты</p>
+            <ul class="demand-queries">
+              <li><span class="demand-query"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2"/><path d="m15 15 5 5"/></svg>Лазерная резка металла</span></li>
+              <li><span class="demand-query demand-query-match" data-send="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2"/><path d="m15 15 5 5"/></svg>Лазерная резка нержавейки</span></li>
+              <li><span class="demand-query demand-query-match" data-send="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.2"/><path d="m15 15 5 5"/></svg>Лазерная резка нержавеющей стали</span></li>
+            </ul>
           </div>
-          <div class="demand-hero">
-            <div class="demand-hero-copy">
-              <span class="demand-crumb">Услуги / Металлообработка</span>
-              <div class="demand-page-title"><span class="demand-marker" data-point="1" aria-hidden="true">1</span>Лазерная резка нержавеющей стали</div>
-              <p class="demand-page-lead">Раскрой листового металла по чертежам заказчика.</p>
-              <span class="demand-page-action"><span class="demand-marker" data-point="3" aria-hidden="true">3</span>Отправить чертёж на расчёт <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+          <div class="demand-page-slip">
+            <span class="demand-page-symbol" data-receive="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8M13 3l6 6h-6zM8 14h4m6 0v7m-3.5-3.5h7"/></svg></span>
+            <div data-result="page"><span class="demand-object-label">Дополнительная страница сайта</span>
+              <strong>Лазерная резка нержавеющей стали</strong></div>
+          </div>
+          </figure>
+        </article>
+        <article class="demand-pair">
+          <div class="demand-decision"><div class="demand-copy">
+            <h3 id="approach-answers">Помогаем покупателю принять решение</h3><p>Заказчику важно знать, с какими материалами работает компания и от чего зависит стоимость работ. Предусматриваем ответы на эти вопросы на странице услуги.</p>
+          </div></div>
+          <figure class="demand-visual" data-example="answers" aria-labelledby="approach-answers">
+          <div class="demand-questions">
+            <span class="demand-question" data-send="material"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.4 10 10 0 0 1-4-.9l-4.8 1.2 1.2-4.3a8.3 8.3 0 0 1-1-4.4 8.5 8.5 0 0 1 17.1 0Z"/></svg>С каким металлом работаете?</span>
+            <span class="demand-question" data-send="price"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.4 10 10 0 0 1-4-.9l-4.8 1.2 1.2-4.3a8.3 8.3 0 0 1-1-4.4 8.5 8.5 0 0 1 17.1 0Z"/></svg>От чего зависит цена?</span>
+          </div>
+          <div class="demand-content-sheet">
+            <strong class="demand-object-title">Что важно знать перед заказом</strong>
+            <dl class="demand-answers">
+              <div><dt><span data-receive="material"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 9 9-5 9 5-9 5zM3 13l9 5 9-5m-18 4 9 5 9-5"/></svg></span>Материалы и толщина</dt>
+                <dd data-result="material">Работаем с листовой нержавеющей сталью. Укажите марку и толщину листа — уточним возможность обработки.</dd></div>
+              <div><dt><span data-receive="price"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 7h8M8.5 12h1m4 0h1m-6 4h1m4 0h1"/></svg></span>Расчёт стоимости</dt>
+                <dd data-result="price">Рассчитываем по толщине металла, контуру детали и объёму заказа.</dd></div>
+            </dl>
+          </div>
+          </figure>
+        </article>
+        <article class="demand-pair">
+          <div class="demand-decision"><div class="demand-copy">
+            <h3 id="approach-attachment">Упрощаем обращение в компанию</h3><p>В металлообработке для расчёта стоимости часто нужен чертёж. Добавляем возможность отправить его прямо с сайта, чтобы сократить путь от выбора услуги до заявки.</p>
+          </div></div>
+          <figure class="demand-visual" data-example="attachment" aria-labelledby="approach-attachment">
+          <div class="demand-drawing" data-send="drawing">
+            <div class="demand-print"><img src="../../assets/service-development/demand-detail.svg" alt="" width="216" height="144" loading="lazy" decoding="async">
+              <span>Чертёж детали</span></div>
+          </div>
+          <div class="demand-quote-form">
+            <strong class="demand-object-title">Получить расчёт стоимости</strong>
+            <span class="demand-phone-example"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 3 3 4.5-2 2a13.5 13.5 0 0 0 6.5 6.5l2-2 4.5 3c-.6 2.6-2.4 4.4-5 3.7C9.9 19.2 4.8 14.1 3.3 8 2.6 5.4 4.4 3.6 7 3Z"/></svg>Контактный телефон</span>
+            <div class="demand-file">
+              <span class="demand-file-thumb" data-receive="drawing"><img src="../../assets/service-development/demand-detail.svg" width="216" height="144" alt="" loading="lazy" decoding="async"></span>
+              <span class="demand-file-info" data-result="drawing"><b>Чертёж детали.dxf</b><span>Файл прикреплён</span></span>
+              <span class="demand-file-check" data-confirm><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path pathLength="1" d="m7.5 12 3 3 6-7"/></svg></span>
             </div>
-            <div class="demand-photo"><img src="../../assets/service-development/demand-example-laser.webp" alt="" width="724" height="724" loading="lazy" decoding="async"></div>
+            <span class="demand-send-example">Отправить на расчёт <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
           </div>
-          <div class="demand-page-content">
-            <div class="demand-page-heading"><span class="demand-marker" data-point="2" aria-hidden="true">2</span>Что важно знать перед заказом</div>
-            <div class="demand-answers">
-              <div><b>Материалы и толщина</b><p>Укажите марку стали и толщину листа — уточним возможность обработки.</p></div>
-              <div><b>Расчёт стоимости</b><p>Рассчитываем по толщине металла, контуру детали и объёму заказа.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
+          </figure>
+        </article>
     </div>
     <p class="demand-outcome"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20 20 4M7 4h13v13"/></svg><span>Закладываем основу для продвижения и получения заявок <em>ещё на этапе разработки.</em></span></p>
   </div>
