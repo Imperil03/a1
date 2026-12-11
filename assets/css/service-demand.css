@@ -13,20 +13,22 @@
 
 .demand-layout {
   display: grid;
-  grid-template-areas: "lead" "film" "decisions";
+  grid-template-areas: "lead" "film" "copy";
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(22px, 2.25vw, 40px) var(--sc-gap);
   margin-block-start: clamp(24px, 2.65vw, 52px);
-  align-items: start;
 }
 .demand-lead {
   grid-area: lead;
-  max-inline-size: 66ch;
+  max-inline-size: 72ch;
   line-height: 1.5;
 }
 .demand-film {
   grid-area: film;
+  display: block;
+  align-self: end;
   min-inline-size: 0;
+  border-radius: clamp(10px, 1.05vw, 20px);
 }
 .demand-film video {
   display: block;
@@ -34,57 +36,29 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
-  border-radius: clamp(10px, 1.05vw, 20px);
+  border-radius: inherit;
   background: var(--ink);
 }
-.demand-film video:focus-visible {
-  outline: 3px solid var(--action);
-  outline-offset: 4px;
-}
-.demand-film figcaption {
+
+.demand-copy {
+  grid-area: copy;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block-start: 9px;
-  color: var(--muted);
-  font-size: clamp(14px, 1vw, 18px);
-  line-height: 1.4;
-}
-.demand-film-tools { flex: none; display: flex; align-items: center; gap: 6px; }
-.demand-runtime { padding-inline-end: 3px; font-variant-numeric: tabular-nums; }
-.demand-film-tools button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--surface-line);
-  border-radius: 50%;
-  color: var(--ink);
-  background: var(--paper);
-  cursor: pointer;
-}
-.demand-film-tools button:hover { color: var(--demand-accent); border-color: currentColor; }
-.demand-film-tools button[hidden], .demand-pause, .demand-toggle[data-playing] .demand-play { display: none; }
-.demand-toggle[data-playing] .demand-pause { display: block; }
-.demand-film-tools svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  flex-direction: column;
+  min-inline-size: 0;
 }
 .demand-decisions {
-  grid-area: decisions;
   display: grid;
-  gap: clamp(16px, 1.3vw, 25px);
+  flex: 1 0 auto;
+  align-content: space-between;
+  gap: clamp(24px, 1.95vw, 42px);
 }
 .demand-decision {
   border-block-start: 1px solid var(--surface-line);
   padding-block-start: clamp(15px, 1.1vw, 22px);
+}
+.demand-decision:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
 }
 .service-content .demand-decision h3 {
   font-size: clamp(21px, 1.65vw, 31px);
@@ -100,21 +74,40 @@
   line-height: 1.45;
 }
 .demand-outcome {
-  margin-block-start: var(--section-heading-gap);
-  padding-block-start: clamp(19px, 1.8vw, 32px);
-  border-block-start: 1px solid var(--surface-line);
-  font-size: clamp(21px, 1.8vw, 34px);
+  display: flex;
+  flex: 2 0 auto;
+  align-items: flex-end;
+  padding-block-start: clamp(56px, 4.25vw, 90px);
+  font-size: clamp(21px, 1.6vw, 32px);
   font-weight: 520;
   line-height: 1.23;
   letter-spacing: -.025em;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1180px) {
   .demand-layout {
-    grid-template-areas: "lead film" "decisions film";
+    grid-template-areas: "lead lead" "copy film";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    grid-template-columns: minmax(0, 1fr) min(59%, 132svh);
+  }
+}
+
+/* At this size the introduction and the three decisions fit alongside the full film. */
+@media (min-width: 2000px) and (min-height: 850px) {
+  .demand-layout {
+    grid-template-areas: "lead film" "copy film";
     grid-template-rows: max-content 1fr;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-    grid-template-columns: minmax(0, 1fr) min(62%, 132svh);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .demand-decision[data-demand-reveal="pending"] {
+    opacity: 0;
+    transform: translateX(clamp(12px, 1.1vw, 20px));
+  }
+  .demand-decision[data-demand-reveal="shown"] {
+    transition: opacity 460ms ease-out var(--demand-delay, 0ms),
+                transform 500ms cubic-bezier(.16, 1, .3, 1) var(--demand-delay, 0ms);
   }
 }
 

@@ -1,23 +1,40 @@
-/* Inline controls sit below the film's titles. Fullscreen and the no-script player use native controls. */
 (() => {
-  const film = document.querySelector('.demand-film video');
-  if (!film || !('IntersectionObserver' in window)) return;
-
-  const figure = film.closest('figure');
-  const toggle = figure.querySelector('.demand-toggle');
-  const expand = figure.querySelector('.demand-fullscreen');
+  const section = document.querySelector('.demand-section');
+  if (!section || !('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!reduced.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const row = entry.target;
+        reveal.unobserve(row);
+        row.style.setProperty('--demand-delay', delay + 'ms');
+        row.dataset.demandReveal = 'shown';
+        delay += 75;
+      }
+    }, { threshold: .05 });
+    section.querySelectorAll('.demand-decision').forEach(row => {
+      // Keep text already in the reading area visible on deep links and reloads.
+      if (row.getBoundingClientRect().top < innerHeight) return;
+      row.dataset.demandReveal = 'pending';
+      reveal.observe(row);
+    });
+  }
+
+  const player = section.querySelector('.demand-film');
+  const film = player.querySelector('video');
+  const title = 'ролик «От поиска кухни до заявки»';
   const startAt = 0.4;
   let onScreen = false;
   let readyToStart = false;
   let viewerPaused = false;
   let pagePaused = false;
 
-  function updateToggle() {
-    const label = film.ended ? 'Посмотреть ролик ещё раз' : film.paused ? 'Воспроизвести ролик' : 'Приостановить ролик';
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
-    toggle.toggleAttribute('data-playing', !film.paused);
+  function updateLabel() {
+    const action = film.ended ? 'Повторить' : film.paused ? 'Воспроизвести' : 'Приостановить';
+    player.setAttribute('aria-label', action + ' ' + title);
   }
 
   function pauseForPage() {
@@ -28,39 +45,35 @@
   }
 
   function sync() {
-    if (document.hidden || (!onScreen && !document.fullscreenElement && !film.webkitDisplayingFullscreen)) {
+    if (document.hidden || !onScreen) {
       pauseForPage();
     } else if (readyToStart && film.paused && !film.ended && !viewerPaused &&
                !reduced.matches && !navigator.connection?.saveData) {
-      film.play().catch(updateToggle);
+      film.play().catch(updateLabel);
     }
   }
 
+  // The picture links to the MP4 before enhancement. Inline it becomes the entire playback target.
+  player.setAttribute('role', 'button');
+  updateLabel();
+  player.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || film.error) return;
+    event.preventDefault();
+    if (film.paused) film.play().catch(updateLabel);
+    else film.pause();
+  });
+  player.addEventListener('keydown', event => {
+    if (event.key !== ' ') return;
+    event.preventDefault();
+    if (!event.repeat) player.click();
+  });
   film.addEventListener('pause', () => {
     if (!pagePaused && !film.ended) viewerPaused = true;
     pagePaused = false;
-    updateToggle();
+    updateLabel();
   });
-  film.addEventListener('play', () => { viewerPaused = false; updateToggle(); });
-  film.addEventListener('ended', updateToggle);
-  toggle.addEventListener('click', () => {
-    if (film.paused) film.play().catch(updateToggle);
-    else film.pause();
-  });
-  expand.addEventListener('click', async () => {
-    film.controls = true;
-    try {
-      if (document.fullscreenEnabled) await film.requestFullscreen();
-      else film.webkitEnterFullscreen();
-    } catch {
-      film.controls = false;
-    }
-  });
-  document.addEventListener('fullscreenchange', () => { film.controls = document.fullscreenElement === film; });
-  film.addEventListener('webkitendfullscreen', () => { film.controls = false; });
-  film.controls = false;
-  toggle.hidden = false;
-  expand.hidden = !(document.fullscreenEnabled || film.webkitEnterFullscreen);
+  film.addEventListener('play', () => { viewerPaused = false; updateLabel(); });
+  film.addEventListener('ended', updateLabel);
 
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
