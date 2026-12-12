@@ -189,7 +189,7 @@
             </div>
           </div>
           <ul class="mega-panel__links">
-            <li><a class="mega-panel__hub-link" href="kontekstnaya-reklama/">Контекстная реклама</a></li>
+            <li><a class="mega-panel__hub-link" href="{advertising}">Контекстная реклама</a></li>
             <li><a href="kontekstnaya-reklama/reklama-v-rsya/">Реклама в РСЯ</a></li>
             <li><a href="kontekstnaya-reklama/audit-direct/">Аудит Яндекс Директа</a></li>
             <li><a href="kontekstnaya-reklama/retargeting/">Ретаргетинг</a></li>
@@ -375,7 +375,7 @@
           <details>
             <summary>Контекстная реклама</summary>
             <ul>
-              <li><a class="mobile-service-hub" href="kontekstnaya-reklama/">Контекстная реклама</a></li>
+              <li><a class="mobile-service-hub" href="{advertising}">Контекстная реклама</a></li>
               <li><a href="kontekstnaya-reklama/audit-direct/">Аудит Яндекс Директа</a></li>
               <li><a href="kontekstnaya-reklama/reklama-v-rsya/">Реклама в РСЯ</a></li>
               <li><a href="kontekstnaya-reklama/retargeting/">Ретаргетинг</a></li>

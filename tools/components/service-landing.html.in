@@ -1,0 +1,9 @@
+{intro}
+<div class="service-landing__body">
+  <div>
+    {copy}
+    <img src="{image}" width="1280" height="1120" alt="{alt}" loading="lazy" decoding="async">
+  </div>
+  {items}
+</div>
+<p class="service-note">{note}</p>

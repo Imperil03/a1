@@ -1,0 +1,9 @@
+{lead}
+<div class="service-comparison">
+  {columns}
+</div>
+<div class="service-conclusion">
+  <div>
+    {closing}
+  </div>{action}
+</div>

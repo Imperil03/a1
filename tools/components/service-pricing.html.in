@@ -1,0 +1,11 @@
+{lead}
+<div class="service-pricing__body">
+  <ul class="service-rates">
+    {prices}
+  </ul>
+  <div class="service-checklist service-expenses">
+    {expenses}
+    <p>{note}</p>
+    {action}
+  </div>
+</div>

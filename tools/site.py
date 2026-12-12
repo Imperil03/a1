@@ -7,7 +7,7 @@ import prototype
 import reviews
 import service
 import team
-from assembly import (ABOUT, DEVELOPMENT, DEVELOPMENT_URL, HOME, PRICES, PRICES_URL,
+from assembly import (ABOUT, ADVERTISING_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, PRICES, PRICES_URL,
                       ROOT, data, prefix, read, replace, run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
@@ -71,7 +71,7 @@ def layout(page, name, spec=None):
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     slots = dict(root=root, current=' aria-current="page"' if page == ABOUT else '',
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
-                 development=dev or './', types=dev + '#site-types-title',
+                 advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'contact':
         content = data('components/contact')[(spec or {}).get('contact', 'default')]

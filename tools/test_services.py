@@ -4,7 +4,8 @@ from runpy import run_path
 from unittest import TestCase, main
 
 import prototype
-from assembly import ABOUT, DEVELOPMENT, HOME, PRICES, PRICES_URL, ROOT, data, read, services, unique_keys
+from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, DEVELOPMENT, HOME, PRICES, PRICES_URL,
+                      ROOT, data, read, services, unique_keys)
 from check_site import BASE, Page
 from service import SECTIONS
 
@@ -23,13 +24,16 @@ class ServiceTests(TestCase):
                 self.assertTrue(source == read(path), 'Пересоберите страницу через tools/site.py')
                 page = Page(path, source)
                 self.assertEqual(page.headings, 1)
-                self.assertEqual(page.hero['hero-category'], ('h1', None))
-                self.assertEqual(page.hero['hero-statement'], ('p', None))
+                category, statement = ('p', 'h1') if 'eyebrow' in spec['hero'] else ('h1', 'p')
+                self.assertEqual(page.hero['hero-category'], (category, None))
+                self.assertEqual(page.hero['hero-statement'], (statement, None))
                 self.assertEqual(page.menu, [anchor for key, anchor, *_ in SECTIONS if key in spec])
                 self.assertEqual(page.sections, ['service-hero-title', *page.menu, 'contact-title'])
                 self.assertEqual(page.controls - page.ids.keys(), set())
                 self.assertEqual(page.stage_count, len(spec['process']['items']))
-                self.assertEqual(page.stage_art, page.stage_count)
+                folded = spec['process'].get('variant') == 'accordion'
+                self.assertEqual(page.stage_details, page.stage_count if folded else 0)
+                self.assertEqual(page.stage_art, 0 if folded else page.stage_count)
                 self.assertEqual(max(page.resources.values()), 1)
                 self.assertEqual(max(page.ids.values()), 1)
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
@@ -70,7 +74,7 @@ class ServiceTests(TestCase):
         self.assertEqual(page.controls - page.ids.keys(), set())
 
     def test_development_navigation(self):
-        for path in (HOME, ABOUT, DEVELOPMENT):
+        for path in (HOME, ABOUT, DEVELOPMENT, ADVERTISING):
             with self.subTest(path=path):
                 page = Page(path)
                 target = BASE + 'preview/razrabotka-sajtov/'
@@ -101,6 +105,26 @@ class ServiceTests(TestCase):
         href = f'href="../{PRICES_URL}"'
         self.assertEqual(prototype.navigation(old_theme, 'header').count(href), 2)
         self.assertEqual(prototype.navigation(old_theme, 'footer').count(href), 1)
+
+    def test_advertising(self):
+        spec = dict(services())[ADVERTISING]
+        page = Page(ADVERTISING)
+        self.assertEqual(page.hero['hero-statement'], ('h1', None))
+        self.assertEqual(' '.join(spec['hero']['slogan']), 'Контекстная реклама в Яндекс Директе')
+        self.assertEqual(page.stage_details, 7)
+        self.assertEqual(len(spec['tasks']['items']), 6)
+        self.assertEqual(len(spec['faq']['items']), 8)
+        self.assertEqual([row['price'] for row in spec['pricing']['items']],
+                         ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽ в месяц', 'От 30 000 ₽'])
+        for i in range(1, 8):
+            self.assertIn('service-stage-' + str(i), page.ids)
+        for path in (HOME, ABOUT, PRICES, DEVELOPMENT, ADVERTISING, 'prototype/seo/index.html'):
+            links = Page(path).links
+            with self.subTest(path=path):
+                self.assertGreaterEqual(links.count(BASE + ADVERTISING_URL), 3 if path == HOME else 2)
+                for anchor in ('audit-direct', 'retargeting', 'reklama-v-rsya', 'tovarnaya-reklama'):
+                    self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, links)
+                    self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []

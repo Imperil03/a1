@@ -38,7 +38,9 @@ Production-модель утверждена 5 августа 2026 года. Т�
 
 Для разработки сайтов действующая основа — [утверждённая страница услуги](pages/web-development.md) по адресу `preview/razrabotka-sajtov/`. Её тексты хранятся в `tools/services/razrabotka-sajtov.json`. Навигация ведёт на `preview/razrabotka-sajtov/`. Старый `prototype/razrabotka-sajtov/` доступен по прямому адресу.
 
-Для SEO, контекстной рекламы и комплексного маркетинга исходный контент пока находится в `prototype/seo/`, `prototype/kontekstnaya-reklama/` и `prototype/complex-marketing/`. При переносе используется [единый шаблон](pages/service-template.md). Публикации на GitHub Pages закрыты от индексации. Городские версии появятся при подготовке локальных материалов.
+Для [контекстной рекламы](pages/contextual-advertising.md) действующий адрес — `preview/kontekstnaya-reklama/`. Исходный текст хранится в `tools/services/kontekstnaya-reklama.json`, прототип доступен по прямому адресу.
+
+Для SEO и комплексного маркетинга исходный контент пока находится в `prototype/seo/` и `prototype/complex-marketing/`. При переносе используется [единый шаблон](pages/service-template.md). Публикации на GitHub Pages закрыты от индексации. Городские версии появятся при подготовке локальных материалов.
 
 Кнопка «Выбрать город» в шапке прототипа открывает информационное модальное окно
 с production-схемой. В production это окно заменяется реальным переключателем

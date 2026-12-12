@@ -1,0 +1,9 @@
+<header class="service-quality__heading">
+  {heading}
+  <p>{intro}</p>
+</header>
+<div class="service-quality__copy">
+  {copy}
+</div>
+{items}
+<p class="service-note">{note}</p>

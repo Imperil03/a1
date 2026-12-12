@@ -35,6 +35,7 @@ class Page(HTMLParser):
         self.h2 = set()
         self.stage_count = 0
         self.stage_art = 0
+        self.stage_details = 0
         self.robots = ''
         self.in_menu = False
         self.feed(read(name) if source is None else source)
@@ -56,6 +57,8 @@ class Page(HTMLParser):
             self.h2.add(attrs.get('id'))
         if 'beat' in classes and tag == 'li':
             self.stage_count += 1
+        if tag == 'details' and attrs.get('id', '').startswith('service-stage-'):
+            self.stage_details += 1
         if 'stage-art' in classes and tag == 'svg' and attrs.get('aria-label'):
             self.stage_art += 1
         if tag == 'body':
@@ -115,18 +118,23 @@ def inspect(pages):
                 if set(page.robots.lower().replace(' ', '').split(',')) != {'noindex', 'nofollow'}:
                     yield f'{name} — предпросмотр должен оставаться закрытым от индексации'
             if page.is_service:
-                if not page.stage_count or page.stage_count != page.stage_art:
-                    yield f'{name} — проверьте количество и подписи иллюстраций этапов'
+                spec = SERVICES[name]
+                folded = spec['process'].get('variant') == 'accordion'
+                stages = len(spec['process']['items'])
+                if (page.stage_count != stages or not stages or
+                        page.stage_art != (0 if folded else stages) or
+                        page.stage_details != (stages if folded else 0)):
+                    yield f'{name} — проверьте раскрытия или подписи иллюстраций этапов'
                 if set(page.menu) - page.h2:
                     yield f'{name} — пункты меню услуги должны вести к H2'
                 if not page.menu or page.sections != ['service-hero-title', *page.menu, 'contact-title']:
                     yield f'{name} — порядок разделов и ссылок меню не совпадает'
                 if len(page.sections) != len(set(page.sections)):
                     yield f'{name} — повторный раздел услуги'
-                if page.hero.get('hero-category') != ('h1', None):
-                    yield f'{name} — название услуги над слоганом должно быть H1'
-                if page.hero.get('hero-statement') != ('p', None):
-                    yield f'{name} — маркетинговый слоган должен быть абзацем без роли заголовка'
+                category, statement = ('p', 'h1') if 'eyebrow' in spec['hero'] else ('h1', 'p')
+                if (page.hero.get('hero-category') != (category, None) or
+                        page.hero.get('hero-statement') != (statement, None)):
+                    yield f'{name} — проверьте назначение H1 в первом экране'
             for key in page.controls - page.ids.keys():
                 yield f'{name} — нет элемента с id="{key}"'
         for link in page.links:
@@ -154,6 +162,8 @@ def inspect(pages):
             yield f'{name} — ссылка на прежнюю версию разработки сайтов'
         elif path == 'prototype/prices/index.html':
             yield f'{name} — ссылка на прежнюю версию цен'
+        elif path == 'prototype/kontekstnaya-reklama/index.html':
+            yield f'{name} — ссылка на прежнюю версию контекстной рекламы'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
             yield f'{name} — ссылка на прежний адрес компании'
 

@@ -10,7 +10,7 @@
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=03249091f3">
-    <link rel="stylesheet" href="../assets/css/prices.css?v=dd93017ee0">
+    <link rel="stylesheet" href="../assets/css/prices.css?v=57e03738b4">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=14efba1437"></script>
@@ -128,15 +128,15 @@
                       <p class="catalog-description">Настраиваем и ведём контекстную и таргетированную рекламу в Яндекс Директе, ВКонтакте и Telegram Ads: от запуска и тестов до ретаргетинга, оптимизации и сквозной аналитики. Работаем на заявки, продажи и понятную стоимость лида.</p>
                       <ul class="catalog-links" style="--catalog-link-rows: 3">
                         <li>
-                          <a class="catalog-destination" href="../prototype/kontekstnaya-reklama/" rel="noopener" target="_blank">Контекстная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                          <a class="catalog-destination" href="../preview/kontekstnaya-reklama/" rel="noopener" target="_blank">Контекстная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                         </li>
-                        <li><span class="catalog-destination">Реклама в РСЯ</span>
+                        <li><a class="catalog-destination" href="../preview/kontekstnaya-reklama/#reklama-v-rsya" rel="noopener" target="_blank">Реклама в РСЯ<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                         </li>
-                        <li><span class="catalog-destination">Аудит Яндекс Директа</span>
+                        <li><a class="catalog-destination" href="../preview/kontekstnaya-reklama/#audit-direct" rel="noopener" target="_blank">Аудит Яндекс Директа<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                         </li>
-                        <li><span class="catalog-destination">Ретаргетинг</span>
+                        <li><a class="catalog-destination" href="../preview/kontekstnaya-reklama/#retargeting" rel="noopener" target="_blank">Ретаргетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                         </li>
-                        <li><span class="catalog-destination">Товарная реклама</span>
+                        <li><a class="catalog-destination" href="../preview/kontekstnaya-reklama/#tovarnaya-reklama" rel="noopener" target="_blank">Товарная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                         </li>
                       </ul>
                     </section>
@@ -545,11 +545,11 @@
             </section>
             <section class="price-section" id="price-ads" aria-labelledby="price-ads-title" data-price-section="ads">
               <div class="price-section__heading">
-                <h2 id="price-ads-title"><a href="../prototype/kontekstnaya-reklama/"><span>Контекстная реклама</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
+                <h2 id="price-ads-title"><a href="../preview/kontekstnaya-reklama/"><span>Контекстная реклама</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
                 <p>Привлекаем клиентов с помощью рекламы в Яндексе. Настраиваем рекламные кампании, отслеживаем обращения и работаем над тем, чтобы ваш рекламный бюджет использовался эффективно.</p>
               </div>
               <ul class="price-list">
-                <li>
+                <li id="price-audit-direct">
                   <div class="price-item__copy">
                     <h3>Аудит Яндекс Директа</h3>
                     <p>Проверяем действующие рекламные кампании, выявляем неэффективные расходы и определяем, какие изменения помогут улучшить результаты рекламы.</p>
@@ -559,7 +559,7 @@
                     <a class="button price-item__order" href="https://t.me/a1reklama" target="_blank" rel="noopener noreferrer" aria-label="Уточнить стоимость — Аудит Яндекс Директа">Уточнить стоимость</a>
                   </div>
                 </li>
-                <li>
+                <li id="price-reklama-v-rsya">
                   <div class="price-item__copy">
                     <h3>Реклама в Рекламной сети Яндекса (РСЯ)</h3>
                     <p>Показываем рекламу ваших товаров и услуг потенциальным клиентам на сайтах и в приложениях рекламной сети. Подбираем аудитории и готовим объявления под их интересы.</p>
@@ -569,7 +569,7 @@
                     <a class="button price-item__order" href="https://t.me/a1reklama" target="_blank" rel="noopener noreferrer" aria-label="Уточнить стоимость — Реклама в Рекламной сети Яндекса (РСЯ)">Уточнить стоимость</a>
                   </div>
                 </li>
-                <li>
+                <li id="price-retargeting">
                   <div class="price-item__copy">
                     <h3>Ретаргетинг</h3>
                     <p>Помогаем вернуть потенциальных клиентов, которые уже посещали ваш сайт, но пока не оформили заказ или не оставили заявку. Особенно полезно для товаров и услуг, решение о покупке которых требует времени.</p>
@@ -579,7 +579,7 @@
                     <a class="button price-item__order" href="https://t.me/a1reklama" target="_blank" rel="noopener noreferrer" aria-label="Уточнить стоимость — Ретаргетинг">Уточнить стоимость</a>
                   </div>
                 </li>
-                <li>
+                <li id="price-tovarnaya-reklama">
                   <div class="price-item__copy">
                     <h3>Товарная реклама</h3>
                     <p>Настраиваем рекламу конкретных товаров с фотографиями, ценами и актуальной информацией. Подходит интернет-магазинам и компаниям с широким ассортиментом продукции.</p>
@@ -848,7 +848,7 @@
                     <a href="../prototype/seo/">SEO-продвижение</a>
                   </li>
                   <li>
-                    <a href="../prototype/kontekstnaya-reklama/">Контекстная реклама</a>
+                    <a href="../preview/kontekstnaya-reklama/">Контекстная реклама</a>
                   </li>
                   <li>
                     <a href="https://a1-reklama.ru/service_smm/">Продвижение в соцсетях</a>

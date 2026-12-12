@@ -1,0 +1,13 @@
+<li class="beat">
+  <details id="service-stage-{n}">
+    <summary>
+      <span class="step-number" aria-hidden="true">{n}.</span>
+      <span class="step-heading">{heading}</span>
+      <strong>{result}</strong>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+    </summary>
+    <div class="step-work">
+      {work}
+    </div>
+  </details>
+</li>

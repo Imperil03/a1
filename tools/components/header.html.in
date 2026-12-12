@@ -105,15 +105,15 @@
                   <p class="catalog-description">Настраиваем и ведём контекстную и таргетированную рекламу в Яндекс Директе, ВКонтакте и Telegram Ads: от запуска и тестов до ретаргетинга, оптимизации и сквозной аналитики. Работаем на заявки, продажи и понятную стоимость лида.</p>
                   <ul class="catalog-links" style="--catalog-link-rows: 3">
                     <li>
-                      <a class="catalog-destination" href="{root}prototype/kontekstnaya-reklama/" rel="noopener" target="_blank">Контекстная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                      <a class="catalog-destination" href="{advertising}" rel="noopener" target="_blank">Контекстная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
-                    <li><span class="catalog-destination">Реклама в РСЯ</span>
+                    <li><a class="catalog-destination" href="{advertising}#reklama-v-rsya" rel="noopener" target="_blank">Реклама в РСЯ<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
-                    <li><span class="catalog-destination">Аудит Яндекс Директа</span>
+                    <li><a class="catalog-destination" href="{advertising}#audit-direct" rel="noopener" target="_blank">Аудит Яндекс Директа<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
-                    <li><span class="catalog-destination">Ретаргетинг</span>
+                    <li><a class="catalog-destination" href="{advertising}#retargeting" rel="noopener" target="_blank">Ретаргетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
-                    <li><span class="catalog-destination">Товарная реклама</span>
+                    <li><a class="catalog-destination" href="{advertising}#tovarnaya-reklama" rel="noopener" target="_blank">Товарная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
                   </ul>
                 </section>

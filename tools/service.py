@@ -30,6 +30,17 @@ def fact(item):
     return f'<div><dt>{value}</dt><dd>{esc(item["description"])}</dd></div>'
 
 
+def hero_title(hero):
+    accent, continuation = map(esc, hero['slogan'])
+    statement = (f'<span class="type-line type-line--accent">{accent}</span> '
+                 f'<span class="type-line">{continuation}</span>')
+    if 'eyebrow' in hero:
+        return (f'<p class="hero-category">{esc(hero["eyebrow"])}</p>\n'
+                f'<h1 class="hero-statement" id="service-hero-title">{statement}</h1>')
+    return (f'<h1 class="hero-category" id="service-hero-title">{esc(hero["heading"])}</h1>\n'
+            f'<p class="hero-statement">{statement}</p>')
+
+
 def intro(section, heading_id):
     return f'''<div class="sc-service-section-intro delivery-intro">
   <h2 class="service-content__title" id="{heading_id}">{esc(section["heading"])}</h2>
@@ -92,6 +103,12 @@ def approach(section, heading_id, root):
 
 
 def process(section, heading_id, root):
+    if section.get('variant') == 'accordion':
+        stages = [component('service-step', n=n, heading=esc(item['heading']),
+                            result=esc(item['result']), work=paragraphs(item['work']))
+                  for n, item in enumerate(section['items'], 1)]
+        return (f'{intro(section, heading_id)}\n<ol class="service-steps" role="list">\n'
+                + indent('\n'.join(stages), '  ') + '\n</ol>')
     sprite = media(root, section['sprite'])
     stages = []
     for n, stage in enumerate(section['items'], 1):
@@ -156,14 +173,104 @@ def faq(section, heading_id, root):
             '<div class="faq-list">\n' + '\n'.join(questions) + '\n</div>')
 
 
+def paragraphs(lines):
+    return '\n'.join(f'<p>{esc(line)}</p>' for line in lines)
+
+
+def section_heading(section, heading_id):
+    title = esc(section['heading'])
+    if accent := section.get('accent'):
+        title = title.replace(esc(accent), f'<em>{esc(accent)}</em>', 1)
+    return f'<h2 class="service-content__title" id="{heading_id}">{title}</h2>'
+
+
+def lead(section, heading_id):
+    return (f'<header class="service-lead">{section_heading(section, heading_id)}\n'
+            f'  <div>{paragraphs(section["copy"])}</div>\n</header>')
+
+
+def action(section):
+    return (f'<a class="sc-button sc-button--primary" href="#contact-title">{esc(section["action"])} '
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>')
+
+
+def topics(section, heading_id, root):
+    icons = data('components/service-icons')
+    topics = []
+    for item in section['items']:
+        icon = (f'<svg aria-hidden="true" viewBox="0 0 60 60">{icons[item["icon"]]}</svg>'
+                if 'icon' in item else '')
+        topics.append(f'<li>{icon}<h3>{esc(item["heading"])}</h3><p>{esc(item["copy"])}</p></li>')
+    items = '<ul class="service-topics">\n' + indent('\n'.join(topics), '  ') + '\n</ul>'
+    if 'image' in section:
+        return component('service-landing', intro=intro(section, heading_id), copy=paragraphs(section['copy']),
+                         image=media(root, section['image']), alt=esc(section['alt']),
+                         items=items, note=esc(section['note']))
+    if 'copy' in section:
+        return component('service-quality', heading=section_heading(section, heading_id),
+                         intro=esc(section['intro']), copy=paragraphs(section['copy']),
+                         items=items, note=esc(section['note']))
+    return intro(section, heading_id) + '\n' + items
+
+
+def checklist(column):
+    description = f'<p>{esc(column["intro"])}</p>' if 'intro' in column else ''
+    items = ''.join(f'<li>{esc(label)}</li>' for label in column['items'])
+    return f'<h3>{esc(column["heading"])}</h3>{description}<ul>{items}</ul>'
+
+
+def comparison(section, heading_id, root):
+    columns = [f'<div class="service-checklist">{checklist(col)}</div>' for col in section['columns']]
+    return component('service-comparison', lead=lead(section, heading_id), columns='\n'.join(columns),
+                     closing=paragraphs(section['closing']),
+                     action='\n  ' + action(section) if 'action' in section else '')
+
+
+def item_heading(item, root):
+    heading = esc(item['heading'])
+    if 'path' not in item:
+        return f'<h3>{heading}</h3>'
+    planned = f' data-planned-href="{esc(item["planned"])}"' if 'planned' in item else ''
+    return (f'<h3 id="{esc(item["id"])}"><a href="{root}{esc(item["path"])}"{planned}>{heading}'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>')
+
+
+def channels(section, heading_id, root):
+    cards = [f'''<article>
+  <img src="{media(root, item["image"])}" width="1024" height="420" alt="" loading="lazy" decoding="async">
+  {item_heading(item, root)}
+  {paragraphs(item["copy"])}
+</article>''' for item in section['items']]
+    return (f'{lead(section, heading_id)}\n<div class="service-channels">\n'
+            + indent('\n'.join(cards), '  ') + f'\n</div>\n<p class="service-note">{esc(section["note"])}</p>')
+
+
+def pricing(section, heading_id, root):
+    rows = [f'''<li>
+  {item_heading(item, root)}
+  <p>{esc(item["copy"])}</p>
+  <strong>{esc(item["price"])}</strong>
+</li>''' for item in section['items']]
+    expenses = section['expenses']
+    return component('service-pricing', lead=lead(section, heading_id), prices='\n'.join(rows),
+                     expenses=checklist(expenses), note=esc(expenses['note']), action=action(section))
+
+
 # Порядок разделов и ссылок в закреплённом меню задаётся один раз.
 CASES_HEADING = 'service-cases-title'
 SECTIONS = (
     ('formats', 'site-types-title', 'delivery-formats', formats),
+    ('tasks', 'service-tasks-title', 'service-tasks', topics),
     ('approach', 'service-approach-title', 'demand-section', approach),
+    ('quality', 'service-quality-title', 'service-quality service-dark', topics),
+    ('landing', 'service-landing-title', 'service-landing', topics),
+    ('assessment', 'service-assessment-title', 'service-assessment', comparison),
+    ('channels', 'service-channels-title', 'service-formats', channels),
     ('cases', CASES_HEADING, '', None),
     ('process', 'service-process-title', 'sc-service-process delivery-process', process),
     ('handover', 'service-after-launch-title', 'delivery-handover', handover),
+    ('reporting', 'service-reporting-title', 'service-reporting service-dark', comparison),
+    ('pricing', 'service-pricing-title', 'service-pricing', pricing),
     ('team', 'service-project-team-title', 'home-section team-section', None),
     ('reviews', 'reviews-title', 'home-section reviews-section', None),
     ('faq', 'service-faq-title', 'home-section faq-section', faq),
@@ -171,14 +278,18 @@ SECTIONS = (
 
 
 def render(page, spec, *, assets, shared, video_control):
-    required = (('formats', 'items'), ('approach', 'points'), ('process', 'items'), ('faq', 'items'))
-    for section, field in required:
-        if not spec[section][field]:
+    for section in ('hero', 'cases', 'process', 'team', 'reviews', 'faq'):
+        if section not in spec:
+            raise ValueError(f'{page} — отсутствует раздел {section}')
+    for section in ('formats', 'approach', 'tasks', 'quality', 'landing', 'assessment',
+                    'channels', 'process', 'reporting', 'pricing', 'faq'):
+        field = {'approach': 'points', 'assessment': 'columns', 'reporting': 'columns'}.get(section, 'items')
+        if section in spec and not spec[section][field]:
             raise ValueError(f'{page} — нет данных в {section}.{field}')
     root = prefix(page)
     links, sections = [], []
     for key, heading_id, classes, renderer in SECTIONS:
-        if key == 'handover' and key not in spec:
+        if key not in spec:
             continue
         section = spec[key]
         links.append(f'<a href="#{heading_id}">{esc(section["nav"])}</a>')
@@ -214,10 +325,9 @@ def render(page, spec, *, assets, shared, video_control):
 
     hero = spec['hero']
     movie = hero['video']
-    accent, continuation = hero['slogan']
     return component('service', root=root, assets=assets, header=shared['header'], footer=shared['footer'],
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
-                     heading=esc(hero['heading']), accent=esc(accent), continuation=esc(continuation),
+                     heading=esc(hero['heading']), hero_title=hero_title(hero),
                      lead=esc(hero['lead']), action=esc(hero['action']), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      film_width=int(movie['width']), film_height=int(movie['height']), video_control=video_control,

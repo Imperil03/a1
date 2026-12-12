@@ -24,8 +24,7 @@
             <div class="hero-layout">
               <div class="service-hero-lead">
                 <div class="hero-title">
-                  <h1 class="hero-category" id="service-hero-title">{heading}</h1>
-                  <p class="hero-statement"><span class="type-line type-line--accent">{accent}</span> <span class="type-line">{continuation}</span></p>
+                  {hero_title}
                 </div>
                 <div class="hero-copy">
                   <p class="hero-description">{lead}</p>

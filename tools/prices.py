@@ -2,13 +2,13 @@
 from html import escape
 from textwrap import indent
 
-from assembly import DEVELOPMENT_URL, PRICES, data, prefix, read
+from assembly import ADVERTISING_URL, DEVELOPMENT_URL, PRICES, data, prefix, read
 
 LINKS = {
     'complex': 'prototype/complex-marketing/',
     'development': DEVELOPMENT_URL,
     'seo': 'prototype/seo/',
-    'ads': 'prototype/kontekstnaya-reklama/',
+    'ads': ADVERTISING_URL,
 }
 
 
@@ -50,7 +50,8 @@ def section_html(section, spec):
     if not priced:
         lines.append('  <ul class="price-list">')
         for item in section['items']:
-            lines.extend(['    <li>', '      <div class="price-item__copy">',
+            anchor = f' id="price-{escape(item["id"])}"' if 'id' in item else ''
+            lines.extend([f'    <li{anchor}>', '      <div class="price-item__copy">',
                           f'        <h3>{escape(item["title"])}</h3>'])
             if item.get('description'):
                 lines.append(f'        <p>{escape(item["description"])}</p>')
