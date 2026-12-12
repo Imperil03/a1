@@ -12,7 +12,7 @@
       <nav aria-label="Услуги в подвале">
         <h2>Услуги</h2>
         <ul>
-          <li><a href="razrabotka-sajtov/">Разработка сайтов</a></li>
+          <li><a href="{development}">Разработка сайтов</a></li>
           <li><a href="seo/">SEO-продвижение</a></li>
           <li><a href="kontekstnaya-reklama/">Контекстная реклама</a></li>
           <li><a href="complex-marketing/">Комплексный интернет-маркетинг</a></li>

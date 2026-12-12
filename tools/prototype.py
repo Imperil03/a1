@@ -3,7 +3,7 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import ROOT, data, read, replace, stamp
+from assembly import DEVELOPMENT_URL, ROOT, data, read, replace, services, stamp
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -18,6 +18,9 @@ SCRIPTS = {
 
 @lru_cache(maxsize=None)
 def available(target):
+    # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
+    if target.startswith('../preview/'):
+        return any(page == target[3:] + 'index.html' for page, _ in services())
     return (ROOT / 'prototype' / target / 'index.html').is_file()
 
 
@@ -39,6 +42,7 @@ def navigation(page, name):
     template = read(f'tools/components/prototype-{name}.html.in').rstrip()
     html = template.format(
         **slots, channels='#channels' if contacts else '',
+        development='../' + DEVELOPMENT_URL,
         company=' class="is-current"' if route.startswith('company/') else '',
         motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),
         consult=label.format('Получить консультацию'),

@@ -149,6 +149,8 @@ def inspect(pages):
             yield f'{name} — не найдена иллюстрация {path}#{parts.fragment}'
         elif path in pages and parts.fragment and unquote(parts.fragment) not in pages[path].ids:
             yield f'{name} — не найден {path}#{parts.fragment}'
+        elif path == 'prototype/razrabotka-sajtov/index.html':
+            yield f'{name} — ссылка на прежнюю версию разработки сайтов'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
             yield f'{name} — ссылка на прежний адрес компании'
 

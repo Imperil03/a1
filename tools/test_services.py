@@ -3,8 +3,9 @@ from copy import deepcopy
 from runpy import run_path
 from unittest import TestCase, main
 
-from assembly import DEVELOPMENT, ROOT, read, services, unique_keys
-from check_site import Page
+import prototype
+from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, read, services, unique_keys
+from check_site import BASE, Page
 from service import SECTIONS
 
 # site — также имя встроенного модуля Python.
@@ -53,17 +54,35 @@ class ServiceTests(TestCase):
         self.assertIn('id="service-hero-title">A &amp; B</h1>', source)
         self.assertIn('A &lt; B', source)
         self.assertIn('src="../../../assets/js/service.js?v=', source)
-        self.assertIn('href="../../../prototype/razrabotka-sajtov/"', source)
+        self.assertIn('href="../../../preview/razrabotka-sajtov/"', source)
+        self.assertIn('href="../../../preview/razrabotka-sajtov/#site-types-title"', source)
+        self.assertIn('href="../../../preview/razrabotka-sajtov/#service-stage-5"', source)
         self.assertIn('ролик «Другой пример»', source)
         self.assertNotIn('data-summary-start=', source)
         self.assertEqual(source.count('class="offer-price"'), 2)
         self.assertIn('--stage-count: 3', source)
         self.assertEqual(page.stage_count, 3)
-        self.assertNotIn('service-stage-5', source)
+        self.assertNotIn('service-stage-5', page.ids)
+        self.assertNotIn('href="#service-stage-5"', source)
         self.assertNotIn('service-platforms', source)
         self.assertNotIn('service-after-launch-title', source)
         self.assertEqual(page.menu, page.sections[1:-1])
         self.assertEqual(page.controls - page.ids.keys(), set())
+
+    def test_development_navigation(self):
+        for path in (HOME, ABOUT, DEVELOPMENT):
+            with self.subTest(path=path):
+                page = Page(path)
+                target = BASE + 'preview/razrabotka-sajtov/'
+                self.assertGreaterEqual(page.links.count(target), 3 if path == HOME else 2)
+                section = BASE + path if path == DEVELOPMENT else target
+                self.assertIn(section + '#site-types-title', page.links)
+                self.assertIn(section + '#service-stage-5', page.links)
+        # Меню старой темы на компьютере и телефоне используют разные ссылки.
+        path = 'prototype/seo/index.html'
+        href = 'href="../preview/razrabotka-sajtov/"'
+        self.assertEqual(prototype.navigation(path, 'header').count(href), 2)
+        self.assertEqual(prototype.navigation(path, 'footer').count(href), 1)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []

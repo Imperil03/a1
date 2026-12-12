@@ -6,7 +6,8 @@ import prototype
 import reviews
 import service
 import team
-from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, services, stamp, version
+from assembly import (ABOUT, DEVELOPMENT, DEVELOPMENT_URL, HOME, ROOT, data, prefix,
+                      read, replace, run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
@@ -58,12 +59,10 @@ def video_control(label, described_by=None):
 
 def layout(page, name, spec=None):
     root = prefix(page)
-    development = page == DEVELOPMENT
-    dev = root + 'prototype/razrabotka-sajtov/'
+    dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     slots = dict(root=root, current=' aria-current="page"' if page == ABOUT else '',
-                 development='./' if development else dev,
-                 types=('#' if development else dev + '#') + 'site-types-title',
-                 tech='#service-stage-5' if development else dev + '#service-tech-title')
+                 development=dev or './', types=dev + '#site-types-title',
+                 tech=dev + '#service-stage-5')
     if name == 'contact':
         content = data('components/contact')[(spec or {}).get('contact', 'default')]
         response = content['response']

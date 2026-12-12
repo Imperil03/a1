@@ -141,7 +141,7 @@
             </div>
           </div>
           <ul class="mega-panel__links">
-            <li><a class="mega-panel__hub-link" href="razrabotka-sajtov/">Разработка сайтов</a></li>
+            <li><a class="mega-panel__hub-link" href="{development}">Разработка сайтов</a></li>
             <li><a href="razrabotka-sajtov/1c-bitrix/">Сайты на 1С-Битрикс</a></li>
             <li><a href="razrabotka-sajtov/wordpress/">Сайты на WordPress</a></li>
             <li><a href="razrabotka-sajtov/tilda/">Сайты на Tilda</a></li>
@@ -346,7 +346,7 @@
           <details>
             <summary>Разработка сайтов</summary>
             <ul>
-              <li><a class="mobile-service-hub" href="razrabotka-sajtov/">Разработка сайтов</a></li>
+              <li><a class="mobile-service-hub" href="{development}">Разработка сайтов</a></li>
               <li><a href="razrabotka-sajtov/1c-bitrix/">Сайты на 1С-Битрикс</a></li>
               <li><a href="razrabotka-sajtov/wordpress/">Сайты на WordPress</a></li>
               <li><a href="razrabotka-sajtov/tilda/">Сайты на Tilda</a></li>

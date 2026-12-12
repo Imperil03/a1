@@ -2,7 +2,7 @@
 
 [Страница на GitHub Pages](https://imperil03.github.io/a1/preview/razrabotka-sajtov/) утверждена как основа [общего шаблона услуг](service-template.md) 12 декабря 2026 года. Задача страницы — помочь клиенту выбрать формат сайта, понять порядок цен, оценить подход агентства и перейти к обсуждению проекта.
 
-**Источник текста и параметров** — [tools/services/razrabotka-sajtov.json](../../tools/services/razrabotka-sajtov.json). Здесь же находятся все цены, сроки и ответы на вопросы. [Готовый HTML](../../preview/razrabotka-sajtov/index.html) пересоздаётся целиком. Прежний `prototype/razrabotka-sajtov/` остаётся для существующих ссылок.
+**Источник текста и параметров** — [tools/services/razrabotka-sajtov.json](../../tools/services/razrabotka-sajtov.json). Здесь же находятся все цены, сроки и ответы на вопросы. [Готовый HTML](../../preview/razrabotka-sajtov/index.html) пересоздаётся целиком. Меню обеих версий сайта, подвал, карточка на главной и внутренние ссылки ведут на `preview/razrabotka-sajtov/`. Прежний `prototype/razrabotka-sajtov/` доступен по прямому адресу для сравнения.
 
 ## Что согласовано
 
