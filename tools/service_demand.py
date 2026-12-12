@@ -28,7 +28,6 @@ def render_demand(prefix):
   <div class="sc-container">
     <h2 class="service-content__title" id="service-approach-title" data-service-reveal>Продумываем, как сайт будет <em>привлекать клиентов</em></h2>
     <div class="demand-layout">
-      <p class="demand-lead">Ещё до начала разработки изучаем ваш бизнес, конкурентов, поисковый спрос и потребности потенциальных клиентов. Это помогает понять, каким должен быть будущий сайт, чтобы привлекать заинтересованных посетителей и превращать их в покупателей и заказчиков.</p>
       <figure class="demand-example">
         <a class="demand-film" href="{media('mp4')}" aria-label="Посмотреть ролик «От поискового запроса до заявки»" aria-details="demand-decisions">
           <video id="demand-movie" muted playsinline preload="none" width="1920" height="1080" aria-hidden="true"

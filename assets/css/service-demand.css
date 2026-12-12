@@ -16,16 +16,10 @@
 
 .demand-layout {
   display: grid;
-  grid-template-areas: "lead" "film" "copy";
+  grid-template-areas: "film" "copy";
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(22px, 2.25vw, 40px) var(--sc-gap);
-  margin-block-start: clamp(24px, 2.65vw, 52px);
-}
-.demand-lead {
-  grid-area: lead;
-  max-inline-size: 72ch;
-  line-height: 1.5;
-  color: #f0eaf3;
+  margin-block-start: var(--section-heading-gap);
 }
 .demand-example {
   grid-area: film;
@@ -70,16 +64,12 @@
   display: grid;
   flex: 1 0 auto;
   align-content: space-between;
-  gap: clamp(24px, 1.95vw, 42px);
+  gap: clamp(30px, 2.12vw, 45px);
 }
-.demand-decision {
+.demand-decision + .demand-decision {
   position: relative;
   border-block-start: 1px solid var(--surface-line);
-  padding-block-start: clamp(15px, 1.1vw, 22px);
-}
-.demand-decision:first-child {
-  padding-block-start: 0;
-  border-block-start: 0;
+  padding-block-start: clamp(20px, 1.4vw, 36px);
 }
 .demand-decision + .demand-decision::before {
   content: "";
@@ -107,7 +97,7 @@
   display: flex;
   flex: 2 0 auto;
   align-items: flex-end;
-  padding-block-start: clamp(56px, 4.25vw, 90px);
+  padding-block-start: clamp(36px, 2.05vw, 52px);
   font-size: clamp(21px, 1.6vw, 32px);
   font-weight: 520;
   line-height: 1.23;
@@ -116,16 +106,8 @@
 
 @media (min-width: 1180px) {
   .demand-layout {
-    grid-template-areas: "lead lead" "copy film";
+    grid-template-areas: "copy film";
     grid-template-columns: minmax(0, 1fr) min(clamp(52%, 39% + 265px, 59%), 132svh);
-    row-gap: clamp(36px, 2vw, 48px);
-    margin-block-start: clamp(24px, 1.25vw, 32px);
-  }
-  .demand-lead {
-    font-size: clamp(18px, 1.32vw, 24px);
-    max-inline-size: 75ch;
-    line-height: 1.45;
-    text-wrap: balance;
   }
   .demand-example { align-self: start; }
   .demand-decision p {
@@ -136,7 +118,6 @@
     line-height: 1.52;
   }
   .demand-outcome {
-    padding-block-start: clamp(36px, 2.9vw, 76px);
     max-inline-size: 47ch;
     text-wrap: balance;
   }
