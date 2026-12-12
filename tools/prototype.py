@@ -3,7 +3,7 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import DEVELOPMENT_URL, ROOT, data, read, replace, services, stamp
+from assembly import DEVELOPMENT_URL, PRICES_URL, ROOT, data, read, replace, services, stamp
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -18,6 +18,8 @@ SCRIPTS = {
 
 @lru_cache(maxsize=None)
 def available(target):
+    if target == '../' + PRICES_URL:
+        return True
     # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
     if target.startswith('../preview/'):
         return any(page == target[3:] + 'index.html' for page, _ in services())
@@ -42,7 +44,7 @@ def navigation(page, name):
     template = read(f'tools/components/prototype-{name}.html.in').rstrip()
     html = template.format(
         **slots, channels='#channels' if contacts else '',
-        development='../' + DEVELOPMENT_URL,
+        development='../' + DEVELOPMENT_URL, prices='../' + PRICES_URL,
         company=' class="is-current"' if route.startswith('company/') else '',
         motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),
         consult=label.format('Получить консультацию'),
@@ -74,11 +76,13 @@ def shared_text_styles():
     return replace(read('prototype/styles.css'), start, end, palette)
 
 
-def pages():
+def pages(*, exclude=()):
     styles = shared_text_styles()
     yield 'prototype/styles.css', styles
     for file in sorted((ROOT / 'prototype').rglob('index.html')):
         page = file.relative_to(ROOT).as_posix()
+        if page in exclude:  # Переехавшие страницы уже собраны как перенаправления.
+            continue
         html = read(page)
         if '<!-- prototype:scripts -->' not in html:
             continue

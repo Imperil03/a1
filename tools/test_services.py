@@ -4,7 +4,7 @@ from runpy import run_path
 from unittest import TestCase, main
 
 import prototype
-from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, read, services, unique_keys
+from assembly import ABOUT, DEVELOPMENT, HOME, PRICES, PRICES_URL, ROOT, data, read, services, unique_keys
 from check_site import BASE, Page
 from service import SECTIONS
 
@@ -83,6 +83,24 @@ class ServiceTests(TestCase):
         href = 'href="../preview/razrabotka-sajtov/"'
         self.assertEqual(prototype.navigation(path, 'header').count(href), 2)
         self.assertEqual(prototype.navigation(path, 'footer').count(href), 1)
+
+    def test_prices(self):
+        source = read(PRICES)
+        page = Page(PRICES, source)
+        sections = data('prices')['sections']
+        rows = sum(len(section['items']) if 'items' in section else 1 for section in sections)
+        self.assertEqual(source.count('class="price-item__price"'), rows)
+        self.assertEqual(source.count('class="button price-item__order"'), rows)
+        self.assertEqual(source.count('href="' + data('prices')['telegram'] + '"'), rows + 2)
+        for section in sections:
+            self.assertIn('price-' + section['id'], page.ids)
+        for path in (HOME, ABOUT, PRICES, *dict(services())):
+            with self.subTest(path=path):
+                self.assertGreaterEqual(Page(path).links.count(BASE + PRICES_URL), 2)
+        old_theme = 'prototype/seo/index.html'
+        href = f'href="../{PRICES_URL}"'
+        self.assertEqual(prototype.navigation(old_theme, 'header').count(href), 2)
+        self.assertEqual(prototype.navigation(old_theme, 'footer').count(href), 1)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []

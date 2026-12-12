@@ -199,7 +199,7 @@
         </details>
         <a href="{root}prototype/cases/" rel="noopener" target="_blank">Кейсы</a>
         <a href="{root}prototype/blog/" rel="noopener" target="_blank">Блог</a>
-        <a href="{root}prototype/prices/" rel="noopener" target="_blank">Цены</a>
+        <a href="{prices}"{prices_current}>Цены</a>
         <a href="{root}prototype/kontakty/" rel="noopener" target="_blank">Контакты</a>
       </nav>
     </div>

@@ -47,19 +47,19 @@
                 <a href="{types}">Корпоративные сайты</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-development">Интернет-магазины</a>
+                <a href="{prices}#price-development">Интернет-магазины</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-design">Веб-дизайн</a>
+                <a href="{prices}#price-design">Веб-дизайн</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-mobile-apps">Мобильные приложения</a>
+                <a href="{prices}#price-mobile-apps">Мобильные приложения</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-support">Техподдержка сайтов</a>
+                <a href="{prices}#price-support">Техподдержка сайтов</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-crm">Внедрение CRM</a>
+                <a href="{prices}#price-crm">Внедрение CRM</a>
               </li>
               <li>
                 <a href="{tech}">Интеграция с 1С</a>
@@ -79,13 +79,13 @@
                 <a href="https://a1-reklama.ru/service_smm/">Продвижение в соцсетях</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-seo">SEO-аудит</a>
+                <a href="{prices}#price-seo">SEO-аудит</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-ads">Аудит Яндекс Директа</a>
+                <a href="{prices}#price-ads">Аудит Яндекс Директа</a>
               </li>
               <li>
-                <a href="{root}prototype/prices/#price-geomarketing">Геомаркетинг</a>
+                <a href="{prices}#price-geomarketing">Геомаркетинг</a>
               </li>
               <li>
                 <a href="{root}prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Отраслевая экспертиза</a>
@@ -112,7 +112,7 @@
               <a href="{root}prototype/company/careers/">Вакансии</a>
             </li>
             <li>
-              <a href="{root}prototype/prices/">Цены</a>
+              <a href="{prices}"{prices_current}>Цены</a>
             </li>
             <li>
               <a href="{root}prototype/kontakty/">Контакты</a>

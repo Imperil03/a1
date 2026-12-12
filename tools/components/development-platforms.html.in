@@ -1,8 +1,8 @@
 <div class="delivery-stack" id="service-platforms" data-platform-strip>
   <div class="delivery-stack__window" role="group" aria-label="Платформы и сервисы">
     <ul class="delivery-stack__brands" role="list">
-      <li class="brand-b24"><a href="{root}prototype/prices/#price-crm"><img src="{root}assets/onest/Bitrix24-logo-ru.svg" width="195" height="35" alt="Битрикс24" loading="lazy" decoding="async"></a></li>
-      <li class="brand-amo"><a href="{root}prototype/prices/#price-crm"><img src="{root}assets/onest/AmoCRM_id__hPmmft_1.svg" width="83" height="25" alt="amoCRM" loading="lazy" decoding="async"></a></li>
+      <li class="brand-b24"><a href="{root}prices/#price-crm"><img src="{root}assets/onest/Bitrix24-logo-ru.svg" width="195" height="35" alt="Битрикс24" loading="lazy" decoding="async"></a></li>
+      <li class="brand-amo"><a href="{root}prices/#price-crm"><img src="{root}assets/onest/AmoCRM_id__hPmmft_1.svg" width="83" height="25" alt="amoCRM" loading="lazy" decoding="async"></a></li>
       <li class="brand-bitrix">
         <a href="https://www.1c-bitrix.ru/partners/321338.php" aria-label="Сертифицированный партнёр 1С-Битрикс" title="Сертифицированный партнёр 1С-Битрикс">
           <img src="{root}assets/service-development/1c-bitrix-logo.svg" width="344" height="67" alt="1С-Битрикс" loading="lazy" decoding="async">

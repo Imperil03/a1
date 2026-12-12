@@ -7,12 +7,12 @@ from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
-from assembly import ABOUT, HOME, ROOT, read, services
+from assembly import ABOUT, HOME, PRICES, ROOT, read, services
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
-DESIGNED = {HOME, ABOUT, *SERVICES}
-FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us')
+DESIGNED = {HOME, ABOUT, PRICES, *SERVICES}
+FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us', 'prices')
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
 MEDIA = {'src', 'poster', 'data-menu-art', 'data-case-video-src'}
@@ -111,9 +111,10 @@ def inspect(pages):
                 yield f'{name} — проверьте ссылку «О компании»'
             if page.headings != 1:
                 yield f'{name} — найдено H1 {page.headings}'
-            if page.is_service:
+            if page.is_service or name == PRICES:
                 if set(page.robots.lower().replace(' ', '').split(',')) != {'noindex', 'nofollow'}:
                     yield f'{name} — предпросмотр должен оставаться закрытым от индексации'
+            if page.is_service:
                 if not page.stage_count or page.stage_count != page.stage_art:
                     yield f'{name} — проверьте количество и подписи иллюстраций этапов'
                 if set(page.menu) - page.h2:
@@ -151,6 +152,8 @@ def inspect(pages):
             yield f'{name} — не найден {path}#{parts.fragment}'
         elif path == 'prototype/razrabotka-sajtov/index.html':
             yield f'{name} — ссылка на прежнюю версию разработки сайтов'
+        elif path == 'prototype/prices/index.html':
+            yield f'{name} — ссылка на прежнюю версию цен'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
             yield f'{name} — ссылка на прежний адрес компании'
 

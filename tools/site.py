@@ -2,12 +2,13 @@
 from html import escape
 from textwrap import indent
 
+import prices
 import prototype
 import reviews
 import service
 import team
-from assembly import (ABOUT, DEVELOPMENT, DEVELOPMENT_URL, HOME, ROOT, data, prefix,
-                      read, replace, run, services, stamp, version)
+from assembly import (ABOUT, DEVELOPMENT, DEVELOPMENT_URL, HOME, PRICES, PRICES_URL,
+                      ROOT, data, prefix, read, replace, run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
@@ -16,8 +17,13 @@ COMMON = ('header', 'contact', 'footer')
 
 def styles_and_scripts(page, *, is_service=False):
     root = prefix(page)
-    css = ['base', 'contact']
+    css = ['base']
     js = ['navigation', 'heading-reveal']
+    if page == PRICES:
+        css.append('prices')
+        js.append('prices')
+    else:
+        css.append('contact')
     if page == HOME or is_service:
         css += ['showcase', 'services-list', 'team']
         js += ['home-cases', 'offer-stack', 'team-entrance']
@@ -27,14 +33,17 @@ def styles_and_scripts(page, *, is_service=False):
     if is_service:
         css.append('service')
         js.append('service')
-    else:
+    elif page in PAGES:
         css.append('proof')
         js.append('marquee')
     if page == ABOUT:
         css += ['about-scenes']
         js += ['about-scenes']
-    css += ['reviews', 'cta-motion', 'heading-reveal']
-    js += ['galleries', 'contact-stroke', 'cta-motion']
+    if page != PRICES:
+        css.append('reviews')
+        js += ['galleries', 'contact-stroke']
+    css += ['cta-motion', 'heading-reveal']
+    js.append('cta-motion')
     if len(set(css)) != len(css) or len(set(js)) != len(js):
         raise ValueError(f'Повторный ресурс на странице {page}')
 
@@ -61,6 +70,7 @@ def layout(page, name, spec=None):
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     slots = dict(root=root, current=' aria-current="page"' if page == ABOUT else '',
+                 prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
                  development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'contact':
@@ -170,13 +180,17 @@ def build_pages():
             source = insert(source, name, proof_list(path, name))
         source = team.assemble(teams[path], team_info['people'], source)
         result[path] = reviews.assemble(source, ratings[path], review_info)
+    result[PRICES] = prices.render(assets=styles_and_scripts(PRICES), header=layout(PRICES, 'header'),
+                                    footer=layout(PRICES, 'footer'))
     for path, spec in services():
         result[path] = build_service(path, spec)
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
         result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
     old_home = 'prototype/index.html'
     result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
-    result.update(prototype.pages())
+    old_prices = 'prototype/prices/index.html'
+    result[old_prices] = redirect(old_prices, PRICES_URL, 'Цены на услуги', 'Цены')
+    result.update(prototype.pages(exclude=result))
     return result
 
 
