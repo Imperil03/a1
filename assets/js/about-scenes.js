@@ -11,10 +11,10 @@
   const title = one('.about-hero h1');
   const next = one('.scene-next');
   const story = one('.about-story');
-  const steps = [...story.querySelectorAll('.studio-step')];
+  const river = story.querySelector('.studio-river');
   const experience = one('.about-experience');
   const history = one('.about-history');
-  const reel = one('.credentials-group');
+  const reels = [one('.credentials-group'), one('.clients-group')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 767px)');
   const body = document.body;
@@ -240,85 +240,58 @@
   };
   logo.src = new URL('../assets/a1-test-mark.svg', document.baseURI).href;
 
-  // Каждый абзац выбирает один готовый рисунок. Граница смены проходит
-  // по ячейкам, так что изображение не растягивается и не деформируется.
-  const art = one('.studio-art');
-  const artCanvas = one('.studio-swap');
-  const painter = artCanvas.getContext('2d');
-  const plates = [...art.querySelectorAll('img')];
-  const cellSize = 16;
-  const side = artCanvas.width;
-  const cells = [];
-  for (let y = 0; y < side; y += cellSize) {
-    for (let x = 0; x < side; x += cellSize) {
-      const i = cells.length;
-      cells.push({x, y, at: (y * .56 + x * .19) / side + hash(i) * .25, ember: hash(i+55) > .62});
+  // Неподвижная панорама. Мелкие детали рисуются на координатной сетке
+  // иллюстрации независимо от её ширины и частоты обновления дисплея.
+  const riverContext = one('.studio-lights').getContext('2d');
+  let previousRiver = -Infinity;
+  const flight = [[0,0],[12,-6],[19,4],[27,-9],[31,7],[40,2]];
+  function paintRiver(time) {
+    const pen = riverContext;
+    pen.clearRect(0, 0, 1086, 362);
+    // У птиц общий курс и разные фазы взмаха.
+    pen.fillStyle = '#482840';
+    const path = (time * 16 + 492) % 1200 - 80;
+    for (const [i, [dx, dy]] of flight.entries()) {
+      const x = Math.round(path + dx);
+      const y = Math.round(98 + 24 * Math.sin(path * .009) + 4 * Math.sin(time * .95 + i) + dy);
+      const beat = Math.round(Math.sin(time * 6 + i * 2.6));
+      pen.fillRect(x, y, 2, 1);
+      for (const wing of [-1, 1]) {
+        pen.fillRect(x + wing * 2, y - beat, 2, 1);
+        pen.fillRect(x + wing * 3, y - beat * 2, 2, 1);
+      }
     }
-  }
-  let paintedIndex = -1;
-  let swapFrame = 0;
-  function drawPlate(index) {
-    painter.clearRect(0, 0, side, side);
-    painter.drawImage(plates[index], 0, 0, side, side);
+    // Опорные точки следуют изгибу проезжей части от берега до берега.
+    const deck = [[108,240],[235,243],[334,248],[467,254],[586,261],[711,269]];
+    for (let i=0; i<8; i++) {
+      const dir = i % 2;
+      const pos = (hash(i+84) * 600 + time * (10 + 4 * hash(i+3))) % 603;
+      const x = Math.round(dir ? 711 - pos : 108 + pos);
+      const k = Math.max(1, deck.findIndex(([end]) => end >= x));
+      const [a,h] = deck[k-1], [b,v] = deck[k];
+      const y = Math.round(h + (x - a)/(b - a)*(v - h) - 2);
+      if (x > 273 && x < 297) continue;
+      pen.fillStyle = dir ? '#fff2bb' : '#ff5a10';
+      pen.fillRect(x, y, x > 520 ? 2 : 3, 1.5);
+    }
+    for (let i=0; i<52; i++) {
+      const fade = Math.sin(time * (1.2 + hash(i+77)) + 40 * hash(i+41));
+      if (fade <= 0) continue;
+      const y = 284 + Math.floor(hash(i + 14) * 77);
+      const x = 741 + (hash(i + 92) - .5) * (118 + (y - 284)*1.6);
+      pen.globalAlpha = fade * .78;
+      pen.fillStyle = i%2 ? '#ffe697' : '#ff9c45';
+      pen.fillRect(Math.round(x + fade*4), y, Math.round(3 + fade * (y-261) * .13), 1);
+    }
+    pen.globalAlpha = 1;
   }
 
-  function swapTo(index, instant) {
-    const from = paintedIndex;
-    if (index === from && !instant) return;
-    cancelAnimationFrame(swapFrame);
-    paintedIndex = index;
-    if (instant || from < 0 || document.hidden) {
-      drawPlate(index);
-      return;
+  function updateReels() {
+    for (const group of reels) {
+      group.classList.toggle('is-running', visible.has(group) && !document.hidden && !reduced.matches);
     }
-    const start = performance.now();
-    function swap(now) {
-      const t = clamp((now - start) / 530);
-      if (t === 1 || !visible.has(story)) {
-        drawPlate(index);
-        swapFrame = 0;
-        return;
-      }
-      const sweep = 1.08 * t;
-      drawPlate(from);
-      painter.save();
-      painter.beginPath();
-      for (const {x,y,at} of cells) {
-        if ((index > from ? at : 1 - at) < sweep) painter.rect(x,y,cellSize,cellSize);
-      }
-      painter.clip();
-      drawPlate(index);
-      painter.restore();
-      for (const {x,y,at,ember} of cells) {
-        const d = sweep - (index > from ? at : 1 - at);
-        if (d < 0 || d > .075 || x < 24 || y < 24 || x > side - 40 || y > side - 40) continue;
-        painter.fillStyle = ember ? '#fa5912' : '#fcfbf9';
-        painter.fillRect(x, y, cellSize, cellSize);
-      }
-      swapFrame = requestAnimationFrame(swap);
-    }
-    swapFrame = requestAnimationFrame(swap);
   }
-  function readStudio(instant = false) {
-    if (!enhanced || narrow.matches || !painter) {
-      cancelAnimationFrame(swapFrame);
-      art.classList.remove('is-painted');
-      paintedIndex = -1;
-      return;
-    }
-    if (!plates.every(img => img.complete && img.naturalWidth)) return;
-    let index = 0;
-    steps.forEach((chapter, i) => {
-      if (i === 0) return;
-      const top = chapter.getBoundingClientRect().top;
-      const reveal = range(innerHeight * .86, innerHeight * .53, top);
-      chapter.style.setProperty('--read', reveal.toFixed(3));
-      if (top < innerHeight * .54) index = i;
-    });
-    swapTo(index, instant);
-    art.classList.add('is-painted');
-  }
-  for (const image of plates) image.addEventListener('load', () => readStudio(true));
+
 
   // У цифр 3, 0, 0 и знака + соответственно 75, 84, 84 и 57 ячеек.
   const projectMetric = one('.metric-projects');
@@ -380,24 +353,31 @@
       if (entry.isIntersecting) visible.add(entry.target);
       else visible.delete(entry.target);
     }
-    reel.classList.toggle('is-running', visible.has(reel) && !document.hidden && !reduced.matches);
+    updateReels();
     lastY = -1;
     requestPaint();
   }, {rootMargin: '60px 0px'});
-  [screen, story, experience, history, mark, reel].forEach(node => observer.observe(node));
+  [screen, river, experience, history, mark, ...reels].forEach(node => observer.observe(node));
 
   function requestPaint() {
     if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
   }
   function paint(now) {
     frame = 0;
-    if (!enhanced || document.hidden) return;
+    if (document.hidden) return;
+    if (visible.has(river) && !reduced.matches && riverContext) {
+      if (now - previousRiver >= 65) {
+        paintRiver(now / 1000);
+        previousRiver = now;
+      }
+      requestPaint();
+    }
+    if (!enhanced) return;
     if (lastY !== scrollY) {
       const previous = progress;
       lastY = scrollY;
       progress = clamp(scrollY / step);
       if (progress !== previous || visible.has(screen)) renderScenes(progress);
-      if (visible.has(story)) readStudio();
       if (visible.has(experience)) drawProjects();
       if (visible.has(history)) showYear();
       if (visible.has(mark)) paintMark();
@@ -489,8 +469,9 @@
     enhanced = canPin;
     body.classList.toggle('has-scenes', enhanced);
     next.hidden = !enhanced;
-    reel.classList.toggle('is-running', !reduced.matches && visible.has(reel) && !document.hidden);
+    updateReels();
     sizeSignal();
+    if (reduced.matches) riverContext?.clearRect(0, 0, 1086, 362);
     if (enhanced) {
       step = screen.offsetHeight - pin.offsetHeight;
       sizeCut();
@@ -505,7 +486,6 @@
       hero.inert = false;
       paintSignal(0, 0);
     }
-    readStudio(true);
     drawProjects(true);
     paintMark();
     lastY = -1;
@@ -521,19 +501,207 @@
   reduced.addEventListener('change', setup);
   document.addEventListener('visibilitychange', () => {
     cancelSettle();
-    reel.classList.toggle('is-running', visible.has(reel) && !document.hidden && !reduced.matches);
+    updateReels();
     if (document.hidden) {
       cancelAnimationFrame(frame);
       frame = 0;
-      cancelAnimationFrame(swapFrame);
-      swapFrame = 0;
-      paintedIndex = -1;
     } else {
       lastY = -1;
       requestPaint();
       if (enhanced) settle = setTimeout(finishGesture, 150);
     }
   });
+  // У двух лент независимые кнопки. Управление сертификатами остаётся
+  // у общего сценария, здесь добавляется только встречная лента клиентов.
+  const clients = one('.clients-group');
+  const clientToggle = clients.querySelector('[data-clients-toggle]');
+  const clientTrack = clients.querySelector('.marquee__track');
+  const repeat = clientTrack.firstElementChild.cloneNode(true);
+  repeat.setAttribute('aria-hidden','true');
+  clientTrack.append(repeat);
+  clientToggle.addEventListener('click', () => {
+    const pause = clients.dataset.paused !== 'true';
+    clients.dataset.paused = String(pause);
+    clientToggle.setAttribute('aria-pressed', String(pause));
+    clientToggle.setAttribute('aria-label', (pause ? 'Продолжить' : 'Остановить') + ' движение логотипов клиентов');
+    clientToggle.querySelector('[data-clients-pause-icon]').toggleAttribute('hidden', pause);
+    clientToggle.querySelector('[data-clients-play-icon]').toggleAttribute('hidden', !pause);
+  });
+
+  // При ручной прокрутке расстояние, пройденное анимацией, становится
+  // позицией прокрутки ленты. При возобновлении сохраняем это место.
+  for (const group of reels) {
+    const belt = group.querySelector('.marquee');
+    const track = belt.firstElementChild;
+    function syncBelt() {
+      const manual = !reduced.matches && (group.dataset.paused === 'true' || belt.matches(':focus-visible'));
+      if (manual === belt.classList.contains('manual-track')) return;
+      if (manual) {
+        const offset = belt.getBoundingClientRect().left - track.getBoundingClientRect().left;
+        belt.classList.add('manual-track');
+        belt.scrollLeft = Math.max(0, offset);
+      } else {
+        const position = belt.scrollLeft;
+        belt.scrollLeft = 0;
+        belt.classList.remove('manual-track');
+        const animation = track.getAnimations?.()[0];
+        if (!animation || !track.offsetWidth) return;
+        const timing = animation.effect.getTiming();
+        const fraction = (position / (track.offsetWidth / 2)) % 1;
+        animation.currentTime = timing.duration * (timing.direction === 'reverse' ? 1 - fraction : fraction);
+      }
+    }
+    group.querySelector('button').addEventListener('click', syncBelt);
+    belt.addEventListener('focus', syncBelt);
+    belt.addEventListener('blur', syncBelt);
+    reduced.addEventListener('change', syncBelt);
+  }
+
+  // Имена и специализации доступны постоянно. На телефоне раскрывается
+  // выбранная строка, на компьютере её данные попадают в соседний портрет.
+  function teamDirectory() {
+    const directory = one('.team-directory');
+    const viewer = directory.querySelector('.team-view');
+    const pictures = viewer.querySelector('.team-view__photos');
+    const name = viewer.querySelector('strong');
+    const phrase = viewer.querySelector('p');
+    const compact = matchMedia('(max-width: 899px)');
+    const list = [...directory.querySelectorAll('.about-person-card')];
+    const choices = [];
+    const photos = [];
+    const details = [];
+    let selected = 0;
+    let open = -1;
+    let hoverTimer = 0;
+    const icons = {
+      next: 'M10 3h4v4h-4V3ZM6 7h4v4H6V7ZM2 11h4v4H2v-4ZM6 15h4v4H6v-4Zm4 4h4v4h-4v-4ZM6 11h16v4H6z',
+      more: 'M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z',
+      less: 'M2 10h20v4H2z'
+    };
+    function monogram(box, initials) {
+      const font = {'Е':[31,16,16,30,16,16,31], 'М':[17,27,21,21,17,17,17], 'С':[14,17,16,16,16,17,14]};
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 460;
+      canvas.className = 'person-monogram';
+      const pen = canvas.getContext('2d');
+      if (!pen || !initials.every(letter => font[letter])) return;
+      const dark = initials[0] === 'Е';
+      box.style.background = dark ? '#291537' : '#e5d9cc';
+      for (let i=0; i<2; i++) {
+        font[initials[i]].forEach((row,y) => {
+          for (let x=0; x<5; x++) {
+            const on = row & (16 >> x);
+            pen.fillStyle = on ? (dark ? '#ff8046' : '#381d45') : (dark ? '#3f2c4b' : '#d7c9bc');
+            pen.fillRect(99 + i*144 + x*24, 147 + y*24, 22, 22);
+          }
+        });
+      }
+      box.append(canvas);
+    }
+    function render() {
+      const mobile = compact.matches;
+      viewer.hidden = mobile;
+      const index = mobile ? open : selected;
+      list.forEach((item, i) => {
+        const active = i === index;
+        const button = choices[i];
+        item.classList.toggle('is-active',active);
+        photos[i].classList.toggle('is-active',active);
+        button.removeAttribute(mobile ? 'aria-pressed' : 'aria-expanded');
+        button.setAttribute(mobile ? 'aria-expanded' : 'aria-pressed', String(active));
+        button.querySelector('path').setAttribute('d', mobile ? (active ? icons.less : icons.more) : icons.next);
+        const desc = item.querySelector('.about-person-card__phrase');
+        button.setAttribute('aria-describedby', mobile ? 'role-' + i : 'role-' + i + ' ' + desc.id);
+        if (mobile) {
+          button.setAttribute('aria-controls', desc.id);
+          if (active) {
+            desc.prepend(photos[i]);
+            const img = photos[i].querySelector('img');
+            if (img) img.loading = 'eager';
+          } else if (photos[i].parentElement === desc) {
+            pictures.append(photos[i]);
+          }
+        } else {
+          button.removeAttribute('aria-controls');
+          if (photos[i].parentElement !== pictures) pictures.append(photos[i]);
+          if (active) {
+            name.textContent = button.textContent;
+            phrase.textContent = details[i];
+          }
+        }
+      });
+    }
+    function choose(index) {
+      clearTimeout(hoverTimer);
+      if (compact.matches || selected === index) return;
+      selected = index;
+      render();
+    }
+    list.forEach((item,i) => {
+      const head = item.querySelector('h3');
+      const role = item.querySelector('.about-person-card__role');
+      const description = item.querySelector('.about-person-card__phrase');
+      role.id = 'role-' + i;
+      description.id = 'profile-' + i;
+      details.push(description.textContent);
+      const media = item.querySelector('.about-person-card__media');
+      const photo = document.createElement('span');
+      photo.className = media.className;
+      photo.setAttribute('aria-hidden','true');
+      const original = media.querySelector('img');
+      if (original) {
+        const copy = original.cloneNode();
+        copy.alt = '';
+        photo.append(copy);
+      } else {
+        const initials = head.textContent.trim().split(/\s+/).map(part => part[0]);
+        monogram(media,initials);
+        monogram(photo,initials);
+      }
+      pictures.append(photo);
+      photos.push(photo);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'person-choice';
+      button.textContent = head.textContent;
+      button.insertAdjacentHTML('beforeend','<svg class="pixel-arrow" aria-hidden="true" viewBox="0 0 24 24"><path/></svg>');
+      head.replaceChildren(button);
+      choices.push(button);
+      item.addEventListener('pointerenter', event => {
+        if (compact.matches || event.pointerType !== 'mouse') return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => choose(i), 85);
+      });
+      item.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+      button.addEventListener('focus', () => choose(i));
+      button.addEventListener('click', () => {
+        if (!compact.matches) { choose(i); return; }
+        const previousTop = item.getBoundingClientRect().top;
+        open = open === i ? -1 : i;
+        selected = i;
+        render();
+        const delta = item.getBoundingClientRect().top - previousTop;
+        if (delta) window.scrollBy({top: delta, behavior:'instant'});
+        if (open === i && item.getBoundingClientRect().bottom > innerHeight - 90) {
+          item.scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
+        }
+      });
+      button.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && compact.matches) { open = -1; render(); }
+        if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        const delta = event.key === 'ArrowDown' ? 1 : -1;
+        choices[(i + delta + choices.length) % choices.length].focus();
+      });
+    });
+    directory.classList.add('is-interactive');
+    compact.addEventListener('change', () => { open = -1; render(); });
+    render();
+  }
+  teamDirectory();
+
+
+
   if (ctx && digit && mask && sign) {
     body.classList.add('has-script');
     setup();

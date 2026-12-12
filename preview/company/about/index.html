@@ -13,10 +13,10 @@
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="../assets/css/about-scenes.css?v=2">
+    <link rel="stylesheet" href="../assets/css/about-scenes.css?v=3">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script src="script.js" defer></script>
-    <script src="../assets/js/about-scenes.js?v=2" defer></script>
+    <script src="../assets/js/about-scenes.js?v=3" defer></script>
     <script src="../assets/js/heading-reveal.js?v=7bf460f695" defer></script>
   </head>
   <body class="about-page type-study" data-heading-entrance="chapter">
@@ -496,25 +496,19 @@
       </div>
 
       <section class="section about-story" id="studio" aria-labelledby="studio-title">
-        <div class="container studio-layout">
-          <div class="studio-steps">
-            <div class="studio-step">
-              <h2 id="studio-title" tabindex="-1"><span>A1-Интернет Эксперт:</span> <em>росли вместе</em> <span>с задачами клиентов</span></h2>
-              <p>Компания A1-Интернет Эксперт появилась в 2013 году как локальная веб-студия. Мы создавали сайты для бизнеса, но со временем поняли: одного запуска сайта недостаточно. Чтобы сайт действительно приносил пользу, его нужно продвигать, развивать и адаптировать под новые задачи компании.</p>
-            </div>
-            <div class="studio-step">
-              <p><strong>В команде сразу появился специалист по SEO и контекстной рекламе.</strong> Чуть позже в штат были приняты эксперты по аналитике, контенту и технической поддержке. Новые направления появлялись естественно — в ответ на задачи, с которыми к нам приходили клиенты.</p>
-            </div>
-            <div class="studio-step">
-              <p><strong>Сегодня A1-Интернет Эксперт — digital-агентство полного цикла.</strong> Мы можем подключиться к отдельной задаче или комплексно работать над проектом: от создания сайта до полного маркетингового сопровождения в интернете.</p>
-            </div>
+        <div class="container">
+          <h2 id="studio-title" tabindex="-1"><span class="studio-name">A1-Интернет Эксперт:</span> <em>росли вместе</em> с&nbsp;задачами клиентов</h2>
+        </div>
+        <div class="studio-river" aria-hidden="true">
+          <div class="studio-scenery">
+            <img src="../assets/about-scenes/sunset.webp" width="2172" height="724" alt="" decoding="async">
+            <canvas class="studio-lights" width="1086" height="362"></canvas>
           </div>
-          <div class="studio-art" aria-hidden="true">
-            <img src="../assets/about-scenes/studio.webp" width="1254" height="1254" alt="" decoding="async">
-            <img src="../assets/about-scenes/analytics.webp" width="1254" height="1254" alt="" decoding="async">
-            <img src="../assets/about-scenes/agency.webp" width="1254" height="1254" alt="" decoding="async">
-            <canvas class="studio-swap" width="1024" height="1024"></canvas>
-          </div>
+        </div>
+        <div class="container studio-story">
+          <p><strong>Компания A1-Интернет Эксперт появилась в 2013 году как локальная веб-студия.</strong> Мы создавали сайты для бизнеса, но со временем поняли: одного запуска сайта недостаточно. Чтобы сайт действительно приносил пользу, его нужно продвигать, развивать и адаптировать под новые задачи компании.</p>
+          <p><strong>В команде сразу появился специалист по SEO и контекстной рекламе.</strong> Чуть позже в штат были приняты эксперты по аналитике, контенту и технической поддержке. Новые направления появлялись естественно — в ответ на задачи, с которыми к нам приходили клиенты.</p>
+          <p><strong>Сегодня A1-Интернет Эксперт — digital-агентство полного цикла.</strong> Мы можем подключиться к отдельной задаче или комплексно работать над проектом: от создания сайта до полного маркетингового сопровождения в интернете.</p>
         </div>
       </section>
 
@@ -591,98 +585,104 @@
             <h2 id="about-team-title">Люди, которые работают над вашими проектами</h2>
           </div>
 
-          <ul class="about-team__grid" aria-label="Команда A1-Интернет Эксперт">
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/butorin.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="Эдуард Буторин"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Эдуард Буторин</h3>
-                  <p class="about-person-card__role">Руководитель</p>
-                  <p class="about-person-card__phrase">Выстраивает работу агентства, утверждает решения по сложным проектам и подключается к важным переговорам.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/avdonenkova.jpg" width="686" height="906" loading="lazy" decoding="async" alt="Ирина Авдоненкова"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Ирина Авдоненкова</h3>
-                  <p class="about-person-card__role">Специалист по документальному сопровождению</p>
-                  <p class="about-person-card__phrase">Ведёт юридическую, финансовую и проектную документацию. Помогает команде оперативно решать административные вопросы.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/davidov.jpg" width="649" height="965" loading="lazy" decoding="async" alt="Анатолий Давыдов"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Анатолий Давыдов</h3>
-                  <p class="about-person-card__role">Трафик-менеджер</p>
-                  <p class="about-person-card__phrase">Запускает рекламу, анализирует результаты и помогает получать больше целевых обращений в рамках бюджета.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/plaxina.jpg" width="1200" height="899" loading="lazy" decoding="async" alt="Анастасия Плаксина"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Анастасия Плаксина</h3>
-                  <p class="about-person-card__role">Трафик-менеджер</p>
-                  <p class="about-person-card__phrase">Настраивает и ведёт рекламные кампании, анализирует эффективность и помогает привлекать больше целевых заявок в рамках заданного бюджета.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <div class="about-person-card__media about-person-card__media--placeholder" aria-hidden="true"></div>
-                <div class="about-person-card__copy">
-                  <h3>Егор Соколан</h3>
-                  <p class="about-person-card__role">Контент-менеджер</p>
-                  <p class="about-person-card__phrase">Отвечает за наполнение сайтов: размещает тексты и материалы, следит за актуальностью информации, единым стилем подачи и удобством контента для клиентов.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <div class="about-person-card__media about-person-card__media--placeholder" aria-hidden="true"></div>
-                <div class="about-person-card__copy">
-                  <h3>Марина Соколан</h3>
-                  <p class="about-person-card__role">Контент-менеджер</p>
-                  <p class="about-person-card__phrase">Наполняет и обновляет сайты, размещает тексты, изображения и документы, чтобы контент был аккуратным, актуальным и удобным для пользователей.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/kostetskaya.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="Виктория Костецкая"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Виктория Костецкая</h3>
-                  <p class="about-person-card__role">Руководитель отдела технической поддержки сайтов</p>
-                  <p class="about-person-card__phrase">Организует поддержку и развитие сайтов, распределяет задачи в команде и контролирует сроки и качество работ.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/kirillov.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="Илья Кириллов"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Илья Кириллов</h3>
-                  <p class="about-person-card__role">Руководитель отдела трафика</p>
-                  <p class="about-person-card__phrase">Руководит рекламными проектами, помогает команде разбирать сложные задачи и следит за результатом и бюджетом.</p>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="about-person-card">
-                <figure class="about-person-card__media"><img src="team/about/ivachev-2026.webp" width="640" height="640" loading="lazy" decoding="async" alt="Константин Ивачев"></figure>
-                <div class="about-person-card__copy">
-                  <h3>Константин Ивачев</h3>
-                  <p class="about-person-card__role">Веб-разработчик / Bitrix-разработчик</p>
-                  <p class="about-person-card__phrase">Занимается вёрсткой, разработкой и доработкой сайтов, работает с проектами на Bitrix, MODX и WordPress и поддерживает стабильную работу проектов.</p>
-                </div>
-              </article>
-            </li>
-          </ul>
+          <div class="team-directory">
+            <div class="team-view" aria-hidden="true" hidden>
+              <div class="team-view__photos"></div>
+              <div class="team-view__caption"><strong></strong><p></p></div>
+            </div>
+            <ul class="about-team__grid" aria-label="Команда A1-Интернет Эксперт">
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/butorin.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="Эдуард Буторин"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Эдуард Буторин</h3>
+                    <p class="about-person-card__role">Руководитель</p>
+                    <p class="about-person-card__phrase">Выстраивает работу агентства, утверждает решения по сложным проектам и подключается к важным переговорам.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/avdonenkova.jpg" width="686" height="906" loading="lazy" decoding="async" alt="Ирина Авдоненкова"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Ирина Авдоненкова</h3>
+                    <p class="about-person-card__role">Специалист по документальному сопровождению</p>
+                    <p class="about-person-card__phrase">Ведёт юридическую, финансовую и проектную документацию. Помогает команде оперативно решать административные вопросы.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/davidov.jpg" width="649" height="965" loading="lazy" decoding="async" alt="Анатолий Давыдов"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Анатолий Давыдов</h3>
+                    <p class="about-person-card__role">Трафик-менеджер</p>
+                    <p class="about-person-card__phrase">Запускает рекламу, анализирует результаты и помогает получать больше целевых обращений в рамках бюджета.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/plaxina.jpg" width="1200" height="899" loading="lazy" decoding="async" alt="Анастасия Плаксина"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Анастасия Плаксина</h3>
+                    <p class="about-person-card__role">Трафик-менеджер</p>
+                    <p class="about-person-card__phrase">Настраивает и ведёт рекламные кампании, анализирует эффективность и помогает привлекать больше целевых заявок в рамках заданного бюджета.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <div class="about-person-card__media about-person-card__media--placeholder" aria-hidden="true"></div>
+                  <div class="about-person-card__copy">
+                    <h3>Егор Соколан</h3>
+                    <p class="about-person-card__role">Контент-менеджер</p>
+                    <p class="about-person-card__phrase">Отвечает за наполнение сайтов: размещает тексты и материалы, следит за актуальностью информации, единым стилем подачи и удобством контента для клиентов.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <div class="about-person-card__media about-person-card__media--placeholder" aria-hidden="true"></div>
+                  <div class="about-person-card__copy">
+                    <h3>Марина Соколан</h3>
+                    <p class="about-person-card__role">Контент-менеджер</p>
+                    <p class="about-person-card__phrase">Наполняет и обновляет сайты, размещает тексты, изображения и документы, чтобы контент был аккуратным, актуальным и удобным для пользователей.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/kostetskaya.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="Виктория Костецкая"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Виктория Костецкая</h3>
+                    <p class="about-person-card__role">Руководитель отдела технической поддержки сайтов</p>
+                    <p class="about-person-card__phrase">Организует поддержку и развитие сайтов, распределяет задачи в команде и контролирует сроки и качество работ.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/kirillov.jpg" width="900" height="1350" loading="lazy" decoding="async" alt="Илья Кириллов"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Илья Кириллов</h3>
+                    <p class="about-person-card__role">Руководитель отдела трафика</p>
+                    <p class="about-person-card__phrase">Руководит рекламными проектами, помогает команде разбирать сложные задачи и следит за результатом и бюджетом.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="about-person-card">
+                  <figure class="about-person-card__media"><img src="team/about/ivachev-2026.webp" width="640" height="640" loading="lazy" decoding="async" alt="Константин Ивачев"></figure>
+                  <div class="about-person-card__copy">
+                    <h3>Константин Ивачев</h3>
+                    <p class="about-person-card__role">Веб-разработчик / Bitrix-разработчик</p>
+                    <p class="about-person-card__phrase">Занимается вёрсткой, разработкой и доработкой сайтов, работает с проектами на Bitrix, MODX и WordPress и поддерживает стабильную работу проектов.</p>
+                  </div>
+                </article>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -829,26 +829,47 @@
           </div>
         </div>
 
-        <div class="container clients-group">
-          <h3>Клиенты</h3>
-          <ul class="clients-grid">
-            <li><img src="clients/surgutneftegaz.svg" alt="Сургутнефтегаз"></li>
-            <li><img src="clients/2gis.svg" alt="2ГИС"></li>
-            <li><img src="clients/cdek.svg" alt="СДЭК"></li>
-            <li><img src="clients/helix.svg" alt="Helix"></li>
-            <li><img src="clients/renault.svg" alt="Renault"></li>
-            <li><img src="clients/kia.png" alt="KIA"></li>
-            <li><img src="clients/webasto.svg" alt="Webasto"></li>
-            <li><img src="clients/nadzha.png" alt="Наджа"></li>
-          </ul>
+        <div class="clients-group">
+          <div class="container proof-group__header">
+            <h3>Клиенты</h3>
+            <button
+              class="credentials-motion-button"
+              type="button"
+              aria-label="Остановить движение логотипов клиентов"
+              aria-controls="clients-track"
+              aria-pressed="false"
+              data-clients-toggle
+            >
+              <svg data-clients-pause-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
+              <svg data-clients-play-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m9 6 9 6-9 6Z"></path></svg>
+            </button>
+          </div>
+          <div class="marquee clients-marquee" tabindex="0" aria-label="Клиенты">
+            <div class="marquee__track marquee__track--clients" id="clients-track">
+              <ul class="marquee__list clients-grid">
+                <li><img src="clients/surgutneftegaz.svg" alt="Сургутнефтегаз"></li>
+                <li><img src="clients/2gis.svg" alt="2ГИС"></li>
+                <li><img src="clients/cdek.svg" alt="СДЭК"></li>
+                <li><img src="clients/helix.svg" alt="Helix"></li>
+                <li><img src="clients/renault.svg" alt="Renault"></li>
+                <li><img src="clients/kia.png" alt="KIA"></li>
+                <li><img src="clients/webasto.svg" alt="Webasto"></li>
+                <li><img src="clients/nadzha.png" alt="Наджа"></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="section about-insights" aria-labelledby="insights-title">
         <div class="container">
           <div class="about-reading-column">
-            <h2 id="insights-title">Пишем о том, с чем работаем каждый день</h2>
+            <h2 id="insights-title">Пишем о том, с чем работаем каждый&nbsp;день</h2>
             <p>Наши специалисты пишут о задачах, с которыми сталкиваются в работе над проектами: разбирают решения, объясняют сложные вопросы простым языком и делятся рекомендациями. Эти материалы помогают клиентам лучше разбираться в работе с сайтом и интернет-маркетингом, избегать распространённых ошибок и принимать более обоснованные решения.</p>
+            <a class="section-link about-insights__link" href="blog/">
+              <span>Блог</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
           </div>
 
           <div class="about-insights__articles">
@@ -877,11 +898,6 @@
               </div>
             </article>
           </div>
-
-          <a class="section-link about-insights__link" href="blog/">
-            <span>Блог</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
-          </a>
         </div>
       </section>
 
