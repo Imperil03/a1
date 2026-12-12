@@ -22,32 +22,29 @@ def actions(item, spec):
     order = escape(spec['order'])
     return f'''<div class="price-item__actions">
   <strong class="price-item__price">{price}</strong>
-  <a class="button price-item__order" href="{escape(spec['telegram'])}" target="_blank" rel="noopener noreferrer" aria-label="{order} — {escape(item['title'])}">{order}</a>
+  <a class="button price-item__order" href="{escape(spec['telegram'])}" target="_blank" rel="noopener noreferrer" aria-label="{order} — {escape(item['title'])}">{order}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </div>'''
 
 
 def section_html(section, spec):
     key = section['id']
     slug = escape(key)
-    group = escape(section.get('group', key))
     title = escape(section['title'])
     if key in LINKS:
         path = prefix(PRICES) + LINKS[key]
         title = (f'<a href="{path}"><span>{title}</span>'
                  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>')
-    featured = ' price-section--featured' if key == 'complex' else ''
-    priced = ' price-section__heading--priced' if 'price' in section else ''
     lines = [
-        f'<section class="price-section{featured}" id="price-{slug}" '
-        f'aria-labelledby="price-{slug}-title" data-price-section="{group}">',
-        f'  <div class="price-section__heading{priced}">',
-        f'    <h2 id="price-{slug}-title">{title}</h2>',
-        f'    <p>{escape(section["intro"])}</p>',
+        f'<section class="price-section" id="price-{slug}" '
+        f'aria-labelledby="price-{slug}-title" data-price-section="{slug}">',
+        f'  <h2 class="price-section__heading" id="price-{slug}-title">{title}</h2>',
     ]
-    if priced:
-        lines.append(indent(actions(section, spec), '    '))
-    lines.append('  </div>')
-    if not priced:
+    intro = f'<p class="price-section__intro">{escape(section["intro"])}</p>'
+    if 'price' in section:
+        lines.extend(['  <div class="price-summary">', f'    {intro}',
+                      indent(actions(section, spec), '    '), '  </div>'])
+    else:
+        lines.append(f'  {intro}')
         lines.append('  <ul class="price-list">')
         for item in section['items']:
             anchor = f' id="price-{escape(item["id"])}"' if 'id' in item else ''
@@ -64,7 +61,7 @@ def render(*, assets, header, footer):
     spec = data('prices')
     factors = spec['factors']
     filters = [('all', 'catalog', spec['all'])]
-    filters.extend((s['id'], s['id'], s['filter']) for s in spec['sections'] if 'filter' in s)
+    filters.extend((s['id'], s['id'], s['filter']) for s in spec['sections'])
     controls = '\n'.join(
         f'<a href="#price-{escape(target)}" data-price-filter-value="{escape(key)}">{escape(label)}</a>'
         for key, target, label in filters)
@@ -75,7 +72,7 @@ def render(*, assets, header, footer):
     return read('tools/components/prices.html.in').format(
         root=prefix(PRICES), assets=indent(assets, '    ').lstrip(),
         header=indent(header, '    ').lstrip(), footer=indent(footer, '    ').lstrip(),
-        heading=escape(spec['heading']), action=escape(spec['action']), telegram=escape(spec['telegram']),
+        heading=escape(spec['heading']), telegram=escape(spec['telegram']),
         intro='\n            '.join(f'<p>{escape(p)}</p>' for p in spec['intro']),
         filter_heading=escape(spec['filter_heading']), filters=indent(controls, '              ').lstrip(),
         sections=indent(catalog, '            ').lstrip(), factors_heading=escape(factors['heading']),

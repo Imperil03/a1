@@ -96,9 +96,15 @@ class ServiceTests(TestCase):
         rows = sum(len(section['items']) if 'items' in section else 1 for section in sections)
         self.assertEqual(source.count('class="price-item__price"'), rows)
         self.assertEqual(source.count('class="button price-item__order"'), rows)
-        self.assertEqual(source.count('href="' + data('prices')['telegram'] + '"'), rows + 2)
+        self.assertEqual(source.count('href="' + data('prices')['telegram'] + '"'), rows + 1)
+        self.assertNotIn('Рассчитать стоимость проекта', source)
+        self.assertEqual([s['id'] for s in sections[:3]], ['development', 'seo', 'ads'])
+        self.assertEqual(sections[-1]['id'], 'complex')
+        self.assertEqual(source.count('data-price-filter-value='), len(sections) + 1)
+        self.assertEqual(source.count('class="price-section__heading"'), len(sections))
         for section in sections:
             self.assertIn('price-' + section['id'], page.ids)
+            self.assertIn(f'data-price-filter-value="{section["id"]}"', source)
         for path in (HOME, ABOUT, PRICES, *dict(services())):
             with self.subTest(path=path):
                 self.assertGreaterEqual(Page(path).links.count(BASE + PRICES_URL), 2)
