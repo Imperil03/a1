@@ -4,6 +4,7 @@
     {prices}
   </ul>
   <div class="service-checklist service-expenses">
+    <img src="{image}" width="380" height="380" alt="" loading="lazy" decoding="async">
     {expenses}
     <p>{note}</p>
     {action}

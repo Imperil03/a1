@@ -1,4 +1,4 @@
-<li class="beat">
+<li class="beat offer" style="--offer-stack-order: {order}">
   <details id="service-stage-{n}">
     <summary>
       <span class="step-number" aria-hidden="true">{n}.</span>

@@ -1,9 +1,8 @@
 {intro}
-<div class="service-landing__body">
-  <div>
-    {copy}
-    <img src="{image}" width="1280" height="1120" alt="{alt}" loading="lazy" decoding="async">
-  </div>
+<div class="landing-copy">
+  {copy}
+</div>
+<div class="landing-examples" data-service-switch>
   {items}
 </div>
 <p class="service-note">{note}</p>

@@ -105,11 +105,12 @@ def approach(section, heading_id, root):
 
 def process(section, heading_id, root):
     if section.get('variant') == 'accordion':
-        stages = [component('service-step', n=n, heading=esc(item['heading']),
+        stages = [component('service-step', n=n, order=n-1, heading=esc(item['heading']),
                             result=esc(item['result']), work=paragraphs(item['work']))
                   for n, item in enumerate(section['items'], 1)]
-        return (f'{intro(section, heading_id)}\n<ol class="service-steps" role="list">\n'
-                + indent('\n'.join(stages), '  ') + '\n</ol>')
+        return (f'{intro(section, heading_id)}\n<div data-service-sheets>\n'
+                '  <ol class="service-steps services-list offers-grid" role="list">\n'
+                + indent('\n'.join(stages), '    ') + '\n  </ol>\n</div>')
     sprite = media(root, section['sprite'])
     stages = []
     for n, stage in enumerate(section['items'], 1):
@@ -195,23 +196,33 @@ def action(section):
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>')
 
 
-def topics(section, heading_id, root):
-    icons = data('components/service-icons')
-    topics = []
+def tasks(section, heading_id, root):
+    cards = [f'''<li>
+  <img src="{media(root, item["image"])}" width="380" height="380" alt="" loading="lazy" decoding="async">
+  <h3><a href="#{esc(item["target"])}">{esc(item["heading"])}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M6 19h13V6"/></svg></a></h3>
+  <p>{esc(item["copy"])}</p>
+</li>''' for item in section['items']]
+    return (intro(section, heading_id) + '\n<ul class="service-tasks__list" role="list">\n'
+            + indent('\n'.join(cards), '  ') + '\n</ul>')
+
+
+def quality(section, heading_id, root):
+    items = [f'<li><h3>{esc(item["heading"])}</h3><p>{esc(item["copy"])}</p></li>'
+             for item in section['items']]
+    return component('service-quality', heading=section_heading(section, heading_id),
+                     intro=esc(section['intro']), copy=paragraphs(section['copy']),
+                     image=media(root, section['image']), items='\n'.join(items), note=esc(section['note']))
+
+
+def landing(section, heading_id, root):
+    examples = []
     for item in section['items']:
-        icon = (f'<svg aria-hidden="true" viewBox="0 0 60 60">{icons[item["icon"]]}</svg>'
-                if 'icon' in item else '')
-        topics.append(f'<li>{icon}<h3>{esc(item["heading"])}</h3><p>{esc(item["copy"])}</p></li>')
-    items = '<ul class="service-topics">\n' + indent('\n'.join(topics), '  ') + '\n</ul>'
-    if 'image' in section:
-        return component('service-landing', intro=intro(section, heading_id), copy=paragraphs(section['copy']),
-                         image=media(root, section['image']), alt=esc(section['alt']),
-                         items=items, note=esc(section['note']))
-    if 'copy' in section:
-        return component('service-quality', heading=section_heading(section, heading_id),
-                         intro=esc(section['intro']), copy=paragraphs(section['copy']),
-                         items=items, note=esc(section['note']))
-    return intro(section, heading_id) + '\n' + items
+        before, after = item['before'], item['after']
+        examples.append(component('service-example', heading=esc(item['heading']), copy=esc(item['copy']),
+                                  before=media(root, before['image']), before_alt=esc(before['alt']),
+                                  after=media(root, after['image']), after_alt=esc(after['alt'])))
+    return component('service-landing', intro=intro(section, heading_id), copy=paragraphs(section['copy']),
+                     items='\n'.join(examples), note=esc(section['note']))
 
 
 def checklist(column):
@@ -220,11 +231,28 @@ def checklist(column):
     return f'<h3>{esc(column["heading"])}</h3>{description}<ul>{items}</ul>'
 
 
-def comparison(section, heading_id, root):
-    columns = [f'<div class="service-checklist">{checklist(col)}</div>' for col in section['columns']]
-    return component('service-comparison', lead=lead(section, heading_id), columns='\n'.join(columns),
-                     closing=paragraphs(section['closing']),
-                     action='\n  ' + action(section) if 'action' in section else '')
+def assessment(section, heading_id, root):
+    criteria, outcomes = section['columns']
+    items = []
+    for text, links in zip(criteria['items'], section['connections'], strict=True):
+        if not links or any(i < 0 or i >= len(outcomes['items']) for i in links):
+            raise ValueError('Проверьте связи между критериями и результатами оценки')
+        targets = ' '.join(map(str, links))
+        items.append(f'<li data-outcomes="{targets}">{esc(text)}</li>')
+    return component('service-comparison', lead=lead(section, heading_id),
+                     criteria=esc(criteria['heading']), items='\n'.join(items),
+                     image=media(root, section['image']), outcomes=checklist(outcomes),
+                     closing=paragraphs(section['closing']), action=action(section))
+
+
+def reporting(section, heading_id, root):
+    columns = [f'''<div class="service-checklist">
+  {checklist(col)}
+  <img src="{media(root, col["image"])}" width="820" height="820" alt="" loading="lazy" decoding="async">
+</div>''' for col in section['columns']]
+    return (lead(section, heading_id) + '\n<div class="report-sheets" data-service-switch>\n'
+            + indent('\n'.join(columns), '  ') + '\n</div>\n'
+            + f'<div class="service-conclusion">{paragraphs(section["closing"])}</div>')
 
 
 def item_heading(item, root):
@@ -238,7 +266,7 @@ def item_heading(item, root):
 
 def channels(section, heading_id, root):
     cards = [f'''<article>
-  <img src="{media(root, item["image"])}" width="1024" height="420" alt="" loading="lazy" decoding="async">
+  <img src="{media(root, item["image"])}" width="840" height="630" alt="" loading="lazy" decoding="async">
   {item_heading(item, root)}
   {paragraphs(item["copy"])}
 </article>''' for item in section['items']]
@@ -254,7 +282,8 @@ def pricing(section, heading_id, root):
 </li>''' for item in section['items']]
     expenses = section['expenses']
     return component('service-pricing', lead=lead(section, heading_id), prices='\n'.join(rows),
-                     expenses=checklist(expenses), note=esc(expenses['note']), action=action(section))
+                     expenses=checklist(expenses), image=media(root, expenses['image']),
+                     note=esc(expenses['note']), action=action(section))
 
 
 def item_list(items):
@@ -366,11 +395,11 @@ SECTIONS = (
     ('diagnostics', 'service-diagnostics-title', 'sc-block sc-diagnosis', diagnostics),
     ('directions', 'service-directions-title', 'sc-block sc-scope', directions),
     ('formats', 'site-types-title', 'delivery-formats', formats),
-    ('tasks', 'service-tasks-title', 'service-tasks', topics),
+    ('tasks', 'service-tasks-title', 'service-tasks', tasks),
     ('approach', 'service-approach-title', 'demand-section', approach),
-    ('quality', 'service-quality-title', 'service-quality service-dark', topics),
-    ('landing', 'service-landing-title', 'service-landing', topics),
-    ('assessment', 'service-assessment-title', 'service-assessment', comparison),
+    ('quality', 'service-quality-title', 'service-quality service-dark', quality),
+    ('landing', 'service-landing-title', 'service-landing', landing),
+    ('assessment', 'service-assessment-title', 'service-assessment', assessment),
     ('channels', 'service-channels-title', 'service-formats', channels),
     ('cases', CASES_HEADING, '', None),
     ('process', 'service-process-title', 'sc-service-process delivery-process', process),
@@ -380,7 +409,7 @@ SECTIONS = (
     ('handover', 'service-after-launch-title', 'delivery-handover', handover),
     ('report', 'service-report-title', 'sc-block sc-report', report),
     ('retainer', 'service-pricing-title', 'sc-block sc-pricing', retainer),
-    ('reporting', 'service-reporting-title', 'service-reporting service-dark', comparison),
+    ('reporting', 'service-reporting-title', 'service-reporting service-dark', reporting),
     ('pricing', 'service-pricing-title', 'service-pricing', pricing),
     ('team', 'service-project-team-title', 'home-section team-section', None),
     ('benefits', 'seo-reasons-title', 'sc-choice sc-benefits', selection.points),

@@ -2,8 +2,21 @@
   {heading}
   <p>{intro}</p>
 </header>
-<div class="service-quality__copy">
-  {copy}
+<div class="service-quality__body">
+  <div class="service-quality__copy">
+    {copy}
+    <ol role="list">
+      {items}
+    </ol>
+    <p class="service-note">{note}</p>
+  </div>
+  <figure class="lead-flow" aria-hidden="true">
+    <div class="lead-flow__inputs"><span>Звонки</span><span>Заявки</span><span>Сообщения</span></div>
+    <svg viewBox="0 0 480 410" preserveAspectRatio="none">
+      <path d="M70 2V42C70 102 240 61 240 140M240 2V140M410 2V42C410 102 240 61 240 140M240 318V410"/>
+      <path d="M70 2V42C70 102 240 61 240 140M240 2V140M410 2V42C410 102 240 61 240 140M240 318V410"/>
+    </svg>
+    <img src="{image}" width="820" height="820" alt="" loading="lazy" decoding="async">
+    <div class="lead-flow__output">Целевые обращения</div>
+  </figure>
 </div>
-{items}
-<p class="service-note">{note}</p>

@@ -1,0 +1,18 @@
+<article>
+  <h3>{heading}</h3>
+  <div class="landing-panel">
+    <p>{copy}</p>
+    <figure class="landing-view">
+      <div class="landing-frame">
+        <img src="{after}" width="1200" height="920" alt="После. {after_alt}" loading="lazy" decoding="async">
+        <img src="{before}" width="1200" height="920" alt="До. {before_alt}" loading="lazy" decoding="async">
+        <input type="range" min="0" max="100" value="42" aria-label="Сравнить страницы до и после доработки" hidden>
+        <span class="landing-divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+      </div>
+      <div class="landing-controls" hidden>
+        <button type="button" data-position="100">До</button>
+        <button type="button" data-position="0">После</button>
+      </div>
+    </figure>
+  </div>
+</article>

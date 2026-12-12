@@ -119,7 +119,18 @@ class ServiceTests(TestCase):
         self.assertEqual(page.hero['hero-statement'], ('h1', None))
         self.assertEqual(' '.join(spec['hero']['slogan']), 'Контекстная реклама в Яндекс Директе')
         self.assertEqual(page.stage_details, 7)
+        self.assertEqual(page.menu[:6], [
+            'service-tasks-title', 'service-pricing-title', 'service-quality-title',
+            'service-landing-title', 'service-assessment-title', 'service-channels-title',
+        ])
+        self.assertIn('service-steps services-list offers-grid', read(ADVERTISING))
+        self.assertEqual(read(ADVERTISING).count('class="landing-view"'), 4)
         self.assertEqual(len(spec['tasks']['items']), 6)
+        for task in spec['tasks']['items']:
+            self.assertIn(task['target'], page.ids)
+            self.assertIn(BASE + ADVERTISING + '#' + task['target'], page.links)
+        assessment = spec['assessment']
+        self.assertEqual(set().union(*assessment['connections']), set(range(len(assessment['columns'][1]['items']))))
         self.assertEqual(len(spec['faq']['items']), 8)
         self.assertEqual([row['price'] for row in spec['pricing']['items']],
                          ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽ в месяц', 'От 30 000 ₽'])
