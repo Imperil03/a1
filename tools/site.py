@@ -7,8 +7,9 @@ import prototype
 import reviews
 import service
 import team
-from assembly import (ABOUT, ADVERTISING_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL,
-                      PRICES, PRICES_URL, ROOT, SEO, SEO_URL, data, prefix, read, replace, run, services, stamp, version)
+from assembly import (ABOUT, ADVERTISING_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
+                      DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
+                      ROOT, SEO, SEO_URL, data, prefix, read, replace, run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
@@ -35,13 +36,16 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
         js.append('service')
         if selection:
             js.append('service-selection')
+    elif page == CONTACTS:
+        css.append('contacts')
+        js.append('contacts')
     elif page in PAGES:
         css.append('proof')
         js.append('marquee')
     if page == ABOUT:
         css += ['about-scenes']
         js += ['about-scenes']
-    if page != PRICES:
+    if page not in (PRICES, CONTACTS):
         css.append('reviews')
         js.append('galleries')
     css += ['cta-motion', 'heading-reveal']
@@ -68,24 +72,46 @@ def video_control(label, described_by=None):
         description=f' aria-describedby="{escape(described_by)}"' if described_by else '')
 
 
+def office_data():
+    info = data('components/offices')
+    slots = {key: escape(value) for key, value in info.items() if key != 'offices'}
+    for slug, office in info['offices'].items():
+        address = office['address']
+        # Метка ставится в точке выбранного здания, поиск может вернуть несколько мест.
+        slots[slug + '_point'] = escape(office['point'])
+        slots[slug + '_map'] = escape(office['map'])
+        slots[slug + '_office'] = escape(', '.join(filter(None, (address, office.get('details')))))
+    return slots
+
+
 def layout(page, name, spec=None):
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     seo = '' if page == SEO else root + SEO_URL
-    slots = dict(root=root, seo=seo or './', seo_models=seo, current=' aria-current="page"' if page == ABOUT else '',
+    contacts = '' if page == CONTACTS else root + CONTACTS_URL
+    slots = dict(**office_data(), root=root, seo=seo or './', seo_models=seo,
+                 current=' aria-current="page"' if page == ABOUT else '',
+                 contacts=contacts or './', channels=contacts + '#channels',
+                 map_surgut=contacts + '#map-surgut', map_tyumen=contacts + '#map-tyumen',
+                 current_contacts=' aria-current="page"' if page == CONTACTS else '',
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'contact':
-        content = data('components/contact')[(spec or {}).get('contact', 'default')]
+        variant = 'contacts' if page == CONTACTS else (spec or {}).get('contact', 'default')
+        content = data('components/contact')[variant]
         response = content['response']
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
-        if len(content['copy']) > 1:
+        if page == CONTACTS:
+            copy += '\n' + read('tools/components/contact-details.html.in').strip().format(**slots)
+            copy = '<div class="contact-paragraphs">\n' + indent(copy, '          ') + '\n        </div>'
+        elif len(content['copy']) > 1:
             # В сетке под заголовком для текста выделена одна строка.
             copy = f'<div class="contact-paragraphs">{copy}</div>'
         slots.update(
             source=' data-source-section="contact-title"' if spec is not None else '',
+            contact_heading=escape(content.get('heading', 'Обсудим ваш проект?')),
             copy=copy,
             response=f'<p class="response-time">{escape(response)}</p>' if response else '',
             messenger=escape(content['messenger']))
@@ -167,12 +193,20 @@ def build_service(path, spec):
                           shared=shared, video_control=video_control('Воспроизвести видео'))
 
 
+def build_contacts():
+    shared = {name: indent(layout(CONTACTS, name), '      ' if name == 'contact' else '    ').lstrip()
+              for name in COMMON}
+    return read('tools/components/contacts.html.in').format(
+        **shared, **office_data(), root=prefix(CONTACTS), bridge=version('assets/contacts/bridge.webp'),
+        assets=indent(styles_and_scripts(CONTACTS), '    ').lstrip())
+
+
 def build_pages():
     team_info = data('team')
     review_info = data('reviews')
     teams = {item['file']: item for item in team_info['pages']}
     ratings = {item['file']: item for item in review_info['pages']}
-    result = {}
+    result = {CONTACTS: build_contacts()}
     for path in PAGES:
         source = insert(read(path), 'assets', styles_and_scripts(path))
         if path == HOME:

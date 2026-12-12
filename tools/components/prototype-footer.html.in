@@ -34,21 +34,21 @@
           <li><a href="company/reviews/">Отзывы</a></li>
           <li><a href="company/careers/">Вакансии</a></li>
           <li><a href="{prices}">Цены</a></li>
-          <li><a href="kontakty/">Контакты</a></li>
+          <li><a href="{contacts}">Контакты</a></li>
         </ul>
       </nav>
 
       <div class="site-footer__offices">
         <h2>Офисы</h2>
         <div>
-          <a class="office-title" href="kontakty/#map-surgut">Сургут</a>
+          <a class="office-title" href="{contacts}#map-surgut">Сургут</a>
           <address>
             <a href="tel:{surgut}">{surgut_label}</a>
             <span>{surgut_office}</span>
           </address>
         </div>
         <div>
-          <a class="office-title" href="kontakty/#map-tyumen">Тюмень</a>
+          <a class="office-title" href="{contacts}#map-tyumen">Тюмень</a>
           <address>
             <a href="tel:{tyumen}">{tyumen_label}</a>
             <span>{tyumen_office}</span>

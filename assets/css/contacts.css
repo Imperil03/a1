@@ -1,0 +1,566 @@
+/* Контакты. У двух офисов один номер, почта и расписание. */
+.contacts-page {
+  --contacts-link: #b83c09;
+  --office-gap: clamp(32px, 5vw, 110px);
+  --contacts-heading: clamp(34px, 3.3vw, 68px);
+  --contacts-pad: var(--type-gutter);
+  --contacts-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+.contacts-page ::selection { color: white; background: var(--ink); }
+.contacts-page .site-navigation > [aria-current="page"] { color: var(--contacts-link); }
+.contacts-page main :where(address) { font-style: normal; }
+.contacts-page main :where(a, button):focus-visible,
+.contacts-quick a:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.contacts-page :is(#channels, .office-map, #main-content):focus { outline: none; }
+.contacts-page main a[href^="mailto:"] {
+  text-decoration: underline;
+  text-decoration-color: var(--surface-control);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.contacts-page main :is(a[href^="tel:"], a[href^="mailto:"]):not(.button):hover,
+.contacts-path a:hover,
+.office-jump:hover,
+.route-heading a:hover,
+.map-caption a:hover,
+.contacts-requests a:hover,
+.company-details a:hover {
+  color: var(--contacts-link);
+  text-decoration-color: currentColor;
+}
+.contacts-intro, .contacts-route, .contacts-requests, .contacts-documents {
+  padding-inline: var(--contacts-pad);
+}
+.contacts-intro {
+  padding-block: clamp(4px, .9vw, 18px) clamp(44px, 4.6vw, 96px);
+  background: var(--hero-surface);
+}
+.contacts-path,
+.contacts-path ol,
+.contacts-path a,
+.contacts-jump,
+.office-jump,
+.route-heading,
+.route-heading nav,
+.map-caption,
+.map-caption a,
+.contacts-requests a {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+}
+.contacts-path, .route-heading, .map-caption { justify-content: space-between; }
+.contacts-path {
+  color: var(--muted);
+  font-size: clamp(13px, .95vw, 16px);
+  line-height: 1.4;
+}
+.contacts-path a { min-height: 44px; }
+.contacts-path nav a { text-decoration: underline; text-underline-offset: .24em; }
+.contacts-path li + li::before { content: "/"; margin-right: .65em; }
+.contacts-jump {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: clamp(15px, 1.15vw, 20px);
+}
+.contacts-jump svg, .office-jump svg, .map-caption svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  color: var(--action);
+}
+
+.contacts-hero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 1.5vw;
+  padding-block: clamp(12px, 1vw, 28px) clamp(28px, 2.15vw, 60px);
+}
+.contacts-page h1 {
+  font-size: clamp(60px, 6.65vw, 120px);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  font-weight: 600;
+  margin-bottom: clamp(26px, 2.4vw, 56px);
+}
+.copy-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.contacts-direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.24;
+}
+.contacts-phone {
+  font-weight: 550;
+  letter-spacing: -.035em;
+  font-size: clamp(32px, 3.2vw, 68px);
+}
+.contacts-email {
+  margin-top: 4px;
+  font-size: clamp(24px, 2.18vw, 44px);
+  letter-spacing: -.02em;
+}
+.contacts-hours {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: clamp(15px, 1.35vw, 30px) clamp(26px, 2.15vw, 48px);
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.contacts-hours svg { flex: none; width: 1.2em; height: 1.2em; color: var(--action); }
+.channel-actions { display: flex; flex-wrap: wrap; gap: clamp(8px, .78vw, 20px); }
+.channel-actions .button {
+  gap: .6em;
+  padding: .78em clamp(14px, 1.5vw, 30px);
+  min-height: clamp(54px, 4.3vw, 72px);
+  font-size: clamp(16px, 1.28vw, 24px);
+  line-height: 1.25;
+}
+.channel-actions svg { width: 1.25em; height: 1.25em; }
+.channel-actions .button:not(.button-primary) { background: var(--surface-panel); }
+.channel-actions .button:not(.button-primary):hover { background: var(--surface-strong); }
+
+/* На бумажной модели активны обе метки, включая подписи над ними. */
+.contacts-model {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 1050px;
+  justify-self: center;
+}
+@media (min-width: 1121px) {
+  .contacts-model { margin-block: -1vw; }
+}
+.contacts-model img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 14px rgb(64 34 32 / 10%));
+}
+.model-pin {
+  position: absolute;
+  top: 6%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: clamp(15px, 1.2vw, 24px);
+  font-weight: 550;
+}
+.model-pin--near { left: 22%; width: max(21%, 5.6em); height: 60%; }
+.model-pin--far { left: 83%; width: max(14%, 6em); height: 36%; }
+.model-pin span {
+  position: relative;
+  padding: .52em 1em;
+  background: white;
+  line-height: 1.2;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgb(50 33 32 / 11%);
+}
+.model-pin span::after {
+  position: absolute;
+  content: "";
+  left: calc(50% - 5px);
+  bottom: -4px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border-bottom-right-radius: 2px;
+  background: inherit;
+}
+.contacts-page .model-pin:focus-visible { outline: none; }
+.model-pin:is(:hover, :focus-visible) span {
+  color: white;
+  background: var(--ink);
+  transform: translateY(-5px);
+}
+.model-pin:focus-visible span { outline: 3px solid var(--action); outline-offset: 4px; }
+
+.contacts-offices, .contacts-requests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--office-gap);
+}
+.contacts-offices article {
+  border-top: 1px solid var(--surface-line);
+  padding-block-start: clamp(22px, 1.9vw, 42px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 9px;
+}
+.contacts-offices h2, .contacts-route h2, .contacts-requests h2, .billing h2 {
+  font-weight: 500;
+  font-size: var(--contacts-heading);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.office-jump {
+  color: var(--contacts-link);
+  font-weight: 500;
+  font-size: clamp(16px, 1.22vw, 24px);
+  min-height: 44px;
+  gap: .45em;
+}
+.office-jump:hover, .map-caption a:hover { text-decoration: underline; }
+.contacts-offices address {
+  grid-column: 1 / -1;
+  font-size: var(--type-copy);
+  color: var(--text-body);
+  line-height: 1.46;
+  text-wrap: balance;
+}
+
+/* Карты и обращения */
+.contacts-route {
+  background: var(--surface-panel);
+  padding-block: clamp(48px, 4vw, 96px) clamp(24px, 2.5vw, 64px);
+}
+.route-heading {
+  flex-wrap: wrap;
+  margin-bottom: var(--section-heading-gap);
+}
+.route-heading h2 { font-size: min(5.5vw, 96px); }
+.route-heading nav { gap: clamp(24px, 2.15vw, 56px); }
+.route-heading a {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(21px, 1.82vw, 38px);
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -.02em;
+}
+.route-heading a[aria-current] { color: var(--ink); }
+.route-heading a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--action);
+}
+.office-map { scroll-margin-block-start: clamp(110px, 10vw, 210px); }
+.office-map + .office-map:not([hidden]) { margin-top: 32px; }
+.office-map[hidden] + .office-map { margin-top: 0; }
+.office-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 32vw, 650px);
+  border: 0;
+  background: var(--surface-strong);
+  border-radius: 16px;
+}
+.map-caption {
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: clamp(17px, 1.25vw, 24px);
+  line-height: 1.5;
+}
+.map-caption p { text-wrap: balance; }
+.map-caption a {
+  min-height: 44px;
+  font-weight: 550;
+}
+
+.contacts-requests { padding-block: calc(var(--type-section-gap) * .8); }
+.contacts-requests section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.contacts-requests p {
+  font-size: var(--type-copy);
+  line-height: 1.5;
+  margin-top: 18px;
+}
+.contacts-requests a {
+  width: fit-content;
+  min-height: 44px;
+  margin-top: clamp(20px, 1.8vw, 40px);
+  color: var(--contacts-link);
+  font-size: clamp(22px, 1.8vw, 36px);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.contacts-requests a svg { width: 1.05em; height: 1.05em; flex: none; }
+.contacts-requests span { display: block; color: var(--muted); font-size: clamp(16px, 1.16vw, 21px); }
+.messenger-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1em;
+  margin-top: 12px;
+}
+.messenger-links a {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 450;
+  letter-spacing: normal;
+  font-size: clamp(16px, 1.16vw, 21px);
+  text-decoration: underline;
+  text-decoration-color: var(--surface-control);
+}
+
+/* Документы остаются раскрытыми. Пока читают таблицу, загрузка доступна слева. */
+.contacts-documents {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: var(--office-gap);
+  align-items: start;
+  padding-block: calc(var(--type-section-gap) * .75);
+  scroll-margin-top: -16px;
+  background: var(--surface-canvas);
+  font-size: clamp(17px, 1.25vw, 24px);
+  line-height: 1.5;
+}
+.billing h2 {
+  font-size: clamp(44px, 4.6vw, 96px);
+  max-width: 14ch;
+  margin-bottom: var(--section-heading-gap);
+}
+.billing dl {
+  margin-block: 24px 36px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: clamp(16px, 1.4vw, 36px);
+  align-items: baseline;
+}
+.billing dt, .billing dd span { color: var(--muted); }
+.billing dd, .billing a, .company-details a {
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+.billing dd, .billing dd a, .company-details a { display: inline-block; padding-block: 8px; }
+.billing dd:has(a) { padding: 0; }
+.billing .button {
+  gap: 14px;
+  font-size: clamp(17px, 1.17vw, 22px);
+  max-width: 100%;
+}
+.billing .button svg { flex: none; }
+.company-details {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.company-details th, .company-details td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--surface-line);
+  padding-block: .8em;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+.company-details th[scope="rowgroup"] {
+  padding-block: 1.6em .65em;
+  font-weight: 550;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  font-size: clamp(25px, 2.1vw, 44px);
+  line-height: 1.2;
+}
+.company-details tbody:first-child th[scope="rowgroup"] { padding-top: 0; }
+.company-details col:first-child { width: 39%; }
+.company-details th[scope="row"] {
+  padding-right: 18px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.company-details td { color: var(--text-body); }
+.company-details td:has(.copy-line) { padding-block: 0; vertical-align: middle; }
+.company-details td a { margin-block: -.4em; }
+.company-details td a + br + a { margin-block: .4em -.4em; }
+
+/* Копирование и обратная связь */
+.contact-copy-button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.contact-copy-button svg { width: 21px; height: 21px; }
+.contact-copy-button:is(:hover, :focus-visible) { background: var(--surface-panel); color: var(--action); }
+.copy-feedback:not(:empty) {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  text-align: center;
+  background: var(--ink);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  max-width: calc(100% - 32px);
+  width: max-content;
+}
+.contacts-quick { display: none; }
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1em;
+  margin-top: 1.1em;
+  font-size: clamp(18px, 1.28vw, 26px);
+}
+.contact-details a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-details span { color: #e3d7e9; }
+.contacts-page #contact .contact-details a:hover { color: #ffb77f; }
+@media (min-width: 1000px) {
+  .contacts-page #contact .contact-paragraphs { align-self: end; }
+  .contacts-page #contact[data-contact-layout="dialogue"] .contact-copy { margin-top: 0; }
+}
+@media (min-width: 1000px) and (min-height: 700px) {
+  .billing { position: sticky; top: 40px; }
+}
+
+@media (max-width: 1120px) {
+  .contacts-hero { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); }
+  .channel-actions .button { gap: 8px; padding-inline: 13px; }
+  .billing dl { display: block; margin-block: 22px; }
+  .billing dt { font-size: .9em; }
+  .billing dd + dt { margin-top: 8px; }
+  .billing .button { padding-inline: 16px; }
+}
+@media (max-width: 999px) {
+  .contacts-documents { grid-template-columns: 100%; gap: 56px; }
+  .billing h2 { max-width: none; }
+  .billing dl { display: grid; }
+  .contacts-hero { padding-top: 24px; }
+  .channel-actions .button { font-size: 15px; padding-inline: 10px; }
+  .model-pin { font-size: 14px; top: 0; }
+}
+@media (max-width: 759px) {
+  .contacts-page { --office-gap: 26px; --contacts-heading: clamp(31px, 7.5vw, 42px); }
+  .contacts-intro { padding-top: 0; }
+  .contacts-hero {
+    grid-template-columns: 100%;
+    gap: 24px;
+    padding-block: 18px 26px;
+  }
+  .contacts-page h1 { font-size: clamp(50px, 14.3vw, 76px); margin-bottom: 20px; }
+  .contacts-phone { font-size: clamp(24px, 7.25vw, 40px); }
+  .contacts-email { font-size: clamp(21px, 5.9vw, 30px); margin-top: 0; }
+  .contacts-hours { font-size: clamp(15px, 4vw, 18px); gap: 8px; margin-block: 10px 22px; }
+  .channel-actions { gap: 8px; }
+  .channel-actions .button {
+    min-height: 48px;
+    font-size: clamp(15px, 3.9vw, 18px);
+    gap: 6px;
+    padding-inline: clamp(10px, 3vw, 18px);
+  }
+  .contacts-model { max-width: 480px; margin-top: 8px; }
+  .model-pin { font-size: 14px; }
+  .model-pin span { padding: .48em .9em; border-radius: 8px; }
+  .contacts-offices, .contacts-requests { grid-template-columns: 100%; }
+  .contacts-offices article { gap: 6px; padding-top: 16px; }
+  .contacts-offices address { font-size: 17px; justify-content: space-between; }
+  .contacts-jump { font-size: 14px; gap: 4px; }
+  .route-heading { flex-direction: column; align-items: start; gap: 14px; margin-bottom: 22px; }
+  .route-heading h2 { font-size: var(--type-heading); }
+  .office-map iframe { height: clamp(280px, 48svh, 390px); border-radius: 12px; }
+  .office-map { scroll-margin-top: 122px; }
+  .map-caption { gap: 6px; font-size: 16px; }
+  .contacts-requests { gap: 40px; }
+  .contacts-requests p { margin-top: 14px; font-size: 18px; }
+  .contacts-requests section > a { margin-top: 12px; }
+  .messenger-links span { width: 100%; }
+  .billing h2 { font-size: var(--type-heading); }
+  .contacts-documents { gap: 44px; font-size: 16px; }
+  .billing .button { gap: 10px; font-size: 16px; }
+  .contacts-quick {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    z-index: 10;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    box-shadow: 0 -4px 20px rgb(41 21 55 / 7%);
+  }
+  .contacts-quick a {
+    flex: 1 1 auto;
+    min-height: 48px;
+    padding: 10px 8px;
+    font-size: clamp(14px, 4vw, 17px);
+  }
+  .contacts-quick a:first-child { background: var(--surface-panel); }
+  .copy-feedback:not(:empty) { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  html:has(.contacts-page) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 540px) {
+  .billing dl { display: block; }
+  .billing dd { display: block; }
+  .billing .button { width: 100%; }
+  .company-details, .company-details :is(tbody, tr, th, td) { display: block; }
+  .company-details th[scope="row"] { width: auto; padding: 14px 0 4px; font-size: 15px; border: 0; }
+  .company-details td, .company-details td:has(.copy-line) { padding: 0 0 14px; }
+  .company-details td:has(.copy-line) { padding-bottom: 8px; }
+  .company-details .copy-line { justify-content: space-between; }
+  .company-details th[scope="rowgroup"] { padding-top: 36px; }
+  .contacts-page #contact[data-contact-layout="dialogue"] .contact-actions .button-light { padding-inline: 6px; font-size: 16px; }
+}
+@media (max-width: 409px) {
+  .channel-actions .button { flex: 1 1 auto; padding-inline: 8px; }
+}
+@media (max-width: 379px) {
+  .channel-actions .button svg { display: none; }
+}
+@media (max-width: 359px) {
+  .contacts-page { --contacts-pad: 16px; }
+  .channel-actions { gap: 6px; }
+  .contacts-requests section > a { font-size: 20px; }
+  .contacts-page #contact[data-contact-layout="dialogue"] .contact-actions .button { font-size: 15px; padding-inline: 8px; }
+  .billing .button { padding-inline: 12px; }
+}
+@media (max-height: 500px) {
+  .contacts-quick { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-pin span, .channel-actions .button { transition: transform .38s var(--contacts-ease), color .2s, background-color .2s; }
+  .contacts-model { animation: model-arrive .86s var(--contacts-ease); }
+  .model-pin span { animation: pin-arrive .6s .18s var(--contacts-ease) backwards; }
+  .model-pin--far span { animation-delay: .28s; }
+  .route-heading a[aria-current]::after { animation: city-line .32s var(--contacts-ease); }
+  .contacts-page [data-office].office-first { animation: office-first .45s var(--contacts-ease); }
+}
+@keyframes model-arrive { from { transform: translateY(16px); } }
+@keyframes pin-arrive { from { opacity: .25; transform: translateY(12px); } }
+@keyframes city-line { from { transform: scaleX(.22); } }
+@keyframes office-first { from { transform: translateY(10px); opacity: .65; } }
+@media print {
+  .contacts-page :is(.contacts-model, .contacts-quick, .office-map iframe, .contact-copy-button, .site-header, .channel-actions, #contact, #footer, .contacts-path, .office-jump, .route-heading nav, .billing .button) { display: none; }
+  .contacts-page :is(.contacts-hero, .contacts-documents) { display: block; background: white; }
+  .contacts-page .billing { position: static; margin-bottom: 32px; }
+  .company-details tr { break-inside: avoid; }
+}

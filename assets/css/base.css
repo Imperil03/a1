@@ -611,6 +611,26 @@ svg {
   border-radius: 6px;
 }
 
+.type-study .city-choice button[aria-pressed="true"] {
+  color: var(--action);
+  font-weight: 600;
+}
+
+.type-study .city-choice button[aria-pressed="true"]::after {
+  content: "";
+  display: inline-block;
+  margin-left: 12px;
+  width: 7px;
+  height: 13px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+@media (scripting: none) {
+  .type-study .city-choice { display: none; }
+}
+
 .type-study .header-phone {
   font-size: clamp(19px, 1.15vw, 22px);
   font-weight: 600;

@@ -11,6 +11,7 @@
 | [Контекстная реклама](https://imperil03.github.io/a1/preview/kontekstnaya-reklama/) | [Данные услуги](tools/services/kontekstnaya-reklama.json) и [особенности страницы](docs/pages/contextual-advertising.md). HTML собирается тем же шаблоном. |
 | [Комплексный интернет-маркетинг](https://imperil03.github.io/a1/preview/complex-marketing/) | [Данные услуги](tools/services/complex-marketing.json) и [состав страницы](docs/pages/complex-marketing.md). HTML собирается общим шаблоном. |
 | [Цены](https://imperil03.github.io/a1/prices/) | [Тексты и цены](tools/prices.json), [шаблон](tools/components/prices.html.in) и [правила каталога](docs/pages/prices.md). HTML собирается через `tools/site.py`. |
+| [Контакты](kontakty/index.html) | [Офисы и каналы связи](tools/components/offices.json), [шаблон и реквизиты](tools/components/contacts.html.in) и [порядок офисов](docs/pages/contacts.md). HTML собирается через `tools/site.py`. |
 | Остальные действующие разделы | `prototype/` до поэтапного переноса. Разделы используют прежнюю тему. |
 
 ## Продолжение работы на другом компьютере

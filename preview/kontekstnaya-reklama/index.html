@@ -9,7 +9,7 @@
     <meta name="description" content="Настраиваем и ведём рекламу, чтобы потенциальные клиенты находили ваши товары и услуги. Следим за стоимостью и качеством заявок, анализируем результаты и при необходимости дорабатываем сайт, чтобы получать больше отдачи от рекламного бюджета.">
     <link rel="icon" href="../../assets/favicon.svg">
     <link rel="preload" href="../../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../assets/css/base.css?v=03249091f3">
+    <link rel="stylesheet" href="../../assets/css/base.css?v=dde969ee75">
     <link rel="stylesheet" href="../../assets/css/contact.css?v=36e40f7f2a">
     <link rel="stylesheet" href="../../assets/css/showcase.css?v=5009f247d0">
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=99a79a43b7">
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=8738c7a2f6">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
-    <script defer src="../../assets/js/navigation.js?v=14efba1437"></script>
+    <script defer src="../../assets/js/navigation.js?v=2003b8caa9"></script>
     <script defer src="../../assets/js/heading-reveal.js?v=1f16945590"></script>
     <script defer src="../../assets/js/home-cases.js?v=22712abde6"></script>
     <script defer src="../../assets/js/offer-stack.js?v=c706008281"></script>
@@ -226,26 +226,26 @@
                   <div class="catalog-consult-copy"><strong>Не знаете, с чего начать?</strong>
                     <p>Бесплатная консультация — подберём подходящие услуги под вашу задачу.</p>
                   </div>
-                  <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="../../prototype/kontakty/" rel="noopener" target="_blank"><span class="cta-motion__label">Получить консультацию</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                  <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="../../kontakty/#channels"><span class="cta-motion__label">Получить консультацию</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
                 </div>
               </div>
             </details>
             <a href="../../prototype/cases/" rel="noopener" target="_blank">Кейсы</a>
             <a href="../../prototype/blog/" rel="noopener" target="_blank">Блог</a>
             <a href="../../prices/">Цены</a>
-            <a href="../../prototype/kontakty/" rel="noopener" target="_blank">Контакты</a>
+            <a href="../../kontakty/">Контакты</a>
           </nav>
         </div>
         <div class="header-extras">
           <details class="city-choice">
             <summary>Выбрать город</summary>
             <div>
-              <button data-city="Сургут" type="button">Сургут</button>
-              <button data-city="Тюмень" type="button">Тюмень</button>
+              <button data-city="Сургут" value="surgut" type="button">Сургут</button>
+              <button data-city="Тюмень" value="tyumen" type="button">Тюмень</button>
             </div>
           </details>
           <a class="header-phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
-          <a class="button button-primary header-cta cta-motion" href="../../prototype/kontakty/" rel="noopener" target="_blank"><span class="cta-motion__label">Обсудить проект</span></a>
+          <a class="button button-primary header-cta cta-motion" href="../../kontakty/#channels"><span class="cta-motion__label">Обсудить проект</span></a>
         </div>
       </div>
     </header>
@@ -1041,19 +1041,19 @@
               <a href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">Max</a>
             </div>
           </div>
-          <section aria-labelledby="footer-offices-title" class="footer-offices">
+          <section aria-labelledby="footer-offices-title" class="footer-offices" data-office-list>
             <h2 id="footer-offices-title">Офисы</h2>
-            <div class="footer-office">
+            <div class="footer-office" data-office="surgut">
               <h3>
-                <a href="../../prototype/kontakty/#map-surgut">Сургут</a>
+                <a href="../../kontakty/#map-surgut">Сургут</a>
               </h3>
               <address><span>улица Маяковского, 57, ТЦ «Гулливер», офис 590</span>
                 <a href="tel:+73462758211">+7 (3462) 75-82-11</a>
               </address>
             </div>
-            <div class="footer-office">
+            <div class="footer-office" data-office="tyumen">
               <h3>
-                <a href="../../prototype/kontakty/#map-tyumen">Тюмень</a>
+                <a href="../../kontakty/#map-tyumen">Тюмень</a>
               </h3>
               <address><span>улица 30 лет Победы, 38, строение 10</span>
                 <a href="tel:+79222534516">+7 (922) 253-45-16</a>
@@ -1144,7 +1144,7 @@
                   <a href="../../prices/">Цены</a>
                 </li>
                 <li>
-                  <a href="../../prototype/kontakty/">Контакты</a>
+                  <a href="../../kontakty/">Контакты</a>
                 </li>
               </ul>
             </nav>

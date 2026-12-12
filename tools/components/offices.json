@@ -1,0 +1,22 @@
+{
+  "phone": "+79222534516",
+  "phone_label": "+7 (922) 253-45-16",
+  "email": "info@a1-reklama.ru",
+  "telegram": "https://t.me/EduardButorin",
+  "max": "https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY",
+  "offices": {
+    "surgut": {
+      "city": "Сургут",
+      "address": "улица Маяковского, 57",
+      "details": "ТЦ «Гулливер», офис 590",
+      "point": "73.420422,61.266805",
+      "map": "https://yandex.ru/maps/973/surgut/house/ulitsa_mayakovskogo_57/Y0oYcgVgTUcFQFhrfX53d3RjYQ==/"
+    },
+    "tyumen": {
+      "city": "Тюмень",
+      "address": "улица 30 лет Победы, 38, строение 10",
+      "point": "65.565598,57.125591",
+      "map": "https://yandex.ru/maps/55/tyumen/house/ulitsa_30_let_pobedy_38s10/YkwYcwFlTEwPQFttfX1zdHlqZQ==/"
+    }
+  }
+}

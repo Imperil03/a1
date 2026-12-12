@@ -7,12 +7,12 @@ from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
-from assembly import ABOUT, HOME, PRICES, ROOT, read, services
+from assembly import ABOUT, CONTACTS, CONTACTS_URL, HOME, PRICES, ROOT, read, services
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
-DESIGNED = {HOME, ABOUT, PRICES, *SERVICES}
-FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us', 'prices')
+DESIGNED = {HOME, ABOUT, CONTACTS, PRICES, *SERVICES}
+FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us', 'prices', CONTACTS_URL)
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
 MEDIA = {'src', 'poster', 'data-menu-art', 'data-case-video-src'}
@@ -114,9 +114,8 @@ def inspect(pages):
                 yield f'{name} — проверьте ссылку «О компании»'
             if page.headings != 1:
                 yield f'{name} — найдено H1 {page.headings}'
-            if page.is_service or name == PRICES:
-                if set(page.robots.lower().replace(' ', '').split(',')) != {'noindex', 'nofollow'}:
-                    yield f'{name} — предпросмотр должен оставаться закрытым от индексации'
+            if set(page.robots.lower().replace(' ', '').split(',')) != {'noindex', 'nofollow'}:
+                yield f'{name} — предпросмотр должен оставаться закрытым от индексации'
             if page.is_service:
                 spec = SERVICES[name]
                 variant = spec['process'].get('variant')
@@ -170,6 +169,8 @@ def inspect(pages):
             yield f'{name} — ссылка на прежнюю версию SEO-продвижения'
         elif path == 'prototype/kontekstnaya-reklama/index.html':
             yield f'{name} — ссылка на прежнюю версию контекстной рекламы'
+        elif path == 'prototype/kontakty/index.html' and name != path:
+            yield f'{name} — ссылка на прежнюю версию контактов'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
             yield f'{name} — ссылка на прежний адрес компании'
 

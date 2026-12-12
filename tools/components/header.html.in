@@ -193,26 +193,26 @@
               <div class="catalog-consult-copy"><strong>Не знаете, с чего начать?</strong>
                 <p>Бесплатная консультация — подберём подходящие услуги под вашу задачу.</p>
               </div>
-              <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="{root}prototype/kontakty/" rel="noopener" target="_blank"><span class="cta-motion__label">Получить консультацию</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+              <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="{channels}"><span class="cta-motion__label">Получить консультацию</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
             </div>
           </div>
         </details>
         <a href="{root}prototype/cases/" rel="noopener" target="_blank">Кейсы</a>
         <a href="{root}prototype/blog/" rel="noopener" target="_blank">Блог</a>
         <a href="{prices}"{prices_current}>Цены</a>
-        <a href="{root}prototype/kontakty/" rel="noopener" target="_blank">Контакты</a>
+        <a href="{contacts}"{current_contacts}>Контакты</a>
       </nav>
     </div>
     <div class="header-extras">
       <details class="city-choice">
         <summary>Выбрать город</summary>
         <div>
-          <button data-city="Сургут" type="button">Сургут</button>
-          <button data-city="Тюмень" type="button">Тюмень</button>
+          <button data-city="Сургут" value="surgut" type="button">Сургут</button>
+          <button data-city="Тюмень" value="tyumen" type="button">Тюмень</button>
         </div>
       </details>
-      <a class="header-phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
-      <a class="button button-primary header-cta cta-motion" href="{root}prototype/kontakty/" rel="noopener" target="_blank"><span class="cta-motion__label">Обсудить проект</span></a>
+      <a class="header-phone" href="tel:{phone}">{phone_label}</a>
+      <a class="button button-primary header-cta cta-motion" href="{channels}"><span class="cta-motion__label">Обсудить проект</span></a>
     </div>
   </div>
 </header>

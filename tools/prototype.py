@@ -3,7 +3,8 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import ADVERTISING_URL, DEVELOPMENT_URL, MARKETING_URL, PRICES_URL, ROOT, SEO_URL, data, read, replace, services, stamp
+from assembly import (ADVERTISING_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
+                      PRICES_URL, ROOT, SEO_URL, data, read, replace, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -18,7 +19,7 @@ SCRIPTS = {
 
 @lru_cache(maxsize=None)
 def available(target):
-    if target == '../' + PRICES_URL:
+    if target in ('../' + PRICES_URL, '../' + CONTACTS_URL):
         return True
     # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
     if target.startswith('../preview/'):
@@ -43,7 +44,7 @@ def navigation(page, name):
     label = '<span class="cta-motion__label">{}</span>' if motion else '{}'
     template = read(f'tools/components/prototype-{name}.html.in').rstrip()
     html = template.format(
-        **slots, channels='#channels' if contacts else '',
+        **slots, contacts='../' + CONTACTS_URL,
         marketing='../' + MARKETING_URL,
         seo='../' + SEO_URL,
         development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,
@@ -99,6 +100,8 @@ def pages(*, exclude=()):
             start_pos = html.index(start)
             end_pos = html.index(end, start_pos) + len(end)
             html = html[:start_pos] + navigation(page, name) + html[end_pos:]
+        # Вне шапки и подвала остались мобильные ссылки «Обсудить проект».
+        html = html.replace('href="kontakty/"', f'href="../{CONTACTS_URL}#channels"')
         # В карточках услуг тоже есть ссылки на те же планируемые подразделы.
         html = re.sub(r'data-planned-href="([\w./-]+/)" aria-disabled="true"', planned_link, html)
         scripts = ['script', *dict.fromkeys(name for attr, name in SCRIPTS.items() if attr in html)]

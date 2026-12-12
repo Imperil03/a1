@@ -17,11 +17,41 @@
     if (!menu.classList.contains('is-open') && !header.querySelector('details[open]')) return;
     if (!header.contains(event.target) || event.target.closest('.site-header a[href]')) setMenu(false);
   });
-  document.querySelectorAll('[data-city]').forEach(button => button.addEventListener('click', () => {
-    const root = button.closest('.city-choice');
-    root.querySelector('summary').textContent = button.dataset.city;
-    root.open = false;
-    root.querySelector('summary').focus();
+  const chooser = header.querySelector('.city-choice');
+  const summary = chooser.querySelector('summary');
+  const cities = [...chooser.querySelectorAll('button[data-city]')];
+  const storageKey = 'a1:city';
+  // Корень сайта может быть подпапкой GitHub Pages. У городской ветки приоритет.
+  const rootPath = new URL('../../', document.currentScript.src).pathname;
+  const branch = location.pathname.slice(rootPath.length).replace(/^preview\//, '').split('/')[0];
+  const known = slug => cities.some(button => button.value === slug);
+  function savedCity() {
+    try { return localStorage.getItem(storageKey); } catch { return null; }
+  }
+  function selectCity(slug, remember) {
+    const selected = cities.find(button => button.value === slug);
+    if (!selected) return;
+    if (remember) {
+      try { localStorage.setItem(storageKey, slug); } catch { /* Выбор действует на странице. */ }
+    }
+    summary.textContent = selected.dataset.city;
+    cities.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+    document.querySelectorAll('[data-office-list]').forEach(list => {
+      const first = list.querySelector('[data-office]');
+      const office = list.querySelector(`[data-office="${slug}"]`);
+      if (office && first !== office) list.insertBefore(office, first);
+    });
+  }
+
+  selectCity(known(branch) ? branch : savedCity(), known(branch));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && !known(branch)) selectCity(savedCity(), false);
+  });
+  cities.forEach(button => button.addEventListener('click', () => {
+    selectCity(button.value, true);
+    chooser.open = false;
+    summary.focus();
+    document.dispatchEvent(new CustomEvent('a1:citychange', { detail: button.value }));
   }));
 
   // Общее меню для наведения, касания и клавиатуры.

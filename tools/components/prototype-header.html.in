@@ -46,7 +46,7 @@
       <a href="cases/">Кейсы</a>
       <a href="blog/">Блог</a>
       <a href="{prices}">Цены</a>
-      <a href="kontakty/">Контакты</a>
+      <a href="{contacts}">Контакты</a>
     </nav>
 
     <div class="header-actions">
@@ -77,7 +77,7 @@
         <span>{surgut_label}</span>
       </a>
 
-      <a class="button button--header{motion}" href="kontakty/{channels}">
+      <a class="button button--header{motion}" href="{contacts}#channels">
         {discuss}
         {arrow_start}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14m-6-6 6 6-6 6"></path>
@@ -292,7 +292,7 @@
             <strong>Не знаете, с чего начать?</strong>
             <p>Бесплатная консультация — подберём подходящие услуги под вашу задачу.</p>
           </div>
-          <a class="button button--primary{motion}" href="kontakty/{channels}">
+          <a class="button button--primary{motion}" href="{contacts}#channels">
             {consult}
             {arrow_start}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14m-6-6 6 6-6 6"></path>
@@ -440,12 +440,12 @@
       <a href="blog/">Блог</a>
       <a href="{prices}">Цены</a>
       <a href="akcii/">Акции</a>
-      <a href="kontakty/">Контакты</a>
+      <a href="{contacts}">Контакты</a>
     </nav>
 
     <div class="mobile-menu__contacts">
       <a href="tel:{surgut}">{surgut_label}</a>
-      <a class="button button--primary{motion}" href="kontakty/{channels}">{discuss}</a>
+      <a class="button button--primary{motion}" href="{contacts}#channels">{discuss}</a>
     </div>
   </div>
 </aside>

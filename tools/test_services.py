@@ -4,8 +4,9 @@ from runpy import run_path
 from unittest import TestCase, main
 
 import prototype
-from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL,
-                      PRICES, PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys)
+from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
+                      HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL, ROOT, SEO, SEO_URL,
+                      data, read, services, unique_keys)
 from check_site import BASE, Page
 from service import sections_for
 
@@ -247,6 +248,32 @@ class ServiceTests(TestCase):
         old = 'prototype/blog/index.html'
         self.assertEqual(prototype.navigation(old, 'header').count(f'href="../{SEO_URL}"'), 2)
         self.assertIn(f'href="../{SEO_URL}"', prototype.navigation(old, 'footer'))
+
+    def test_contacts(self):
+        info = data('components/offices')
+        source = read(CONTACTS)
+        page = Page(CONTACTS, source)
+        self.assertIn('channels', page.ids)
+        self.assertIn('requisites', page.ids)
+        self.assertEqual(source.count('scope="rowgroup"'), 4)
+        self.assertEqual(source.count('scope="row"'), 25)
+        for href in ('tel:' + info['phone'], 'mailto:' + info['email'], info['telegram'], info['max']):
+            self.assertIn(href, page.links)
+        self.assertIn('mailto:hr@a1-reklama.ru?subject=', source)
+        for slug, office in info['offices'].items():
+            self.assertIn(slug, page.ids)
+            self.assertIn('map-' + slug, page.ids)
+            self.assertIn(office['address'], source)
+            self.assertIn(office['map'], page.links)
+            self.assertIn('pt=' + office['point'] + ',', source)
+        self.assertEqual(source.count('<iframe '), len(info['offices']))
+        for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
+            with self.subTest(path=path):
+                links = Page(path).links
+                self.assertGreaterEqual(links.count(BASE + CONTACTS_URL), 2)
+                self.assertIn(BASE + CONTACTS_URL + '#channels', links)
+                for slug in info['offices']:
+                    self.assertIn(BASE + CONTACTS_URL + '#map-' + slug, links)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []
