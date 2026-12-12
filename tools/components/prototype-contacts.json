@@ -1,0 +1,20 @@
+{
+  "default": {
+    "surgut": "+73462000000",
+    "surgut_label": "+7 (3462) 00-00-00",
+    "tyumen": "+73452000000",
+    "tyumen_label": "+7 (3452) 00-00-00",
+    "surgut_office": "улица Университетская, 25, офис 408",
+    "tyumen_office": "улица Республики, 61, офис 712",
+    "email": "hello@a1-reklama.ru"
+  },
+  "contacts": {
+    "surgut": "+79222534516",
+    "surgut_label": "+7 (922) 253-45-16",
+    "tyumen": "+79222534516",
+    "tyumen_label": "+7 (922) 253-45-16",
+    "surgut_office": "улица Маяковского, 57, ТЦ «Гулливер», офис 590",
+    "tyumen_office": "улица 30 лет Победы, 38, строение 10",
+    "email": "info@a1-reklama.ru"
+  }
+}

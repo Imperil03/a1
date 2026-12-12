@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const grid = document.querySelector('body[data-motion-tempo="soft"] :is(#services:is([data-services-layout="catalog"], [data-services-layout="list"]), [data-service-sheets]) .offers-grid');
+  const grid = document.querySelector('body[data-motion-tempo="soft"] :is(#services[data-services-layout="list"], [data-service-sheets]) .offers-grid');
   if (!grid || !('IntersectionObserver' in window) || !CSS.supports('selector(:has(.offer-link:focus-visible))')) return;
 
   const cards = [...grid.querySelectorAll(':scope > .offer')];

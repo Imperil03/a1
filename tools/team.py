@@ -1,12 +1,7 @@
 """Сборка общей галереи команды. По умолчанию обновляет страницы, с --check только проверяет."""
-import argparse
-import json
-import re
-from hashlib import sha256
 from html import escape
-from pathlib import Path
+from assembly import ROOT, data, prefix as page_prefix, read, replace, run, stamp
 
-ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- team:begin -->'
 END = '<!-- team:end -->'
 
@@ -33,7 +28,9 @@ def render_person(person, prefix):
 
 
 def render_team(page, people):
-    prefix = "../" * (len(Path(page["file"]).parts) - 1)
+    prefix = page_prefix(page["file"])
+    if page.get("layout") == "directory":
+        return render_directory(page, people, prefix)
     heading_id = escape(page["heading_id"])
     cards = "\n".join(render_person(person, prefix) for person in people)
     return f'''{START}
@@ -42,8 +39,8 @@ def render_team(page, people):
         <div class="project-team-intro">
           <p>{escape(page["intro"])}</p>
           <div class="project-team-actions">
-            <a class="text-link" href="{prefix}prototype/company/about/" rel="noopener" target="_blank">Подробнее о компании<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-            <div class="team-navigation" role="group" aria-label="Навигация по команде" hidden>
+            <a class="text-link" href="{prefix}about_us/">Подробнее о компании<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+            <div class="team-navigation" data-gallery-controls role="group" aria-label="Навигация по команде" hidden>
               <span class="team-announcement" role="status" aria-atomic="true" aria-live="off"></span>
               <button type="button" aria-controls="project-people" aria-label="Предыдущие сотрудники" data-track-prev>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
@@ -55,44 +52,65 @@ def render_team(page, people):
           </div>
         </div>
       </header>
-      <ul class="people-grid" id="project-people" aria-labelledby="{heading_id}" tabindex="0">
+      <ul class="people-grid" data-gallery="team" id="project-people" aria-labelledby="{heading_id}" tabindex="0">
 {cards}
       </ul>
       {END}'''
 
 
+def render_directory(page, people, prefix):
+    """Тот же состав команды с подробным описанием и выбором профиля."""
+    rows = []
+    for person in sorted(people, key=lambda p: p['profile']['order']):
+        profile = {**person, **person['profile']}
+        name = escape(profile['name'])
+        if profile.get('portrait'):
+            image = 'assets/onest/' + profile['portrait']
+            if not (ROOT / image).is_file():
+                raise FileNotFoundError(image)
+            media = (f'<figure class="about-person-card__media">'
+                     f'<img src="{escape(prefix + image)}" width="{int(profile["width"])}" '
+                     f'height="{int(profile["height"])}" loading="lazy" decoding="async" alt="{name}"></figure>')
+        else:
+            media = '<div class="about-person-card__media about-person-card__media--placeholder" aria-hidden="true"></div>'
+        rows.append(f'''              <li>
+                <article class="about-person-card">
+                  {media}
+                  <div class="about-person-card__copy">
+                    <h3>{name}</h3>
+                    <p class="about-person-card__role">{escape(profile["role"])}</p>
+                    <p class="about-person-card__phrase">{escape(profile["description"])}</p>
+                  </div>
+                </article>
+              </li>''')
+    items = '\n'.join(rows)
+    return f'''{START}
+          <div class="about-reading-column">
+            <h2 id="{escape(page["heading_id"])}">{escape(page["heading"])}</h2>
+          </div>
+          <div class="team-directory">
+            <div class="team-view" aria-hidden="true" hidden>
+              <div class="team-view__photos"></div>
+              <div class="team-view__caption"><strong></strong><p></p></div>
+            </div>
+            <ul class="about-team__grid" aria-label="Команда A1-Интернет Эксперт">
+{items}
+            </ul>
+          </div>
+          {END}'''
+
+
 def assemble(page, people, source):
-    if source.count(START) != 1 or source.count(END) != 1:
-        raise ValueError(f'{page["file"]} — проверьте границы блока команды')
-    left, rest = source.split(START)
-    _, right = rest.split(END)
-    result = left + render_team(page, people) + right
-    for asset in ("assets/css/team.css", "assets/js/galleries.js"):
-        version = sha256((ROOT / asset).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
-        result, edits = re.subn(re.escape(asset) + r"(?:\?v=[\w-]+)?(?=\")", asset + "?v=" + version, result)
-        if edits != 1:
-            raise ValueError(f'{page["file"]} — ожидается одно подключение {asset}')
-    return result
+    result = replace(source, START, END, render_team(page, people))
+    if page.get("layout") != "directory":
+        result = stamp(result, "assets/css/team.css")
+    return stamp(result, "assets/js/galleries.js")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-    data = json.loads(Path(__file__).with_name("team.json").read_text(encoding="utf-8"))
-    patches = {}
-    for page in data["pages"]:
-        path = ROOT / page["file"]
-        source = path.read_text(encoding="utf-8")
-        result = assemble(page, data["people"], source)
-        if result != source:
-            patches[path] = result
-    if args.check and patches:
-        raise SystemExit("Нужно пересобрать команду: " + ", ".join(str(p.relative_to(ROOT)) for p in patches))
-    for path, text in patches.items():
-        path.write_bytes(text.encode("utf-8"))
-    print(f'Команда A1. Страниц {len(data["pages"])}, сотрудников {len(data["people"])}, обновлено {len(patches)}.')
+def pages():
+    spec = data("team")
+    return {p["file"]: assemble(p, spec["people"], read(p["file"])) for p in spec["pages"]}
 
 
 if __name__ == "__main__":
-    main()
+    run(__doc__, pages)

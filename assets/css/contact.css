@@ -1,0 +1,813 @@
+/* Контактный блок на главной и внутренних страницах. */
+
+.contact-section {
+  background: #2c163c;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 80px;
+  align-items: center;
+  color: #fff9f1;
+}
+
+.contact-panel h2 {
+  font-size: clamp(44px,4.8vw,68px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  max-width: 11ch;
+}
+
+.contact-copy {
+  font-size: 21px;
+  line-height: 1.6;
+  color: #e3d7e9;
+  margin-top: 28px;
+  max-width: 45ch;
+}
+
+.response-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #d4c5dd;
+  line-height: 1.5;
+  margin-top: 26px;
+}
+
+.response-time::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f18a52;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-actions .button {
+  font-size: 17px;
+  min-height: 54px;
+  padding-inline: 20px;
+}
+
+.contact-director {
+  text-align: center;
+}
+
+.contact-director>img {
+  width: 208px;
+  height: 208px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  margin: auto auto 28px;
+}
+
+.contact-director strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.contact-director figcaption span {
+  display: block;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #d3c5de;
+  margin-top: 10px;
+}
+
+@media (max-width:1150px) {
+  .contact-panel {
+    padding: 48px;
+    gap: 40px;
+  }
+}
+
+@media (max-width:800px) {
+  .contact-panel {
+    grid-template-columns: 1fr;
+    padding: 40px 28px;
+    gap: 44px;
+  }
+
+  .contact-panel h2 {
+    font-size: 46px;
+  }
+
+  .contact-copy {
+    font-size: 19px;
+  }
+
+  .contact-director {
+    display: flex;
+    text-align: left;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .contact-director>img {
+    width: 100px;
+    height: 100px;
+    margin: 0;
+  }
+
+  .contact-director strong {
+    font-size: 21px;
+  }
+
+  .contact-director figcaption span {
+    font-size: 16px;
+  }
+}
+
+@media (max-width:520px) {
+  .contact-section>.section-inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .contact-panel {
+    padding: 34px 24px;
+  }
+
+  .contact-panel h2 {
+    font-size: 42px;
+  }
+
+  .contact-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .contact-actions .button {
+    font-size: 16px;
+  }
+
+  .contact-director {
+    gap: 18px;
+  }
+
+  .contact-director>img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .contact-director strong {
+    font-size: 19px;
+  }
+
+  .contact-director figcaption span {
+    font-size: 14px;
+  }
+}
+
+.contact-panel :focus-visible {
+  outline-color: #ffb77f;
+}
+
+.contact-panel {
+  padding: 0;
+}
+
+.type-study .contact-panel h2 {
+  font-size: clamp(64px, 8vw, 168px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+}
+
+.type-study .contact-copy {
+  font-size: var(--type-copy);
+  line-height: 1.5;
+  max-width: 48ch;
+  margin-top: 40px;
+}
+
+.type-study .contact-actions {
+  margin-top: 36px;
+}
+
+@media (max-width: 700px) {
+  .type-study .contact-panel h2 {
+    font-size: clamp(55px, 12vw, 80px);
+  }
+}
+
+.type-study #contact > .section-inner {
+  padding-block: clamp(88px, 8vw, 176px);
+}
+
+.type-study #contact .contact-panel--personal {
+  --contact-portrait-size: clamp(180px, 16vw, 320px);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(48px, 4.5vw, 112px);
+  align-items: center;
+  padding: 0;
+}
+
+.type-study #contact .contact-panel h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(64px, 6vw, 136px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.type-study #contact .contact-intro {
+  min-width: 0;
+}
+
+.type-study #contact .contact-conversation {
+  min-width: 0;
+  container: personal-contact / inline-size;
+}
+
+.type-study #contact .contact-director {
+  display: grid;
+  grid-template-columns: var(--contact-portrait-size) minmax(0, 1fr);
+  gap: clamp(24px, 2.4vw, 48px);
+  align-items: center;
+  text-align: left;
+}
+
+.type-study #contact .contact-portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e8e1d8;
+}
+
+.type-study #contact .contact-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.35);
+  transform-origin: 50% 25%;
+}
+
+.type-study #contact .contact-director figcaption {
+  min-width: 0;
+}
+
+.type-study #contact .contact-director strong {
+  font-size: clamp(24px, 1.3vw, 28px);
+  line-height: 1.3;
+  font-weight: 550;
+}
+
+.type-study #contact .contact-director figcaption span {
+  margin-top: 10px;
+  font-size: clamp(18px, 1vw, 20px);
+  line-height: 1.45;
+}
+
+.type-study #contact .contact-copy {
+  max-width: 48ch;
+  margin-top: 36px;
+  font-size: clamp(20px, 1.1vw, 26px);
+  line-height: 1.5;
+}
+
+.type-study #contact .response-time {
+  margin-top: 24px;
+  font-size: clamp(16px, 1vw, 18px);
+  line-height: 1.5;
+}
+
+.type-study #contact .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.type-study #contact .contact-actions .button {
+  min-height: 64px;
+  padding: 18px 28px;
+  gap: 16px;
+  font-size: clamp(20px, 1.1vw, 22px);
+}
+
+.type-study #contact .contact-actions .button-light {
+  border: 1px solid #8a7896;
+  background: transparent;
+  color: #fff9f3;
+}
+
+.type-study #contact .contact-actions .button-light:hover {
+  background: #fff9f3;
+  color: #2c163c;
+}
+
+@container personal-contact (max-width: 620px) {
+  .type-study #contact .contact-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .type-study #contact .contact-actions .button-primary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 999px) {
+  .type-study #contact .contact-panel--personal {
+    --contact-portrait-size: clamp(112px, 14vw, 144px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .type-study #contact .contact-panel h2 {
+    max-width: 18ch;
+    font-size: clamp(55px, 8vw, 80px);
+  }
+}
+
+@media (max-width: 700px) {
+  .type-study #contact > .section-inner {
+    padding-block: 80px;
+  }
+
+  .type-study #contact .contact-panel--personal {
+    --contact-portrait-size: clamp(96px, 28vw, 112px);
+    gap: 36px;
+  }
+
+  .type-study #contact .contact-panel h2 {
+    font-size: clamp(48px, 13.5vw, 64px);
+  }
+
+  .type-study #contact .contact-director {
+    gap: 20px;
+  }
+
+  .type-study #contact .contact-director strong {
+    font-size: 20px;
+  }
+
+  .type-study #contact .contact-director figcaption span {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  .type-study #contact .contact-copy {
+    margin-top: 28px;
+    font-size: 19px;
+  }
+
+  .type-study #contact .response-time {
+    font-size: 16px;
+  }
+
+  .type-study #contact .contact-actions {
+    margin-top: 28px;
+  }
+
+  .type-study #contact .contact-actions .button {
+    min-height: 60px;
+    padding: 16px 12px;
+    gap: 12px;
+    font-size: 18px;
+  }
+
+  .type-study #contact .contact-actions .button-light svg {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .type-study #contact .contact-panel h2 {
+    font-size: 42px;
+  }
+}
+
+.type-study #contact[data-contact-layout="dialogue"] > .section-inner {
+  padding-block: clamp(112px, 8vw, 144px);
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-panel--personal {
+  --contact-portrait-size: 140px;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-areas: "intro person";
+  column-gap: clamp(32px, 3vw, 64px);
+  row-gap: 24px;
+  align-items: center;
+  padding: 0;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-intro,
+.type-study #contact[data-contact-layout="dialogue"] .contact-person,
+.type-study #contact[data-contact-layout="dialogue"] .contact-conversation {
+  min-width: 0;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-intro {
+  grid-area: intro;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-person {
+  grid-area: person;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(56px, 5.1vw, 112px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+[data-contact-stroke-heading] {
+  position: relative;
+}
+
+.contact-stroke-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .contact-stroke-label,
+    .contact-stroke-art {
+    transition: opacity 140ms ease-out;
+  }
+
+  [data-contact-stroke-active] .contact-stroke-art {
+    opacity: 1;
+  }
+
+  [data-contact-stroke-active] .contact-stroke-label {
+    opacity: .08;
+  }
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-copy {
+  max-width: 49ch;
+  margin: 28px 0 0;
+  font-size: clamp(20px, 1.05vw, 24px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  margin: 20px 0 0;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-actions .button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  grid-column: auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 58px;
+  min-height: 58px;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-size: clamp(18px, .9vw, 20px);
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: rgb(255 173 119 / 20%);
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-actions .button svg {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-actions .button-primary {
+  background: #c94008;
+  color: #fffaf6;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-actions .button-light {
+  border: 1px solid #9b86a8;
+  background: transparent;
+  color: #fff9f3;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-actions .button:focus-visible {
+  outline: 3px solid #ffad77;
+  outline-offset: 5px;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-conversation {
+  grid-area: art;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  container: none;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-dialogue-art {
+  width: 100%;
+  max-width: none;
+  height: clamp(200px, 18vw, 280px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-dialogue-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-director {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--contact-portrait-size) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 1.6vw, 32px);
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e8e1d8;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.35);
+  transform-origin: 50% 25%;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-director figcaption {
+  min-width: 0;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-director strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-director figcaption > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-director .response-time {
+  margin: 6px 0 0;
+  color: #ded4e5;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button-primary:hover {
+    background: #b63505;
+    color: #fffaf6;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button-light:hover {
+    background: #fff9f3;
+    color: #2c163c;
+  }
+}
+
+@media (min-width: 1800px) {
+  .type-study #contact[data-contact-layout="dialogue"] > .section-inner {
+    padding-block: clamp(112px, 6vw, 152px);
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel--personal {
+    grid-template-columns: minmax(0, 1.05fr) minmax(560px, .95fr) minmax(0, 1fr);
+    grid-template-areas: "intro person art";
+    gap: clamp(32px, 2vw, 48px);
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+    font-size: clamp(64px, 4.2vw, 104px);
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button {
+    padding-inline: 18px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-conversation {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-dialogue-art {
+    width: 100%;
+    max-width: none;
+    height: clamp(280px, 16vw, 420px);
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-dialogue-art img {
+    object-position: left center;
+  }
+}
+
+@media (max-width: 1799px) {
+  .type-study #contact[data-contact-layout="dialogue"] .contact-conversation {
+    display: none;
+  }
+}
+
+@media (max-width: 999px) {
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel--personal {
+    --contact-portrait-size: 96px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "person";
+    gap: 32px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+    max-width: 18ch;
+    font-size: clamp(52px, 8vw, 80px);
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-copy {
+    max-width: 52ch;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-director {
+    width: min(100%, 480px);
+  }
+}
+
+@media (max-width: 700px) {
+  .type-study #contact[data-contact-layout="dialogue"] > .section-inner {
+    padding-block: 72px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel--personal {
+    --contact-portrait-size: 88px;
+    gap: 28px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+    max-width: 15ch;
+    font-size: clamp(48px, 13vw, 64px);
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-copy {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button {
+    width: 100%;
+    padding-inline: 16px;
+    font-size: 18px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button-primary {
+    grid-column: 1 / -1;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button-light svg {
+    display: none;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-director {
+    gap: 18px;
+    margin-top: 0;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-director strong {
+    font-size: 20px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-director figcaption > span {
+    font-size: 16px;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-director .response-time {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 359px) {
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+    font-size: 42px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel--personal {
+    grid-template-areas: none;
+    grid-template-rows: minmax(140px, auto) auto;
+    row-gap: 40px;
+    align-items: stretch;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-intro,
+    .type-study #contact[data-contact-layout="dialogue"] .contact-person {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / 3;
+    row-gap: inherit;
+    align-self: stretch;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-intro {
+    grid-column: 1;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-person {
+    grid-column: 2;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-copy,
+    .type-study #contact[data-contact-layout="dialogue"] .contact-actions {
+    margin: 0;
+    align-self: end;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-director {
+    grid-template-columns: clamp(160px, 10vw, 216px) minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-portrait {
+    position: relative;
+    height: 100%;
+    min-height: 140px;
+    aspect-ratio: auto;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-portrait img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-conversation {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    position: relative;
+  }
+
+  .type-study #contact[data-contact-layout="dialogue"] .contact-dialogue-art {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+}

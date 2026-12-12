@@ -1,14 +1,11 @@
 """Статический блок отзывов A1. Для проверки без записи добавьте --check."""
-import argparse
-from hashlib import sha256
 from html import escape
-import json
-from pathlib import Path
-import re
+from assembly import ROOT, data, prefix as page_prefix, read, replace, run, stamp
 
-ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- reviews:begin -->'
 END = '<!-- reviews:end -->'
+
+
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg>'
 
 
@@ -64,8 +61,7 @@ def card_html(item, platform, prefix, direct, index):
 
 
 def render_reviews(page, data):
-    # Страницы с <base> могут разрешать ресурсы от другого каталога.
-    prefix = page.get('asset_prefix', '../' * (len(Path(page['file']).parts) - 1))
+    prefix = page_prefix(page['file'])
     platforms = data['platforms']
     sources = '\n'.join('            ' + platform_html(p, prefix) for p in platforms.values())
     direct = set(page.get('direct_sources', []))
@@ -81,7 +77,7 @@ def render_reviews(page, data):
           <ul aria-label="Площадки отзывов" class="reviews-platforms" role="list">
 {sources}
           </ul>
-          <div class="review-navigation" role="group" aria-label="Навигация по отзывам" hidden>
+          <div class="review-navigation" data-gallery-controls role="group" aria-label="Навигация по отзывам" hidden>
             <span class="review-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
             <div class="track-controls">
               <button type="button" aria-controls="review-track" aria-label="Предыдущий отзыв" data-track-prev>{ARROW}</button>
@@ -89,7 +85,7 @@ def render_reviews(page, data):
             </div>
           </div>
         </div>
-        <ul aria-label="Отзывы клиентов" class="review-track" data-reviews-controller="enhanced" id="review-track" tabindex="0">
+        <ul aria-label="Отзывы клиентов" class="review-track" data-gallery="reviews" id="review-track" tabindex="0">
 {cards}
         </ul>
       </div>{more}
@@ -97,37 +93,15 @@ def render_reviews(page, data):
 
 
 def assemble(source, page, data):
-    if source.count(START) != 1 or source.count(END) != 1:
-        raise ValueError(f'{page["file"]} — проверьте границы блока отзывов')
-    left, rest = source.split(START)
-    _, right = rest.split(END)
-    result = left + render_reviews(page, data) + right
-    for asset in ('assets/css/reviews.css', 'assets/js/galleries.js'):
-        version = sha256((ROOT / asset).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:10]
-        result, edits = re.subn(re.escape(asset) + r'(?:\?v=[\w-]+)?(?=")', asset + '?v=' + version, result)
-        if edits != 1:
-            raise ValueError(f'{page["file"]} — ожидается одно подключение {asset}')
-    return result
+    result = replace(source, START, END, render_reviews(page, data))
+    result = stamp(result, 'assets/css/reviews.css')
+    return stamp(result, 'assets/js/galleries.js')
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
-    args = parser.parse_args()
-    data = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf-8'))
-    patches = {}
-    for page in data['pages']:
-        path = ROOT / page['file']
-        source = path.read_text(encoding='utf-8')
-        result = assemble(source, page, data)
-        if result != source:
-            patches[path] = result
-    if args.check and patches:
-        raise SystemExit('Нужно пересобрать отзывы на ' + ', '.join(str(p.relative_to(ROOT)) for p in patches))
-    for path, text in patches.items():
-        path.write_bytes(text.encode('utf-8'))
-    print(f'Проверено страниц: {len(data["pages"])}, отзывов: {len(data["reviews"])}, обновлено страниц: {len(patches)}.')
+def pages():
+    spec = data('reviews')
+    return {p['file']: assemble(read(p['file']), p, spec) for p in spec['pages']}
 
 
 if __name__ == '__main__':
-    main()
+    run(__doc__, pages)

@@ -1,0 +1,364 @@
+/* Сертификаты и логотипы. Поведение лент подключается в marquee.js. */
+
+.credentials-section {
+  background: #fffdf9;
+}
+
+.credentials-section>.section-inner>h2 {
+  margin-bottom: 56px;
+}
+
+.credentials-section>.section-inner>h3 {
+  font-size: 25px;
+  font-weight: 550;
+  margin: 56px 0 28px;
+}
+
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.credential-grid li {
+  min-height: 205px;
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.credential-grid img {
+  height: 48px;
+  width: 128px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.credential-grid strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 550;
+  margin-bottom: 6px;
+}
+
+.credential-grid span {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 24px;
+}
+
+.client-grid li {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-bottom: 1px solid var(--line);
+  padding: 24px;
+}
+
+.client-grid img {
+  width: 150px;
+  height: 64px;
+  object-fit: contain;
+}
+
+@media (max-width:800px) {
+  .credential-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .client-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .client-grid li {
+    padding: 20px 8px;
+    min-height: 96px;
+  }
+
+  .client-grid img {
+    height: 40px;
+  }
+}
+
+@media (max-width:520px) {
+  .credential-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .credential-grid li {
+    padding: 22px 16px;
+    min-height: 218px;
+  }
+
+  .credential-grid img {
+    width: 105px;
+    height: 42px;
+  }
+
+  .client-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width:520px) {
+  .credential-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credential-grid li {
+    display: grid;
+    grid-template-columns: 88px minmax(0,1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 22px;
+    min-height: 132px;
+  }
+
+  .credential-grid img {
+    width: 88px;
+    height: 44px;
+  }
+
+  .credential-grid strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .credential-grid span {
+    font-size: 14px;
+  }
+}
+
+.type-study .credentials-section h3 {
+  font-size: clamp(25px, 2vw, 42px);
+  font-weight: 500;
+}
+
+.type-study .credential-grid li {
+  min-height: 230px;
+}
+
+.type-study .credential-grid strong {
+  font-size: clamp(18px, 1.35vw, 27px);
+}
+
+.type-study .credential-grid span {
+  font-size: clamp(16px, 1.1vw, 22px);
+}
+
+@media (max-width: 700px) {
+  .type-study .credential-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .type-study .credential-grid li {
+    min-height: 140px;
+  }
+}
+
+.type-study #credentials > .section-inner {
+  padding-block-start: 0;
+}
+
+.type-study #credentials .credential-grid img {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+  height: 56px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.type-study #credentials img[src$="/bitrix-gold.svg"] {
+  width: 56px;
+}
+
+.type-study #credentials img[src$="/Yandex_Direct_icon.svg"] {
+  width: 48px;
+}
+
+.type-study #credentials img[src$="/Yandex_logo_ru.svg"] {
+  width: 104px;
+}
+
+.type-study #credentials img[src$="/Google_Ads_logo.svg"] {
+  width: 48px;
+}
+
+.type-study #credentials img[src$="/AmoCRM_id__hPmmft_1.svg"] {
+  width: 118px;
+}
+
+.type-study #credentials img[src$="/rating_runet.svg"] {
+  width: 156px;
+}
+
+.type-study #credentials img[src$="/cmsmagazine_logo_transparent.svg"] {
+  width: 168px;
+}
+
+@media (max-width: 520px) {
+  .type-study #credentials .credential-grid > li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .type-study #credentials .credential-grid img {
+    width: 64px;
+    height: 48px;
+  }
+
+  .type-study #credentials .credential-grid strong {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 379px) {
+  .type-study #credentials .credential-grid > li {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .type-study #credentials .credential-grid img {
+    width: 56px;
+  }
+}
+
+@media (max-width: 359px) {
+  .type-study #credentials .credential-grid > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .type-study #credentials .credential-grid img {
+    width: 140px;
+    height: 48px;
+  }
+}
+
+.type-study .clients-marquee {
+  --clients-slot: clamp(190px, 15.5vw, 270px);
+  --clients-gap: clamp(36px, 4.5vw, 104px);
+  --clients-height: clamp(132px, 10.5vw, 188px);
+  position: relative;
+  min-width: 0;
+}
+
+.type-study .clients-marquee__viewport,
+.type-study .clients-marquee__track {
+  min-width: 0;
+}
+
+.type-study .clients-marquee__viewport:focus-visible {
+  outline: 2px solid var(--ink, #291537);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .type-study .clients-marquee[data-clients-enhanced] .clients-marquee__viewport:not(.manual-track) {
+    overflow: hidden;
+    border-block: 1px solid var(--line, #e8e0e8);
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] .clients-marquee__list {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--clients-gap);
+    width: max-content;
+    margin: 0;
+    padding: 0 var(--clients-gap) 0 0;
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] .clients-marquee__list > li {
+    flex: 0 0 var(--clients-slot);
+    width: var(--clients-slot);
+    min-height: var(--clients-height);
+    padding: 24px 0;
+    border: 0;
+    cursor: default;
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] .clients-marquee__list img {
+    display: block;
+    width: clamp(164px, 12vw, 224px);
+    max-width: 100%;
+    height: clamp(54px, 4.8vw, 84px);
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] img[src$="/surgutneftegaz.svg"] {
+    width: clamp(128px, 10vw, 172px);
+    height: clamp(72px, 5.6vw, 96px);
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] img[src$="/helix.svg"] {
+    width: clamp(152px, 11.4vw, 204px);
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] img[src$="/kia.png"] {
+    width: clamp(158px, 11.4vw, 204px);
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] img[src$="/webasto.svg"],
+    .type-study .clients-marquee[data-clients-enhanced] img[src$="/renault.svg"] {
+    width: clamp(178px, 12.8vw, 236px);
+  }
+
+  .type-study .clients-marquee[data-clients-enhanced] img[src$="/nadzha.png"] {
+    width: clamp(174px, 12.6vw, 232px);
+  }
+}
+
+@media (max-width: 700px) {
+  .type-study .clients-marquee {
+    --clients-slot: 180px;
+    --clients-gap: 32px;
+    --clients-height: 132px;
+  }
+}
+
+/* Измерение ряда, его движение и остановка общие для обеих страниц. */
+[data-clients-enhanced] [data-strip-track],
+.about-page [data-strip-track] { display: flex; width: max-content; }
+[data-strip-viewport].manual-track { overflow-x: auto; scrollbar-width: thin; }
+[data-strip-viewport].manual-track [data-strip-track] { transform: none !important; }
+.about-page .proof-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.about-page .credentials-motion-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: color .18s, background-color .18s;
+}
+.credentials-motion-button svg { width: 20px; height: 20px; }
+.about-page .credentials-section .credentials-list li { flex-direction: column; text-align: center; }
+.about-page .credentials-list img { object-fit: contain; }
+.about-page .credentials-list :is(strong, span) { display: block; }
+.about-page .credentials-section [data-clients-enhanced] .marquee {
+  overflow-x: hidden;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--type-gutter), black calc(100% - var(--type-gutter)), transparent);
+}
+.about-page .credentials-section [data-clients-enhanced] .manual-track { overflow-x: auto; mask-image: none; outline-offset: -4px; }

@@ -113,9 +113,9 @@
 }
 .type-study #team[data-gallery-ready] .people-grid { scrollbar-width:none; cursor:grab; }
 .type-study #team[data-gallery-ready] .people-grid::-webkit-scrollbar { display:none; }
-.type-study #team .people-grid.review-drag-snap {scroll-snap-type:none}
+.type-study #team .people-grid.track-drag-snap {scroll-snap-type:none}
 .type-study #team .people-grid.is-dragging {cursor:grabbing;user-select:none}
-.type-study #team .people-grid[data-review-pointer-focus] {outline:none}
+.type-study #team .people-grid[data-track-pointer-focus] {outline:none}
 .type-study #team .people-grid > li {min-width:0;scroll-snap-align:start}
 .type-study #team .people-grid figure {margin:0}
 .type-study #team .people-grid :is(.person-photo,.person-placeholder) {

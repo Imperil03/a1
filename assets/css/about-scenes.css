@@ -1,89 +1,90 @@
-/* Страница «О компании». Общие токены и Onest подключены из base.css. */
+/* Тёмный вариант общей шапки и типографика страницы агентства. */
 :root {
-  --paper: #fcfbf9;
-  --font-body: Onest, sans-serif;
-  --font-display: var(--font-body);
-  --ink-900: var(--ink);
   --ink-700: #473d4c;
-  --ink-500: var(--muted);
-  --accent-400: var(--orange);
-  --accent-500: var(--action);
-  --accent-600: #b73908;
   --brand-600: #b73908;
-  --brand-50: #fff4ee;
   --night: #110e16;
   --ember: #ff6b2c;
   --rule: #d8d3d3;
-  --container: 100%;
   --mast: 76px;
-  scroll-behavior: auto;
+  --ease-out: cubic-bezier(.22,1,.36,1);
   scroll-padding-top: 12px;
-  scrollbar-gutter: auto;
   scrollbar-color: #716977 var(--surface-panel);
 }
 
 .about-page {
   --page-gutter: var(--type-gutter);
   --section-space: var(--type-section-gap);
+  --font-body: Onest, sans-serif;
+  --font-display: var(--font-body);
   --copy: clamp(1.0625rem, 1.33vw, 1.375rem);
-  min-width: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 400 var(--copy)/1.58 var(--font-body);
   caret-color: var(--action);
 }
-
+.about-page main > .section, .about-page .opening {
+  font: 400 var(--copy)/1.58 var(--font-body);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page *, .about-page *::before, .about-page *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
 .about-page .container {
   width: 100%;
-  max-width: none;
-  margin-inline: 0;
   padding-inline: var(--type-gutter);
 }
-::selection { color: #fff; background: #b73908; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
-svg[width] { width: revert-layer; height: revert-layer; }
-.button { font-weight: 550; border-radius: 6px; }
-.button:hover { transform: none; }
-.button svg, .section-link svg { transition: transform .24s var(--ease-out); }
-.button:hover svg, .section-link:hover svg { transform: translateX(3px); }
-
-/* Верхняя строка уходит вместе с началом страницы. */
-.site-header,
-.site-header[data-scrolled] {
+.about-page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.about-page .site-header {
   position: absolute;
   inset: 0 0 auto;
-  height: var(--mast);
   color: var(--paper);
   background: var(--night);
-  box-shadow: none;
   border-bottom: 1px solid #ffffff24;
-  backdrop-filter: none;
 }
-.header-grid { height: 100%; }
-.brand, .brand--footer { width: clamp(118px, 10.9vw, 175px); height: 48px; padding: 0; background: none; }
-.brand img { display: block; width: 100%; height: auto; filter: brightness(0) invert(1); }
-.type-study .header-phone, .location-select__toggle,
-.desktop-nav > a, .desktop-nav button { font-size: clamp(.9375rem, 1.05vw, 1.125rem); font-weight: 480; }
-.header-actions { gap: clamp(3px, .75vw, 16px); }
-.type-study .header-phone { padding: 8px; }
-.site-header .button--header { padding-inline: 18px; min-height: 46px; }
-.site-header .button--header svg { transform: rotate(-45deg); }
-.site-header .button--header:hover svg { transform: rotate(0); }
-.header-actions svg { width: 18px; height: 18px; }
-.desktop-nav svg, .header-actions .chevron { width: 14px; height: 14px; }
-.site-header .desktop-nav button.is-current,
-.site-header .desktop-nav button:is(:hover, [aria-expanded=true]),
-.desktop-nav > a:hover { color: #ff8650; }
-.desktop-nav button.is-current::after { display: none; }
-.desktop-nav button::after, .desktop-nav > a::after { bottom: -15px; background: var(--ember); }
-.header-phone:hover, .location-select__toggle:hover, .mobile-menu-toggle:hover { background: #ffffff17; color: white; }
-.mobile-menu-toggle { color: inherit; background: transparent; border: 0; }
-.site-header [data-popover], .mega-menu, .mobile-menu, .city-model-dialog { color: var(--ink); }
-@media (min-width: 1440px) { .header-phone > span { display: inline; } }
-@media (min-width: 1024px) and (max-width: 1130px) {
-  .desktop-nav > a, .desktop-nav button { padding-inline: 6px; font-size: .89rem; }
-  .site-header .button--header { padding-inline: 13px; }
+.about-page .site-header-inner { min-height: 76px; padding-block: 12px; }
+.about-page .brand-art img { filter: brightness(0) invert(1); }
+.about-page .site-header :is(.company-drop, .catalog-menu, .menu-toggle, .city-choice > div) { color: var(--ink); }
+.about-page .site-header :is(.header-phone, .city-choice) { color: var(--paper); }
+.about-page .site-header .city-choice > summary::before { background-color: #ff8650; }
+.about-page .site-header :is(.header-phone:hover, .city-choice[open] > summary, .city-choice > summary:hover) { color: #ff8650; }
+@media (min-width: 760px) {
+  .about-page .site-navigation :is(.company-link, a:hover, .nav-pop > summary:hover, .nav-pop[open] > summary) { color: #ff8650; }
+  .about-page .site-navigation :is(.company-drop, .catalog-menu) a:hover { color: var(--brand-600); }
 }
+@media (min-width: 760px) and (max-width:1199px) {
+  .about-page #site-nav { border-top-color: #ffffff26; }
+}
+@media (max-width:759px) {
+  .about-page #site-nav { color: var(--ink); }
+  .about-page .company-nav .company-link { color: var(--brand-600); }
+  .about-page .site-header-inner { min-height: 64px; padding-block: 8px; }
+  .about-page .site-navigation :is(a:hover, .nav-pop[open] > summary) { color: var(--brand-600); }
+}
+.about-page .site-breadcrumbs ol, .about-page .site-breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.about-page .site-breadcrumbs a { display: flex; align-items: center; min-height: 44px; }
+.about-page .site-breadcrumbs li + li::before { content: "/"; }
+.about-page .section--cream { border-block: 1px solid var(--rule); }
+.about-page .section-link svg { transition: transform .24s var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  .about-page .section-link:hover svg { transform: translateX(3px); }
+}
+.about-page :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
 
 /* В статичном варианте каждый кадр занимает своё место в документе. */
 .opening, .about-hero { color: var(--paper); background: var(--night); }
@@ -311,7 +312,7 @@ svg[width] { width: revert-layer; height: revert-layer; }
 .history-clock { position: sticky; top: 22svh; }
 .history-clock canvas { display: none; width: 100%; height: auto; margin-top: var(--section-heading-gap); }
 .has-scenes .history-clock canvas { display: block; }
-.about-timeline { position: relative; padding-left: clamp(26px, 3.2vw, 68px); }
+.about-timeline { position: relative; list-style: none; margin-block: 0; padding-left: clamp(26px, 3.2vw, 68px); }
 .about-timeline::before, .about-timeline::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
 .about-timeline::after { background: var(--orange); transform: scaleY(var(--timeline-progress, 0)); transform-origin: top; }
 .about-timeline li { position: relative; }
@@ -526,15 +527,6 @@ svg[width] { width: revert-layer; height: revert-layer; }
 .about-page #reviews :focus-visible { outline-color: #ff955d; }
 .about-page #reviews .review-card :focus-visible { outline-color: var(--action); }
 
-/* Перекрываем только правила старой оболочки prototype/styles.css. */
-.about-page #contact { padding: 0; background: #2c163c; }
-.about-page #contact .contact-director > div { box-shadow: none; border: none; }
-.about-page #contact .contact-director figcaption { display: block; margin: 0; }
-.about-page #contact .contact-director figcaption > span { color: inherit; }
-.about-page #contact .contact-actions { flex-direction: row; }
-.about-page #contact .contact-actions .button:not(.cta-motion) svg { transform: none; }
-.about-page #contact .response-time { gap: 10px; }
-.about-page .proof-group__header h3 { font-size: clamp(1.4rem, 2vw, 2.65rem); font-weight: 510; }
 .credentials-motion-button {
   width: clamp(46px, 4.3vw, 66px);
   height: auto;
@@ -576,7 +568,6 @@ svg[width] { width: revert-layer; height: revert-layer; }
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
-.credentials-section .marquee__track { will-change: auto; }
 .credentials-section .marquee__list {
   display: flex;
   flex-wrap: nowrap;
@@ -613,28 +604,6 @@ svg[width] { width: revert-layer; height: revert-layer; }
   opacity: 1;
 }
 .credentials-section .clients-grid img[src*="kia."] { max-width: 82%; }
-.credentials-section .marquee__track--credentials,
-.credentials-section .marquee__track--clients { animation: none; }
-.credentials-section .marquee__list[aria-hidden="true"] { display: none; }
-.credentials-motion-button { min-width: 44px; }
-.credentials-motion-button:hover { color: white; }
-@media (prefers-reduced-motion: no-preference) {
-  .has-script .credentials-section .marquee__list[aria-hidden="true"] { display: flex; }
-  .has-script .credentials-section .marquee {
-    overflow-x: hidden;
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, transparent, black var(--type-gutter), black calc(100% - var(--type-gutter)), transparent);
-  }
-  .has-script .credentials-section .marquee:focus-visible { overflow-x: auto; mask-image: none; outline-offset: -4px; }
-  .has-script .marquee__track--credentials { animation: marquee-left 58s linear infinite paused; }
-  .has-script .marquee__track--clients { animation: marquee-left 45s linear reverse infinite paused; }
-  .has-script .is-running:not([data-paused="true"]) .marquee:not(:hover, :focus-within) .marquee__track {
-    animation-play-state: running;
-    will-change: transform;
-  }
-  .has-script .credentials-section .manual-track { overflow-x: auto; }
-  .has-script .credentials-section .manual-track .marquee__track { animation: none; }
-}
 @media (max-width: 540px) {
   .credentials-section .marquee { --belt-gap: 30px; }
   .credentials-section .credentials-list li { width: 180px; }
@@ -863,14 +832,36 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .office-shot:is(:hover, :focus-visible) img { transform: scale(1.04); }
 }
 
-.site-footer { background: var(--night); }
-.site-footer__brand { grid-template-columns: auto 1fr auto; }
-.site-footer :is(a:hover, nav a[aria-current="page"]) { color: #ff895a; }
-.site-footer__grid { padding-block: clamp(42px, 5vw, 100px); }
-.mobile-sticky-actions > a { border-radius: 6px; }
-.mobile-sticky-actions { transition: none; }
-.mobile-sticky-actions:not([data-visible="true"]) { visibility: hidden; }
-.mega-menu { top: var(--mast); max-height: calc(100dvh - var(--mast)); }
+/* Быстрые действия доступны только между вступлением и контактами. */
+.mobile-sticky-actions { display: none; }
+@media (max-width: 767px) {
+  .mobile-sticky-actions[data-visible="true"] {
+    display: flex;
+    position: fixed;
+    z-index: 16;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    gap: 8px;
+  }
+  .mobile-sticky-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    gap: 8px;
+    border: 1px solid #e1e6ee;
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgb(21 24 33 / 8%);
+    font-size: 14px;
+    font-weight: 750;
+  }
+  .mobile-sticky-actions a:first-child { width: 50px; }
+  .mobile-sticky-actions a:last-child { flex: 1; background: var(--action); border-color: var(--action); color: white; }
+  .mobile-sticky-actions svg { width: 20px; height: 20px; }
+}
+
 @media (max-width: 1099px) {
   .about-history > .container { grid-template-columns: 35fr 59fr; gap: 6%; }
 }
@@ -879,8 +870,6 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .about-hero .site-breadcrumbs { top: calc(var(--mast) + 10px); }
   .about-hero h1 { font-size: clamp(2rem, 7.95vw, 3.4rem); line-height: 1.08; letter-spacing: -.035em; }
   .about-hero h1 span { display: inline; }
-  .about-hero h1 span:nth-child(2) { hyphens: manual; }
-  .about-hero h1 span:last-child { text-wrap: wrap; }
   .about-hero h1 em { white-space: nowrap; }
   .opening-copy { max-width: min(94vw, 620px); }
   .about-hero__content { justify-items: center; }
@@ -893,12 +882,10 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .about-principles article { grid-template-columns: 2.2rem 1fr; column-gap: .65rem; row-gap: 16px; }
   .about-principles p { grid-column: 2; }
   .about-life__gallery { max-width: 380px; margin: 26px auto 0; }
-  .site-footer__brand { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (max-width: 540px) {
   .about-hero h1 { font-size: clamp(1.9rem, min(9vw, 6.15svh), 3rem); }
   .about-hero h1 span { display: block; }
-  .about-hero h1 span:nth-child(2) { max-width: 11em; margin: 0 auto; }
 }
 @media (max-height: 530px) {
   .about-hero__content { padding-block: 135px 65px; }
@@ -908,9 +895,4 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 @media (prefers-reduced-motion: reduce) {
   .history-clock { position: static; }
-  .button:hover svg, .section-link:hover svg { transform: none; }
 }
-.about-page:not(.has-script) .credentials-motion-button { display: none; }
-.about-page:not(.has-script) .marquee { overflow-x: auto; }
-.about-page:not(.has-script) .marquee__track { animation: none; }
-.about-page:not(.has-script) .marquee__list[aria-hidden=true] { display: none; }

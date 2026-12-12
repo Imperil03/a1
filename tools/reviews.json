@@ -14,9 +14,8 @@
       ]
     },
     {
-      "file": "preview/company/about/index.html",
-      "title": "Отзывы",
-      "asset_prefix": "../"
+      "file": "about_us/index.html",
+      "title": "Отзывы"
     }
   ],
   "platforms": {

@@ -1,0 +1,451 @@
+<header class="site-header" data-header>
+  <div class="container header-grid">
+    <a class="brand" href="../" aria-label="A1-Интернет Эксперт, на главную">
+      <img src="logo.png" width="55" height="70" alt="">
+    </a>
+
+    <button
+      class="mobile-menu-toggle"
+      type="button"
+      aria-label="Открыть меню"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-mobile-menu-toggle
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <div class="company-trigger-wrap" data-company-shell>
+        <button type="button"{company} aria-expanded="false" aria-haspopup="true" aria-controls="company-menu" data-popover-toggle="company-menu">
+          О компании
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="company-menu" id="company-menu" hidden data-popover data-company-menu>
+          <a href="../about_us/">О компании</a>
+          <a href="company/reviews/">Отзывы</a>
+          <a href="company/careers/">Вакансии</a>
+        </div>
+      </div>
+      <div class="services-trigger-wrap" data-services-shell>
+        <button
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="services-menu"
+          data-popover-toggle="services-menu"
+        >
+          Услуги
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+      </div>
+      <a href="cases/">Кейсы</a>
+      <a href="blog/">Блог</a>
+      <a href="prices/">Цены</a>
+      <a href="kontakty/">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="location-select">
+        <button
+          class="location-select__toggle"
+          type="button"
+          aria-label="Выбрать город"
+          aria-haspopup="dialog"
+          aria-controls="city-model-dialog"
+          data-city-dialog-open
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Выбрать город</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+
+      <a class="header-phone" href="tel:{surgut}" aria-label="Позвонить: {surgut_label}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>{surgut_label}</span>
+      </a>
+
+      <a class="button button--header{motion}" href="kontakty/{channels}">
+        {discuss}
+        {arrow_start}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6"></path>
+        </svg>{arrow_end}
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="mega-menu"
+    id="services-menu"
+    hidden
+    data-popover
+    data-services-menu
+  >
+    <div class="mega-menu__grid">
+      <div class="mega-menu__directions">
+        <div class="mega-menu__label">Направления</div>
+        <ul>
+          <li>
+            <button type="button" data-service-tab="web-development">
+              <span>01</span>Разработка сайтов
+            </button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="seo"><span>02</span>SEO-продвижение</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="ads"><span>03</span>Контекстная реклама</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="complex"><span>04</span>Комплексный интернет-маркетинг</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="crm"><span>05</span>Внедрение CRM</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="mobile"><span>06</span>Мобильные приложения</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="design"><span>07</span>Веб-дизайн</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="industries"><span>08</span>Отраслевая экспертиза</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="support"><span>09</span>Техподдержка сайтов</button>
+          </li>
+          <li>
+            <button type="button" data-service-tab="geomarketing"><span>10</span>Геомаркетинг</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mega-menu__content">
+        <div class="mega-panel" data-service-panel="web-development">
+          <div class="mega-panel__header">
+            <div>
+              <strong>Разработка сайтов</strong>
+              <p>Разрабатываем корпоративные сайты, интернет-магазины, лендинги и личные кабинеты под задачи бизнеса: от структуры и прототипа до запуска, интеграций и дальнейшей поддержки. Работаем на 1С-Битрикс, WordPress, Tilda и Laravel.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a class="mega-panel__hub-link" href="razrabotka-sajtov/">Разработка сайтов</a></li>
+            <li><a href="razrabotka-sajtov/1c-bitrix/">Сайты на 1С-Битрикс</a></li>
+            <li><a href="razrabotka-sajtov/wordpress/">Сайты на WordPress</a></li>
+            <li><a href="razrabotka-sajtov/tilda/">Сайты на Tilda</a></li>
+            <li><a href="razrabotka-sajtov/laravel/">Разработка на Laravel</a></li>
+            <li><a href="razrabotka-sajtov/joomla/">Сайты на Joomla</a></li>
+            <li><a href="razrabotka-sajtov/modx/">Сайты на MODX</a></li>
+            <li><a href="razrabotka-sajtov/internet-magaziny/">Интернет-магазины</a></li>
+            <li><a href="razrabotka-sajtov/korporativnye-sajty/">Корпоративные сайты</a></li>
+            <li><a href="razrabotka-sajtov/sajty-pod-seo/">Сайты под SEO</a></li>
+            <li><a href="razrabotka-sajtov/sajty-vizitki/">Сайты-визитки</a></li>
+            <li><a href="razrabotka-sajtov/landing-page/">Лендинги</a></li>
+            <li><a href="razrabotka-sajtov/lichnye-kabinety/">Личные кабинеты</a></li>
+            <li><a href="razrabotka-sajtov/integratsiya-s-1c/">Интеграция с 1С</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="seo" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>SEO-продвижение</strong>
+              <p>Комплексно продвигаем сайты в Яндексе и Google: собираем семантику, усиливаем техническую оптимизацию, контент, перелинковку и аналитику, чтобы сайт рос не только по позициям, но и по заявкам.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a class="mega-panel__hub-link" href="seo/">SEO-продвижение</a></li>
+            <li><a href="seo/prodvizhenie-po-poziciyam/">Продвижение по позициям</a></li>
+            <li><a href="seo/prodvizhenie-po-trafiku/">Продвижение по трафику</a></li>
+            <li><a href="seo/prodvizhenie-po-lidam/">Продвижение по лидам</a></li>
+            <li><a href="seo/geo/">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
+            <li><a href="seo/audit/">SEO-аудит</a></li>
+            <li><a href="seo/1c-bitrix/">SEO для 1С-Битрикс</a></li>
+            <li><a href="seo/tilda/">SEO для Tilda</a></li>
+            <li><a href="seo/wordpress/">SEO для WordPress</a></li>
+            <li><a href="seo/yandex/">Продвижение в Яндексе</a></li>
+            <li><a href="seo/google/">Продвижение в Google</a></li>
+            <li><a href="seo/prodvizhenie-novyh-sajtov/">Продвижение новых сайтов</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="ads" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Контекстная реклама</strong>
+              <p>Настраиваем и ведём контекстную и таргетированную рекламу в Яндекс Директе, ВКонтакте и Telegram Ads: от запуска и тестов до ретаргетинга, оптимизации и сквозной аналитики. Работаем на заявки, продажи и понятную стоимость лида.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a class="mega-panel__hub-link" href="kontekstnaya-reklama/">Контекстная реклама</a></li>
+            <li><a href="kontekstnaya-reklama/reklama-v-rsya/">Реклама в РСЯ</a></li>
+            <li><a href="kontekstnaya-reklama/audit-direct/">Аудит Яндекс Директа</a></li>
+            <li><a href="kontekstnaya-reklama/retargeting/">Ретаргетинг</a></li>
+            <li><a href="kontekstnaya-reklama/tovarnaya-reklama/">Товарная реклама</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="complex" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Комплексный интернет-маркетинг</strong>
+              <p>За стратегию продвижения, реализацию и аналитику отвечает одна команда A1. Все специалисты работают по общему плану, а инструменты дополняют друг друга и решают одну задачу — привлекать больше целевых обращений.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a class="mega-panel__hub-link" href="complex-marketing/">Комплексный интернет-маркетинг</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="crm" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Внедрение CRM</strong>
+              <p>Внедряем amoCRM и Битрикс24: настраиваем воронки, автоматизации и интеграции с сайтом, телефонией и мессенджерами, обучаем команду — чтобы заявки не терялись, а работа отдела продаж была прозрачной и управляемой.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a href="vnedrenie-crm/amo-crm/">amoCRM</a></li>
+            <li><a href="vnedrenie-crm/bitrix-24/">Битрикс24</a></li>
+            <li><a href="vnedrenie-crm/tekhpodderzhka/">Техподдержка CRM</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="mobile" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Мобильные приложения</strong>
+              <p>Разрабатываем мобильные приложения для iOS и Android: от проектирования и дизайна до разработки, тестирования и публикации. Делаем нативные и кроссплатформенные решения под задачи бизнеса.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-panel" data-service-panel="design" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Веб-дизайн</strong>
+              <p>Проектируем интерфейсы для сайтов, лендингов, личных кабинетов и приложений: продумываем структуру, сценарии, прототипы и дизайн, чтобы пользователю было удобно, понятно и легко совершить целевое действие.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a href="veb-dizajn/sajtov/">Дизайн сайтов</a></li>
+            <li><a href="veb-dizajn/redizajn/">Редизайн сайта</a></li>
+            <li><a href="veb-dizajn/mobilnyh-prilozhenij/">Дизайн мобильных приложений</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="industries" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Отраслевая экспертиза</strong>
+              <p>Маркетинг и разработка для конкретных ниш: стоматологии, автосалоны, медицинские и косметологические клиники, онлайн-курсы, новые ЖК.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a href="otraslevaya-ekspertiza/stomatologii/">Для стоматологий</a></li>
+            <li><a href="otraslevaya-ekspertiza/avtosalony/">Для автосалонов</a></li>
+            <li><a href="otraslevaya-ekspertiza/medicinskie-kliniki/">Для медицинских клиник</a></li>
+            <li><a href="otraslevaya-ekspertiza/kosmetologiya/">Для косметологии</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="support" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Техподдержка сайтов</strong>
+              <p>Берём сайты на сопровождение: дорабатываем функционал, обновляем CMS и контент, следим за стабильностью, безопасностью и резервным копированием, чтобы проект работал без сбоев и не терял заявки.</p>
+            </div>
+          </div>
+          <ul class="mega-panel__links">
+            <li><a href="tekhpodderzhka/dorabotka/">Доработка сайта</a></li>
+            <li><a href="tekhpodderzhka/obnovlenie-cms/">Обновление CMS</a></li>
+            <li><a href="tekhpodderzhka/perenos-na-bitrix/">Перенос на Битрикс</a></li>
+            <li><a href="tekhpodderzhka/licenziya-bitrix/">Лицензия Битрикс</a></li>
+            <li><a href="tekhpodderzhka/lechenie-ot-virusov/">Лечение от вирусов</a></li>
+            <li><a href="tekhpodderzhka/napolnenie-sajtov/">Наполнение сайтов</a></li>
+          </ul>
+        </div>
+
+        <div class="mega-panel" data-service-panel="geomarketing" hidden>
+          <div class="mega-panel__header">
+            <div>
+              <strong>Геомаркетинг</strong>
+              <p>Усиливаем локальную видимость бизнеса в Яндекс Картах, 2ГИС и Google: оформляем и развиваем карточки, подключаем георекламу и следим за актуальностью информации.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mega-menu__consultation">
+          <div>
+            <strong>Не знаете, с чего начать?</strong>
+            <p>Бесплатная консультация — подберём подходящие услуги под вашу задачу.</p>
+          </div>
+          <a class="button button--primary{motion}" href="kontakty/{channels}">
+            {consult}
+            {arrow_start}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path>
+            </svg>{arrow_end}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" hidden data-mobile-menu-overlay></div>
+<aside
+  class="mobile-menu"
+  id="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Главное меню"
+  hidden
+  data-mobile-menu
+>
+  <div class="mobile-menu__header">
+    <div class="mobile-menu__title">Меню</div>
+    <button type="button" aria-label="Закрыть меню" data-mobile-menu-close>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 5 14 14M19 5 5 19"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu__body">
+    <button
+      class="mobile-menu__city"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="city-model-dialog"
+      data-city-dialog-open
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <span>Выбрать город</span>
+      <svg class="mobile-menu__city-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14m-6-6 6 6-6 6"></path>
+      </svg>
+    </button>
+
+    <nav aria-label="Услуги">
+      <ul class="mobile-services">
+        <li>
+          <details>
+            <summary>Разработка сайтов</summary>
+            <ul>
+              <li><a class="mobile-service-hub" href="razrabotka-sajtov/">Разработка сайтов</a></li>
+              <li><a href="razrabotka-sajtov/1c-bitrix/">Сайты на 1С-Битрикс</a></li>
+              <li><a href="razrabotka-sajtov/wordpress/">Сайты на WordPress</a></li>
+              <li><a href="razrabotka-sajtov/tilda/">Сайты на Tilda</a></li>
+              <li><a href="razrabotka-sajtov/internet-magaziny/">Интернет-магазины</a></li>
+              <li><a href="razrabotka-sajtov/korporativnye-sajty/">Корпоративные сайты</a></li>
+              <li><a href="razrabotka-sajtov/landing-page/">Лендинги</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>SEO-продвижение</summary>
+            <ul>
+              <li><a class="mobile-service-hub" href="seo/">SEO-продвижение</a></li>
+              <li><a href="seo/prodvizhenie-po-poziciyam/">Продвижение по позициям</a></li>
+              <li><a href="seo/prodvizhenie-po-trafiku/">Продвижение по трафику</a></li>
+              <li><a href="seo/prodvizhenie-po-lidam/">Продвижение по лидам</a></li>
+              <li><a href="seo/geo/">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
+              <li><a href="seo/audit/">SEO-аудит</a></li>
+              <li><a href="seo/yandex/">Продвижение в Яндексе</a></li>
+              <li><a href="seo/google/">Продвижение в Google</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Контекстная реклама</summary>
+            <ul>
+              <li><a class="mobile-service-hub" href="kontekstnaya-reklama/">Контекстная реклама</a></li>
+              <li><a href="kontekstnaya-reklama/audit-direct/">Аудит Яндекс Директа</a></li>
+              <li><a href="kontekstnaya-reklama/reklama-v-rsya/">Реклама в РСЯ</a></li>
+              <li><a href="kontekstnaya-reklama/retargeting/">Ретаргетинг</a></li>
+              <li><a href="kontekstnaya-reklama/tovarnaya-reklama/">Товарная реклама</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="mobile-service-hub" href="complex-marketing/">Комплексный интернет-маркетинг</a></li>
+        <li>
+          <details>
+            <summary>Внедрение CRM</summary>
+            <ul>
+              <li><a href="vnedrenie-crm/amo-crm/">amoCRM</a></li>
+              <li><a href="vnedrenie-crm/bitrix-24/">Битрикс24</a></li>
+              <li><a href="vnedrenie-crm/tekhpodderzhka/">Техподдержка CRM</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><span class="mobile-service-label">Мобильные приложения</span></li>
+        <li>
+          <details>
+            <summary>Веб-дизайн</summary>
+            <ul>
+              <li><a href="veb-dizajn/sajtov/">Дизайн сайтов</a></li>
+              <li><a href="veb-dizajn/redizajn/">Редизайн сайта</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Отраслевая экспертиза</summary>
+            <ul>
+              <li><a href="otraslevaya-ekspertiza/stomatologii/">Для стоматологий</a></li>
+              <li><a href="otraslevaya-ekspertiza/avtosalony/">Для автосалонов</a></li>
+              <li><a href="otraslevaya-ekspertiza/medicinskie-kliniki/">Для медицинских клиник</a></li>
+              <li><a href="otraslevaya-ekspertiza/kosmetologiya/">Для косметологии</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Техподдержка сайтов</summary>
+            <ul>
+              <li><a href="tekhpodderzhka/dorabotka/">Доработка сайта</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><span class="mobile-service-label">Геомаркетинг</span></li>
+      </ul>
+    </nav>
+
+    <nav class="mobile-menu__secondary" aria-label="Разделы сайта">
+      <details class="mobile-company">
+        <summary>О компании</summary>
+        <ul>
+          <li><a href="../about_us/">О компании</a></li>
+          <li><a href="company/reviews/">Отзывы</a></li>
+          <li><a href="company/careers/">Вакансии</a></li>
+        </ul>
+      </details>
+      <a href="cases/">Кейсы</a>
+      <a href="blog/">Блог</a>
+      <a href="prices/">Цены</a>
+      <a href="akcii/">Акции</a>
+      <a href="kontakty/">Контакты</a>
+    </nav>
+
+    <div class="mobile-menu__contacts">
+      <a href="tel:{surgut}">{surgut_label}</a>
+      <a class="button button--primary{motion}" href="kontakty/{channels}">{discuss}</a>
+    </div>
+  </div>
+</aside>

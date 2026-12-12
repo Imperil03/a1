@@ -12,7 +12,7 @@
   const pictures = steps.map(step => step.querySelector('.hero-image'));
   const texts = steps.map(step => step.querySelector('.chapter'));
   const modal = story.parentElement.querySelector('dialog');
-  const view = modal.querySelector('img');
+  const view = document.createElement('img');
   let owner, active = -1, pending = false;
   const desktop = matchMedia('(min-width:960px) and (min-height:580px)');
   const select = () => {
@@ -44,11 +44,14 @@
     const src = button.querySelector('img');
     view.alt = src.alt;
     view.src = src.src;
+    modal.append(view);
     modal.setAttribute('aria-label',src.alt);
     modal.showModal();
   }));
   modal.addEventListener('click', () => modal.close());
   modal.addEventListener('close', () => {
+    view.remove();
+    view.removeAttribute('src');
     owner?.focus({preventScroll:true});
     queue();
   });

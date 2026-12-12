@@ -1,0 +1,68 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--footer" href="../" aria-label="A1-Интернет Эксперт, на главную">
+          <img src="logo.png" width="55" height="70" alt="">
+        </a>
+        <p>Диджитал-агентство полного цикла</p>
+        <a class="site-footer__email" href="mailto:{email}">{email}</a>
+      </div>
+
+      <nav aria-label="Услуги в подвале">
+        <h2>Услуги</h2>
+        <ul>
+          <li><a href="razrabotka-sajtov/">Разработка сайтов</a></li>
+          <li><a href="seo/">SEO-продвижение</a></li>
+          <li><a href="kontekstnaya-reklama/">Контекстная реклама</a></li>
+          <li><a href="complex-marketing/">Комплексный интернет-маркетинг</a></li>
+          <li><span class="site-footer__service-label">Внедрение CRM</span></li>
+          <li><span class="site-footer__service-label">Мобильные приложения</span></li>
+          <li><span class="site-footer__service-label">Веб-дизайн</span></li>
+          <li><span class="site-footer__service-label">Отраслевая экспертиза</span></li>
+          <li><span class="site-footer__service-label">Техподдержка сайтов</span></li>
+          <li><span class="site-footer__service-label">Геомаркетинг</span></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Компания в подвале">
+        <h2>Компания</h2>
+        <ul>
+          <li><a href="../about_us/">О компании</a></li>
+          <li><a href="cases/">Кейсы</a></li>
+          <li><a href="blog/">Блог</a></li>
+          <li><a href="company/reviews/">Отзывы</a></li>
+          <li><a href="company/careers/">Вакансии</a></li>
+          <li><a href="prices/">Цены</a></li>
+          <li><a href="kontakty/">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__offices">
+        <h2>Офисы</h2>
+        <div>
+          <a class="office-title" href="kontakty/#map-surgut">Сургут</a>
+          <address>
+            <a href="tel:{surgut}">{surgut_label}</a>
+            <span>{surgut_office}</span>
+          </address>
+        </div>
+        <div>
+          <a class="office-title" href="kontakty/#map-tyumen">Тюмень</a>
+          <address>
+            <a href="tel:{tyumen}">{tyumen_label}</a>
+            <span>{tyumen_office}</span>
+          </address>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div>© 2026 A1-Интернет Эксперт. Все права защищены.</div>
+      <div>
+        <span>Политика конфиденциальности</span>
+        <span>Пользовательское соглашение</span>
+      </div>
+    </div>
+  </div>
+</footer>

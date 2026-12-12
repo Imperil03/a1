@@ -1,0 +1,28 @@
+<section aria-labelledby="contact-title" class="home-section contact-section" data-contact-layout="dialogue" id="contact"{source}>
+  <div class="section-inner">
+    <div class="contact-panel contact-panel--personal">
+      <div class="contact-intro">
+        <h2 data-contact-stroke-heading="" id="contact-title"><span class="contact-stroke-label">Обсудим ваш проект?</span></h2>
+        {copy}
+      </div>
+      <div class="contact-person">
+        <figure class="contact-director">
+          <div class="contact-portrait"><img alt="Эдуард Буторин" decoding="async" loading="lazy" src="{root}assets/onest/butorin.jpg"/>
+          </div>
+          <figcaption><strong>Эдуард Буторин</strong><span>Директор A1-Интернет Эксперт</span>
+            {response}
+          </figcaption>
+        </figure>
+        <div class="contact-actions">
+          <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="https://t.me/EduardButorin" rel="noopener" target="_blank"><span class="cta-motion__label">Написать в Telegram</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+          <a class="button button-light" href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">{messenger}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+          <a class="button button-light" href="tel:+79222534516">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+        </div>
+      </div>
+      <div class="contact-conversation">
+        <div aria-hidden="true" class="contact-dialogue-art"><img alt="" decoding="async" height="1024" loading="lazy" src="{root}assets/contact-dialogue-01.webp" width="1536"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

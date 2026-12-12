@@ -1,0 +1,133 @@
+<footer class="onest-footer a1-footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-overview">
+      <div class="footer-contact">
+        <h2>Контакты</h2>
+        <p>Диджитал-агентство полного цикла</p>
+        <a class="footer-contact__phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
+        <p class="footer-contact__region">Сургут и Тюмень</p>
+        <div class="footer-contact__channels">
+          <a href="mailto:info@a1-reklama.ru">info@a1-reklama.ru</a>
+          <a href="https://t.me/EduardButorin" rel="noopener" target="_blank">Telegram</a>
+          <a href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">Max</a>
+        </div>
+      </div>
+      <section aria-labelledby="footer-offices-title" class="footer-offices">
+        <h2 id="footer-offices-title">Офисы</h2>
+        <div class="footer-office">
+          <h3>
+            <a href="{root}prototype/kontakty/#map-surgut">Сургут</a>
+          </h3>
+          <address><span>улица Маяковского, 57, ТЦ «Гулливер», офис 590</span>
+            <a href="tel:+73462758211">+7 (3462) 75-82-11</a>
+          </address>
+        </div>
+        <div class="footer-office">
+          <h3>
+            <a href="{root}prototype/kontakty/#map-tyumen">Тюмень</a>
+          </h3>
+          <address><span>улица 30 лет Победы, 38, строение 10</span>
+            <a href="tel:+79222534516">+7 (922) 253-45-16</a>
+          </address>
+        </div>
+      </section>
+    </div>
+    <div class="footer-critters" data-critter-host="" id="footer-critters">
+      <div aria-hidden="true" data-critter-mount="">
+      </div>
+      <div class="footer-directory">
+        <nav aria-labelledby="footer-services-title" class="footer-services">
+          <h2 id="footer-services-title">Услуги</h2>
+          <div class="footer-services__lists">
+            <ul>
+              <li>
+                <a href="{development}">Разработка сайтов</a>
+              </li>
+              <li>
+                <a href="{types}">Корпоративные сайты</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-development">Интернет-магазины</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-design">Веб-дизайн</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-mobile-apps">Мобильные приложения</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-support">Техподдержка сайтов</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-crm">Внедрение CRM</a>
+              </li>
+              <li>
+                <a href="{tech}">Интеграция с 1С</a>
+              </li>
+            </ul>
+            <ul>
+              <li>
+                <a href="{root}prototype/complex-marketing/">Комплексный интернет-маркетинг</a>
+              </li>
+              <li>
+                <a href="{root}prototype/seo/">SEO-продвижение</a>
+              </li>
+              <li>
+                <a href="{root}prototype/kontekstnaya-reklama/">Контекстная реклама</a>
+              </li>
+              <li>
+                <a href="https://a1-reklama.ru/service_smm/">Продвижение в соцсетях</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-seo">SEO-аудит</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-ads">Аудит Яндекс Директа</a>
+              </li>
+              <li>
+                <a href="{root}prototype/prices/#price-geomarketing">Геомаркетинг</a>
+              </li>
+              <li>
+                <a href="{root}prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Отраслевая экспертиза</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <nav aria-labelledby="footer-company-title" class="footer-company">
+          <h2 id="footer-company-title">Компания</h2>
+          <ul>
+            <li>
+              <a href="{root}about_us/"{current}>О компании</a>
+            </li>
+            <li>
+              <a href="{root}prototype/cases/">Кейсы</a>
+            </li>
+            <li>
+              <a href="{root}prototype/blog/">Блог</a>
+            </li>
+            <li>
+              <a href="{root}prototype/company/reviews/">Отзывы</a>
+            </li>
+            <li>
+              <a href="{root}prototype/company/careers/">Вакансии</a>
+            </li>
+            <li>
+              <a href="{root}prototype/prices/">Цены</a>
+            </li>
+            <li>
+              <a href="{root}prototype/kontakty/">Контакты</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div aria-hidden="true" class="footer-critters__landing" data-critter-landing="">
+      </div><img alt="" class="footer-critters__poster" decoding="async" height="270" loading="lazy" src="{root}assets/footer-critter/still.jpg" width="1178"/><noscript><img alt="" class="footer-critters__poster" decoding="async" height="270" loading="lazy" src="{root}assets/footer-critter/still.jpg" width="1178"/></noscript>
+    </div>
+    <div class="site-footer__bottom">
+      <div>© 2026 A1-Интернет Эксперт. Все права защищены.</div>
+      <div>
+        <a href="https://a1-reklama.ru/upload/Politika_obrabotki_a1_reklama.pdf">Политика конфиденциальности</a><span>Пользовательское соглашение</span>
+      </div>
+    </div>
+  </div>
+</footer>

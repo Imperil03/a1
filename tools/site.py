@@ -1,0 +1,160 @@
+"""Собрать статические страницы A1. Для проверки результата без записи — --check."""
+from html import escape
+from textwrap import indent
+
+import prototype
+import reviews
+import team
+from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, version
+
+# Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
+PAGES = (HOME, DEVELOPMENT, ABOUT)
+COMMON = ('header', 'contact', 'footer')
+
+
+def styles_and_scripts(page):
+    root = prefix(page)
+    css = ['base', 'contact']
+    js = ['navigation', 'heading-reveal']
+    if page in (HOME, DEVELOPMENT):
+        css += ['showcase', 'services-list', 'team']
+        js += ['hero-dotfield-glitch', 'home-cases', 'offer-stack', 'team-entrance']
+    if page == HOME:
+        css += ['home']
+        js += ['home']
+    if page == DEVELOPMENT:
+        css += ['service-page', 'service-content', 'service-delivery', 'service-formats',
+                'service-process', 'service-demand', 'service-proof']
+        js += ['service-page', 'service-platforms', 'service-content', 'service-demand']
+    if page in (HOME, ABOUT):
+        css += ['proof']
+        js += ['marquee']
+    if page == ABOUT:
+        css += ['about-scenes']
+        js += ['about-scenes']
+    css += ['reviews', 'cta-motion', 'heading-reveal']
+    js += ['galleries', 'contact-stroke', 'cta-motion']
+    if len(set(css)) != len(css) or len(set(js)) != len(js):
+        raise ValueError(f'Повторный ресурс на странице {page}')
+
+    result = [f'<link rel="icon" href="{root}assets/favicon.svg">',
+              f'<link rel="preload" href="{root}assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>']
+    for name in css:
+        path = f'assets/css/{name}.css'
+        result.append(f'<link rel="stylesheet" href="{root}{path}?v={version(path)}">')
+    for name in js:
+        path = f'assets/js/{name}.js'
+        result.append(f'<script defer src="{root}{path}?v={version(path)}"></script>')
+    loader = 'assets/footer-critter/load.js'
+    result.append(f'<script type="module" src="{root}{loader}?v={version(loader)}"></script>')
+    return '\n'.join(result)
+
+
+def layout(page, name):
+    root = prefix(page)
+    service = page == DEVELOPMENT
+    dev = root + 'prototype/razrabotka-sajtov/'
+    slots = dict(root=root, current=' aria-current="page"' if page == ABOUT else '',
+                 development='./' if service else dev,
+                 types=('#' if service else dev + '#') + 'site-types-title',
+                 tech='#service-stage-5' if service else dev + '#service-tech-title')
+    if name == 'contact':
+        content = data('components/contact')['development' if service else 'default']
+        response = content['response']
+        slots.update(
+            source=' data-source-section="contact-title"' if service else '',
+            copy=''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy']),
+            response=f'<p class="response-time">{escape(response)}</p>' if response else '',
+            messenger=escape(content['messenger']))
+    if name == 'cases':
+        slots.update(
+            case_section=' aria-labelledby="service-cases-title" data-source-section="service-cases-title"' if service else '',
+            case_heading=' data-service-reveal id="service-cases-title"' if service else '')
+    html = read(f'tools/components/{name}.html.in').strip().format(**slots)
+    return '\n'.join(line for line in html.splitlines() if line.strip())
+
+
+def proof_list(page, name):
+    """Одна коллекция. На главной статусы в сетке, на странице компании — в ленте."""
+    about = page == ABOUT
+    clients = name == 'clients'
+    if clients:
+        attrs = ('class="marquee__list clients-grid"' if about else
+                 'class="client-grid clients-marquee__list" aria-labelledby="clients-title"')
+    else:
+        attrs = 'class="marquee__list credentials-list"' if about else 'class="credential-grid"'
+    result = [f'<ul {attrs}>']
+    for item in data('components/proof')[name]:
+        path = 'assets/onest/' + item['icon']
+        if not (ROOT / path).is_file():
+            raise FileNotFoundError(path)
+        image = f'<img src="{prefix(page)}{escape(path)}" alt="{escape(item.get("name", ""))}" loading="lazy" decoding="async">'
+        label = ''
+        if not clients:
+            caption = item.get('about_caption', item['caption']) if about else item['caption']
+            label = f'<strong>{escape(item["title"])}</strong><span>{escape(caption)}</span>'
+            if about and item.get('about_link'):
+                label = f'<a class="award-link" href="{escape(item["about_link"])}">{label}</a>'
+            elif not about:
+                label = f'<div>{label}</div>'
+        result.append('  <li>' + image + label + '</li>')
+    return '\n'.join([*result, '</ul>'])
+
+
+def insert(source, name, content):
+    begin = f'<!-- shared:{name} -->'
+    end = f'<!-- /shared:{name} -->'
+    start = source.index(begin)
+    padding = ' ' * (start - source.rfind('\n', 0, start) - 1)
+    return replace(source, begin, end, f'{begin}\n{indent(content, padding)}\n{padding}{end}')
+
+
+def redirect(page, destination, title, label):
+    root = prefix(page)
+    url = root + destination
+    script = 'assets/js/redirect.js'
+    return f'''<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{escape(title)}</title>
+    <link rel="canonical" href="{url}">
+    <script src="{root}{script}?v={version(script)}"></script>
+    <noscript><meta http-equiv="refresh" content="0; url={url}"></noscript>
+  </head>
+  <body>
+    <a href="{url}">{escape(label)}</a>
+  </body>
+</html>
+'''
+
+
+def build_pages():
+    team_info = data('team')
+    review_info = data('reviews')
+    teams = {item['file']: item for item in team_info['pages']}
+    ratings = {item['file']: item for item in review_info['pages']}
+    result = {}
+    for path in PAGES:
+        source = insert(read(path), 'assets', styles_and_scripts(path))
+        for name in COMMON:
+            source = insert(source, name, layout(path, name))
+        if path in (HOME, DEVELOPMENT):
+            source = insert(source, 'cases', layout(path, 'cases'))
+        if path in (HOME, ABOUT):
+            for name in ('credentials', 'clients'):
+                source = insert(source, name, proof_list(path, name))
+        source = team.assemble(teams[path], team_info['people'], source)
+        result[path] = reviews.assemble(source, ratings[path], review_info)
+    for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
+        result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
+    old_home = 'prototype/index.html'
+    result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
+    result.update(prototype.pages())
+    return result
+
+
+if __name__ == '__main__':
+    run(__doc__, build_pages)

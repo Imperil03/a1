@@ -7,14 +7,16 @@
   const smooth = t => t * t * (3 - 2 * t);
   const screen = one('.opening');
   const pin = one('.opening__pin');
+  const header = one('.site-header');
   const hero = one('.about-hero');
   const title = one('.about-hero h1');
+  const crumbs = one('.about-hero .site-breadcrumbs');
+  const lines = [...title.children];
   const next = one('.scene-next');
   const story = one('.about-story');
   const river = story.querySelector('.studio-river');
   const experience = one('.about-experience');
   const history = one('.about-history');
-  const reels = [one('.credentials-group'), one('.clients-group')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 767px)');
   const body = document.body;
@@ -40,7 +42,6 @@
   function sizeSignal() {
     width = signal.clientWidth;
     height = signal.clientHeight;
-    mast = one('.site-header').offsetHeight;
     const scale = Math.min(window.devicePixelRatio || 1, 1.5);
     signal.width = Math.floor(width * scale);
     signal.height = Math.floor(height * scale);
@@ -161,10 +162,10 @@
     hero.inert = p > .24;
     title.style.opacity = 1 - out;
     title.style.filter = out && out < 1 ? 'blur(' + (out * 8) + 'px)' : '';
-    [...title.children].forEach((line,i) => {
+    lines.forEach((line,i) => {
       line.style.transform = reading ? '' : 'translateX(' + (out * (i === 1 ? 24 : -24)) + 'vw)';
     });
-    one('.site-breadcrumbs').style.opacity = 1 - out;
+    crumbs.style.opacity = 1 - out;
     // Компенсация смещения только во время раскрытия светлой сцены.
     story.style.transform = reading && p < 1 ? 'translateY(' + ((p - 1) * step * .72) + 'px)' : '';
     next.style.visibility = p < .3 ? 'visible' : 'hidden';
@@ -180,11 +181,26 @@
     '6': [14,16,16,30,17,17,14], '7': [31,1,1,2,4,8,8], '8': [14,17,17,14,17,17,14],
     '9': [14,17,17,15,1,1,14]
   };
-  const years = [...history.querySelectorAll('.about-timeline__year')];
+  // Одна выборка координат управляет и линией хронологии, и крупным годом.
+  const timeline = history.querySelector('.about-timeline');
+  const events = [...timeline.children];
+  const years = Array.from(timeline.querySelectorAll('.about-timeline__year'));
   let shown = '';
   function showYear() {
-    if (narrow.matches) return;
-    const active = years.filter(year => year.getBoundingClientRect().top < innerHeight * .54).pop() || years[0];
+    const box = timeline.getBoundingClientRect();
+    const start = innerHeight * .72;
+    const progress = clamp((start - box.top) / Math.max(1, box.height + innerHeight * .40));
+    const tops = events.map(event => event.getBoundingClientRect().top);
+    let active = years[0];
+    if (!narrow.matches && enhanced) {
+      for (const year of years) {
+        if (year.getBoundingClientRect().top >= innerHeight * .54) break;
+        active = year;
+      }
+    }
+    timeline.style.setProperty('--timeline-progress', reduced.matches ? '1' : progress.toFixed(3));
+    events.forEach((item, i) => item.classList.toggle('is-reached', reduced.matches || tops[i] <= innerHeight * .64));
+    if (narrow.matches || !enhanced) return;
     const year = active.textContent;
     if (year === shown) return;
     digit.clearRect(0, 0, clock.width, clock.height);
@@ -286,13 +302,6 @@
     pen.globalAlpha = 1;
   }
 
-  function updateReels() {
-    for (const group of reels) {
-      group.classList.toggle('is-running', visible.has(group) && !document.hidden && !reduced.matches);
-    }
-  }
-
-
   // У цифр 3, 0, 0 и знака + соответственно 75, 84, 84 и 57 ячеек.
   const projectMetric = one('.metric-projects');
   const panel = projectMetric.querySelector('canvas');
@@ -347,17 +356,41 @@
     projectMetric.classList.add('is-painted');
   }
 
+  const quickActions = one('[data-mobile-sticky]');
+  const contact = one('#contact');
+  const footer = one('#footer');
+  let resumeActions = 0;
+  let pausedActions = false;
+  function updateActions() {
+    if (!quickActions) return;
+    const show = narrow.matches && !pausedActions
+      && screen.getBoundingClientRect().bottom <= 80
+      && contact.getBoundingClientRect().top > innerHeight
+      && footer.getBoundingClientRect().top > innerHeight;
+    quickActions.dataset.visible = String(show);
+  }
+  function scrollActions(change) {
+    if (!narrow.matches || Math.abs(change) <= 3) return;
+    clearTimeout(resumeActions);
+    pausedActions = change > 0;
+    if (pausedActions) {
+      resumeActions = setTimeout(() => {
+        pausedActions = false;
+        updateActions();
+      }, 700);
+    }
+  }
+
   const visible = new Set();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) visible.add(entry.target);
       else visible.delete(entry.target);
     }
-    updateReels();
     lastY = -1;
     requestPaint();
   }, {rootMargin: '60px 0px'});
-  [screen, river, experience, history, mark, ...reels].forEach(node => observer.observe(node));
+  [screen, river, experience, history, mark].forEach(node => observer.observe(node));
 
   function requestPaint() {
     if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
@@ -372,8 +405,13 @@
       }
       requestPaint();
     }
-    if (!enhanced) return;
     if (lastY !== scrollY) {
+      updateActions();
+      if (!enhanced) {
+        lastY = scrollY;
+        if (visible.has(history)) showYear();
+        return;
+      }
       const previous = progress;
       lastY = scrollY;
       progress = clamp(scrollY / step);
@@ -382,7 +420,7 @@
       if (visible.has(history)) showYear();
       if (visible.has(mark)) paintMark();
     }
-    if (progress < .46 && visible.has(screen)) {
+    if (enhanced && progress < .46 && visible.has(screen)) {
       if (now - lastPaint >= 1000 / 32) {
         paintSignal(now / 1000, progress);
         lastPaint = now;
@@ -432,10 +470,11 @@
     clearTimeout(settle);
   }
   function scroll() {
+    scrollActions(scrollY - previousY);
     requestPaint();
-    if (!enhanced) return;
     if (scrollY !== previousY) direction = Math.sign(scrollY - previousY);
     previousY = scrollY;
+    if (!enhanced) return;
     clearTimeout(settle);
     if (glide) return;
     if (scrollY > 0 && scrollY < step && !touching) settle = setTimeout(finishGesture, 115);
@@ -464,12 +503,13 @@
     cancelSettle();
     // При малой высоте или крупном системном шрифте вместо подрезки
     // заголовка выводим обычные секции.
+    mast = header.offsetHeight;
+    document.documentElement.style.setProperty('--mast', mast + 'px');
     const canPin = !reduced.matches && CSS.supports('height', '100svh')
       && innerHeight >= 450 && hero.firstElementChild.offsetHeight <= innerHeight + 2;
     enhanced = canPin;
     body.classList.toggle('has-scenes', enhanced);
     next.hidden = !enhanced;
-    updateReels();
     sizeSignal();
     if (reduced.matches) riverContext?.clearRect(0, 0, 1086, 362);
     if (enhanced) {
@@ -478,14 +518,14 @@
       progress = clamp(scrollY / step);
       renderScenes(progress);
       if (progress < .46) paintSignal(0, 0);
-      showYear();
     } else {
-      for (const el of [hero, signal, title, ...title.children, story, pin, cut, one('.site-breadcrumbs')]) {
+      for (const el of [hero, signal, title, ...title.children, story, pin, cut, crumbs]) {
         el.removeAttribute('style');
       }
       hero.inert = false;
       paintSignal(0, 0);
     }
+    showYear();
     drawProjects(true);
     paintMark();
     lastY = -1;
@@ -501,7 +541,6 @@
   reduced.addEventListener('change', setup);
   document.addEventListener('visibilitychange', () => {
     cancelSettle();
-    updateReels();
     if (document.hidden) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -511,52 +550,6 @@
       if (enhanced) settle = setTimeout(finishGesture, 150);
     }
   });
-  // У двух лент независимые кнопки. Управление сертификатами остаётся
-  // у общего сценария, здесь добавляется только встречная лента клиентов.
-  const clients = one('.clients-group');
-  const clientToggle = clients.querySelector('[data-clients-toggle]');
-  const clientTrack = clients.querySelector('.marquee__track');
-  const repeat = clientTrack.firstElementChild.cloneNode(true);
-  repeat.setAttribute('aria-hidden','true');
-  clientTrack.append(repeat);
-  clientToggle.addEventListener('click', () => {
-    const pause = clients.dataset.paused !== 'true';
-    clients.dataset.paused = String(pause);
-    clientToggle.setAttribute('aria-pressed', String(pause));
-    clientToggle.setAttribute('aria-label', (pause ? 'Продолжить' : 'Остановить') + ' движение логотипов клиентов');
-    clientToggle.querySelector('[data-clients-pause-icon]').toggleAttribute('hidden', pause);
-    clientToggle.querySelector('[data-clients-play-icon]').toggleAttribute('hidden', !pause);
-  });
-
-  // При ручной прокрутке расстояние, пройденное анимацией, становится
-  // позицией прокрутки ленты. При возобновлении сохраняем это место.
-  for (const group of reels) {
-    const belt = group.querySelector('.marquee');
-    const track = belt.firstElementChild;
-    function syncBelt() {
-      const manual = !reduced.matches && (group.dataset.paused === 'true' || belt.matches(':focus-visible'));
-      if (manual === belt.classList.contains('manual-track')) return;
-      if (manual) {
-        const offset = belt.getBoundingClientRect().left - track.getBoundingClientRect().left;
-        belt.classList.add('manual-track');
-        belt.scrollLeft = Math.max(0, offset);
-      } else {
-        const position = belt.scrollLeft;
-        belt.scrollLeft = 0;
-        belt.classList.remove('manual-track');
-        const animation = track.getAnimations?.()[0];
-        if (!animation || !track.offsetWidth) return;
-        const timing = animation.effect.getTiming();
-        const fraction = (position / (track.offsetWidth / 2)) % 1;
-        animation.currentTime = timing.duration * (timing.direction === 'reverse' ? 1 - fraction : fraction);
-      }
-    }
-    group.querySelector('button').addEventListener('click', syncBelt);
-    belt.addEventListener('focus', syncBelt);
-    belt.addEventListener('blur', syncBelt);
-    reduced.addEventListener('change', syncBelt);
-  }
-
   // Имена и специализации доступны постоянно. На телефоне раскрывается
   // выбранная строка, на компьютере её данные попадают в соседний портрет.
   function teamDirectory() {
@@ -703,7 +696,6 @@
 
 
   if (ctx && digit && mask && sign) {
-    body.classList.add('has-script');
     setup();
     document.fonts.ready.then(resize);
   }
@@ -716,53 +708,13 @@
   if (!album) return;
   const row = album.querySelector('#office-track');
   const shots = [...row.querySelectorAll('.office-shot')];
-  const previous = album.querySelector('.office-window .office-prev');
-  const next = album.querySelector('.office-window .office-next');
   const modal = album.querySelector('.office-modal');
   const enlarged = modal.querySelector('.office-enlarged');
   const close = modal.querySelector('.office-close');
   const announcement = modal.querySelector('[aria-live]');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
   let opener = null;
   let touch = null;
-
-  function updateArrows() {
-    const end = row.scrollWidth - row.clientWidth;
-    previous.disabled = row.scrollLeft <= 2;
-    next.disabled = row.scrollLeft >= end - 2;
-    previous.hidden = next.hidden = end <= 2;
-  }
-  function align(i, instant = false) {
-    const start = row.getBoundingClientRect().left;
-    const left = row.scrollLeft + shots[i].getBoundingClientRect().left - start;
-    row.scrollTo({left, behavior: instant || reduce.matches ? 'instant' : 'smooth'});
-  }
-  function step(direction) {
-    const edge = row.getBoundingClientRect().left;
-    const offsets = shots.map(shot => shot.getBoundingClientRect().left - edge);
-    if (direction > 0) {
-      const target = offsets.findIndex(x => x > 3);
-      if (target !== -1) align(target);
-    } else {
-      let target = offsets.length - 1;
-      while (target > 0 && offsets[target] >= -3) target--;
-      align(target);
-    }
-  }
-  previous.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
-  row.addEventListener('keydown', event => {
-    if (event.target !== row) return;
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    step(event.key === 'ArrowRight' ? 1 : -1);
-  });
-  row.addEventListener('scroll', updateArrows, {passive:true});
-  if ('ResizeObserver' in window) new ResizeObserver(updateArrows).observe(row);
-  window.addEventListener('resize', updateArrows, {passive:true});
-  updateArrows();
-  album.classList.add('is-ready');
 
   if (!modal.showModal) return;
   const img = document.createElement('img');

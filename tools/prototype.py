@@ -1,0 +1,86 @@
+"""Общая навигация прежнего шаблона. Сохраняет исходные контакты и активные пункты."""
+from functools import lru_cache
+from textwrap import indent
+import re
+
+from assembly import ROOT, data, read, replace, stamp
+
+PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
+SCRIPTS = {
+    'data-blog-grid': 'blog',
+    'data-career-dialog': 'careers',
+    'data-article-toc': 'article',
+    'data-contact-maps': 'contact-maps',
+    'data-team-track': 'sliders',
+    'data-reviews-track': 'sliders',
+}
+
+
+@lru_cache(maxsize=None)
+def available(target):
+    return (ROOT / 'prototype' / target / 'index.html').is_file()
+
+
+def planned_link(match):
+    target = match[1]
+    if available(target):
+        return f'href="{target}"'
+    return f'data-planned-href="{target}" aria-disabled="true"'
+
+
+def navigation(page, name):
+    route = page.removeprefix('prototype/').removesuffix('index.html')
+    if route.startswith(('blog/', 'cases/')):
+        route = route.split('/')[0] + '/'
+    contacts = route == 'kontakty/'
+    motion = route == 'razrabotka-sajtov/'
+    slots = data('components/prototype-contacts')['contacts' if contacts else 'default']
+    label = '<span class="cta-motion__label">{}</span>' if motion else '{}'
+    template = read(f'tools/components/prototype-{name}.html.in').rstrip()
+    html = template.format(
+        **slots, channels='#channels' if contacts else '',
+        company=' class="is-current"' if route.startswith('company/') else '',
+        motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),
+        consult=label.format('Получить консультацию'),
+        arrow_start='<span class="cta-motion__arrow" aria-hidden="true">' if motion else '',
+        arrow_end='</span>' if motion else '')
+
+    def link(match):
+        target = match[1]
+        if target == route:
+            return match[0] + ' aria-current="page"'
+        return planned_link(match)
+
+    html = re.sub(r'href="([\w./-]+/)"', link, html)
+    if route in PANEL:
+        html = html.replace('data-service-panel="web-development">', 'data-service-panel="web-development" hidden>')
+        panel = f'data-service-panel="{PANEL[route]}"'
+        html = html.replace(panel + ' hidden>', panel + '>')
+        if PANEL[route] in ('seo', 'ads'):
+            title = 'SEO-продвижение' if PANEL[route] == 'seo' else 'Контекстная реклама'
+            html = html.replace(f'<details>\n            <summary>{title}', f'<details open>\n            <summary>{title}')
+    return indent(html, '    ').lstrip()
+
+
+def pages():
+    for file in sorted((ROOT / 'prototype').rglob('index.html')):
+        page = file.relative_to(ROOT).as_posix()
+        html = read(page)
+        if '<!-- prototype:scripts -->' not in html:
+            continue
+        for name, start, end in (
+            ('header', '<header class="site-header" data-header>', '</aside>'),
+            ('footer', '<footer class="site-footer">', '</footer>'),
+        ):
+            start_pos = html.index(start)
+            end_pos = html.index(end, start_pos) + len(end)
+            html = html[:start_pos] + navigation(page, name) + html[end_pos:]
+        # В карточках услуг тоже есть ссылки на те же планируемые подразделы.
+        html = re.sub(r'data-planned-href="([\w./-]+/)" aria-disabled="true"', planned_link, html)
+        scripts = ['script', *dict.fromkeys(name for attr, name in SCRIPTS.items() if attr in html)]
+        tags = '\n    '.join(f'<script src="{name}.js" defer></script>' for name in scripts)
+        html = replace(html, '<!-- prototype:scripts -->', '<!-- /prototype:scripts -->',
+                       f'<!-- prototype:scripts -->\n    {tags}\n    <!-- /prototype:scripts -->')
+        for asset in ['styles.css', *(name + '.js' for name in scripts)]:
+            html = stamp(html, 'prototype/' + asset, url=asset)
+        yield page, html

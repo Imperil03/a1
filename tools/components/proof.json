@@ -1,0 +1,82 @@
+{
+  "credentials": [
+    {
+      "icon": "bitrix-gold.svg",
+      "title": "Золотой партнёр",
+      "caption": "1С-Битрикс"
+    },
+    {
+      "icon": "Bitrix24-logo-ru.svg",
+      "title": "Партнёр",
+      "caption": "Битрикс24"
+    },
+    {
+      "icon": "Yandex_Direct_icon.svg",
+      "title": "Сертифицированное агентство",
+      "caption": "Яндекс Директ, с 2014",
+      "about_caption": "Яндекс Директ"
+    },
+    {
+      "icon": "Yandex_logo_ru.svg",
+      "title": "Сертифицированный специалист",
+      "caption": "Яндекс Метрика"
+    },
+    {
+      "icon": "Google_Ads_logo.svg",
+      "title": "Партнёр",
+      "caption": "Google Ads"
+    },
+    {
+      "icon": "AmoCRM_id__hPmmft_1.svg",
+      "title": "Официальный партнёр",
+      "caption": "amoCRM"
+    },
+    {
+      "icon": "rating_runet.svg",
+      "title": "1 место в рейтинге",
+      "caption": "Рейтинг Рунета, SEO-компании, с 2014–2017",
+      "about_caption": "Рейтинг Рунета, SEO-компании Сургута, 2014–2017 гг.",
+      "about_link": "https://ratingruneta.ru/seo/surgut/2017/"
+    },
+    {
+      "icon": "cmsmagazine_logo_transparent.svg",
+      "title": "В рейтинге",
+      "caption": "CMS Magazine, с 2009",
+      "about_caption": "CMS Magazine"
+    }
+  ],
+  "clients": [
+    {
+      "icon": "surgutneftegaz.svg",
+      "name": "Сургутнефтегаз"
+    },
+    {
+      "icon": "2gis.svg",
+      "name": "2ГИС"
+    },
+    {
+      "icon": "cdek.svg",
+      "name": "СДЭК"
+    },
+    {
+      "icon": "helix.svg",
+      "name": "Helix"
+    },
+    {
+      "icon": "renault.svg",
+      "name": "Renault"
+    },
+    {
+      "icon": "kia.png",
+      "name": "KIA"
+    },
+    {
+      "icon": "webasto.svg",
+      "name": "Webasto"
+    },
+    {
+      "icon": "nadzha.png",
+      "name": "Наджа"
+    }
+  ]
+}
