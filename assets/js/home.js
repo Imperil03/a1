@@ -169,147 +169,60 @@
   if (!page || page.dataset.homeNarrativeMotion === 'ready') return;
   page.dataset.homeNarrativeMotion = 'ready';
 
-  // The selected diagram is fully orange and static; only reading position moves.
+  // The selected system diagram is static.
   const system = page.querySelector('#system');
   if (system) system.dataset.homeSystemMotion = 'static';
-  const processGrid = page.querySelector('#process .process-grid');
-  const workboard = page.querySelector('#process .process-workboard');
-  const processRows = processGrid ? [...processGrid.children] : [];
-  const boardControls = workboard?.querySelector('.process-workboard__meter');
-  const boardButtons = boardControls ? [...boardControls.querySelectorAll('[data-board-step]')] : [];
-  const boardStatus = workboard?.querySelector('.process-workboard__status');
-  const boardViews = workboard?.querySelectorAll('.process-workboard__panels > [data-view]') ?? [];
-  let processObserver;
-  let processVisible = false;
-  let scrollAttached = false;
-  let readingFrame = 0;
-  let currentStepIndex = -1;
-  let manualScrollY = null;
-  let boardFollowTimer = 0;
 
-  const highlightProcessStep = (stepIndex) => {
-    if (stepIndex === currentStepIndex) return;
-    currentStepIndex = stepIndex;
-    processRows.forEach((row, index) => {
-      const otherState = index < stepIndex ? 'passed' : 'idle';
-      row.dataset.processState = index === stepIndex ? 'current' : otherState;
-    });
-  };
+  const process = page.querySelector('#process .project-process');
+  if (!process) return;
 
-  const showBoardStep = (step, announce = false) => {
-    if (!workboard || workboard.dataset.step === step) return;
-    workboard.dataset.step = step;
-    boardViews.forEach(view => {
-      view.toggleAttribute('inert', view.dataset.view !== step);
-    });
-    boardButtons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.boardStep === step));
-    });
-    if (announce && boardStatus) {
-      const activeButton = boardButtons.find(button => button.dataset.boardStep === step);
-      boardStatus.textContent = activeButton?.getAttribute('aria-label') || '';
+  // Без скрипта каждый этап сразу содержит описание и свою команду.
+  const steps = [...process.children].map(item => {
+    const heading = item.querySelector('h3');
+    const copy = item.querySelector('.process-description p');
+    const board = item.querySelector('.process-workboard');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', copy.id + ' ' + board.id);
+    button.append(...heading.childNodes);
+    heading.append(button);
+    return { button, copy, board };
+  });
+
+  function selectStep(selected) {
+    for (const step of steps) {
+      const active = step === selected;
+      step.button.setAttribute('aria-expanded', String(active));
+      step.button.setAttribute('aria-disabled', String(active));
+      step.copy.hidden = !active;
+      step.board.toggleAttribute('inert', !active);
     }
-  };
-
-  if (boardButtons.length) {
-    boardButtons.forEach(button => button.addEventListener('click', () => {
-      const step = button.dataset.boardStep;
-      window.clearTimeout(boardFollowTimer);
-      manualScrollY = window.scrollY;
-      highlightProcessStep(Number(step) - 1);
-      showBoardStep(step, true);
-    }));
-    boardControls.hidden = false;
   }
 
-  const visible = (element) => {
-    const bounds = element.getBoundingClientRect();
-    return bounds.bottom > 0 && bounds.top < window.innerHeight;
-  };
-
-  const updateReadingPosition = () => {
-    readingFrame = 0;
-    if (!processVisible || document.hidden || !processRows.length) return;
-    if (manualScrollY !== null && Math.abs(window.scrollY - manualScrollY) < 40) return;
-    manualScrollY = null;
-    const readingLine = window.innerHeight * .38;
-    let stepIndex = -1;
-    let nearestDistance = Infinity;
-
-    processRows.forEach((candidate, index) => {
-      const bounds = candidate.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
-      const distance = bounds.top > readingLine
-        ? bounds.top - readingLine
-        : Math.max(0, readingLine - bounds.bottom);
-      if (distance < nearestDistance) {
-        stepIndex = index;
-        nearestDistance = distance;
+  for (const step of steps) {
+    step.button.addEventListener('click', () => {
+      if (!step.copy.hidden) return;
+      selectStep(step);
+      // При смене этапа на телефоне предыдущая карточка может уйти из-под пальца.
+      const heading = step.button.getBoundingClientRect();
+      const board = step.board.getBoundingClientRect();
+      if (heading.top < 0 || board.bottom > innerHeight || board.top < 0) {
+        const target = board.left < heading.left ? process : step.button;
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     });
-
-    highlightProcessStep(stepIndex);
-    if (stepIndex < 0) return;
-
-    const step = String(stepIndex + 1);
-    if (!boardButtons.length) {
-      showBoardStep(step);
-    } else if (step !== workboard.dataset.step) {
-      boardFollowTimer = window.setTimeout(() => showBoardStep(step), 330);
-    }
-  };
-
-  const requestReadingUpdate = () => {
-    if (!processVisible || document.hidden) return;
-    window.clearTimeout(boardFollowTimer);
-    if (!readingFrame) readingFrame = window.requestAnimationFrame(updateReadingPosition);
-  };
-
-  const attachScroll = (attach) => {
-    if (attach === scrollAttached) return;
-    scrollAttached = attach;
-    if (attach) window.addEventListener('scroll', requestReadingUpdate, { passive: true });
-    else {
-      window.removeEventListener('scroll', requestReadingUpdate);
-      window.cancelAnimationFrame(readingFrame);
-      window.clearTimeout(boardFollowTimer);
-      readingFrame = 0;
-    }
-  };
-
-  if (processGrid && processRows.length && 'IntersectionObserver' in window) {
-    processGrid.dataset.processMotion = 'ready';
-    processObserver = new IntersectionObserver((entries) => {
-      processVisible = entries[0].isIntersecting;
-      attachScroll(processVisible && !document.hidden);
-      requestReadingUpdate();
-    }, { threshold: 0 });
-    processObserver.observe(processGrid);
   }
 
-  window.addEventListener('resize', () => {
-    requestReadingUpdate();
-  }, { passive: true });
+  function openLinkedStep() {
+    const step = steps.find(({ board, copy }) => location.hash === '#' + board.id || location.hash === '#' + copy.id);
+    if (step) selectStep(step);
+  }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        attachScroll(false);
-      return;
-    }
-    if (processGrid && processObserver) processVisible = visible(processGrid);
-    attachScroll(processVisible);
-    requestReadingUpdate();
-  });
-
-  window.addEventListener('pagehide', () => {
-    attachScroll(false);
-  });
-
-  window.addEventListener('pageshow', () => {
-    if (processGrid && processObserver) processVisible = visible(processGrid);
-    attachScroll(processVisible && !document.hidden);
-    requestReadingUpdate();
-  });
+  process.style.setProperty('--process-count', steps.length);
+  selectStep(steps[0]);
+  process.classList.add('is-ready');
+  openLinkedStep();
+  window.addEventListener('hashchange', openLinkedStep);
 })();
 
 /* link-effects */
