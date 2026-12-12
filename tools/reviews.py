@@ -80,10 +80,7 @@ def render_reviews(page, data):
 {sources}
           </ul>
           <div class="review-navigation" role="group" aria-label="Навигация по отзывам" hidden>
-            <p class="review-position" role="status" aria-live="off" aria-atomic="true">
-              <span class="review-position-visual" aria-hidden="true"></span>
-              <span class="review-position-announcement"></span>
-            </p>
+            <span class="review-announcement" role="status" aria-live="off" aria-atomic="true"></span>
             <div class="track-controls">
               <button type="button" aria-controls="review-track" aria-label="Предыдущий отзыв" data-track-prev>{arrow}</button>
               <button type="button" aria-controls="review-track" aria-label="Следующий отзыв" data-track-next>{arrow}</button>

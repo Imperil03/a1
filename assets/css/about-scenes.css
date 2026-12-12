@@ -519,10 +519,9 @@ svg[width] { width: revert-layer; height: revert-layer; }
   padding: 0;
 }
 .about-page #reviews .reviews-heading { justify-content: stretch; }
-.about-page #reviews :is(.reviews-platform, .review-position-visual strong, .track-controls button) {
+.about-page #reviews :is(.reviews-platform, .track-controls button) {
   color: var(--paper);
 }
-.about-page #reviews .review-position { color: #dacede; }
 .about-page #reviews .review-platform-rating { color: #ff9665; }
 .about-page #reviews .track-controls button { border-color: #c3b4c9; }
 .about-page #reviews .track-controls button:hover:not(:disabled) { background: #50355e; }

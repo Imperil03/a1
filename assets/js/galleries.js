@@ -13,9 +13,7 @@
     if (!cards.length || !navigation) return;
     const previous = navigation.querySelector('[data-track-prev]');
     const next = navigation.querySelector('[data-track-next]');
-    const status = navigation.querySelector(team ? '.team-announcement' : '.review-position');
-    const visual = status.querySelector('.review-position-visual');
-    const announcement = status.querySelector('.review-position-announcement');
+    const status = navigation.querySelector('[role="status"]');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const tolerance = 2;
     let targets = [];
@@ -56,19 +54,16 @@
       const range = first === last ? String(first) : `${first}–${last}`;
       if (range === lastRange) return;
       lastRange = range;
-      if (team) {
-        // Announce names after navigation, without a visible position indicator.
-        if (status.getAttribute('aria-live') === 'polite') {
-          status.textContent = visible.map(({ index }) => cards[index].querySelector('strong').textContent).join(', ');
-        }
+      // Announce changes only after the visitor navigates the gallery.
+      if (status.getAttribute('aria-live') !== 'polite') {
+        status.textContent = '';
         return;
       }
-      const current = document.createElement('strong');
-      current.textContent = range;
-      visual.replaceChildren(current, document.createTextNode(` / ${cards.length}`));
-      announcement.textContent = first === last
-        ? `Отзыв ${first} из ${cards.length}`
-        : `Отзывы ${first}–${last} из ${cards.length}`;
+      if (team) {
+        status.textContent = visible.map(({ index }) => cards[index].querySelector('strong').textContent).join(', ');
+        return;
+      }
+      status.textContent = `${first === last ? 'Отзыв' : 'Отзывы'} ${range} из ${cards.length}`;
     }
 
     function settle() {
@@ -423,22 +418,6 @@
       if (event.detail === 0) acknowledge(button);
     });
   });
-
-  const range = root.querySelector('.review-position-visual');
-  if (range) {
-    let previous = range.textContent;
-    let currentNumber = range.querySelector('strong');
-    new MutationObserver(() => {
-      const current = range.textContent;
-      if (current === previous) return;
-      previous = current;
-      if (currentNumber) cancel(currentNumber);
-      // Only the current number changes appearance. Drag and track scroll are untouched.
-      const number = range.querySelector('strong');
-      currentNumber = number;
-      play(number, [{ opacity: .6 }, { opacity: 1 }], reduced.matches ? 80 : 140);
-    }).observe(range, { childList: true, subtree: true, characterData: true });
-  }
 
   reduced.addEventListener('change', cancelAll);
   window.addEventListener('resize', cancelAll, { passive: true });

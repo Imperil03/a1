@@ -249,11 +249,7 @@
 }
 
 .type-study #reviews .review-navigation {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 16px;
-  margin-left: auto;
+  justify-self: end;
 }
 
 .type-study #reviews .review-navigation[hidden] {
@@ -277,27 +273,7 @@
   cursor: default;
 }
 
-.type-study #reviews .review-position {
-  margin: 0;
-  color: var(--surface-muted);
-  font-size: clamp(16px, 1vw, 19px);
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
-}
-
-.type-study #reviews .review-position-visual {
-  display: block;
-  min-width: 8ch;
-  white-space: nowrap;
-  text-align: right;
-}
-
-.type-study #reviews .review-position-visual strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.type-study #reviews .review-position-announcement {
+.type-study #reviews .review-announcement {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -330,16 +306,6 @@
 @media (max-width: 840px) {
   .type-study #reviews .reviews-toolbar {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .type-study #reviews .review-navigation {
-    width: 100%;
-    justify-content: space-between;
-    margin-left: 0;
-  }
-
-  .type-study #reviews .review-position-visual {
-    text-align: left;
   }
 }
 
