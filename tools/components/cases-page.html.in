@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru" data-surface="warm">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fcfbf9">
+    <title>Кейсы — A1-Интернет Эксперт</title>
+    <meta name="description" content="Проекты и результаты A1-Интернет Эксперт в SEO-продвижении, разработке сайтов, рекламе и комплексном интернет-маркетинге.">
+    {assets}
+  </head>
+  <body class="type-study project-led cases-page" data-heading-entrance="chapter">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    {header}
+    <main id="main-content" tabindex="-1">
+      <section id="cases" aria-labelledby="cases-title">
+        <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+          <ol><li><a href="{root}">Главная</a></li><li aria-current="page">Кейсы</li></ol>
+        </nav>
+        <header class="cases-heading">
+          <div class="cases-title">
+            <h1 id="cases-title">Кейсы</h1>
+            <span data-case-count aria-hidden="true">{count}</span>
+          </div>
+          <div class="cases-filter" role="group" aria-label="Направление работы" hidden>
+            {filters}
+          </div>
+          <label class="cases-select" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+            <select aria-label="Направление работы" aria-controls="cases-list"></select>
+          </label>
+          <div class="cases-view" role="group" aria-label="Вид каталога" hidden>
+            <button type="button" data-view="gallery" aria-label="Галерея" title="Галерея" aria-pressed="true" aria-controls="cases-list">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+            </button>
+            <button type="button" data-view="list" aria-label="Список" title="Список" aria-pressed="false" aria-controls="cases-list">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+            </button>
+          </div>
+        </header>
+        <p class="cases-status" role="status"></p>
+        <div class="works" id="cases-list">
+          {projects}
+        </div>
+      </section>
+      {contact}
+    </main>
+    {footer}
+  </body>
+</html>

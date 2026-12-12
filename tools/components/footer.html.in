@@ -100,7 +100,7 @@
               <a href="{root}about_us/"{current}>О компании</a>
             </li>
             <li>
-              <a href="{root}prototype/cases/">Кейсы</a>
+              <a href="{cases_url}"{cases_current}>Кейсы</a>
             </li>
             <li>
               <a href="{root}prototype/blog/">Блог</a>

@@ -6,6 +6,7 @@
 |---|---|
 | [Главная](https://imperil03.github.io/a1/) | [index.html](index.html) вне границ общих блоков и [home.css](assets/css/home.css) |
 | [О компании](https://imperil03.github.io/a1/about_us/) | [about_us/index.html](about_us/index.html) вне границ общих блоков и [about-scenes.css](assets/css/about-scenes.css) |
+| [Кейсы](cases/index.html) | [Проекты](tools/components/cases.json), [шаблон каталога](tools/components/cases-page.html.in) и [правила](docs/pages/cases.md). Данные общие для каталога, главной и услуг. |
 | [Разработка сайтов](https://imperil03.github.io/a1/preview/razrabotka-sajtov/) | [Данные услуги](tools/services/razrabotka-sajtov.json) и [единый шаблон](docs/pages/service-template.md). HTML страницы целиком генерируется. |
 | [SEO-продвижение](https://imperil03.github.io/a1/preview/seo/) | [Данные услуги](tools/services/seo.json) и [особенности страницы](docs/pages/seo-promotion.md). Описания и прайс используют единый список форматов. |
 | [Контекстная реклама](https://imperil03.github.io/a1/preview/kontekstnaya-reklama/) | [Данные услуги](tools/services/kontekstnaya-reklama.json) и [особенности страницы](docs/pages/contextual-advertising.md). HTML собирается тем же шаблоном. |

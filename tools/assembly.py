@@ -9,6 +9,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 ABOUT = 'about_us/index.html'
 HOME = 'index.html'
+CASES_URL = 'cases/'
+CASES = CASES_URL + 'index.html'
 PRICES_URL = 'prices/'
 PRICES = PRICES_URL + 'index.html'
 CONTACTS_URL = 'kontakty/'

@@ -7,12 +7,12 @@ from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
-from assembly import ABOUT, CONTACTS, CONTACTS_URL, HOME, PRICES, ROOT, read, services
+from assembly import ABOUT, CASES, CASES_URL, CONTACTS, CONTACTS_URL, HOME, PRICES, ROOT, read, services
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
-DESIGNED = {HOME, ABOUT, CONTACTS, PRICES, *SERVICES}
-FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us', 'prices', CONTACTS_URL)
+DESIGNED = {HOME, ABOUT, CASES, CONTACTS, PRICES, *SERVICES}
+FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL)
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
 MEDIA = {'src', 'poster', 'data-menu-art', 'data-case-video-src'}

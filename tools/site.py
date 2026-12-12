@@ -2,12 +2,13 @@
 from html import escape
 from textwrap import indent
 
+import cases
 import prices
 import prototype
 import reviews
 import service
 import team
-from assembly import (ABOUT, ADVERTISING_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
+from assembly import (ABOUT, ADVERTISING_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
                       DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
                       ROOT, SEO, SEO_URL, data, prefix, read, replace, run, services, stamp, version)
 
@@ -25,9 +26,12 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if page == PRICES:
         css.append('prices')
         js.append('prices')
+    if page in (HOME, CASES) or is_service:
+        css.append('showcase')
+        js.append('home-cases')
     if page == HOME or is_service:
-        css += ['showcase', 'services-list', 'team']
-        js += ['home-cases', 'offer-stack', 'team-entrance']
+        css += ['services-list', 'team']
+        js += ['offer-stack', 'team-entrance']
     if page == HOME:
         css += ['home']
         js += ['home']
@@ -47,7 +51,10 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if page == ABOUT:
         css += ['about-scenes']
         js += ['about-scenes']
-    if page not in (PRICES, CONTACTS):
+    if page == CASES:
+        css.append('cases')
+        js.append('cases')
+    elif page not in (PRICES, CONTACTS):
         css.append('reviews')
         js.append('galleries')
     css += ['cta-motion', 'heading-reveal']
@@ -95,6 +102,7 @@ def layout(page, name, spec=None):
                  contacts=contacts or './', channels=contacts + '#channels',
                  map_surgut=contacts + '#map-surgut', map_tyumen=contacts + '#map-tyumen',
                  current_contacts=' aria-current="page"' if page == CONTACTS else '',
+                 cases_url=root + CASES_URL, cases_current=' aria-current="page"' if page == CASES else '',
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
@@ -116,10 +124,7 @@ def layout(page, name, spec=None):
     if name == 'cases':
         anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
-            case_film=version('assets/project-led/case-estee.mp4'),
-            case_poster=version('assets/project-led/case-estee-poster.webp'),
-            video_control=indent(video_control('Воспроизвести ролик о клинике «Кожа»',
-                                               'kozha-film-description'), '          ').lstrip(),
+            cards=indent(cases.render_projects(page, video_control), '      ').lstrip(),
             case_section=f' aria-labelledby="{anchor}" data-source-section="{anchor}"' if anchor else '',
             case_heading=f' id="{anchor}"' if anchor else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)
@@ -237,6 +242,8 @@ def build_pages():
             source = insert(source, name, proof_list(path, name))
         source = team.assemble(teams[path], team_info['people'], source)
         result[path] = reviews.assemble(source, ratings[path], review_info)
+    result[CASES] = cases.render_catalog(styles_and_scripts(CASES),
+                                         {name: layout(CASES, name) for name in COMMON}, video_control)
     result[PRICES] = prices.render(assets=styles_and_scripts(PRICES),
                                    **{name: layout(PRICES, name) for name in COMMON})
     for path, spec in services():
