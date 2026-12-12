@@ -59,6 +59,34 @@
 })();
 
 
+/* Вариант для просмотра по ссылке. Тексты ответов остаются в HTML. */
+(() => {
+  if (new URLSearchParams(location.search).get('faq') !== '2') return;
+  const section = document.getElementById('faq');
+  const title = section?.querySelector('h2');
+  const list = section?.querySelector('.faq-list');
+  if (!title || !list) return;
+
+  const intro = document.createElement('header');
+  intro.className = 'faq-intro';
+  title.before(intro);
+  intro.append(title);
+  section.setAttribute('data-faq-preview', '');
+  list.querySelectorAll('details').forEach(item => { item.open = false; });
+
+  const timing = list.querySelector('#faq-timing');
+  const costs = list.querySelector('#faq-costs');
+  if (timing && costs) timing.after(costs);
+
+  const reference = timing?.querySelector('[data-faq-target]');
+  if (reference && document.getElementById(reference.dataset.faqTarget)) {
+    const link = document.createElement('a');
+    link.href = '#' + reference.dataset.faqTarget;
+    link.textContent = reference.textContent;
+    reference.replaceWith(link);
+  }
+})();
+
 (() => {
   const index = document.querySelector('[data-section-index]');
   if (!index) return;

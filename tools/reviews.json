@@ -1,0 +1,92 @@
+{
+  "pages": [
+    {
+      "file": "index.html",
+      "title": "Отзывы"
+    },
+    {
+      "file": "preview/razrabotka-sajtov/index.html",
+      "title": "Отзывы клиентов",
+      "all_reviews": true,
+      "direct_sources": [
+        "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/114932458",
+        "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779"
+      ]
+    }
+  ],
+  "platforms": {
+    "yandex": {
+      "name": "Яндекс Карты",
+      "icon": "yandex-maps.svg",
+      "url": "https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/",
+      "score": "4,5",
+      "source_label": "Отзывы на Яндекс Картах"
+    },
+    "google": {
+      "name": "Google Maps",
+      "icon": "google-maps.webp",
+      "url": null,
+      "score": null
+    },
+    "2gis": {
+      "name": "2ГИС",
+      "icon": "2gis.png",
+      "url": "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews",
+      "score": "4,9",
+      "source_label": "Отзывы в 2ГИС",
+      "direct_label": "Отзыв в 2ГИС"
+    }
+  },
+  "reviews": [
+    {
+      "author": "Татьяна Фоминина",
+      "date": "2026-10-13",
+      "display_date": "13 октября 2026",
+      "platform": "2gis",
+      "cite": "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/305836077",
+      "quote": "«Брали тариф для стартапов, чтобы продвинуть молодой сайт. Результатом довольны, позиции в поиске заметно подросли»"
+    },
+    {
+      "author": "Анна Воробьева",
+      "date": "2024-10-07",
+      "display_date": "7 октября 2024",
+      "platform": "yandex",
+      "cite": "https://yandex.com/maps/user/fb1bk0z0h60b09md56c0b0yerr",
+      "quote": "«Спасибо, что разработали для меня сайт. Сделали все как я хотела. Работает все без нареканий. Буду вас всем советовать»"
+    },
+    {
+      "author": "Кира Лебедева",
+      "date": "2024-10-07",
+      "display_date": "7 октября 2024",
+      "platform": "2gis",
+      "cite": "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/114932458",
+      "quote": "«Помогли с разработкой сайта,все быстро и понятно. Работают настоящие специалисты»"
+    },
+    {
+      "author": "Максим Певцов",
+      "date": "2024-09-10",
+      "display_date": "10 сентября 2024",
+      "platform": "2gis",
+      "cite": "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779",
+      "quote": "«Разработали сайт по определённой тематике, всё понравилось…»",
+      "full_quote": "«Хорошая веб-студия, хорошо выполняют свою работу в разработке сайтов, цена приемлема, каждый сможет себе позволить. Разработали сайт по определённой тематике, всё понравилось.»"
+    },
+    {
+      "author": "Евгений Карасев",
+      "date": "2024-09-01",
+      "display_date": "1 сентября 2024",
+      "platform": "yandex",
+      "cite": "https://yandex.com/maps/user/f78q7jgbz1b82rc8bd30jmpv6w",
+      "quote": "«С этими людьми действительно приятно сотрудничать…»",
+      "full_quote": "«С этими людьми действительно приятно сотрудничать. Они знают свое дело. За краткое время они успели сделать продвижение моего интернет - проекта. Я доволен! Спасибо.»"
+    },
+    {
+      "author": "Мария Сверчкова",
+      "date": "2024-06-03",
+      "display_date": "3 июня 2024",
+      "platform": "yandex",
+      "cite": "https://yandex.com/maps/user/b5eyjzft84mfbcmfe4bux614nw",
+      "quote": "«Специалисты помогли с продвижением моего интернет магазина. Результат не заставил себя долго ждать!»"
+    }
+  ]
+}
