@@ -3,13 +3,101 @@
   'use strict';
   const people = document.getElementById('project-people');
   const reviews = document.querySelector('[data-reviews-controller="enhanced"]');
-  if (people) mount(people, true);
-  if (reviews) mount(reviews, false);
+  if (people) mountTeam(people);
+  if (reviews) mountReviews(reviews);
 
-  function mount(track, team) {
+  function mountReviews(track) {
+    const section = track.closest('section');
+    const navigation = section.querySelector('.review-navigation');
+    const cards = [...track.children];
+    if (!cards.length || !navigation) return;
+    const status = navigation.querySelector('[role="status"]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let start = 0;
+    let count = 0;
+    let pointer = null;
+
+    // Keep the original elements and their reading order, including at wrap-around.
+    function show(first, direction = 0) {
+      start = (first + cards.length) % cards.length;
+      const ordered = cards.slice(start).concat(cards.slice(0, start));
+      if (track.firstElementChild !== ordered[0]) track.append(...ordered);
+      ordered.forEach((card, i) => {
+        card.hidden = i >= count;
+        if (card.hidden) card.querySelector('details[open]')?.removeAttribute('open');
+      });
+      if (!direction) return;
+      const visible = ordered.slice(0, count);
+      status.textContent = visible.map(card => card.querySelector('strong').textContent).join(', ');
+      if (!reduced.matches && track.animate) {
+        track.animate([
+          { opacity: .4, transform: `translateX(${direction * 12}px)` },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 230, easing: 'cubic-bezier(.18,.7,.1,1)' });
+      }
+    }
+
+    function resize() {
+      const capacity = Number(getComputedStyle(track).getPropertyValue('--reviews-visible'));
+      const size = Math.min(cards.length, capacity || cards.length);
+      if (size === count) return;
+      count = size;
+      navigation.hidden = count === cards.length;
+      section.toggleAttribute('data-reviews-ready', !navigation.hidden);
+      status.textContent = '';
+      const focused = cards.findIndex(card => card.contains(document.activeElement));
+      show(focused < 0 ? start : focused);
+    }
+
+    function move(direction) {
+      if (navigation.hidden) return;
+      // In the two-row grid advance one row. A phone advances one review.
+      show(start + direction * Math.min(2, count), direction);
+    }
+
+    navigation.querySelector('[data-track-prev]').addEventListener('click', () => move(-1));
+    navigation.querySelector('[data-track-next]').addEventListener('click', () => move(1));
+    track.addEventListener('keydown', event => {
+      if (event.target !== track || navigation.hidden) return;
+      if (event.key === 'Escape') { cancelPointer(); return; }
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'Home') show(0, -1);
+      else if (event.key === 'End') show(cards.length - count, 1);
+      else move(event.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    function cancelPointer() {
+      if (pointer && track.hasPointerCapture(pointer.id)) track.releasePointerCapture(pointer.id);
+      pointer = null;
+      track.classList.remove('is-dragging');
+    }
+    track.addEventListener('pointerdown', event => {
+      if (navigation.hidden || !event.isPrimary || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+          event.target.closest('a, button, summary')) return;
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('is-dragging');
+    });
+    track.addEventListener('pointerup', event => {
+      if (event.pointerId !== pointer?.id) return;
+      const dx = pointer.x - event.clientX;
+      const dy = pointer.y - event.clientY;
+      cancelPointer();
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.4)) move(Math.sign(dx));
+    });
+    track.addEventListener('pointercancel', cancelPointer);
+    track.addEventListener('lostpointercapture', cancelPointer);
+    window.addEventListener('blur', cancelPointer);
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+  }
+
+  function mountTeam(track) {
     const section = track.closest('section');
     const cards = [...track.children];
-    const navigation = section.querySelector(team ? '.team-navigation' : '.review-navigation');
+    const navigation = section.querySelector('.team-navigation');
     if (!cards.length || !navigation) return;
     const previous = navigation.querySelector('[data-track-prev]');
     const next = navigation.querySelector('[data-track-next]');
@@ -59,11 +147,7 @@
         status.textContent = '';
         return;
       }
-      if (team) {
-        status.textContent = visible.map(({ index }) => cards[index].querySelector('strong').textContent).join(', ');
-        return;
-      }
-      status.textContent = `${first === last ? 'Отзыв' : 'Отзывы'} ${range} из ${cards.length}`;
+      status.textContent = visible.map(({ index }) => cards[index].querySelector('strong').textContent).join(', ');
     }
 
     function settle() {
@@ -85,7 +169,7 @@
     }
 
     function move(direction, page = false) {
-      const count = page && team ? Math.max(1, Math.floor(track.clientWidth / cards[0].getBoundingClientRect().width)) : 1;
+      const count = page ? Math.max(1, Math.floor(track.clientWidth / cards[0].getBoundingClientRect().width)) : 1;
       goTo((pendingTarget ?? nearestTarget()) + direction * count);
     }
 
@@ -220,8 +304,7 @@
     else window.addEventListener('resize', resize, {passive:true});
     resize();
     navigation.hidden = false;
-    if (team) section.dataset.galleryReady = '';
-    else section.dataset.reviewsReady = '';
+    section.dataset.galleryReady = '';
   }
 })();
 

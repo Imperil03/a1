@@ -514,23 +514,14 @@ svg[width] { width: revert-layer; height: revert-layer; }
 /* Разметка, размеры и управление отзывами общие для всех страниц.
    На тёмном фоне меняются цвета заголовка, площадок и стрелок. */
 .about-page #reviews {
+  --review-rule: #65526f;
+  --review-score: #ff9665;
+  --review-control: var(--paper);
+  --review-icon: var(--ink);
   background: var(--ink);
   color: var(--paper);
   padding: 0;
 }
-.about-page #reviews .reviews-heading { justify-content: stretch; }
-.about-page #reviews :is(.reviews-platform, .track-controls button) {
-  color: var(--paper);
-}
-.about-page #reviews .review-platform-rating { color: #ff9665; }
-.about-page #reviews .track-controls button { border-color: #c3b4c9; }
-.about-page #reviews .track-controls button:hover:not(:disabled) { background: #50355e; }
-.about-page #reviews .review-card {
-  color: var(--ink);
-  height: auto;
-  box-shadow: none;
-}
-.about-page #reviews .review-card blockquote { color: inherit; flex: none; }
 .about-page #reviews a:hover { text-decoration: underline !important; text-underline-offset: .2em; }
 .about-page #reviews :focus-visible { outline-color: #ff955d; }
 .about-page #reviews .review-card :focus-visible { outline-color: var(--action); }
