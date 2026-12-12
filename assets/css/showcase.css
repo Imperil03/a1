@@ -1190,34 +1190,29 @@ main>.services-lab {
   will-change: auto;
 }
 
+/* Одна кнопка у видео на странице услуги и на обложке кейса. */
 .showreel-control {
   position: absolute;
-  right: calc(16px * var(--reel-inverse, 1));
-  bottom: calc(16px * var(--reel-inverse, 1));
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid #e9d8c9;
+  border: 1px solid var(--surface-line);
   border-radius: 50%;
-  background: #fffdf9;
-  color: #291537;
-  transform: scale(var(--reel-inverse, 1));
-  transform-origin: right bottom;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: auto;
 }
 
-.showreel-control[hidden] {
-  display: none;
-}
-
-.showreel-control:hover {
-  background: #ffe5cb;
-}
-
+.showreel-control:hover { background: #ffe8d7; }
 .showreel-control:focus-visible {
-  outline: 3px solid #291537;
-  outline-offset: 4px;
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--paper);
 }
 
 .showreel-control svg {
@@ -1225,6 +1220,9 @@ main>.services-lab {
   height: 22px;
   stroke-width: 2.2;
 }
+
+.showreel-control:not([data-playing]) .reel-pause,
+.showreel-control[data-playing] .reel-play { display: none; }
 
 @media (min-width: 1000px) {
   .type-study .hero-reel-slot {
@@ -1273,15 +1271,6 @@ main>.services-lab {
   }
 }
 
-@media (max-width: 700px) {
-  .showreel-control {
-    width: 44px;
-    height: 44px;
-    right: calc(12px * var(--reel-inverse, 1));
-    bottom: calc(12px * var(--reel-inverse, 1));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .showreel-stage .showreel-player {
     will-change: auto;
@@ -1324,38 +1313,6 @@ main>.services-lab {
 
 .type-study :is(.button, .track-controls button, .menu-toggle, .showreel-control):active:not(:disabled):not(.button-primary) {
   color: var(--action, #c7460d);
-}
-
-.type-study .showreel-control {
-  width: max-content;
-  height: auto;
-  max-width: calc(100% - 32px);
-  min-height: 44px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  font: inherit;
-  font-size: 14px;
-  line-height: 1.3;
-  text-align: center;
-  color: var(--ink, #291537);
-  background: var(--paper, #fcfbf9);
-  opacity: 0;
-  clip-path: inset(50%);
-  pointer-events: none;
-}
-
-.type-study .showreel-control > svg {
-  display: none;
-}
-
-.type-study .showreel-control::after {
-  content: attr(aria-label);
-}
-
-.type-study .showreel-control:focus-visible {
-  opacity: 1;
-  clip-path: none;
-  pointer-events: auto;
 }
 
 .type-study[data-a1-delight] {
@@ -1612,7 +1569,15 @@ body[data-hero-variant="dotfield"] .showreel-stage[data-dotfield-motion="running
   gap: clamp(40px, 4.5vw, 104px) clamp(20px, 2vw, 40px);
 }
 
+.type-study.project-led #cases .case-film-controls {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+}
+
 .type-study.project-led #cases .case-motion-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-column: auto;
@@ -1705,11 +1670,9 @@ body[data-hero-variant="dotfield"] .showreel-stage[data-dotfield-motion="running
   .type-study.project-led #cases .project-cover-video {
     transition: opacity 200ms ease;
   }
-
-  .type-study.project-led #cases .project-cover-video.is-ready {
-    opacity: 1;
-  }
 }
+
+.type-study.project-led #cases .project-cover-video.is-ready { opacity: 1; }
 
 .type-study.project-led #cases .project-case-body {
   --case-caption-top: clamp(20px, 1.8vw, 32px);
@@ -1913,4 +1876,9 @@ body[data-hero-variant="dotfield"] .showreel-stage[data-dotfield-motion="running
   .type-study.project-led #cases .project-case .project-case-body > svg {
     transition: none;
   }
+}
+
+/* На видео статичный постер точно совмещён с первым и последним кадром. */
+.type-study.project-led #cases .case-motion-card .project-case .project-cover > img {
+  transform: none;
 }

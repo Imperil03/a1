@@ -50,6 +50,12 @@ def styles_and_scripts(page):
     return '\n'.join(result)
 
 
+def video_control(label, described_by=None):
+    return read('tools/components/video-control.html.in').strip().format(
+        label=escape(label),
+        description=f' aria-describedby="{escape(described_by)}"' if described_by else '')
+
+
 def layout(page, name):
     root = prefix(page)
     service = page == DEVELOPMENT
@@ -72,6 +78,10 @@ def layout(page, name):
             messenger=escape(content['messenger']))
     if name == 'cases':
         slots.update(
+            case_film=version('assets/project-led/case-estee.mp4'),
+            case_poster=version('assets/project-led/case-estee-poster.webp'),
+            video_control=indent(video_control('Воспроизвести ролик о клинике «Кожа»',
+                                               'kozha-film-description'), '          ').lstrip(),
             case_section=' aria-labelledby="service-cases-title" data-source-section="service-cases-title"' if service else '',
             case_heading=' data-service-reveal id="service-cases-title"' if service else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)
@@ -147,6 +157,8 @@ def build_pages():
             source = insert(source, name, layout(path, name))
         if path in (HOME, DEVELOPMENT):
             source = insert(source, 'cases', layout(path, 'cases'))
+        if path == DEVELOPMENT:
+            source = insert(source, 'video-control', video_control('Воспроизвести видео'))
         if path in (HOME, ABOUT):
             for name in ('credentials', 'clients'):
                 source = insert(source, name, proof_list(path, name))

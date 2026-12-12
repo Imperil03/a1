@@ -3,7 +3,7 @@
   const reel = document.querySelector('.service-reel');
   if (!reel) return;
   const video = reel.querySelector('video');
-  const button = reel.querySelector('.service-reel__toggle');
+  const button = reel.querySelector('.showreel-control');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = navigator.connection?.saveData === true;
   let visible = !('IntersectionObserver' in window);

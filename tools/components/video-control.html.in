@@ -1,0 +1,3 @@
+<button class="showreel-control" type="button" hidden aria-label="{label}" title="{label}"{description}>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path class="reel-pause" d="M8 5v14m8-14v14"/><path class="reel-play" d="m8 5 11 7-11 7z"/></svg>
+</button>

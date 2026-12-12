@@ -62,27 +62,6 @@
   background: #e8e5e2;
 }
 .service-opening .service-reel video { object-fit: contain; cursor: default; }
-.type-study .service-reel__toggle {
-  right: 12px;
-  bottom: 12px;
-  z-index: 1;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  color: var(--ink);
-  background: var(--paper);
-  opacity: 1;
-  clip-path: none;
-  pointer-events: auto;
-}
-.type-study .service-reel__toggle > svg { display: block; }
-.type-study .service-reel__toggle::after { content: none; }
-.type-study .service-reel__toggle:hover { background: #ffe8d7; }
-.type-study .service-reel__toggle:focus-visible { outline-color: white; outline-offset: 3px; }
-.service-reel__toggle .service-reel__pause,
-.service-reel__toggle[data-playing] .service-reel__play { display: none; }
-.service-reel__toggle[data-playing] .service-reel__pause { display: block; }
 
 @media (min-width: 1000px) {
   .service-page .service-opening .hero-layout {

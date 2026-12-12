@@ -27,7 +27,9 @@ def prefix(page):
 
 @lru_cache(maxsize=None)
 def version(asset):
-    content = (ROOT / asset).read_bytes().replace(b'\r\n', b'\n')
+    content = (ROOT / asset).read_bytes()
+    if asset.endswith(('.css', '.js')):
+        content = content.replace(b'\r\n', b'\n')
     return sha256(content).hexdigest()[:10]
 
 
