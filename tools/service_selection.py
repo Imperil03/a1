@@ -68,46 +68,86 @@ def journey(section, heading_id, root):
 
 
 def models(section, heading_id, root):
-    items = [f'''<li id="model-{esc(item["id"])}">
-  {symbol(item["icon"])}
-  <h3>{title_html(item["title"])}</h3>
-  <p>{esc(item["copy"])}</p>
-</li>''' for item in section['items']]
+    items = []
+    for order, item in enumerate(section['items']):
+        key = esc(item['id'])
+        items.append(f'''<li id="model-{key}" class="offer" style="--offer-stack-order: {order}">
+  <a class="offer-link" href="#rate-{key}" aria-labelledby="model-name-{key} model-price-link">
+    {symbol(item["icon"])}
+    <h3 class="offer-title" id="model-name-{key}">{title_html(item["title"])}</h3>
+    <div class="offer-copy"><p>{esc(item["copy"])}</p></div>
+    <span class="offer-arrow">{ARROW}</span>
+  </a>
+</li>''')
     return f'''{heading(section, heading_id)}
-<ul class="sc-models__list">
-{lines(items)}
-</ul>
-<a class="sc-choice-link" href="#seo-pricing-title">{esc(section["link"])} {ARROW}</a>'''
+<div data-service-sheets>
+  <ul class="sc-models__list offers-grid services-list">
+{lines(items, 4)}
+  </ul>
+</div>
+<a class="sc-choice-link" id="model-price-link" href="#seo-pricing-title">{esc(section["link"])} {ARROW}</a>'''
 
 
 def assessment(section, heading_id, root):
+    checks = [f'<li>{symbol(icon)}<span>{esc(label)}</span></li>'
+              for icon, label in zip(section['icons'], section['items'], strict=True)]
     return f'''{heading(section, heading_id)}
-<div class="sc-pair">
-  <div>
+<div class="sc-analysis">
+  <div class="sc-analysis__inputs">
     <h3>{esc(section["list_heading"])}</h3>
-    {checklist(section["items"])}
+    <ul>
+{lines(checks, 6)}
+    </ul>
   </div>
-  <div class="sc-choice-note">
-    {symbol("routes")}
-    {paragraphs(section["note"])}
+  {ARROW}
+  <div class="sc-analysis__plan">
+    <h3>{esc(section["outcome"])}</h3>
+    {checklist(section["results"])}
+    <a class="sc-button sc-button--primary" href="#contact-title">{esc(section["action"])} {ARROW}</a>
   </div>
 </div>
-<div class="sc-assessment__outcome sc-pair">
-  <h3>{esc(section["outcome"])}</h3>
-  {checklist(section["results"])}
-  <a class="sc-button sc-button--primary" href="#contact-title">{esc(section["action"])} {ARROW}</a>
+<div class="sc-analysis__note">
+  {symbol("routes")}
+  <div>{paragraphs(section["note"])}</div>
 </div>'''
 
 
-def points(section, heading_id, root):
+def scenarios(section, heading_id, root):
+    diagrams = data('components/service-diagrams')
     items = []
-    for item in section['items']:
-        icon = symbol(item['icon']) if item.get('icon') else ''
-        items.append(f'''<li>
-  {icon}<h3>{esc(item["title"])}</h3>
+    for i, item in enumerate(section['items']):
+        opened = ' open' if i == 0 else ''
+        items.append(f'''<details{opened}>
+  <summary>{esc(item["title"])}{PLUS}</summary>
+  <div class="sc-solution" id="solution-{i + 1}">
+    <svg class="sc-diagram" aria-hidden="true" viewBox="0 0 520 190">{diagrams[item["diagram"]]}</svg>
+    <p>{esc(item["copy"])}</p>
+  </div>
+</details>''')
+    return f'''{heading(section, heading_id)}
+<div class="sc-needs" data-needs aria-labelledby="{heading_id}">
+{lines(items)}
+</div>'''
+
+
+def benefits(section, heading_id, root):
+    first, *others = section['items']
+    year = esc(section['year'])
+    title = esc(first['title']).replace(year, f'<span class="benefit-proof-year">{year}</span>', 1)
+    reasons = [f'''<article class="benefit-reason">
+  <h3>{esc(item["title"])}</h3>
   <p>{esc(item["copy"])}</p>
-</li>''')
-    return f'{heading(section, heading_id)}\n<ul class="sc-points">\n{lines(items)}\n</ul>'
+</article>''' for item in others]
+    return f'''{heading(section, heading_id)}
+<div class="benefit-layout">
+  <article class="benefit-proof">
+    <h3>{title}</h3>
+    <p>{esc(first["copy"])}</p>
+  </article>
+  <div class="benefit-reasons">
+{lines(reasons, 4)}
+  </div>
+</div>'''
 
 
 def work_body(blocks):
@@ -127,54 +167,89 @@ def scope(section, heading_id, root):
     items = []
     for n, item in enumerate(section['items'], 1):
         opened = ' open' if n == 1 else ''
-        items.append(f'''<li class="beat"><details id="service-stage-{n}"{opened}>
-  <summary>
-    <span class="sc-work-number">{n:02}.</span>
-    <span class="sc-work-title">{esc(item["heading"])}</span>
-    <span class="sc-work-result"><strong>{esc(section["result_label"])}</strong> {esc(item["result"])}</span>
-    {PLUS}
-  </summary>
-  <div class="sc-work-body">
-{indent(work_body(item["work"]), '    ')}
-  </div>
-</details></li>''')
+        items.append(f'''<li class="beat">
+  <details id="service-stage-{n}"{opened}>
+    <summary>
+      <span class="sc-work-number" aria-hidden="true">{n:02}.</span>
+      <span class="sc-work-title">{esc(item["heading"])}</span>
+      {PLUS}
+    </summary>
+    <div class="sc-work-body">
+{indent(work_body(item["work"]), '      ')}
+      <p class="sc-work-result">{TICK}<span><strong>{esc(section["result_label"])}</strong> {esc(item["result"])}</span></p>
+    </div>
+  </details>
+</li>''')
     return f'{heading(section, heading_id)}\n<ol class="sc-work" role="list">\n{lines(items)}\n</ol>'
 
 
+def comparison(example, root):
+    # Радиокнопки переключают пример без сценариев. В макете сайта нет ложных ссылок.
+    states = []
+    for key in ('before', 'after'):
+        item = example[key]
+        states.append(f'''<div class="sc-example-state sc-example-{key}">
+  <div class="sc-example-site">
+    <div class="sc-example-bar">{esc(example["brand"])}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></div>
+    <div class="sc-example-page">
+      <div>
+        <strong>{esc(item["title"])}</strong>
+        <span>{esc(item["action"])} {ARROW}</span>
+      </div>
+      <img src="{root}{esc(example["image"])}?v={version(example["image"])}" alt="" width="860" height="646" loading="lazy">
+    </div>
+  </div>
+  <p>{esc(item["caption"])}</p>
+</div>''')
+    return f'''<fieldset class="sc-example">
+  <legend>{esc(example["title"])}</legend>
+  <div class="sc-switch">
+    <label><input type="radio" name="example" value="before"><span>{esc(example["before"]["label"])}</span></label>
+    <label><input type="radio" name="example" value="after" checked><span>{esc(example["after"]["label"])}</span></label>
+  </div>
+  <div class="sc-query">{symbol("find")}{esc(example["query"])}</div>
+  <div class="sc-comparison" aria-live="polite">
+{lines(states, 4)}
+  </div>
+</fieldset>'''
+
+
 def implementation(section, heading_id, root):
-    images = [image(path, root) for path in section['images']]
     return f'''{heading(section, heading_id)}
 <div class="sc-pair">
   <div class="sc-implementation__copy">
     <p>{esc(section["description"])}</p>
-    <div class="sc-implementation__art">
-{lines(images, 6)}
-    </div>
-  </div>
-  <div>
     <h3>{esc(section["list_heading"])}</h3>
     {checklist(section["items"])}
   </div>
+{indent(comparison(section["example"], root), '  ')}
 </div>
 <div class="sc-implementation__note sc-pair">{paragraphs(section["note"])}</div>'''
 
 
 def report(section, heading_id, root):
+    example = section['example']
+    fields = [f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>'
+              for label, value in example['items']]
     return f'''{heading(section, heading_id)}
 <div class="sc-pair">
-  <div>
+  <div class="sc-report-list">
     <h3>{esc(section["list_heading"])}</h3>
     {checklist(section["items"])}
   </div>
-  <div class="sc-choice-note">
-    {symbol("traffic")}
-    {paragraphs(section["note"])}
+  <div class="sc-report-example">
+    <h3>{esc(example["title"])}</h3>
+    <dl>
+{lines(fields, 6)}
+    </dl>
+    <p>{esc(section["note"][0])}</p>
   </div>
-</div>'''
+</div>
+<p class="sc-report-outcome">{esc(section["note"][1])}</p>'''
 
 
 def pricing(section, heading_id, root):
-    rows = [f'''<li>
+    rows = [f'''<li id="rate-{esc(item["id"])}">
   <h3><a href="#model-{esc(item["id"])}">{title_html(item["title"])}</a></h3>
   <strong>{esc(item["price"])}</strong>
 </li>''' for item in section['models']]

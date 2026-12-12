@@ -196,6 +196,19 @@ class ServiceTests(TestCase):
         self.assertEqual(page.hero['hero-statement'], ('h1', None))
         self.assertEqual(Page(DEVELOPMENT).hero['hero-category'], ('h1', None))
         self.assertEqual(page.stage_details, 9)
+        self.assertEqual(page.menu[:4], ['seo-growth-title', 'seo-formats-title',
+                                         'seo-pricing-title', 'seo-assessment-title'])
+        self.assertEqual(source.count('class="sc-diagram"'), 5)
+        self.assertIn('data-service-sheets', source)
+        self.assertIn('class="benefit-proof-year">2013</span>', source)
+        self.assertIn('type="radio" name="example" value="after" checked', source)
+        self.assertEqual(source.count('assets/js/service-selection.js?v='), 1)
+        for n in range(1, 10):
+            fold = source.split(f'id="service-stage-{n}"', 1)[1].split('</details>', 1)[0]
+            self.assertNotIn('Результат:', fold.split('</summary>', 1)[0])
+            self.assertLess(fold.index('sc-work-body'), fold.index('sc-work-result'))
+        for item in dict(services())[SEO]['models']['items']:
+            self.assertIn(BASE + SEO + '#rate-' + item['id'], page.links)
         self.assertEqual(source.count('<strong>Результат:</strong>'), 9)
         self.assertEqual(source.count('<details id="faq-'), 10)
         self.assertEqual(source.count('<li id="model-'), 5)

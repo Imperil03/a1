@@ -33,6 +33,8 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
         if selection:
             css.append('service-selection')
         js.append('service')
+        if selection:
+            js.append('service-selection')
     elif page in PAGES:
         css.append('proof')
         js.append('marquee')

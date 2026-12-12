@@ -28,12 +28,12 @@
                 </div>
                 <div class="hero-copy">
                   <p class="hero-description">{lead}</p>
-                  <a class="service-action cta-motion" href="#contact-title"><span class="cta-motion__label">{action}</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+                  <a class="service-action cta-motion" href="#contact-title"><span class="cta-motion__label">{action}</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>{price_link}
                 </div>
               </div>
               <div class="hero-reel-slot">
                 <div class="showreel-player service-reel">
-                  <video aria-label="{film_label}" controls muted loop playsinline preload="none"
+                  <video aria-label="{film_label}" controls muted loop playsinline preload="none"{wait_for_view}
                          width="{film_width}" height="{film_height}" poster="{poster}" src="{film}"></video>
                   {video_control}
                 </div>
