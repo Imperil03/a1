@@ -162,6 +162,8 @@ def build_pages():
         if path in (HOME, DEVELOPMENT):
             source = insert(source, 'cases', layout(path, 'cases'))
         if path == DEVELOPMENT:
+            for suffix in ('.mp4', '.webp'):
+                source = stamp(source, 'assets/service-development/hero-development' + suffix)
             source = insert(source, 'video-control', video_control('Воспроизвести видео'))
             source = insert(source, 'service-demand', service_demand.render_demand(prefix(path)))
         if path in (HOME, ABOUT):
