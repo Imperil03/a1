@@ -4,6 +4,7 @@ from textwrap import indent
 
 import prototype
 import reviews
+import service_demand
 import team
 from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, version
 
@@ -159,6 +160,7 @@ def build_pages():
             source = insert(source, 'cases', layout(path, 'cases'))
         if path == DEVELOPMENT:
             source = insert(source, 'video-control', video_control('Воспроизвести видео'))
+            source = insert(source, 'service-demand', service_demand.render_demand(prefix(path)))
         if path in (HOME, ABOUT):
             for name in ('credentials', 'clients'):
                 source = insert(source, name, proof_list(path, name))

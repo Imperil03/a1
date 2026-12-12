@@ -25,7 +25,8 @@
 
   const player = section.querySelector('.demand-film');
   const film = player.querySelector('video');
-  const title = 'ролик «От поискового спроса до заявки»';
+  const title = 'ролик «От поискового запроса до заявки»';
+  const summaryStart = Number(film.dataset.summaryStart);
   const startAt = 0.4;
   let onScreen = false;
   let readyToStart = false;
@@ -35,6 +36,10 @@
   function updateLabel() {
     const action = film.ended ? 'Повторить' : film.paused ? 'Воспроизвести' : 'Приостановить';
     player.setAttribute('aria-label', action + ' ' + title);
+  }
+
+  function syncCaption() {
+    player.toggleAttribute('data-summary-visible', film.currentTime >= summaryStart);
   }
 
   function pauseForPage() {
@@ -56,6 +61,10 @@
   // The picture links to the MP4 before enhancement. Inline it becomes the entire playback target.
   player.setAttribute('role', 'button');
   updateLabel();
+  syncCaption();
+  for (const event of ['timeupdate', 'seeked', 'play', 'ended']) {
+    film.addEventListener(event, syncCaption);
+  }
   player.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || film.error) return;
     event.preventDefault();
