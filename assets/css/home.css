@@ -861,6 +861,7 @@ main>.system-demo>.system-inner {
   .type-study #system[data-system-layout="route"] .route-stage--result .route-copy {
     grid-column: 1 / -1;
     grid-row: 2;
+    max-width: none;
     margin-top: 12px;
   }
 
@@ -1225,9 +1226,13 @@ main>.system-demo>.system-inner {
     height: calc(100% + var(--route-gap) - var(--route-marker-size) - var(--route-start-inset) - var(--route-end-inset));
   }
 
-  .type-study #system.system-route-motion .route-stage--result .route-copy {
-    grid-column: 2;
-    margin-top: 20px;
+  .type-study #system.system-route-motion .route-result {
+    padding: clamp(16px, 2.4vw, 24px);
+    text-wrap: pretty;
+  }
+
+  .type-study #system.system-route-motion .route-result::before {
+    inset: 0;
   }
 
   .type-study #system.system-route-motion .route-stage--result .route-copy h3 {
@@ -1829,7 +1834,7 @@ main>.system-demo>.system-inner {
 .process-section {
   --section-heading-gap: clamp(30px, 2.65vw, 52px);
   --process-accent: #b83b08;
-  --process-gap: clamp(40px, 5vw, 114px);
+  --process-gap: clamp(32px, 4vw, 92px);
   --process-number: clamp(41px, 3.5vw, 75px);
   --process-indent: clamp(12px, 1.3vw, 30px);
   background: var(--paper);
@@ -1870,7 +1875,7 @@ main>.system-demo>.system-inner {
   column-gap: var(--process-indent);
   align-items: baseline;
   width: 100%;
-  padding: clamp(19px, 1.48vw, 36px) 0;
+  padding: clamp(19px, 1.3vw, 30px) 0;
   color: var(--ink);
   text-align: left;
 }
@@ -1909,12 +1914,11 @@ main>.system-demo>.system-inner {
   padding-bottom: clamp(11px, .95vw, 18px);
   color: var(--process-accent);
   font-weight: 560;
-  cursor: default;
 }
 
-.process-description button[aria-expanded="true"] .process-number {
-  color: inherit;
-  font-weight: inherit;
+.process-description button[aria-current="step"] .process-number {
+  color: var(--process-accent);
+  font-weight: 560;
 }
 
 .process-description button[aria-expanded="true"]::after {
@@ -1931,7 +1935,7 @@ main>.system-demo>.system-inner {
 .process-description p {
   margin-inline: calc(var(--process-number) + var(--process-indent)) 26px;
   padding-bottom: clamp(20px, 1.9vw, 36px);
-  max-width: 59ch;
+  max-width: 65ch;
   font-size: clamp(17px, 1.16vw, 23px);
   line-height: 1.55;
   text-wrap: pretty;
@@ -2060,7 +2064,7 @@ main>.system-demo>.system-inner {
   .project-process.is-ready,
   .project-process:not(.is-ready) > .process-step {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+    grid-template-columns: max(376px, 33.333%) minmax(0, 1fr);
     column-gap: var(--process-gap);
   }
 
@@ -2075,7 +2079,21 @@ main>.system-demo>.system-inner {
   .process-description {
     grid-column: 2;
     display: grid;
+    grid-template-rows: 1fr auto;
+  }
+
+  .process-description button {
+    height: 100%;
     align-content: center;
+  }
+
+  .process-roles strong {
+    text-wrap: balance;
+  }
+
+  .process-team h4 {
+    font-size: clamp(24px, 5.55cqi, 42px);
+    text-wrap: balance;
   }
 
   .project-process.is-ready .process-description p {

@@ -189,25 +189,32 @@
     return { button, copy, board };
   });
 
-  function selectStep(selected) {
+  const columns = matchMedia('(min-width: 901px)');
+  let selected = steps[0];
+
+  function selectStep(next, expand = true) {
+    selected = next;
     for (const step of steps) {
-      const active = step === selected;
-      step.button.setAttribute('aria-expanded', String(active));
-      step.button.setAttribute('aria-disabled', String(active));
-      step.copy.hidden = !active;
-      step.board.toggleAttribute('inert', !active);
+      const expanded = step === selected && expand;
+      // В двух колонках карточка остаётся у последнего выбранного этапа.
+      const showBoard = step === selected && (columns.matches || expanded);
+      step.button.setAttribute('aria-expanded', String(expanded));
+      step.button.setAttribute('aria-current', showBoard ? 'step' : 'false');
+      step.copy.hidden = !expanded;
+      step.board.toggleAttribute('inert', !showBoard);
     }
   }
 
   for (const step of steps) {
     step.button.addEventListener('click', () => {
-      if (!step.copy.hidden) return;
-      selectStep(step);
+      const expand = step.copy.hidden;
+      selectStep(step, expand);
+      if (!expand) return;
       // При смене этапа на телефоне предыдущая карточка может уйти из-под пальца.
       const heading = step.button.getBoundingClientRect();
       const board = step.board.getBoundingClientRect();
       if (heading.top < 0 || board.bottom > innerHeight || board.top < 0) {
-        const target = board.left < heading.left ? process : step.button;
+        const target = columns.matches ? process : step.button;
         target.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     });
@@ -219,9 +226,10 @@
   }
 
   process.style.setProperty('--process-count', steps.length);
-  selectStep(steps[0]);
+  selectStep(selected);
   process.classList.add('is-ready');
   openLinkedStep();
+  columns.addEventListener('change', () => selectStep(selected, !selected.copy.hidden));
   window.addEventListener('hashchange', openLinkedStep);
 })();
 
