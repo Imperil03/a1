@@ -165,29 +165,29 @@
   compact.addEventListener('change', layout);
   layout();
   revealTarget();
-  // На мобильном экране высота блоков выше якоря меняется при загрузке
-  // шрифта. Исправляем только перекрытие заголовка начальной ссылки.
+  // Не даём закреплённому меню накрыть начальный якорь, когда во время
+  // загрузки меняются размеры блоков выше него. Управление всегда у читателя.
   const initialTarget = compact.matches && location.hash
     ? document.getElementById(location.hash.slice(1)) : null;
   if (initialTarget?.closest('#faq, #reviews')) {
-    const initialVisit = new AbortController();
-    const {signal} = initialVisit;
-    const stop = () => initialVisit.abort();
+    const arrival = new AbortController();
+    const {signal} = arrival;
+    const stop = () => arrival.abort();
+    const align = () => {
+      if (signal.aborted || !compact.matches) return;
+      const {top, bottom} = initialTarget.getBoundingClientRect();
+      const edge = index.offsetHeight;
+      if (bottom > 0 && top < edge + 8 && top > -edge) {
+        initialTarget.scrollIntoView({block:'start', behavior:'instant'});
+      }
+    };
     for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange', 'pagehide']) {
       window.addEventListener(event, stop, {signal, passive:true});
     }
-    const settle = () => {
-      if (signal.aborted) return;
-      const {top, bottom} = initialTarget.getBoundingClientRect();
-      if (bottom > 0 && top < index.offsetHeight + 8 && top > -index.offsetHeight) {
-        initialTarget.scrollIntoView({block:'start', behavior:'instant'});
-      }
-      stop();
-    };
+    window.addEventListener('scroll', align, {signal, passive:true});
     window.addEventListener('load', () => {
-      Promise.resolve(document.fonts?.ready).then(() => {
-        requestAnimationFrame(() => requestAnimationFrame(settle));
-      });
+      Promise.resolve(document.fonts?.ready).then(() => requestAnimationFrame(align));
+      window.setTimeout(stop, 3500);
     }, {once:true, signal});
   }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('main'));
