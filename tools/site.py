@@ -197,7 +197,11 @@ def build_contacts():
     shared = {name: indent(layout(CONTACTS, name), '      ' if name == 'contact' else '    ').lstrip()
               for name in COMMON}
     return read('tools/components/contacts.html.in').format(
-        **shared, **office_data(), root=prefix(CONTACTS), bridge=version('assets/contacts/bridge.webp'),
+        **shared, **office_data(), root=prefix(CONTACTS),
+        film=version('assets/contacts/two-cities.mp4'),
+        mobile_film=version('assets/contacts/two-cities-mobile.mp4'),
+        film_poster=version('assets/contacts/two-cities.webp'),
+        film_control=indent(video_control('Воспроизвести панораму городов'), '            ').lstrip(),
         assets=indent(styles_and_scripts(CONTACTS), '    ').lstrip())
 
 

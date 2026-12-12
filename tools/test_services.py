@@ -255,6 +255,13 @@ class ServiceTests(TestCase):
         page = Page(CONTACTS, source)
         self.assertIn('channels', page.ids)
         self.assertIn('requisites', page.ids)
+        self.assertNotIn('href="#requisites"', source)
+        self.assertNotIn('>hr@a1-reklama.ru<', source)
+        self.assertIn('data-copy-all', source)
+        for asset in ('two-cities.mp4', 'two-cities-mobile.mp4', 'two-cities.webp'):
+            self.assertEqual(source.count('assets/contacts/' + asset + '?v='), 1)
+        for asset in ('telegram.svg', 'max.svg'):
+            self.assertEqual(source.count('assets/contacts/' + asset), 2)
         self.assertEqual(source.count('scope="rowgroup"'), 4)
         self.assertEqual(source.count('scope="row"'), 25)
         for href in ('tel:' + info['phone'], 'mailto:' + info['email'], info['telegram'], info['max']):

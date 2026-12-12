@@ -1,6 +1,55 @@
 (() => {
   'use strict';
 
+  // Без сценариев остаются нативные элементы управления и обе ссылки.
+  function initFilm() {
+    const scene = document.querySelector('.city-film');
+    const film = scene.querySelector('video');
+    const control = scene.querySelector('.showreel-control');
+    if (!('IntersectionObserver' in window) || !film.canPlayType('video/mp4')) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let manual = null;
+    function update() {
+      control.toggleAttribute('data-playing', !film.paused);
+      const label = film.paused ? 'Воспроизвести панораму городов' : 'Приостановить панораму городов';
+      control.setAttribute('aria-label', label);
+      control.title = label;
+    }
+    function sync() {
+      const play = manual ?? (!reduced.matches && !navigator.connection?.saveData);
+      if (!visible || document.hidden || !play) film.pause();
+      else if (film.paused && !film.error) film.play().catch(update);
+    }
+    control.addEventListener('click', () => {
+      manual = film.paused;
+      sync();
+    });
+    film.addEventListener('play', update);
+    film.addEventListener('pause', update);
+    film.addEventListener('error', () => {
+      control.hidden = true;
+      observer.disconnect();
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(film);
+    reduced.addEventListener('change', () => {
+      if (reduced.matches && manual === true) manual = null;
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pagehide', () => film.pause());
+    window.addEventListener('pageshow', sync);
+    scene.dataset.enhanced = '';
+    film.controls = false;
+    control.hidden = false;
+    update();
+  }
+  initFilm();
+
   // Регион сайта определяет первый офис. Ссылки на карты меняют только карту.
   const maps = [...document.querySelectorAll('.office-map')];
   const mapLinks = document.querySelectorAll('.route-heading a');
@@ -55,6 +104,23 @@
     feedback.textContent = message;
     clearFeedback = setTimeout(() => { feedback.textContent = ''; }, 2800);
   }
+  const all = document.querySelector('[data-copy-all]');
+  const details = document.querySelector('.company-details');
+  all.hidden = false;
+  all.addEventListener('click', async () => {
+    const text = [...details.querySelectorAll('table')].map(table =>
+      [...table.rows].map(row =>
+        [...row.cells].map(cell => cell.innerText.trim().replace(/\s+/g, ' ')).join(': ')
+      ).join('\n')
+    ).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      announce('Реквизиты скопированы');
+    } catch {
+      window.getSelection().selectAllChildren(details);
+      announce('Реквизиты выделены. Скопируйте их вручную.');
+    }
+  });
   for (const source of document.querySelectorAll('[data-copy]')) {
     const button = control.cloneNode(true);
     const label = source.dataset.copy;
