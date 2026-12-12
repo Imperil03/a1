@@ -1,6 +1,13 @@
 (() => {
   const story = document.querySelector('[data-stage-story]');
   if (!story) return;
+  // Иллюстрации для сравнения на странице предпросмотра. По умолчанию остаётся исходный комплект.
+  if (new URLSearchParams(location.search).get('stages') === '2') {
+    for (const image of story.querySelectorAll('img[data-trial-src]')) {
+      image.alt = image.dataset.trialAlt;
+      image.src = image.dataset.trialSrc;
+    }
+  }
   const steps = [...story.querySelectorAll('.beat')];
   const pictures = steps.map(step => step.querySelector('.hero-image'));
   const texts = steps.map(step => step.querySelector('.chapter'));
