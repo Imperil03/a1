@@ -1,4 +1,4 @@
-"""Render the marketing approach and the kitchen buyer's journey film."""
+"""Render the marketing approach and the search demand to enquiry film."""
 from html import escape
 
 
@@ -25,12 +25,12 @@ def render_demand(prefix):
     <h2 class="service-content__title" id="service-approach-title" data-service-reveal>Продумываем, как сайт будет <em>привлекать клиентов</em></h2>
     <div class="demand-layout">
       <p class="demand-lead">Ещё до начала разработки изучаем ваш рынок, конкурентов, поисковый спрос и потребности покупателей. На основе этих данных определяем, какие направления бизнеса стоит раскрыть на сайте, какие страницы создать, чем их наполнить и как упростить обращение в компанию.</p>
-      <a class="demand-film" href="{media}.mp4" aria-label="Посмотреть ролик «От поиска кухни до заявки»" aria-details="demand-decisions">
+      <a class="demand-film" href="{media}.mp4?v=65ce2e814b" aria-label="Посмотреть ролик «От поискового спроса до заявки»" aria-details="demand-decisions">
         <video id="demand-movie" muted playsinline preload="none" width="1920" height="1080" aria-hidden="true"
-               poster="{media}.webp">
-          <source src="{media}.webm" type="video/webm">
-          <source src="{media}.mp4" type="video/mp4">
-          Посмотреть ролик «От поиска кухни до заявки»
+               poster="{media}.webp?v=cc2d524b55">
+          <source src="{media}.webm?v=66b6f48e32" type="video/webm">
+          <source src="{media}.mp4?v=65ce2e814b" type="video/mp4">
+          Посмотреть ролик «От поискового спроса до заявки»
         </video>
       </a>
       <div class="demand-copy">

@@ -25,7 +25,7 @@
 
   const player = section.querySelector('.demand-film');
   const film = player.querySelector('video');
-  const title = 'ролик «От поиска кухни до заявки»';
+  const title = 'ролик «От поискового спроса до заявки»';
   const startAt = 0.4;
   let onScreen = false;
   let readyToStart = false;
