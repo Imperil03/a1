@@ -25,6 +25,8 @@ class Page(HTMLParser):
         self.resources = Counter()
         self.company = []
         self.headings = 0
+        self.is_service = False
+        self.hero = {}
         self.feed(read(name))
         self.close()
 
@@ -37,6 +39,12 @@ class Page(HTMLParser):
             raise ValueError(f'{self.base} — у изображения нет источника')
         if tag == 'h1':
             self.headings += 1
+        classes = attrs.get('class', '').split()
+        if tag == 'body':
+            self.is_service = 'service-page' in classes
+        for name in ('hero-category', 'hero-statement'):
+            if name in classes:
+                self.hero[name] = (tag, attrs.get('role'))
         if 'id' in attrs:
             self.ids[attrs['id']] += 1
         for key in ('aria-controls', 'aria-labelledby', 'aria-describedby'):
@@ -65,6 +73,11 @@ def inspect(pages):
                 yield f'{name} — проверьте ссылку «О компании»'
             if page.headings != 1:
                 yield f'{name} — найдено H1 {page.headings}'
+            if page.is_service:
+                if page.hero.get('hero-category') != ('h1', None):
+                    yield f'{name} — название услуги над слоганом должно быть H1'
+                if page.hero.get('hero-statement') != ('p', None):
+                    yield f'{name} — маркетинговый слоган должен быть абзацем без роли заголовка'
             for key in page.controls - page.ids.keys():
                 yield f'{name} — нет элемента с id="{key}"'
         for link in page.links:

@@ -209,6 +209,15 @@ main>.services-lab {
   background: #fff;
 }
 
+/* Заголовок следует за списком в пределах раздела. У услуги сверху закреплено меню. */
+@media (min-height: 381px) {
+  .faq-section .faq-intro {
+    position: sticky;
+    top: calc(var(--service-anchor-gap, 0px) + 32px);
+    align-self: start;
+  }
+}
+
 .faq-list {
   border-top: 1px solid var(--line);
 }
@@ -1060,6 +1069,7 @@ main>.services-lab {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+  .type-study:not(.service-page) .faq-intro { position: static; }
 
   .type-study .case-tile {
     min-height: 400px;
