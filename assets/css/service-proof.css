@@ -1,6 +1,221 @@
-/* The service uses the homepage components with a focused set of portraits and reviews. */
+/* The service shares the home portrait treatment, with a manual team gallery. */
+.service-page #team {
+  --people-visible: 6;
+  --people-gap: clamp(16px, 1.5vw, 36px);
+  --people-accent: #b83c09;
+  background: var(--surface-canvas);
+}
+.service-page #team > .section-inner {
+  padding-block: clamp(56px, 5.6vw, 124px) clamp(56px, 6.25vw, 132px);
+}
+.service-page #team .section-heading {
+  display: block;
+  margin-bottom: clamp(28px, 2.9vw, 57px);
+}
+.service-page #team .section-heading h2 {
+  max-width: none;
+  text-wrap: balance;
+}
+.service-page #team .section-heading > .project-team-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px clamp(26px, 4vw, 92px);
+  margin: clamp(18px, 1.6vw, 28px) 0 0;
+  max-width: none;
+}
+.service-page #team .project-team-intro > p {
+  max-width: 70ch;
+  margin: 0;
+  font-size: clamp(18px, 1.35vw, 24px);
+  color: var(--muted);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.service-page #team .project-team-actions,
+.service-page #team .team-navigation,
+.service-page #team .team-buttons {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.service-page #team .project-team-actions {
+  gap: clamp(24px, 3.7vw, 86px);
+  justify-content: space-between;
+}
+.service-page #team .project-team-actions .text-link {
+  margin: 0;
+  min-height: 44px;
+  font-size: clamp(17px, 1.24vw, 23px);
+  font-weight: 540;
+  color: var(--people-accent);
+}
+.service-page #team .team-navigation { gap: clamp(16px, 1.35vw, 26px); }
+.service-page #team .team-navigation[hidden] { display: none; }
+.service-page #team .team-range {
+  margin:0;
+  white-space:nowrap;
+  font-size:clamp(16px, 1.15vw, 21px);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.service-page #team .team-range-value strong { color:var(--ink);font-weight:580; }
+.team-announcement {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  white-space:nowrap;
+  clip-path:inset(50%);
+}
+.service-page #team .team-buttons { gap: 9px; }
+.service-page #team .team-buttons button {
+  width:clamp(46px,3.6vw,64px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid var(--surface-control);
+  background:transparent;
+  color:var(--ink);
+  border-radius:50%;
+  cursor:pointer;
+}
+.service-page #team .team-buttons button:disabled {
+  color:var(--surface-icon);
+  border-color:var(--surface-line);
+  opacity:.56;
+  cursor:default;
+}
+.service-page #team .team-buttons svg {
+  width:50%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.service-page #team :is(button,.people-grid,.text-link):focus-visible {
+  outline:3px solid var(--action);
+  outline-offset:4px;
+}
+@media (hover:hover) {
+  .service-page #team .team-buttons button:hover:enabled {
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+}
 .service-page #team .people-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display:grid;
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% + var(--people-gap)) / var(--people-visible) - var(--people-gap));
+  gap:var(--people-gap);
+  list-style:none;
+  margin:0;
+  padding:0;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+}
+.service-page #team[data-gallery-ready] .people-grid { scrollbar-width:none; cursor:grab; }
+.service-page #team[data-gallery-ready] .people-grid::-webkit-scrollbar { display:none; }
+.service-page #team .people-grid.review-drag-snap {scroll-snap-type:none}
+.service-page #team .people-grid.is-dragging {cursor:grabbing;user-select:none}
+.service-page #team .people-grid[data-review-pointer-focus] {outline:none}
+.service-page #team .people-grid > li {min-width:0;scroll-snap-align:start}
+.service-page #team .people-grid figure {margin:0}
+.service-page #team .people-grid :is(.person-photo,.person-placeholder) {
+  aspect-ratio: 9 / 10;
+  border-radius: clamp(12px,1.05vw,20px);
+  overflow:hidden;
+}
+.service-page #team .people-grid .person-photo img {pointer-events:none;}
+.service-page #team .person-photo--kirillov {--team-portrait-scale:1.68}
+.service-page #team .person-photo--kirillov > img {object-position:50% 42%;transform-origin:50% 24%}
+.service-page #team .person-photo--ivachev-2026 > img {object-position:48% 22%}
+.service-page #team .person-photo--kostetskaya {--team-portrait-scale:1.23}
+.service-page #team .person-photo--kostetskaya > img {object-position:50% 14%;transform-origin:50% 16%}
+.service-page #team .person-photo--plaxina > img {object-position:55% 50%}
+.service-page #team .person-photo--davidov > img {object-position:50% 50%}
+.service-page #team .person-photo--butorin {--team-portrait-scale:1.24}
+.service-page #team .person-photo--butorin > img {object-position:53% 16%;transform-origin:53% 26%}
+.service-page #team .person-photo--avdonenkova {--team-portrait-scale:1.12}
+.service-page #team .person-photo--avdonenkova > img {object-position:50% 91%}
+.service-page #team .people-grid .person-placeholder {
+  display:grid;
+  place-items:center;
+  background:#eae3f1;
+  color:var(--ink);
+  font-size:clamp(48px,5vw,104px);
+  letter-spacing:-.04em;
+  font-weight:490;
+}
+.service-page #team .people-grid li:last-child .person-placeholder { background:#f6e1d7; }
+.service-page #team .people-grid figcaption { padding-top: clamp(14px,1.3vw,26px); }
+.service-page #team .people-grid figcaption strong {
+  display:block;
+  font-size:clamp(19px,1.37vw,30px);
+  font-weight:560;
+  line-height:1.14;
+  letter-spacing:-.029em;
+  margin:0 0 .42em;
+  text-wrap:balance;
+  overflow-wrap:normal;
+}
+.service-page #team .people-grid figcaption strong b {font-weight:inherit}
+.service-page #team .people-grid figcaption span {
+  display:block;
+  font-size:clamp(15px,1.07vw,20px);
+  line-height:1.39;
+  max-width:30ch;
+  text-wrap:pretty;
+  color:var(--muted);
+}
+@media (min-width: 2800px) {
+  .service-page #team > .section-inner {max-width:2800px;margin-inline:auto}
+}
+@media (min-width: 2260px) {
+  .service-page #team { --people-gap: clamp(34px,1.6vw,56px); }
+}
+@media (max-width: 1399px) {
+  .service-page #team { --people-visible: 5; }
+}
+@media (max-width: 1160px) {
+  .service-page #team { --people-visible: 4; }
+  .service-page #team .section-heading > .project-team-intro {
+    flex-direction:column;align-items:stretch;row-gap:20px;
+  }
+}
+@media (max-width: 900px) {
+  .service-page #team { --people-visible: 3; }
+}
+@media (max-width: 680px) {
+  .service-page #team { --people-visible: 2; }
+}
+@media (max-width: 500px) {
+  .service-page #team { --people-gap:clamp(12px,3.5vw,16px); }
+  .service-page #team .people-grid figcaption strong {font-size:clamp(16px,4.7vw,20px)}
+  .service-page #team .people-grid figcaption strong b {display:block}
+  .service-page #team .people-grid figcaption span {font-size:clamp(14px,3.85vw,16px);overflow-wrap:anywhere}
+  .service-page #team .team-navigation {gap:0}
+  .service-page #team .section-heading {margin-bottom:22px}
+  .service-page #team .team-buttons {gap:7px}
+  .service-page #team .team-buttons button {width:44px}
+  .service-page #team .project-team-actions {gap:12px;flex-wrap:wrap}
+  .service-page #team .project-team-actions .text-link {font-size:16px;gap:7px}
+  .service-page #team .project-team-actions .text-link svg {width:16px}
+  .service-page #team .team-range-value {display:none}
+}
+@media (max-width: 355px) {
+  .service-page #team .project-team-actions .text-link {font-size:15px}
+  .service-page #team .project-team-actions {gap:8px}
+  .service-page #team .people-grid figcaption span {font-size:13.5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .service-page #team .team-buttons button {transition:color .18s ease,background-color .18s ease,border-color .18s ease}
 }
 
 .service-page #reviews .service-all-reviews {
@@ -23,11 +238,5 @@
 
   .service-page #reviews .review-navigation:has([data-track-prev]:disabled):has([data-track-next]:disabled) {
     display: none;
-  }
-}
-
-@media (max-width: 920px) {
-  .service-page #team .people-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

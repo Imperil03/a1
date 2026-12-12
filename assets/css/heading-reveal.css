@@ -1,4 +1,4 @@
-/* Typography remains unchanged until a heading has been prepared by the scroll entrance. */
+/* The original nodes are restored when the shared heading entrance finishes. */
 :root .a1-heading-mask {
   all: unset;
   display: inline-block;
@@ -10,10 +10,6 @@
   all: unset;
   display: inline-block;
   vertical-align: baseline;
-}
-
-:root [data-heading-reveal="pending"] .a1-heading-word {
-  transform: translateY(125%);
 }
 
 :root [data-heading-reveal="running"] .a1-heading-word {

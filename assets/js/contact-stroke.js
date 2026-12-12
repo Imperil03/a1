@@ -19,7 +19,8 @@
   const ease = value => value * value * (3 - 2 * value);
   let scene;
   let visible = false;
-  let played = false;
+  // The shared entrance handles H2. The outline still responds to hover.
+  let played = heading.hasAttribute('data-heading-reveal');
   let hovering = false;
   let started = null;
   let transition;
@@ -237,7 +238,7 @@
   }).catch(stop);
 
   heading.addEventListener('pointerenter', event => {
-    if (!played || !visible || !fine.matches || reduced.matches || event.pointerType !== 'mouse') return;
+    if (heading.dataset.headingReveal === 'running' || !played || !visible || !fine.matches || reduced.matches || event.pointerType !== 'mouse') return;
     hovering = true;
     if (started === null) {
       try { slide(0, performance.now()); } catch { stop(); }
