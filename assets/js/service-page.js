@@ -165,6 +165,31 @@
   compact.addEventListener('change', layout);
   layout();
   revealTarget();
+  // На мобильном экране высота блоков выше якоря меняется при загрузке
+  // шрифта. Исправляем только перекрытие заголовка начальной ссылки.
+  const initialTarget = compact.matches && location.hash
+    ? document.getElementById(location.hash.slice(1)) : null;
+  if (initialTarget?.closest('#faq, #reviews')) {
+    const initialVisit = new AbortController();
+    const {signal} = initialVisit;
+    const stop = () => initialVisit.abort();
+    for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange', 'pagehide']) {
+      window.addEventListener(event, stop, {signal, passive:true});
+    }
+    const settle = () => {
+      if (signal.aborted) return;
+      const {top, bottom} = initialTarget.getBoundingClientRect();
+      if (bottom > 0 && top < index.offsetHeight + 8 && top > -index.offsetHeight) {
+        initialTarget.scrollIntoView({block:'start', behavior:'instant'});
+      }
+      stop();
+    };
+    window.addEventListener('load', () => {
+      Promise.resolve(document.fonts?.ready).then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(settle));
+      });
+    }, {once:true, signal});
+  }
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('main'));
   document.fonts?.ready.then(measure);
   addEventListener('resize', measure, { passive: true });
