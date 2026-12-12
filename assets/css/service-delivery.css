@@ -97,12 +97,15 @@
 
 /* Сдача проекта, гарантийные обязательства и дальнейшая работа. */
 .service-content > .delivery-handover {
-  --handover-accent: #b83c09;
+  --handover-accent: #ff9665;
+  --surface-line: #65526f;
+  --muted: #dfd3e7;
   --handover-space: clamp(40px, 4.6vw, 96px);
   --handover-head: clamp(27px, 2.25vw, 46px);
   --handover-text: clamp(17px, 1.34vw, 23px);
   padding-block: clamp(62px, 6.1vw, 142px) clamp(52px, 6.6vw, 144px);
-  background: var(--paper);
+  background: var(--ink);
+  color: var(--paper);
 }
 .delivery-handover__intro .service-content__title {
   max-width: none;
@@ -116,6 +119,7 @@
 .delivery-handover__intro p {
   max-width: 74ch;
   margin-top: clamp(20px, 1.8vw, 36px);
+  color: #f3eaf5;
   font-size: clamp(18px, 1.4vw, 25px);
   line-height: 1.5;
 }
@@ -173,13 +177,14 @@
   align-content: space-between;
   row-gap: clamp(26px, 2vw, 44px);
   padding: clamp(28px, 2.6vw, 64px);
-  background: #2c163c;
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   border-radius: clamp(18px, 1.8vw, 36px);
 }
 .delivery-warranty h3 {text-wrap: nowrap; font-size: clamp(21px, 6.4cqi, 48px)}
 .delivery-warranty strong {
   display: block;
+  color: #b83c09;
   margin-top: .17em;
   font-size: clamp(28px, 11.5cqi, 98px);
   font-weight: 550;
@@ -198,7 +203,7 @@
   max-width: 54ch;
   font-size: var(--handover-text);
   line-height: 1.48;
-  color: #f1e9f5;
+  color: #3e2948;
 }
 .delivery-follow-up {
   margin-top: var(--handover-space);
@@ -232,6 +237,7 @@
   text-underline-offset: .25em;
 }
 .delivery-follow-up a:is(:hover,:focus-visible) {text-decoration: underline}
+.delivery-handover a:focus-visible {outline: 3px solid #ffae79; outline-offset: 5px}
 .delivery-follow-up a svg {
   flex: none;
   width: 1em;

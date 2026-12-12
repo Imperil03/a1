@@ -1,7 +1,10 @@
 .service-content > .demand-section {
-  --demand-accent: color-mix(in srgb, var(--action) 83%, var(--ink));
+  --demand-accent: #ff9057;
+  --surface-line: #4b414f;
+  --muted: #d8cedd;
   padding-block: clamp(48px, 6vw, 110px) clamp(52px, 5.3vw, 96px);
-  background: var(--paper);
+  background: #110e16;
+  color: var(--paper);
 }
 
 .demand-section .service-content__title {
@@ -22,6 +25,7 @@
   grid-area: lead;
   max-inline-size: 72ch;
   line-height: 1.5;
+  color: #f0eaf3;
 }
 .demand-film {
   grid-area: film;
@@ -29,7 +33,10 @@
   align-self: end;
   min-inline-size: 0;
   border-radius: clamp(10px, 1.05vw, 20px);
+  outline: 1px solid #694675;
+  outline-offset: -1px;
 }
+.demand-section .demand-film:focus-visible { outline: 3px solid #ffae79; outline-offset: 5px; }
 .demand-film video {
   display: block;
   width: 100%;
@@ -53,12 +60,22 @@
   gap: clamp(24px, 1.95vw, 42px);
 }
 .demand-decision {
+  position: relative;
   border-block-start: 1px solid var(--surface-line);
   padding-block-start: clamp(15px, 1.1vw, 22px);
 }
 .demand-decision:first-child {
   padding-block-start: 0;
   border-block-start: 0;
+}
+.demand-decision + .demand-decision::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 7px;
+  background: #ff7238;
 }
 .service-content .demand-decision h3 {
   font-size: clamp(21px, 1.65vw, 31px);

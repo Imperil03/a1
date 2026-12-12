@@ -1,4 +1,7 @@
-.service-page #contact[data-contact-layout="dialogue"] .contact-copy + .contact-copy {
+.service-page #contact .contact-paragraphs {
+  align-self: end;
+}
+.service-page #contact[data-contact-layout="dialogue"] .contact-paragraphs .contact-copy + .contact-copy {
   margin-top: .65em;
 }
 

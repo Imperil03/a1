@@ -61,9 +61,13 @@ def layout(page, name):
     if name == 'contact':
         content = data('components/contact')['development' if service else 'default']
         response = content['response']
+        copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
+        if len(content['copy']) > 1:
+            # В сетке под заголовком для текста выделена одна строка.
+            copy = f'<div class="contact-paragraphs">{copy}</div>'
         slots.update(
             source=' data-source-section="contact-title"' if service else '',
-            copy=''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy']),
+            copy=copy,
             response=f'<p class="response-time">{escape(response)}</p>' if response else '',
             messenger=escape(content['messenger']))
     if name == 'cases':
