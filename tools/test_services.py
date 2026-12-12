@@ -4,10 +4,10 @@ from runpy import run_path
 from unittest import TestCase, main
 
 import prototype
-from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, DEVELOPMENT, HOME, PRICES, PRICES_URL,
-                      ROOT, data, read, services, unique_keys)
+from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL,
+                      PRICES, PRICES_URL, ROOT, data, read, services, unique_keys)
 from check_site import BASE, Page
-from service import SECTIONS
+from service import sections_for
 
 # site — также имя встроенного модуля Python.
 build_service = run_path(str(ROOT / 'tools/site.py'))['build_service']
@@ -27,13 +27,14 @@ class ServiceTests(TestCase):
                 category, statement = ('p', 'h1') if 'eyebrow' in spec['hero'] else ('h1', 'p')
                 self.assertEqual(page.hero['hero-category'], (category, None))
                 self.assertEqual(page.hero['hero-statement'], (statement, None))
-                self.assertEqual(page.menu, [anchor for key, anchor, *_ in SECTIONS if key in spec])
+                self.assertEqual(page.menu, [row[1] for row in sections_for(spec)])
                 self.assertEqual(page.sections, ['service-hero-title', *page.menu, 'contact-title'])
                 self.assertEqual(page.controls - page.ids.keys(), set())
                 self.assertEqual(page.stage_count, len(spec['process']['items']))
-                folded = spec['process'].get('variant') == 'accordion'
+                variant = spec['process'].get('variant')
+                folded = variant == 'accordion'
                 self.assertEqual(page.stage_details, page.stage_count if folded else 0)
-                self.assertEqual(page.stage_art, 0 if folded else page.stage_count)
+                self.assertEqual(page.stage_art, 0 if variant in ('accordion', 'timeline') else page.stage_count)
                 self.assertEqual(max(page.resources.values()), 1)
                 self.assertEqual(max(page.ids.values()), 1)
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
@@ -125,6 +126,34 @@ class ServiceTests(TestCase):
                 for anchor in ('audit-direct', 'retargeting', 'reklama-v-rsya', 'tovarnaya-reklama'):
                     self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, links)
                     self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+
+    def test_marketing(self):
+        spec = deepcopy(dict(services())[MARKETING])
+        source = build_service(MARKETING, spec)
+        page = Page(MARKETING, source)
+        self.assertEqual(page.menu, [
+            'service-scenarios-title', 'service-diagnostics-title', 'service-directions-title',
+            'service-cases-title', 'service-project-team-title', 'service-process-title',
+            'service-report-title', 'service-pricing-title', 'reviews-title', 'service-faq-title',
+        ])
+        self.assertEqual(page.stage_count, 5)
+        self.assertEqual(source.count('id="direction-'), 7)
+        self.assertEqual(source.count('<details id="faq-'), 8)
+        self.assertEqual(source.count('100 000 ₽'), 2)
+        self.assertNotIn('class="offer-price"', source)
+        self.assertLess(source.index('class="sc-director"'), source.index('id="reviews-title"'))
+        for path in (HOME, ABOUT, PRICES, *dict(services())):
+            self.assertGreaterEqual(Page(path).links.count(BASE + MARKETING_URL), 3 if path in (HOME, PRICES) else 2)
+        href = f'href="../{MARKETING_URL}"'
+        self.assertEqual(prototype.navigation('prototype/seo/index.html', 'header').count(href), 2)
+        self.assertEqual(prototype.navigation('prototype/seo/index.html', 'footer').count(href), 1)
+        spec['order'].append('faq')
+        with self.assertRaisesRegex(ValueError, 'order'):
+            build_service(MARKETING, spec)
+        spec['order'].pop()
+        spec['process']['items'] = []
+        with self.assertRaisesRegex(ValueError, 'process.items'):
+            build_service(MARKETING, spec)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []

@@ -1,0 +1,14 @@
+{intro}
+<div class="sc-budget">
+  <div class="sc-budget-offer">
+    <h3>{heading}</h3>
+    <strong>{price}</strong>
+    <p>{description}</p>
+  </div>
+  <div class="sc-budget-included">
+    <h3>{included}</h3>
+    {items}
+  </div>
+  {extra}
+</div>
+{action}

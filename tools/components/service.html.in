@@ -13,7 +13,7 @@
     <a class="skip-link" href="#main-content">К содержимому</a>
     {header}
     <main id="main-content" tabindex="-1">
-      <section class="service-opening showreel-stage" data-source-section="service-hero-title" aria-labelledby="service-hero-title">
+      <section class="service-opening showreel-stage{hero_variant}" data-source-section="service-hero-title" aria-labelledby="service-hero-title">
         <div class="home-hero home-hero--flow" id="hero">
           <div class="hero-inner">
             <div class="service-breadcrumbs">

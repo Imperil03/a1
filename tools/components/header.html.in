@@ -121,7 +121,7 @@
                   <p class="catalog-description">За стратегию продвижения, реализацию и аналитику отвечает одна команда A1. Все специалисты работают по общему плану, а инструменты дополняют друг друга и решают одну задачу — привлекать больше целевых обращений.</p>
                   <ul class="catalog-links" style="--catalog-link-rows: 1">
                     <li>
-                      <a class="catalog-destination" href="{root}prototype/complex-marketing/" rel="noopener" target="_blank">Комплексный интернет-маркетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                      <a class="catalog-destination" href="{marketing}" rel="noopener" target="_blank">Комплексный интернет-маркетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
                   </ul>
                 </section>

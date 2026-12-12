@@ -119,10 +119,12 @@ def inspect(pages):
                     yield f'{name} — предпросмотр должен оставаться закрытым от индексации'
             if page.is_service:
                 spec = SERVICES[name]
-                folded = spec['process'].get('variant') == 'accordion'
+                variant = spec['process'].get('variant')
+                folded = variant == 'accordion'
                 stages = len(spec['process']['items'])
                 if (page.stage_count != stages or not stages or
-                        page.stage_art != (0 if folded else stages) or
+                        any(f'service-stage-{i}' not in page.ids for i in range(1, stages + 1)) or
+                        page.stage_art != (0 if variant in ('accordion', 'timeline') else stages) or
                         page.stage_details != (stages if folded else 0)):
                     yield f'{name} — проверьте раскрытия или подписи иллюстраций этапов'
                 if set(page.menu) - page.h2:
@@ -158,6 +160,8 @@ def inspect(pages):
             yield f'{name} — не найдена иллюстрация {path}#{parts.fragment}'
         elif path in pages and parts.fragment and unquote(parts.fragment) not in pages[path].ids:
             yield f'{name} — не найден {path}#{parts.fragment}'
+        elif path == 'prototype/complex-marketing/index.html':
+            yield f'{name} — ссылка на прежнюю версию комплексного маркетинга'
         elif path == 'prototype/razrabotka-sajtov/index.html':
             yield f'{name} — ссылка на прежнюю версию разработки сайтов'
         elif path == 'prototype/prices/index.html':

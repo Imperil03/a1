@@ -1,0 +1,10 @@
+{intro}
+<div class="sc-report-body">
+  <div>
+    <h3>{heading}</h3>
+    {items}
+  </div>
+  <p class="sc-report-focus">{focus}</p>
+</div>
+{extra}
+<p class="sc-note">{note}</p>

@@ -27,7 +27,7 @@ def render_person(person, prefix):
         </li>'''
 
 
-def render_team(page, people):
+def render_team(page, people, *, before_intro=""):
     prefix = page_prefix(page["file"])
     if page.get("layout") == "directory":
         return render_directory(page, people, prefix)
@@ -35,7 +35,7 @@ def render_team(page, people):
     cards = "\n".join(render_person(person, prefix) for person in people)
     return f'''{START}
       <header class="section-heading">
-        <h2 id="{heading_id}">{escape(page["heading"])}</h2>
+        <h2 id="{heading_id}">{escape(page["heading"])}</h2>{before_intro}
         <div class="project-team-intro">
           <p>{escape(page["intro"])}</p>
           <div class="project-team-actions">

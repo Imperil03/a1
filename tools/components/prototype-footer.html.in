@@ -15,7 +15,7 @@
           <li><a href="{development}">Разработка сайтов</a></li>
           <li><a href="seo/">SEO-продвижение</a></li>
           <li><a href="{advertising}">Контекстная реклама</a></li>
-          <li><a href="complex-marketing/">Комплексный интернет-маркетинг</a></li>
+          <li><a href="{marketing}">Комплексный интернет-маркетинг</a></li>
           <li><span class="site-footer__service-label">Внедрение CRM</span></li>
           <li><span class="site-footer__service-label">Мобильные приложения</span></li>
           <li><span class="site-footer__service-label">Веб-дизайн</span></li>

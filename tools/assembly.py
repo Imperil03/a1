@@ -15,6 +15,8 @@ DEVELOPMENT_URL = 'preview/razrabotka-sajtov/'
 DEVELOPMENT = DEVELOPMENT_URL + 'index.html'
 ADVERTISING_URL = 'preview/kontekstnaya-reklama/'
 ADVERTISING = ADVERTISING_URL + 'index.html'
+MARKETING_URL = 'preview/complex-marketing/'
+MARKETING = MARKETING_URL + 'index.html'
 
 
 def read(path):

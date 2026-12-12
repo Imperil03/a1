@@ -205,7 +205,7 @@
             </div>
           </div>
           <ul class="mega-panel__links">
-            <li><a class="mega-panel__hub-link" href="complex-marketing/">Комплексный интернет-маркетинг</a></li>
+            <li><a class="mega-panel__hub-link" href="{marketing}">Комплексный интернет-маркетинг</a></li>
           </ul>
         </div>
 
@@ -383,7 +383,7 @@
             </ul>
           </details>
         </li>
-        <li><a class="mobile-service-hub" href="complex-marketing/">Комплексный интернет-маркетинг</a></li>
+        <li><a class="mobile-service-hub" href="{marketing}">Комплексный интернет-маркетинг</a></li>
         <li>
           <details>
             <summary>Внедрение CRM</summary>

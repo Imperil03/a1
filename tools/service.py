@@ -256,9 +256,110 @@ def pricing(section, heading_id, root):
                      expenses=checklist(expenses), note=esc(expenses['note']), action=action(section))
 
 
+def item_list(items):
+    rows = ''.join(f'<li>{esc(item)}</li>' for item in items)
+    return f'<ul class="sc-list" role="list">{rows}</ul>'
+
+
+def disclosure(extra):
+    return f'''<details class="sc-fold">
+  <summary><h3>{esc(extra["heading"])}</h3></summary>
+  {item_list(extra["items"])}
+</details>'''
+
+
+def estimate(section):
+    return f'''<div class="sc-estimate">
+  <p>{esc(section["note"])}</p>
+  {action(section)}
+</div>'''
+
+
+def scenarios(section, heading_id, root):
+    icons = data('components/service-icons')
+    rows = [f'''  <li>
+    <svg viewBox="0 0 60 60" aria-hidden="true">{icons[item["icon"]]}</svg>
+    <h3>{esc(item["heading"])}</h3>
+    <div><p>{esc(item["audience"])}</p><p>{esc(item["work"])}</p></div>
+  </li>''' for item in section['items']]
+    return (f'{intro(section, heading_id)}\n<ul class="sc-scenarios" role="list">\n'
+            + '\n'.join(rows) + f'\n</ul>\n<p class="sc-note">{esc(section["note"])}</p>')
+
+
+def diagnostics(section, heading_id, root):
+    columns = [f'''<div>
+  <h3>{esc(group["heading"])}</h3>
+  {item_list(group["items"])}
+</div>''' for group in section['columns']]
+    return component('service-diagnostics', id=heading_id, heading=esc(section['heading']),
+                     subtitle=esc(section['subtitle']), intro=esc(section['intro']),
+                     columns='\n'.join(columns), action=estimate(section))
+
+
+def directions(section, heading_id, root):
+    folds = []
+    for item in section['items']:
+        paragraphs = ''.join(f'<p>{p.replace("{root}", root)}</p>' for p in item['copy_html'])
+        opened = ' open' if not folds else ''
+        folds.append(f'''  <details class="sc-fold" id="{esc(item["id"])}"{opened}>
+    <summary><h3>{esc(item["heading"])}</h3></summary>
+    <div>{paragraphs}</div>
+  </details>''')
+    return (f'{intro(section, heading_id)}\n<div class="sc-directions">\n'
+            + '\n'.join(folds) + '\n</div>')
+
+
+def team_context(details):
+    copy = ''.join(f'<p>{esc(text)}</p>' for text in details['copy'])
+    groups = ''.join(f'<div><p>{esc(g["heading"])}</p>{item_list(g["items"])}</div>'
+                     for g in details['groups'])
+    return f'''
+        <div class="sc-team-context">
+          <p>{esc(details["lead"])}</p>
+          <div class="sc-team-roles">
+            <div>{copy}</div>
+            {groups}
+          </div>
+        </div>'''
+
+
+def timeline(section, heading_id, root):
+    steps = [f'''  <li class="beat">
+    <h3 id="service-stage-{n}"><span aria-hidden="true">{n:02}.</span> {esc(item["heading"])}</h3>
+    <p>{esc(item["work"])}</p>
+  </li>''' for n, item in enumerate(section['items'], 1)]
+    return (f'{intro(section, heading_id)}\n<ol class="sc-timeline" role="list">\n'
+            + '\n'.join(steps) + '\n</ol>')
+
+
+def report(section, heading_id, root):
+    summary = section['summary']
+    return component('service-report', intro=intro(section, heading_id), heading=esc(summary['heading']),
+                     items=item_list(summary['items']), focus=esc(section['focus']),
+                     extra=disclosure(section['extra']), note=esc(section['note']))
+
+
+def retainer(section, heading_id, root):
+    offer = section['offer']
+    included = section['included']
+    return component('service-retainer', intro=intro(section, heading_id), heading=esc(offer['heading']),
+                     description=esc(offer['description']), price=esc(offer['price']),
+                     included=esc(included['heading']), items=item_list(included['items']),
+                     extra=disclosure(section['extra']), action=estimate(section))
+
+
+def director(section, root):
+    quote = ''.join(f'<p>{p}</p>' for p in section['quote_html'])
+    return component('service-director', author=esc(section['name']), role=esc(section['role']),
+                     label=esc(section['label']), portrait=media(root, section['portrait']), quote=quote)
+
+
 # Порядок разделов и ссылок в закреплённом меню задаётся один раз.
 CASES_HEADING = 'service-cases-title'
 SECTIONS = (
+    ('scenarios', 'service-scenarios-title', 'sc-block sc-tasks', scenarios),
+    ('diagnostics', 'service-diagnostics-title', 'sc-block sc-diagnosis', diagnostics),
+    ('directions', 'service-directions-title', 'sc-block sc-scope', directions),
     ('formats', 'site-types-title', 'delivery-formats', formats),
     ('tasks', 'service-tasks-title', 'service-tasks', topics),
     ('approach', 'service-approach-title', 'demand-section', approach),
@@ -269,6 +370,8 @@ SECTIONS = (
     ('cases', CASES_HEADING, '', None),
     ('process', 'service-process-title', 'sc-service-process delivery-process', process),
     ('handover', 'service-after-launch-title', 'delivery-handover', handover),
+    ('report', 'service-report-title', 'sc-block sc-report', report),
+    ('retainer', 'service-pricing-title', 'sc-block sc-pricing', retainer),
     ('reporting', 'service-reporting-title', 'service-reporting service-dark', comparison),
     ('pricing', 'service-pricing-title', 'service-pricing', pricing),
     ('team', 'service-project-team-title', 'home-section team-section', None),
@@ -277,31 +380,52 @@ SECTIONS = (
 )
 
 
+def sections_for(spec):
+    by_key = {row[0]: row for row in SECTIONS if row[0] in spec}
+    order = spec.get('order', list(by_key))
+    if len(set(order)) != len(order) or set(order) != by_key.keys():
+        raise ValueError('Проверьте состав и порядок разделов услуги в order')
+    sections = [by_key[key] for key in order]
+    if len({row[1] for row in sections}) != len(sections):
+        raise ValueError('Разделы услуги используют одинаковый якорь')
+    return sections
+
+
 def render(page, spec, *, assets, shared, video_control):
     for section in ('hero', 'cases', 'process', 'team', 'reviews', 'faq'):
         if section not in spec:
             raise ValueError(f'{page} — отсутствует раздел {section}')
     for section in ('formats', 'approach', 'tasks', 'quality', 'landing', 'assessment',
-                    'channels', 'process', 'reporting', 'pricing', 'faq'):
-        field = {'approach': 'points', 'assessment': 'columns', 'reporting': 'columns'}.get(section, 'items')
+                    'channels', 'process', 'reporting', 'pricing', 'faq',
+                    'scenarios', 'diagnostics', 'directions'):
+        field = {'approach': 'points', 'assessment': 'columns', 'reporting': 'columns',
+                 'diagnostics': 'columns'}.get(section, 'items')
         if section in spec and not spec[section][field]:
             raise ValueError(f'{page} — нет данных в {section}.{field}')
     root = prefix(page)
     links, sections = [], []
-    for key, heading_id, classes, renderer in SECTIONS:
-        if key not in spec:
-            continue
+    for key, heading_id, classes, renderer in sections_for(spec):
         section = spec[key]
+        if key == 'process' and section.get('variant') == 'timeline':
+            classes, renderer = 'sc-block sc-workflow', timeline
         links.append(f'<a href="#{heading_id}">{esc(section["nav"])}</a>')
         if key == 'cases':
             sections.append((False, shared['cases']))
             continue
         if key == 'team':
-            content = team.render_team(dict(section, file=page, heading_id=heading_id), data('team')['people'])
+            people = data('team')['people']
+            if 'members' in section:
+                by_name = {person['name']: person for person in people}
+                people = [by_name[name] for name in section['members']]
+            context = team_context(section['details']) if 'details' in section else ''
+            content = team.render_team(dict(section, file=page, heading_id=heading_id), people,
+                                       before_intro=context)
         elif key == 'reviews':
             content = reviews.render_reviews(dict(section, file=page), data('reviews'))
         else:
             content = renderer(section, heading_id, root)
+        if 'director' in section:
+            content += '\n' + director(section['director'], root)
         in_content = 'home-section' not in classes.split()
         anchor = '' if in_content else f' id="{key}"'
         wrapper = 'sc-container' if in_content else 'section-inner'
@@ -327,6 +451,7 @@ def render(page, spec, *, assets, shared, video_control):
     movie = hero['video']
     return component('service', root=root, assets=assets, header=shared['header'], footer=shared['footer'],
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
+                     hero_variant=' service-opening--compact' if hero.get('compact') else '',
                      heading=esc(hero['heading']), hero_title=hero_title(hero),
                      lead=esc(hero['lead']), action=esc(hero['action']), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),

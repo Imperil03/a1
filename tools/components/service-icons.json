@@ -17,5 +17,9 @@
   "growth": "<path d=\"M8 52h45M13 45v-8m11 8V31m11 14v-9m11 9V26\"/><path class=\"offer-symbol-accent\" d=\"M8 28 25 15l9 9L52 7M40 7h12v12\"/>",
   "tracking": "<path d=\"M5 8h48v38H34l-11 8v-8H5zm0 10h48\"/><path class=\"offer-symbol-accent\" d=\"M13 32h8l4-8 6 15 4-7h10\"/>",
   "qualified": "<circle cx=\"24\" cy=\"17\" r=\"11\"/><path d=\"M5 50v-2a18 15 0 0 1 26-14\"/><path class=\"offer-symbol-accent\" d=\"m34 44 7 7 14-19\"/>",
-  "tuning": "<path d=\"M5 13h15m11 0h24M5 30h32m12 0h6M5 47h7m12 0h31\"/><path class=\"offer-symbol-accent\" d=\"M31 13a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm18 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM24 47a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z\"/>"
+  "tuning": "<path d=\"M5 13h15m11 0h24M5 30h32m12 0h6M5 47h7m12 0h31\"/><path class=\"offer-symbol-accent\" d=\"M31 13a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm18 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM24 47a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z\"/>",
+  "start": "<path d=\"M10 34c0-15 13-27 28-25M30 6l8 3-4 8M45 15a20 20 0 0 1 4 21M9 41a22 22 0 0 0 19 10\"/><path d=\"m24 23 29 11-13 4 9 11-6 5-9-12-5 11z\"/>",
+  "target": "<path d=\"M49 25a21 21 0 1 1-14-14M40 27a12 12 0 1 1-10-8M29 31l15-15M44 16l-1-6 8-7 1 6 6 1-8 7z\"/><circle cx=\"29\" cy=\"31\" r=\"3\"/>",
+  "channels": "<rect x=\"6\" y=\"6\" width=\"11\" height=\"11\" rx=\"3\"/><circle cx=\"30\" cy=\"11.5\" r=\"5.5\"/><path d=\"m48 5 7 12H41zM11 24v3c0 5 3 7 8 7h22c5 0 7-2 7-7v-3M30 24v17\"/><rect x=\"19\" y=\"41\" width=\"22\" height=\"13\" rx=\"4\"/>",
+  "region": "<path d=\"m6 17 14-6 10 4M6 17v36l14-6 19 6 15-6V35M20 11v36M39 43v10M54 18c0 8-12 19-12 19S30 26 30 18a12 12 0 1 1 24 0z\"/><circle cx=\"42\" cy=\"18\" r=\"4.5\"/>"
 }
