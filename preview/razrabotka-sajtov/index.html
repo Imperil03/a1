@@ -14,9 +14,10 @@
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=1c36260910">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=1">
     <link rel="stylesheet" href="../../assets/css/service-page.css?v=70a5303b72">
-    <link rel="stylesheet" href="../../assets/css/service-content.css?v=d5d861de05">
-    <link rel="stylesheet" href="../../assets/css/service-delivery.css?v=b4881aa15f">
+    <link rel="stylesheet" href="../../assets/css/service-content.css?v=1110a4424f">
+    <link rel="stylesheet" href="../../assets/css/service-delivery.css?v=7aa39c21e4">
     <link rel="stylesheet" href="../../assets/css/service-formats.css?v=6d7f0e6bf3">
+    <link rel="stylesheet" href="../../assets/css/service-process.css?v=67c4efab30">
     <link rel="stylesheet" href="../../assets/css/service-demand.css?v=a0e1edfdcb">
     <link rel="stylesheet" href="../../assets/css/service-proof.css?v=b6bab4c0f8">
     <script defer src="../../assets/js/navigation.js?v=964b2639da"></script>
@@ -24,7 +25,7 @@
     <script defer src="../../assets/js/service-page.js?v=0beef6a0d3"></script>
     <script defer src="../../assets/js/hero-dotfield-glitch.js?v=901e0d1617"></script>
     <script defer src="../../assets/js/home-cases.js?v=f101b1c10a"></script>
-    <script defer src="../../assets/js/service-content.js?v=8f5ab6ca54"></script>
+    <script defer src="../../assets/js/service-content.js?v=0d8d288ef1"></script>
     <script defer src="../../assets/js/offer-stack.js?v=424b5f25a7"></script>
     <script defer src="../../assets/js/service-demand.js?v=e1178284e8"></script>
     <script defer src="../../assets/js/service-proof.js?v=728969f2de"></script>
@@ -270,79 +271,91 @@
         <h2 class="service-content__title" id="service-process-title" data-service-reveal>От идеи до запуска сайта</h2>
         <p class="sc-intro-copy">Работаем поэтапно, согласовывая с вами промежуточные результаты. Вы понимаете, как развивается проект и какие решения принимаются на каждом этапе.</p>
       </div>
-      <ol class="sc-service-process__list" data-service-board>
-        <li>
-          <details id="service-stage-1" open>
-            <summary><span class="sc-web-process-card__number" aria-hidden="true">01</span><strong>Аналитика и исследование</strong></summary>
-            <div class="sc-web-process-panel">
-              <figure class="sc-web-process-visual"><img src="../../prototype/assets/web-development/01-brief.png" alt="Пример брифа" width="251" height="189" loading="lazy" decoding="async"><img src="../../prototype/assets/web-development/02-semantic-core.png" alt="Пример семантического ядра" width="269" height="188" loading="lazy" decoding="async"></figure>
-              <div class="sc-service-process__body">
-                <p>Изучаем бизнес, продукт, целевую аудиторию и конкурентную среду. Определяем задачи будущего сайта, требования к функциональности и критерии оценки проекта.</p>
-                <p class="sc-service-process__result"><strong>Результат этапа:</strong> требования к сайту и согласованное направление разработки.</p>
-              </div>
-            </div>
-          </details>
+      <ol class="process-view" data-stage-story role="list">
+        <li class="beat">
+          <div class="chapter">
+            <h3 id="service-stage-1"><span class="num" aria-hidden="true">01</span><span class="name">Аналитика и исследование</span></h3>
+            <div class="work"><p>Изучаем бизнес, продукт, целевую аудиторию и конкурентную среду. Определяем задачи будущего сайта, требования к функциональности и критерии оценки проекта.</p></div>
+            <p class="outcome"><span class="result-label">Результат этапа:</span> требования к сайту и согласованное направление разработки.</p>
+          </div>
+          <div class="exhibit">
+            <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Аналитика и исследование">
+              <img src="../../assets/service-development/stages/01-persona.svg?v=4aa950cf45" alt="Портрет пользователя. Цель, поведение, вопрос о цене и препятствие при обращении." width="1200" height="820" decoding="async">
+              <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+          </div>
         </li>
-        <li>
-          <details id="service-stage-2">
-            <summary><span class="sc-web-process-card__number" aria-hidden="true">02</span><strong>Структура и прототипы</strong></summary>
-            <div class="sc-web-process-panel">
-              <figure class="sc-web-process-visual"><img src="../../prototype/assets/web-development/03-site-structure.png" alt="Пример карты сайта" width="271" height="189" loading="lazy" decoding="async"><img src="../../prototype/assets/web-development/04-prototype.png" alt="Пример прототипа страницы" width="251" height="245" loading="lazy" decoding="async"></figure>
-              <div class="sc-service-process__body">
-                <p>Определяем состав разделов и страниц, продумываем навигацию, содержание ключевых блоков и пользовательские сценарии. Создаём прототипы, чтобы согласовать логику сайта до начала дизайна.</p>
-                <p class="sc-service-process__result"><strong>Результат этапа:</strong> карта сайта и прототипы ключевых страниц.</p>
-              </div>
-            </div>
-          </details>
+        <li class="beat">
+          <div class="chapter">
+            <h3 id="service-stage-2"><span class="num" aria-hidden="true">02</span><span class="name">Структура и прототипы</span></h3>
+            <div class="work"><p>Определяем состав разделов и страниц, продумываем навигацию, содержание ключевых блоков и пользовательские сценарии. Создаём прототипы, чтобы согласовать логику сайта до начала дизайна.</p></div>
+            <p class="outcome"><span class="result-label">Результат этапа:</span> карта сайта и прототипы ключевых страниц.</p>
+          </div>
+          <div class="exhibit">
+            <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Структура и прототипы">
+              <img src="../../assets/service-development/stages/02-prototype.svg?v=bd84967f78" alt="Карта сайта и прототип главной страницы с навигацией и основными блоками." width="1200" height="820" decoding="async">
+              <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+          </div>
         </li>
-        <li>
-          <details id="service-stage-3">
-            <summary><span class="sc-web-process-card__number" aria-hidden="true">03</span><strong>Подготовка контента</strong></summary>
-            <div class="sc-web-process-panel">
-              <figure class="sc-web-process-visual"><img src="../../prototype/assets/web-development/05-content.png" alt="Пример подготовленного содержания" width="269" height="240" loading="lazy" decoding="async"></figure>
-              <div class="sc-service-process__body">
-                <p>Готовим тексты, редактируем предоставленные материалы, подбираем изображения и определяем, какая информация необходима для каждой страницы.</p>
-                <p class="sc-service-process__result"><strong>Результат этапа:</strong> подготовленное содержание сайта.</p>
-              </div>
-            </div>
-          </details>
+        <li class="beat">
+          <div class="chapter">
+            <h3 id="service-stage-3"><span class="num" aria-hidden="true">03</span><span class="name">Подготовка контента</span></h3>
+            <div class="work"><p>Готовим тексты, редактируем предоставленные материалы, подбираем изображения и определяем, какая информация необходима для каждой страницы.</p></div>
+            <p class="outcome"><span class="result-label">Результат этапа:</span> подготовленное содержание сайта.</p>
+          </div>
+          <div class="exhibit">
+            <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Подготовка контента">
+              <img src="../../assets/service-development/stages/03-content.svg?v=d9ec9644e9" alt="Разметка контента. Заголовки, текст и место для иллюстрации." width="1200" height="820" decoding="async">
+              <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+          </div>
         </li>
-        <li>
-          <details id="service-stage-4">
-            <summary><span class="sc-web-process-card__number" aria-hidden="true">04</span><strong>Дизайн</strong></summary>
-            <div class="sc-web-process-panel">
-              <figure class="sc-web-process-visual"><img src="../../prototype/assets/web-development/06-prototype-to-design.png" alt="Пример перехода от прототипа к дизайну" width="271" height="247" loading="lazy" decoding="async"></figure>
-              <div class="sc-service-process__body">
-                <p>Разрабатываем визуальную концепцию, оформляем ключевые страницы и адаптируем интерфейс для компьютеров, планшетов и смартфонов.</p><p>Учитываем фирменный стиль, особенности продукта и удобство взаимодействия с сайтом.</p>
-                <p class="sc-service-process__result"><strong>Результат этапа:</strong> согласованные дизайн-макеты.</p>
-              </div>
-            </div>
-          </details>
+        <li class="beat">
+          <div class="chapter">
+            <h3 id="service-stage-4"><span class="num" aria-hidden="true">04</span><span class="name">Дизайн</span></h3>
+            <div class="work"><p>Разрабатываем визуальную концепцию, оформляем ключевые страницы и адаптируем интерфейс для компьютеров, планшетов и смартфонов.</p><p>Учитываем фирменный стиль, особенности продукта и удобство взаимодействия с сайтом.</p></div>
+            <p class="outcome"><span class="result-label">Результат этапа:</span> согласованные дизайн-макеты.</p>
+          </div>
+          <div class="exhibit">
+            <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Дизайн">
+              <img src="../../assets/service-development/stages/04-design.svg?v=968e689750" alt="Дизайн интерфейса. Типографика Onest, палитра, декоративная графика и кнопка." width="1200" height="820" decoding="async">
+              <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+          </div>
         </li>
-        <li>
-          <details id="service-stage-5">
-            <summary><span class="sc-web-process-card__number" aria-hidden="true">05</span><strong>Разработка и интеграции</strong></summary>
-            <div class="sc-web-process-panel">
-              <figure class="sc-web-process-visual"><img src="../../prototype/assets/web-development/07-development.png" alt="Фрагмент кода на этапе разработки" width="251" height="222" loading="lazy" decoding="async"></figure>
-              <div class="sc-service-process__body">
-                <p>Программируем сайт, подключаем систему управления, реализуем необходимые функции и интеграции с внешними сервисами.</p><p>Настраиваем административную часть для управления содержанием сайта.</p>
-                <p class="sc-service-process__result"><strong>Результат этапа:</strong> рабочая версия сайта на тестовом адресе.</p>
-              </div>
-            </div>
-          </details>
+        <li class="beat">
+          <div class="chapter">
+            <h3 id="service-stage-5"><span class="num" aria-hidden="true">05</span><span class="name">Разработка и интеграции</span></h3>
+            <div class="work"><p>Программируем сайт, подключаем систему управления, реализуем необходимые функции и интеграции с внешними сервисами.</p><p>Настраиваем административную часть для управления содержанием сайта.</p></div>
+            <p class="outcome"><span class="result-label">Результат этапа:</span> рабочая версия сайта на тестовом адресе.</p>
+          </div>
+          <div class="exhibit">
+            <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Разработка и интеграции">
+              <img src="../../assets/service-development/stages/05-development.svg?v=5b30776a76" alt="Из формы заявки данные передаются в CRM, почту и аналитику." width="1200" height="820" decoding="async">
+              <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+          </div>
         </li>
-        <li>
-          <details id="service-stage-6">
-            <summary><span class="sc-web-process-card__number" aria-hidden="true">06</span><strong>Тестирование и запуск</strong></summary>
-            <div class="sc-web-process-panel">
-              <figure class="sc-web-process-visual"><img src="../../prototype/assets/web-development/08-analytics.png" alt="Пример подключения аналитики" width="270" height="222" loading="lazy" decoding="async"><img src="../../prototype/assets/web-development/09-launch.png" alt="Пример сайта после запуска" width="270" height="219" loading="lazy" decoding="async"></figure>
-              <div class="sc-service-process__body">
-                <p>Проверяем интерфейсы, формы, функциональность и интеграции. Настраиваем аналитику и выполняем базовую техническую SEO-подготовку.</p><p>После публикации проверяем работоспособность сайта на основном домене и доступность страниц для поисковых систем.</p>
-                <p class="sc-service-process__result"><strong>Результат этапа:</strong> опубликованный и протестированный сайт.</p>
-              </div>
-            </div>
-          </details>
-        </li></ol></div>
+        <li class="beat">
+          <div class="chapter">
+            <h3 id="service-stage-6"><span class="num" aria-hidden="true">06</span><span class="name">Тестирование и запуск</span></h3>
+            <div class="work"><p>Проверяем интерфейсы, формы, функциональность и интеграции. Настраиваем аналитику и выполняем базовую техническую SEO-подготовку.</p><p>После публикации проверяем работоспособность сайта на основном домене и доступность страниц для поисковых систем.</p></div>
+            <p class="outcome"><span class="result-label">Результат этапа:</span> опубликованный и протестированный сайт.</p>
+          </div>
+          <div class="exhibit">
+            <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Тестирование и запуск">
+              <img src="../../assets/service-development/stages/06-launch.svg?v=6de2cd1511" alt="После запуска проверяются формы, интеграции, сбор данных и доступность для индексации." width="1200" height="820" decoding="async">
+              <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+            </button>
+          </div>
+        </li>
+      </ol>
+      <dialog class="process-dialog" aria-label="Иллюстрация этапа">
+        <button type="button" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        <img alt="">
+      </dialog>
+  </div>
 </section>
 
 <section data-source-section="service-tech-title" aria-labelledby="service-tech-title" class="delivery-tech">

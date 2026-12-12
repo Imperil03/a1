@@ -18,28 +18,19 @@
   text-decoration-color: currentColor;
 }
 
-.delivery-process .sc-web-process-visual {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-  gap: clamp(9px, 1.1vw, 17px);
-  align-content: center;
+.delivery-process .delivery-intro {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 1.6vw, 28px);
 }
 
-.delivery-process .sc-web-process-visual img {
-  inline-size: 100%;
-  block-size: auto;
-  max-inline-size: 290px;
-  max-block-size: none;
-  background: #fff;
-  border-radius: 5px;
+.delivery-process .service-content__title {
+  max-width: none;
 }
 
-.delivery-process .sc-service-process__result {
-  margin-block-start: 16px;
-  font-weight: 440;
-}
-
-.delivery-process .sc-service-process__result strong {
-  font-weight: 600;
+.delivery-process .sc-intro-copy {
+  max-width: 72ch;
+  font-size: clamp(18px, 1.35vw, 24px);
+  line-height: 1.5;
 }
 
 .delivery-tech__layout,
@@ -227,19 +218,6 @@
 
 .delivery-follow-up a {
   margin-block-start: 15px;
-}
-
-@media (min-width: 960px) {
-  .delivery-process .sc-stage-board--wide .sc-web-process-panel {
-    grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr);
-    align-items: start;
-    min-block-size: clamp(335px, 29vw, 470px);
-  }
-
-  .delivery-process .sc-stage-board--wide .sc-web-process-visual {
-    padding: clamp(8px, 1.1vw, 18px);
-    min-block-size: 225px;
-  }
 }
 
 @media (max-width: 900px) {

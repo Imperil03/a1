@@ -1,80 +1,48 @@
-/* Process steps start as native disclosures and become tabs on wider screens. */
 (() => {
-  const content = document.querySelector(".service-content");
-  if (!content) return;
-
-  const wide = window.matchMedia("(min-width: 960px)");
-  content.querySelectorAll("[data-service-board]").forEach(board => {
-    const stages = [...board.querySelectorAll("details")];
-    if (!stages.length) return;
-    const nav = document.createElement("div");
-    nav.className = "sc-stage-index";
-    nav.setAttribute("role", "tablist");
-    nav.setAttribute("aria-orientation", "vertical");
-    const heading = board.closest("section").querySelector("h2");
-    nav.setAttribute("aria-labelledby", heading.id);
-
-    const buttons = stages.map((stage, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.setAttribute("role", "tab");
-      button.id = stage.id + "-tab";
-      button.setAttribute("aria-controls", stage.id + "-panel");
-      const summary = stage.querySelector("summary");
-      for (const child of summary.childNodes) button.append(child.cloneNode(true));
-      button.addEventListener("click", () => select(index));
-      button.addEventListener("keydown", event => {
-        const next = {
-          ArrowDown: (index + 1) % stages.length,
-          ArrowUp: (index + stages.length - 1) % stages.length,
-          Home: 0, End: stages.length - 1
-        }[event.key];
-        if (next === undefined) return;
-        event.preventDefault();
-        select(next);
-        buttons[next].focus();
-      });
-      nav.append(button);
-      return button;
+  const story = document.querySelector('[data-stage-story]');
+  if (!story) return;
+  const steps = [...story.querySelectorAll('.beat')];
+  const pictures = steps.map(step => step.querySelector('.hero-image'));
+  const texts = steps.map(step => step.querySelector('.chapter'));
+  const modal = story.parentElement.querySelector('dialog');
+  const view = modal.querySelector('img');
+  let owner, active = -1, pending = false;
+  const desktop = matchMedia('(min-width:960px) and (min-height:580px)');
+  const select = () => {
+    pending = false;
+    if (modal.open) return;
+    const guide = innerHeight * .46;
+    const index = desktop.matches ? texts.findIndex(item => item.getBoundingClientRect().bottom > guide) : -2;
+    const next = index === -1 ? steps.length-1 : index;
+    if (next === active) return;
+    active = next;
+    steps.forEach((step,i) => {
+      step.classList.toggle('is-current',i === active);
+      pictures[i].inert = desktop.matches && active !== i;
     });
+  };
+  const queue = () => {
+    if (!pending) { pending = true; requestAnimationFrame(select); }
+  };
+  story.classList.add('is-ready');
+  select();
+  document.fonts.ready.then(queue);
+  desktop.addEventListener('change',queue);
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue);
+  if ('ResizeObserver' in window) new ResizeObserver(queue).observe(story);
 
-    function select(index) {
-      stages.forEach((stage, i) => {
-        const active = i === index;
-        buttons[i].setAttribute("aria-selected", String(active));
-        buttons[i].tabIndex = active ? 0 : -1;
-        stage.open = active;
-        stage.parentElement.hidden = !active;
-      });
-    }
-
-    function layout() {
-      const activeIndex = Math.max(0, stages.findIndex(stage => stage.open));
-      if (wide.matches) {
-        board.before(nav);
-        board.classList.add("sc-stage-board--wide");
-        stages.forEach((stage, i) => {
-          const panel = stage.querySelector(".sc-web-process-panel");
-          panel.id = stage.id + "-panel";
-          panel.setAttribute("role", "tabpanel");
-          panel.setAttribute("aria-labelledby", buttons[i].id);
-          panel.tabIndex = 0;
-        });
-        select(activeIndex);
-      } else {
-        nav.remove();
-        board.classList.remove("sc-stage-board--wide");
-        stages.forEach(stage => {
-          stage.parentElement.hidden = false;
-          const panel = stage.querySelector(".sc-web-process-panel");
-          panel.removeAttribute("role");
-          panel.removeAttribute("aria-labelledby");
-          panel.removeAttribute("tabindex");
-        });
-      }
-    }
-
-    layout();
-    wide.addEventListener("change", layout);
+  pictures.forEach(button => button.addEventListener('click', () => {
+    owner = button;
+    const src = button.querySelector('img');
+    view.alt = src.alt;
+    view.src = src.src;
+    modal.setAttribute('aria-label',src.alt);
+    modal.showModal();
+  }));
+  modal.addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => {
+    owner?.focus({preventScroll:true});
+    queue();
   });
 })();
