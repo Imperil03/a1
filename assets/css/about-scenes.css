@@ -120,7 +120,6 @@ svg[width] { width: revert-layer; height: revert-layer; }
   text-wrap: balance;
 }
 .about-hero h1 > span { display: block; }
-.about-hero h1 b { font-weight: inherit; }
 .about-hero em { color: var(--ember); font-style: normal; font-variant-numeric: tabular-nums; }
 .scene-next {
   position: absolute;
@@ -175,7 +174,7 @@ svg[width] { width: revert-layer; height: revert-layer; }
 #studio-title {
   position: relative;
   z-index: 1;
-  font: 520 clamp(2.1rem, 5.2vw, 8rem)/1.065 var(--font-display);
+  font: 520 clamp(2rem, 4.43vw, 7.3rem)/1.065 var(--font-display);
   letter-spacing: -.04em;
   text-align: center;
   text-wrap: balance;
@@ -223,7 +222,7 @@ svg[width] { width: revert-layer; height: revert-layer; }
   .studio-story p { display: block; font-size: clamp(1.0625rem, 2.15vw, 1.375rem); }
   .studio-story p + p { margin-top: 1.65em; }
   .studio-story p strong { display: inline; margin: 0; font: inherit; font-weight: 590; letter-spacing: inherit; }
-  #studio-title { font-size: 5.45vw; }
+  #studio-title { font-size: 4.45vw; }
   .studio-scenery { width: 124%; margin-left: -12%; }
   .studio-river { margin-top: -3.6vw; }
 }
@@ -308,7 +307,7 @@ svg[width] { width: revert-layer; height: revert-layer; }
   .about-metrics dd { overflow-wrap: anywhere; }
 }
 
-.about-history > .container { display: grid; grid-template-columns: 41fr 51fr; gap: 8%; align-items: start; }
+.about-history > .container { display: grid; grid-template-columns: 25fr 51fr; gap: 8%; align-items: start; }
 .history-clock { position: sticky; top: 22svh; }
 .history-clock canvas { display: none; width: 100%; height: auto; margin-top: var(--section-heading-gap); }
 .has-scenes .history-clock canvas { display: block; }
@@ -335,6 +334,7 @@ svg[width] { width: revert-layer; height: revert-layer; }
   letter-spacing: -.026em;
   text-wrap: pretty;
 }
+.about-timeline h3 { text-wrap: balance; }
 .about-timeline__year { color: var(--action); font-variant-numeric: tabular-nums; }
 .about-timeline p, .about-principles p, .about-insights p, .about-life p {
   max-width: 68ch;
@@ -558,6 +558,23 @@ svg[width] { width: revert-layer; height: revert-layer; }
 .credentials-motion-button:hover { color: white; background: var(--action); border-color: var(--action); }
 
 .about-page main .credentials-section { background: white; border: 0; }
+.about-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  margin-top: clamp(22px, 2.35vw, 44px);
+  font-size: clamp(1.0625rem, 1.25vw, 1.5rem);
+  font-weight: 530;
+  color: var(--brand-600);
+}
+.about-more svg { width: 1.08em; height: 1.08em; }
+#reviews .about-more { color: var(--paper); }
+.about-more:hover { color: var(--ink); }
+#reviews .about-more:hover { color: #ff9665; }
+.credentials-section .award-link { display: grid; justify-items: center; }
+.award-link strong { text-decoration: underline; text-underline-offset: .18em; }
+.award-link:hover { color: var(--brand-600); }
 .credentials-group, .clients-group { margin-top: var(--section-heading-gap); }
 .proof-group__header h3 { font-size: clamp(1.4rem, 2vw, 2.65rem); font-weight: 510; letter-spacing: -.02em; margin: 0; }
 .proof-group__header { margin-bottom: clamp(16px, 1.55vw, 36px); }
@@ -748,7 +765,6 @@ svg[width] { width: revert-layer; height: revert-layer; }
 }
 
 .about-life > .container { display: grid; grid-template-columns: 53fr 43fr; gap: 4%; align-items: center; }
-.about-life p.about-life__lead { font-size: clamp(1.4rem, 2.2vw, 2.5rem); line-height: 1.23; font-weight: 490; letter-spacing: -.02em; color: var(--ink); }
 .about-life__gallery { background: center / 80% auto no-repeat url("../a1-test-mark.svg"); }
 .about-life__gallery.is-ready { background: none; }
 .team-mark { width: 100%; height: auto; display: block; }
@@ -875,7 +891,6 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .about-hero h1 span { display: inline; }
   .about-hero h1 span:nth-child(2) { hyphens: manual; }
   .about-hero h1 span:last-child { text-wrap: wrap; }
-  .about-hero h1 b { white-space: nowrap; }
   .about-hero h1 em { white-space: nowrap; }
   .opening-copy { max-width: min(94vw, 620px); }
   .about-hero__content { justify-items: center; }
