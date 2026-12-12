@@ -527,18 +527,6 @@
 .about-page #reviews :focus-visible { outline-color: #ff955d; }
 .about-page #reviews .review-card :focus-visible { outline-color: var(--action); }
 
-.credentials-motion-button {
-  width: clamp(46px, 4.3vw, 66px);
-  height: auto;
-  aspect-ratio: 1;
-  color: inherit;
-  background: none;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  box-shadow: none;
-}
-.credentials-motion-button:hover { color: white; background: var(--action); border-color: var(--action); }
-
 .about-page main .credentials-section { background: white; border: 0; }
 .about-more {
   display: inline-flex;
@@ -558,8 +546,12 @@
 .award-link strong { text-decoration: underline; text-underline-offset: .18em; }
 .award-link:hover { color: var(--brand-600); }
 .credentials-group, .clients-group { margin-top: var(--section-heading-gap); }
-.proof-group__header h3 { font-size: clamp(1.4rem, 2vw, 2.65rem); font-weight: 510; letter-spacing: -.02em; margin: 0; }
-.proof-group__header { margin-bottom: clamp(16px, 1.55vw, 36px); }
+.proof-group__header {
+  margin: 0 0 clamp(16px, 1.55vw, 36px);
+  font-size: clamp(1.4rem, 2vw, 2.65rem);
+  font-weight: 510;
+  letter-spacing: -.02em;
+}
 .credentials-section .marquee {
   --belt-gap: clamp(30px, 4.5vw, 120px);
   position: relative;

@@ -340,19 +340,6 @@
 .about-page [data-strip-track] { display: flex; width: max-content; }
 [data-strip-viewport].manual-track { overflow-x: auto; scrollbar-width: thin; }
 [data-strip-viewport].manual-track [data-strip-track] { transform: none !important; }
-.about-page .proof-group__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.about-page .credentials-motion-button {
-  display: grid;
-  place-items: center;
-  flex: none;
-  transition: color .18s, background-color .18s;
-}
-.credentials-motion-button svg { width: 20px; height: 20px; }
 .about-page .credentials-section .credentials-list li { flex-direction: column; text-align: center; }
 .about-page .credentials-list img { object-fit: contain; }
 .about-page .credentials-list :is(strong, span) { display: block; }

@@ -14,11 +14,10 @@
     const viewport = row.querySelector('[data-strip-viewport]');
     const track = row.querySelector('[data-strip-track]');
     const original = track.firstElementChild;
-    const toggle = row.querySelector('[data-strip-toggle]');
+    const focusableWithoutMotion = viewport.hasAttribute('tabindex');
     const reverse = row.dataset.strip === 'reverse';
     let visible = !observer;
     let hover = false;
-    let paused = false;
     let animation;
     let distance = 0;
     let duration = 0;
@@ -30,7 +29,7 @@
 
     function sync() {
       if (!animation) return;
-      const manual = paused || viewport.matches(':focus-within');
+      const manual = viewport.matches(':focus-within');
       if (manual && !viewport.classList.contains('manual-track')) {
         const position = offset();
         animation.pause();
@@ -81,14 +80,13 @@
     }
 
     function configure() {
-      if (toggle) toggle.hidden = motion.matches;
       if (motion.matches) {
         animation?.cancel();
         animation = null;
         viewport.classList.remove('manual-track');
         row.removeAttribute('data-clients-enhanced');
         track.replaceChildren(original);
-        if (!toggle) viewport.removeAttribute('tabindex');
+        if (!focusableWithoutMotion) viewport.removeAttribute('tabindex');
         return;
       }
       row.setAttribute('data-clients-enhanced', '');
@@ -96,14 +94,6 @@
       measure();
     }
 
-    toggle?.addEventListener('click', () => {
-      paused = !paused;
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.setAttribute('aria-label', (paused ? 'Продолжить' : 'Остановить') + ' движение ' + toggle.dataset.stripToggle);
-      toggle.querySelector('[data-pause-icon]').toggleAttribute('hidden', paused);
-      toggle.querySelector('[data-play-icon]').toggleAttribute('hidden', !paused);
-      sync();
-    });
     viewport.addEventListener('pointerenter', event => {
       hover = event.pointerType !== 'touch';
       sync();

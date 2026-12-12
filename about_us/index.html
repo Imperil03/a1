@@ -13,14 +13,14 @@
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=d6d8ba7c5d">
     <link rel="stylesheet" href="../assets/css/contact.css?v=5f1d30b7fd">
-    <link rel="stylesheet" href="../assets/css/proof.css?v=9c1d25de95">
-    <link rel="stylesheet" href="../assets/css/about-scenes.css?v=be5051293c">
+    <link rel="stylesheet" href="../assets/css/proof.css?v=b818308be3">
+    <link rel="stylesheet" href="../assets/css/about-scenes.css?v=3729653fa4">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=2fc8575271">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=14efba1437"></script>
     <script defer src="../assets/js/heading-reveal.js?v=7bf460f695"></script>
-    <script defer src="../assets/js/marquee.js?v=b937c12f3c"></script>
+    <script defer src="../assets/js/marquee.js?v=b2c537a209"></script>
     <script defer src="../assets/js/about-scenes.js?v=ce46b922fa"></script>
     <script defer src="../assets/js/galleries.js?v=75d4d5055c"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -591,22 +591,8 @@
         </div>
 
         <div class="credentials-group" data-strip="forward" data-seconds="58">
-          <div class="container proof-group__header">
-            <h3>Сертификаты и рейтинги</h3>
-            <button
-              class="credentials-motion-button"
-              type="button"
-              aria-label="Остановить движение сертификатов"
-              aria-controls="credentials-track"
-              aria-pressed="false"
-              data-strip-toggle="сертификатов" hidden
-            >
-              <svg data-pause-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
-              <svg data-play-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m9 6 9 6-9 6Z"></path></svg>
-            </button>
-          </div>
-
-          <div data-strip-viewport class="marquee" tabindex="0" aria-label="Сертификаты и рейтинги">
+          <h3 class="container proof-group__header" id="certificates-heading">Сертификаты и рейтинги</h3>
+          <div data-strip-viewport class="marquee" tabindex="0" role="group" aria-labelledby="certificates-heading">
             <div data-strip-track class="marquee__track" id="credentials-track">
               <!-- shared:credentials -->
               <ul class="marquee__list credentials-list">
@@ -625,21 +611,8 @@
         </div>
 
         <div class="clients-group" data-strip="reverse" data-seconds="45">
-          <div class="container proof-group__header">
-            <h3>Клиенты</h3>
-            <button
-              class="credentials-motion-button"
-              type="button"
-              aria-label="Остановить движение логотипов клиентов"
-              aria-controls="clients-track"
-              aria-pressed="false"
-              data-strip-toggle="логотипов клиентов" hidden
-            >
-              <svg data-pause-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
-              <svg data-play-icon width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m9 6 9 6-9 6Z"></path></svg>
-            </button>
-          </div>
-          <div data-strip-viewport class="marquee" tabindex="0" aria-label="Клиенты">
+          <h3 class="container proof-group__header" id="clients-heading">Клиенты</h3>
+          <div data-strip-viewport class="marquee" tabindex="0" role="group" aria-labelledby="clients-heading">
             <div data-strip-track class="marquee__track" id="clients-track">
               <!-- shared:clients -->
               <ul class="marquee__list clients-grid">
@@ -656,7 +629,6 @@
             </div>
           </div>
         </div>
-        <div class="container"><a class="about-more" href="../prototype/cases/">Смотреть наши проекты <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
       </section>
 
       <section class="section about-insights" aria-labelledby="insights-title">
