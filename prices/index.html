@@ -10,12 +10,14 @@
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=03249091f3">
-    <link rel="stylesheet" href="../assets/css/prices.css?v=71a6190f84">
+    <link rel="stylesheet" href="../assets/css/contact.css?v=36e40f7f2a">
+    <link rel="stylesheet" href="../assets/css/prices.css?v=7177e9112b">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=14efba1437"></script>
     <script defer src="../assets/js/heading-reveal.js?v=1f16945590"></script>
-    <script defer src="../assets/js/prices.js?v=c91d360196"></script>
+    <script defer src="../assets/js/prices.js?v=cc0869a35d"></script>
+    <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../assets/footer-critter/load.js?v=fd53c041c1"></script>
   </head>
@@ -257,20 +259,6 @@
         <div class="container price-directory__layout">
           <aside class="price-filter" data-price-filter>
             <h2 id="price-filter-title">Направления услуг</h2>
-            <div class="price-search" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <input type="search" id="price-query" placeholder="Найти услугу" aria-label="Найти услугу" aria-controls="price-catalog" autocomplete="off">
-              <button class="price-clear" type="button" aria-label="Очистить поиск" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
-            </div>
-            <div class="price-picker" hidden>
-              <span aria-hidden="true"></span>
-              <select class="price-select" aria-labelledby="price-filter-title" aria-controls="price-catalog"></select>
-            </div>
-            <label class="price-density" hidden><input type="checkbox" aria-controls="price-catalog">Только цены</label>
-            <button class="price-search-toggle" type="button" aria-label="Найти услугу" aria-controls="price-query" aria-expanded="false" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
-            </button>
             <div class="price-filter__controls" role="group" aria-labelledby="price-filter-title">
               <a href="#price-catalog" data-price-filter-value="all">Все услуги</a>
               <a href="#price-development" data-price-filter-value="development">Разработка сайтов</a>
@@ -285,7 +273,13 @@
             </div>
           </aside>
           <div class="price-catalog" id="price-catalog" data-price-catalog>
-            <p class="price-result" role="status"></p>
+            <div class="price-tools" hidden>
+              <div class="price-picker">
+                <span aria-hidden="true"></span>
+                <select class="price-select" aria-labelledby="price-filter-title" aria-controls="price-catalog"></select>
+              </div>
+              <label class="price-density">Только цены<input type="checkbox" role="switch" aria-controls="price-catalog" autocomplete="off" checked></label>
+            </div>
             <section class="price-section" id="price-development" aria-labelledby="price-development-title" data-price-section="development">
               <h2 class="price-section__heading" id="price-development-title"><a href="../preview/razrabotka-sajtov/"><span>Разработка сайтов</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
               <p class="price-section__intro">Создаём сайты для разных задач бизнеса: от небольших сайтов компаний до интернет-магазинов и сложных онлайн-сервисов. Поможем выбрать подходящий формат и платформу с учётом ваших задач, бюджета и планов развития.</p>
@@ -760,17 +754,38 @@
             <article><h3>Сложность работ</h3><p>Стоимость зависит от того, какие функции необходимо разработать, какие задачи решить и каких специалистов потребуется подключить к проекту.</p></article>
             <article><h3>Дополнительные расходы</h3><p>В зависимости от проекта могут потребоваться рекламный бюджет, лицензии, платные сервисы, подготовка фотографий, видеоматериалов или подключение дополнительных систем.</p></article>
           </div>
-          <p class="price-factors__note">Перед началом работы мы согласуем с вами смету, в которой отдельно укажем стоимость наших услуг и необходимые дополнительные расходы. Вы будете понимать, из чего складывается бюджет проекта.</p>
+          <div class="price-factors__note">
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 3.5h13L26 10v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 27V5a1.5 1.5 0 0 1 1-1.5ZM19 4v7h6M11 12h4m-4 5h6m-6 5h3"/><path d="m17.5 22 2 2 4-5"/></svg>
+            <p>Перед началом работы мы согласуем с вами смету, в которой отдельно укажем стоимость наших услуг и необходимые дополнительные расходы. Вы будете понимать, из чего складывается бюджет проекта.</p>
+          </div>
         </div>
       </section>
 
-      <section class="price-closing" aria-labelledby="price-closing-title">
-        <div class="container price-closing__grid">
-          <h2 id="price-closing-title">Рассчитаем стоимость под вашу задачу</h2>
-          <div class="price-closing__content">
-            <p>Расскажите о компании, текущем сайте и результате, который хотите получить. Мы изучим доступные материалы, уточним приоритеты и предложим подходящий вариант.</p>
-            <p>Вы получите предварительный состав работ, сроки и бюджет, необходимый для запуска проекта.</p>
-            <a class="button button--contact button--large price-closing__action" href="https://t.me/a1reklama" target="_blank" rel="noopener noreferrer">Получить предварительный расчёт<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
+      <section aria-labelledby="contact-title" class="home-section contact-section" data-contact-layout="dialogue" id="contact">
+        <div class="section-inner">
+          <div class="contact-panel contact-panel--personal">
+            <div class="contact-intro">
+              <h2 data-contact-stroke-heading="" id="contact-title"><span class="contact-stroke-label">Обсудим ваш проект?</span></h2>
+              <p class="contact-copy">Расскажите о вашем бизнесе и задачах. Обсудим возможные решения, определим состав работ и подготовим предложение по сотрудничеству.</p>
+            </div>
+            <div class="contact-person">
+              <figure class="contact-director">
+                <div class="contact-portrait"><img alt="Эдуард Буторин" decoding="async" loading="lazy" src="../assets/onest/butorin.jpg"/>
+                </div>
+                <figcaption><strong>Эдуард Буторин</strong><span>Директор A1-Интернет Эксперт</span>
+                  <p class="response-time">Обычно отвечаем за 15 минут</p>
+                </figcaption>
+              </figure>
+              <div class="contact-actions">
+                <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="https://t.me/EduardButorin" rel="noopener" target="_blank"><span class="cta-motion__label">Написать в Telegram</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                <a class="button button-light" href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">Max<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                <a class="button button-light" href="tel:+79222534516">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+              </div>
+            </div>
+            <div class="contact-conversation">
+              <div aria-hidden="true" class="contact-dialogue-art"><img alt="" decoding="async" height="1024" loading="lazy" src="../assets/contact-dialogue-01.webp" width="1536"/>
+              </div>
+            </div>
           </div>
         </div>
       </section>

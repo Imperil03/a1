@@ -57,7 +57,7 @@ def section_html(section, spec):
     return '\n'.join([*lines, '</section>'])
 
 
-def render(*, assets, header, footer):
+def render(*, assets, header, contact, footer):
     spec = data('prices')
     factors = spec['factors']
     filters = [('all', 'catalog', spec['all'])]
@@ -72,7 +72,7 @@ def render(*, assets, header, footer):
     return read('tools/components/prices.html.in').format(
         root=prefix(PRICES), assets=indent(assets, '    ').lstrip(),
         header=indent(header, '    ').lstrip(), footer=indent(footer, '    ').lstrip(),
-        heading=escape(spec['heading']), telegram=escape(spec['telegram']),
+        heading=escape(spec['heading']), contact=indent(contact, '      ').lstrip(),
         intro='\n            '.join(f'<p>{escape(p)}</p>' for p in spec['intro']),
         filter_heading=escape(spec['filter_heading']), filters=indent(controls, '              ').lstrip(),
         sections=indent(catalog, '            ').lstrip(), factors_heading=escape(factors['heading']),

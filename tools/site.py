@@ -17,13 +17,11 @@ COMMON = ('header', 'contact', 'footer')
 
 def styles_and_scripts(page, *, is_service=False, selection=False):
     root = prefix(page)
-    css = ['base']
+    css = ['base', 'contact']
     js = ['navigation', 'heading-reveal']
     if page == PRICES:
         css.append('prices')
         js.append('prices')
-    else:
-        css.append('contact')
     if page == HOME or is_service:
         css += ['showcase', 'services-list', 'team']
         js += ['home-cases', 'offer-stack', 'team-entrance']
@@ -43,9 +41,9 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
         js += ['about-scenes']
     if page != PRICES:
         css.append('reviews')
-        js += ['galleries', 'contact-stroke']
+        js.append('galleries')
     css += ['cta-motion', 'heading-reveal']
-    js.append('cta-motion')
+    js += ['contact-stroke', 'cta-motion']
     if len(set(css)) != len(css) or len(set(js)) != len(js):
         raise ValueError(f'Повторный ресурс на странице {page}')
 
@@ -186,8 +184,8 @@ def build_pages():
             source = insert(source, name, proof_list(path, name))
         source = team.assemble(teams[path], team_info['people'], source)
         result[path] = reviews.assemble(source, ratings[path], review_info)
-    result[PRICES] = prices.render(assets=styles_and_scripts(PRICES), header=layout(PRICES, 'header'),
-                                    footer=layout(PRICES, 'footer'))
+    result[PRICES] = prices.render(assets=styles_and_scripts(PRICES),
+                                   **{name: layout(PRICES, name) for name in COMMON})
     for path, spec in services():
         result[path] = build_service(path, spec)
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):

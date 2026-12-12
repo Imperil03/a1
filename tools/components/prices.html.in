@@ -29,26 +29,18 @@
         <div class="container price-directory__layout">
           <aside class="price-filter" data-price-filter>
             <h2 id="price-filter-title">{filter_heading}</h2>
-            <div class="price-search" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <input type="search" id="price-query" placeholder="Найти услугу" aria-label="Найти услугу" aria-controls="price-catalog" autocomplete="off">
-              <button class="price-clear" type="button" aria-label="Очистить поиск" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
-            </div>
-            <div class="price-picker" hidden>
-              <span aria-hidden="true"></span>
-              <select class="price-select" aria-labelledby="price-filter-title" aria-controls="price-catalog"></select>
-            </div>
-            <label class="price-density" hidden><input type="checkbox" aria-controls="price-catalog">Только цены</label>
-            <button class="price-search-toggle" type="button" aria-label="Найти услугу" aria-controls="price-query" aria-expanded="false" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
-            </button>
             <div class="price-filter__controls" role="group" aria-labelledby="price-filter-title">
               {filters}
             </div>
           </aside>
           <div class="price-catalog" id="price-catalog" data-price-catalog>
-            <p class="price-result" role="status"></p>
+            <div class="price-tools" hidden>
+              <div class="price-picker">
+                <span aria-hidden="true"></span>
+                <select class="price-select" aria-labelledby="price-filter-title" aria-controls="price-catalog"></select>
+              </div>
+              <label class="price-density">Только цены<input type="checkbox" role="switch" aria-controls="price-catalog" autocomplete="off" checked></label>
+            </div>
             {sections}
           </div>
         </div>
@@ -60,20 +52,14 @@
           <div class="price-factors__grid">
             {factors}
           </div>
-          <p class="price-factors__note">{note}</p>
-        </div>
-      </section>
-
-      <section class="price-closing" aria-labelledby="price-closing-title">
-        <div class="container price-closing__grid">
-          <h2 id="price-closing-title">Рассчитаем стоимость под вашу задачу</h2>
-          <div class="price-closing__content">
-            <p>Расскажите о компании, текущем сайте и результате, который хотите получить. Мы изучим доступные материалы, уточним приоритеты и предложим подходящий вариант.</p>
-            <p>Вы получите предварительный состав работ, сроки и бюджет, необходимый для запуска проекта.</p>
-            <a class="button button--contact button--large price-closing__action" href="{telegram}" target="_blank" rel="noopener noreferrer">Получить предварительный расчёт<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
+          <div class="price-factors__note">
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 3.5h13L26 10v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 27V5a1.5 1.5 0 0 1 1-1.5ZM19 4v7h6M11 12h4m-4 5h6m-6 5h3"/><path d="m17.5 22 2 2 4-5"/></svg>
+            <p>{note}</p>
           </div>
         </div>
       </section>
+
+      {contact}
     </main>
     {footer}
   </body>
