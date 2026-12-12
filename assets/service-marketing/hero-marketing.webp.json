@@ -1,4 +1,4 @@
 {
-  "prompt": "Источник — кадр авторской анимации A1 «Заявки с сайта» на третьей секунде. Ролик assets/service-marketing/hero-marketing.mp4. Canvas 2D, Onest и assets/a1-test-mark.svg.",
-  "createdAt": "2026-12-12T16:24:14.340Z"
+  "prompt": "Источник — постер анимации A1 «От поиска до покупки» на отметке 0,3 с. Кресло смоделировано в Three.js, шрифт Onest, графика и монтаж в Canvas 2D. Исходники в tools/marketing-film/.",
+  "createdAt": "2026-12-12T17:11:13.981Z"
 }

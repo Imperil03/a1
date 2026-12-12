@@ -1,11 +1,9 @@
 <header class="sc-service-section-intro">
   <h2 class="service-content__title" id="{id}">{heading}</h2>
-  <div class="sc-diagnosis-lead">
-    <p>{subtitle}</p>
-    <p class="sc-intro-copy">{intro}</p>
-  </div>
+  <p class="sc-diagnosis-subtitle">{subtitle}</p>
+  <p class="sc-intro-copy">{intro}</p>
 </header>
-<div class="sc-diagnosis-columns">
+<ol class="sc-diagnosis-columns sc-path" role="list" data-reading-path>
   {columns}
-</div>
+</ol>
 {action}

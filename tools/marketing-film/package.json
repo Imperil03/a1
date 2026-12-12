@@ -1,0 +1,6 @@
+{
+  "name": "a1-marketing-film",
+  "private": true,
+  "scripts": { "render": "node render.cjs" },
+  "devDependencies": { "playwright": "1.60.0", "three": "0.187.0" }
+}

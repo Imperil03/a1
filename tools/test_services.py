@@ -162,6 +162,16 @@ class ServiceTests(TestCase):
             'service-report-title', 'service-pricing-title', 'reviews-title', 'service-faq-title',
         ])
         self.assertEqual(page.stage_count, 5)
+        self.assertEqual(source.count('data-reading-path'), 2)
+        self.assertEqual(source.count('class="sc-branch"'), 3)
+        self.assertEqual(source.count('class="sc-pin"'), 8)
+        self.assertEqual(source.count('class="sc-connector"'), 8)
+        self.assertEqual(source.count('/service-marketing/salon-'), page.stage_count)
+        self.assertEqual(source.count('/service-marketing/task-'), 4)
+        self.assertIn('type="range" min="0" max="36"', source)
+        self.assertNotIn('class="sc-playback"', read(DEVELOPMENT))
+        for stage in spec['process']['items']:
+            self.assertTrue(stage['example']['alt'])
         self.assertEqual(source.count('id="direction-'), 7)
         self.assertEqual(source.count('<details id="faq-'), 8)
         self.assertEqual(source.count('100 000 ₽'), 2)

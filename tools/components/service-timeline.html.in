@@ -1,0 +1,4 @@
+{intro}
+<ol class="sc-timeline sc-path" role="list" data-reading-path style="--steps: {count}">
+  {steps}
+</ol>

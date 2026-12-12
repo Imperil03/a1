@@ -287,7 +287,7 @@ def pricing(section, heading_id, root):
 
 
 def item_list(items):
-    rows = ''.join(f'<li>{esc(item)}</li>' for item in items)
+    rows = ' '.join(f'<li>{esc(item)}</li>' for item in items)
     return f'<ul class="sc-list" role="list">{rows}</ul>'
 
 
@@ -306,66 +306,96 @@ def estimate(section):
 
 
 def scenarios(section, heading_id, root):
-    icons = data('components/service-icons')
     rows = [f'''  <li>
-    <svg viewBox="0 0 60 60" aria-hidden="true">{icons[item["icon"]]}</svg>
-    <h3>{esc(item["heading"])}</h3>
-    <div><p>{esc(item["audience"])}</p><p>{esc(item["work"])}</p></div>
+    <div>
+      <h3>{esc(item["heading"])}</h3>
+      <p>{esc(item["audience"])}</p>
+      <p>{esc(item["work"])}</p>
+    </div>
+    <img src="{media(root, item["image"])}" width="960" height="640" alt="" loading="lazy" decoding="async">
   </li>''' for item in section['items']]
     return (f'{intro(section, heading_id)}\n<ul class="sc-scenarios" role="list">\n'
             + '\n'.join(rows) + f'\n</ul>\n<p class="sc-note">{esc(section["note"])}</p>')
 
 
+def path_marker(n, suffix=''):
+    return f'''<span class="sc-pin" aria-hidden="true">{n:02}{suffix}</span>
+<span class="sc-connector" aria-hidden="true"><i></i></span>'''
+
+
 def diagnostics(section, heading_id, root):
-    columns = [f'''<div>
-  <h3>{esc(group["heading"])}</h3>
-  {item_list(group["items"])}
-</div>''' for group in section['columns']]
+    icons = data('components/service-icons')
+    columns = []
+    for n, group in enumerate(section['columns'], 1):
+        rows = []
+        for i, text in enumerate(group['items']):
+            row = esc(text)
+            if 'icons' in group:
+                symbol = icons[group['icons'][i]]
+                row = f'<svg viewBox="0 0 24 24" aria-hidden="true">{symbol}</svg>{row}'
+            if 'emphasis' in group:
+                part = esc(group['emphasis'][i])
+                if part not in row:
+                    raise ValueError(f'Проверьте выделение в диагностике «{part}»')
+                row = row.replace(part, f'<strong>{part}</strong>', 1)
+            rows.append(f'<li>{row}</li>')
+        columns.append(f'''<li class="sc-branch">
+  {path_marker(n)}
+  <div class="sc-branch-body">
+    <h3>{esc(group["heading"])}</h3>
+    <ul class="sc-list" role="list">{"".join(rows)}</ul>
+  </div>
+</li>''')
     return component('service-diagnostics', id=heading_id, heading=esc(section['heading']),
                      subtitle=esc(section['subtitle']), intro=esc(section['intro']),
                      columns='\n'.join(columns), action=estimate(section))
 
 
 def directions(section, heading_id, root):
+    icons = data('components/service-icons')
     folds = []
     for item in section['items']:
         paragraphs = ''.join(f'<p>{p.replace("{root}", root)}</p>' for p in item['copy_html'])
         opened = ' open' if not folds else ''
         folds.append(f'''  <details class="sc-fold" id="{esc(item["id"])}"{opened}>
-    <summary><h3>{esc(item["heading"])}</h3></summary>
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true">{icons[item["icon"]]}</svg><h3>{esc(item["heading"])}</h3></summary>
     <div>{paragraphs}</div>
   </details>''')
     return (f'{intro(section, heading_id)}\n<div class="sc-directions">\n'
             + '\n'.join(folds) + '\n</div>')
 
 
-def team_context(details):
-    copy = ''.join(f'<p>{esc(text)}</p>' for text in details['copy'])
-    groups = ''.join(f'<div><p>{esc(g["heading"])}</p>{item_list(g["items"])}</div>'
-                     for g in details['groups'])
-    return f'''
-        <div class="sc-team-context">
-          <p>{esc(details["lead"])}</p>
-          <div class="sc-team-roles">
-            <div>{copy}</div>
-            {groups}
-          </div>
-        </div>'''
+def team_context(details, root):
+    manager, staff = details['groups']
+    photo = details['photo']
+    return '\n' + indent(component(
+        'service-team-context', lead=esc(details['lead']), copy=paragraphs(details['copy']),
+        image=media(root, photo['path']), alt=esc(photo['alt']),
+        responsibility=esc(manager['heading']), duties=item_list(manager['items']),
+        heading=esc(staff['heading']), roles=item_list(staff['items'])), '        ')
 
 
 def timeline(section, heading_id, root):
-    steps = [f'''  <li class="beat">
-    <h3 id="service-stage-{n}"><span aria-hidden="true">{n:02}.</span> {esc(item["heading"])}</h3>
+    steps = []
+    for n, item in enumerate(section['items'], 1):
+        example = item['example']
+        steps.append(f'''<li class="beat">
+  <div class="sc-step-copy">
+    {path_marker(n, '.')}
+    <h3 id="service-stage-{n}">{esc(item["heading"])}</h3>
     <p>{esc(item["work"])}</p>
-  </li>''' for n, item in enumerate(section['items'], 1)]
-    return (f'{intro(section, heading_id)}\n<ol class="sc-timeline" role="list">\n'
-            + '\n'.join(steps) + '\n</ol>')
-
-
+  </div>
+  <figure>
+    <img src="{media(root, example['path'])}" width="1120" height="716" alt="{esc(example['alt'])}" loading="lazy" decoding="async">
+    <figcaption>{esc(section["caption"])}</figcaption>
+  </figure>
+</li>''')
+    return component('service-timeline', intro=intro(section, heading_id),
+                     count=len(steps), steps='\n'.join(steps))
 def report(section, heading_id, root):
     summary = section['summary']
     return component('service-report', intro=intro(section, heading_id), heading=esc(summary['heading']),
-                     items=item_list(summary['items']), focus=esc(section['focus']),
+                     items=item_list(summary['items']), focus=section['focus_html'],
                      extra=disclosure(section['extra']), note=esc(section['note']))
 
 
@@ -465,7 +495,7 @@ def render(page, spec, *, assets, shared, video_control):
             if 'members' in section:
                 by_name = {person['name']: person for person in people}
                 people = [by_name[name] for name in section['members']]
-            context = team_context(section['details']) if 'details' in section else ''
+            context = team_context(section['details'], root) if 'details' in section else ''
             content = team.render_team(dict(section, file=page, heading_id=heading_id), people,
                                        before_intro=context)
         elif key == 'reviews':
@@ -497,6 +527,9 @@ def render(page, spec, *, assets, shared, video_control):
 
     hero = spec['hero']
     movie = hero['video']
+    if duration := movie.get('duration'):
+        video_control = component('service-seek', button=video_control, duration=int(duration),
+                                  time=f'{duration // 60}:{duration % 60:02}')
     return component('service', root=root, assets=assets, header=shared['header'], footer=shared['footer'],
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
                      hero_variant=' service-opening--compact' if hero.get('compact') else '',

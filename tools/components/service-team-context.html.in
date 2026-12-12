@@ -1,0 +1,17 @@
+<div class="sc-team-context">
+  <p>{lead}</p>
+  <div class="sc-team-story">
+    <div>
+      {copy}
+    </div>
+    <img src="{image}" alt="{alt}" width="1280" height="960" loading="lazy" decoding="async">
+  </div>
+  <div class="sc-team-manager">
+    <p>{responsibility}</p>
+    {duties}
+  </div>
+  <div class="sc-team-specialists">
+    <p>{heading}</p>
+    {roles}
+  </div>
+</div>
