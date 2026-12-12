@@ -28,7 +28,7 @@
 .blog-hero p {
   max-width: 760px;
   margin-top: 24px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: clamp(18px, 1.7vw, 20px);
   line-height: 1.55;
 }
@@ -63,7 +63,7 @@ a.blog-category:hover {
   flex-wrap: wrap;
   gap: 8px 18px;
   margin-top: 26px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -82,7 +82,7 @@ a.blog-category:hover {
 }
 
 .blog-author-link:hover {
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 .blog-meta > * + *::before {
@@ -109,7 +109,7 @@ a.blog-category:hover {
 
 .blog-library__count {
   margin-bottom: 6px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 14px;
   font-weight: 700;
 }
@@ -134,7 +134,7 @@ a.blog-category:hover {
   padding: 9px 16px;
   border: 1px solid var(--cream-300);
   border-radius: 999px;
-  color: var(--ink-700);
+  color: var(--text-body);
   background: var(--paper);
   font-size: 14px;
   font-weight: 700;
@@ -253,7 +253,7 @@ a.blog-category:hover {
 
 .blog-card__description {
   margin-top: 16px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -290,7 +290,7 @@ a.blog-category:hover {
   padding: 8px 14px;
   border: 1px solid var(--cream-300);
   border-radius: 999px;
-  color: var(--ink-700);
+  color: var(--text-body);
   background: var(--paper);
   font-size: 14px;
   font-weight: 750;
@@ -313,7 +313,7 @@ a.blog-category:hover {
 
 .blog-pagination a[aria-disabled="true"] {
   border-color: var(--cream-200);
-  color: var(--ink-400);
+  color: var(--muted);
   background: transparent;
   pointer-events: none;
 }
@@ -354,7 +354,7 @@ a.blog-category:hover {
 .article-hero__lead {
   max-width: 800px;
   margin-top: 28px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: clamp(18px, 2vw, 22px);
   line-height: 1.62;
 }
@@ -404,7 +404,7 @@ a.blog-category:hover {
 }
 
 .article-author-line__copy span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -445,7 +445,7 @@ a.blog-category:hover {
 
 .article-toc summary small {
   margin-left: auto;
-  color: var(--ink-500);
+  color: var(--muted);
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
@@ -484,7 +484,7 @@ a.blog-category:hover {
   grid-template-columns: 30px minmax(0, 1fr);
   align-items: center;
   padding: 9px 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.4;
   transition:
@@ -509,7 +509,7 @@ a.blog-category:hover {
   padding: clamp(28px, 4vw, 42px);
   border: 1px solid var(--cream-300);
   border-radius: var(--radius-xl);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--cream-100);
 }
 
@@ -529,7 +529,7 @@ a.blog-category:hover {
 .article-quick li {
   position: relative;
   padding-left: 22px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 15px;
   line-height: 1.58;
 }
@@ -583,7 +583,7 @@ a.blog-category:hover {
 
 .article-process-figure figcaption {
   padding: 15px 18px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -623,7 +623,7 @@ a.blog-category:hover {
 .article-chapter__body {
   min-width: 0;
   max-width: 72ch;
-  color: var(--ink-800);
+  color: var(--text-body);
   font-size: 18px;
   line-height: 1.74;
 }
@@ -634,7 +634,7 @@ a.blog-category:hover {
 
 .article-chapter__body h3 {
   padding-top: 22px;
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(21px, 2.5vw, 28px);
   font-weight: 610;
@@ -706,7 +706,7 @@ a.blog-category:hover {
   padding: 28px 30px;
   border-left: 4px solid var(--brand-500);
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  color: var(--ink-900);
+  color: var(--text-body);
   background: var(--brand-50);
   font-family: var(--font-display);
   font-size: clamp(19px, 2vw, 24px);
@@ -722,7 +722,7 @@ a.blog-category:hover {
 }
 
 .article-note strong {
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 .article-prompt {
@@ -774,7 +774,7 @@ a.blog-category:hover {
 
 .article-figure figcaption {
   padding: 16px 20px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -801,7 +801,7 @@ a.blog-category:hover {
 }
 
 .article-table th {
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--cream-100);
   font-weight: 750;
 }
@@ -826,7 +826,7 @@ a.blog-category:hover {
 .article-example strong {
   display: block;
   margin-bottom: 12px;
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 13px;
 }
@@ -868,7 +868,7 @@ a.blog-category:hover {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 750;
   cursor: pointer;
   list-style: none;
@@ -892,7 +892,7 @@ a.blog-category:hover {
 
 .article-faq details p {
   padding: 0 40px 22px 0;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
 }
 
@@ -982,7 +982,7 @@ a.blog-category:hover {
 .article-author-card__description {
   max-width: 660px;
   margin-top: 10px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -1033,7 +1033,7 @@ a.blog-category:hover {
 
 .article-related-card p {
   margin-top: 14px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1065,7 +1065,7 @@ a.blog-category:hover {
 .article-final-cta p {
   max-width: 720px;
   margin-top: 20px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 18px;
   line-height: 1.6;
 }
@@ -1126,7 +1126,7 @@ a.blog-category:hover {
 }
 
 .author-profile-facts dt {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 750;
   letter-spacing: 0.02em;
@@ -1134,7 +1134,7 @@ a.blog-category:hover {
 }
 
 .author-profile-facts dd {
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 18px;
   line-height: 1.58;
 }
@@ -1393,7 +1393,7 @@ a.blog-category:hover {
   }
 
   .article-table td::before {
-    color: var(--ink-500);
+    color: var(--muted);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.04em;

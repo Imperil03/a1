@@ -38,7 +38,7 @@
 .cases-catalog-hero p {
   max-width: 760px;
   margin-top: 24px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: clamp(18px, 2vw, 22px);
   line-height: 1.55;
 }
@@ -67,7 +67,7 @@
   flex: none;
   padding: 0 16px;
   border: 0;
-  color: var(--ink-500);
+  color: var(--muted);
   background: transparent;
   cursor: pointer;
   font-size: 14px;
@@ -110,7 +110,7 @@
   padding: 26px;
   border: 1px solid var(--cream-200);
   border-radius: var(--radius-xl);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: var(--shadow-soft);
 }
@@ -188,7 +188,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .cases-catalog-card__result span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -221,7 +221,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   padding: 8px 14px;
   border: 1px solid var(--cream-300);
   border-radius: 999px;
-  color: var(--ink-700);
+  color: var(--text-body);
   background: var(--paper);
   font-size: 14px;
   font-weight: 750;
@@ -244,7 +244,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .cases-pagination a[aria-disabled="true"] {
   border-color: var(--cream-200);
-  color: var(--ink-400);
+  color: var(--muted);
   background: transparent;
   pointer-events: none;
 }
@@ -299,7 +299,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-detail-hero__lead p {
   margin: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.58;
 }
@@ -374,7 +374,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   padding: 10px;
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 12px;
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: 0 16px 40px rgb(0 0 0 / 22%);
 }
@@ -400,13 +400,13 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   align-items: center;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--cream-200);
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 6px;
 }
 
 .case-site-shot__header b {
   margin-right: auto;
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 10px;
   letter-spacing: -0.04em;
@@ -489,7 +489,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-site-shot__service p {
   max-width: 170px;
   margin: 0;
-  color: var(--ink-500);
+  color: var(--text-body);
   font-size: 6px;
   line-height: 1.45;
 }
@@ -541,7 +541,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-site-shot__booking small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 5px;
 }
 
@@ -575,7 +575,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   padding: 6px;
   border: 1px solid var(--cream-200);
   border-radius: 5px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 5px;
   font-weight: 750;
 }
@@ -666,7 +666,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-project-summary dt {
-  color: var(--ink-400);
+  color: var(--muted);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -680,7 +680,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-project-summary dd strong {
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 21px;
   letter-spacing: -0.035em;
@@ -688,7 +688,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-project-summary dd span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -776,7 +776,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-metrics > div > span {
   max-width: 240px;
-  color: var(--ink-700);
+  color: var(--muted);
   font-size: 14px;
   font-weight: 750;
   line-height: 1.45;
@@ -785,7 +785,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-metrics small {
   margin-top: auto;
   padding-top: 22px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
 }
@@ -821,7 +821,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-data-note {
   max-width: 900px;
   margin-top: 24px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -888,7 +888,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   align-items: center;
   padding: 7px 10px;
   border-left: 2px solid transparent;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 650;
   line-height: 1.35;
@@ -946,7 +946,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-story p {
   max-width: 780px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.72;
 }
 
@@ -996,7 +996,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-comparison-table thead th {
   border-top: 0;
-  color: var(--ink-500);
+  color: var(--muted);
   background: var(--cream-100);
   font-size: 12px;
   font-weight: 800;
@@ -1015,13 +1015,13 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-comparison-table tbody th {
   width: 42%;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 14px;
 }
 
 .case-comparison-table tbody td {
   width: 29%;
-  color: var(--ink-500);
+  color: var(--muted);
   background: #faf8f6;
   font-size: 14px;
 }
@@ -1216,7 +1216,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-structure-proof figcaption span,
 .case-page-evolution figcaption span {
-  color: var(--ink-600);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1256,7 +1256,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   min-height: 54px;
   place-items: center;
   border: 1px solid var(--brand-400);
-  color: var(--ink-800);
+  color: var(--text-body);
   font-family: var(--font-display);
   font-size: 12px;
   letter-spacing: -0.03em;
@@ -1295,7 +1295,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   position: relative;
   padding: 8px 9px;
   border: 1px solid var(--cream-300);
-  color: var(--ink-600);
+  color: var(--text-body);
   background: var(--paper);
   font-size: 10px;
   font-weight: 700;
@@ -1386,7 +1386,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   gap: 4px 10px;
   margin: 0;
   padding: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 9px;
   line-height: 1.35;
   list-style: none;
@@ -1406,7 +1406,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid var(--cream-200);
-  color: var(--ink-800) !important;
+  color: var(--text-body) !important;
   font-size: 14px;
   font-weight: 700;
 }
@@ -1489,13 +1489,13 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   align-items: center;
   padding: 10px 12px;
   border-bottom: 1px solid var(--cream-200);
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 7px;
 }
 
 .case-page-preview__header > b {
   margin-right: auto;
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 12px;
   letter-spacing: -0.04em;
@@ -1508,7 +1508,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-page-preview__header > small {
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 6px;
   font-weight: 750;
 }
@@ -1524,7 +1524,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-page-preview--before .case-page-preview__content > small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 7px;
   text-transform: uppercase;
 }
@@ -1552,7 +1552,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   gap: 7px;
   margin: 0;
   padding-left: 17px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 8px;
 }
 
@@ -1602,7 +1602,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-dental-hero > div:first-child > p {
-  color: var(--ink-500);
+  color: var(--text-body);
   font-size: 7px;
   line-height: 1.45;
 }
@@ -1613,7 +1613,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   gap: 5px 12px;
   margin: 0;
   padding: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 6px;
   list-style: none;
 }
@@ -1680,7 +1680,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-dental-doctor small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 5px;
 }
 
@@ -1701,7 +1701,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-dental-offer small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 6px;
 }
 
@@ -1739,7 +1739,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-dental-steps li {
   display: grid;
   gap: 5px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 5px;
   line-height: 1.3;
 }
@@ -1773,7 +1773,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   gap: 5px;
   padding: 7px;
   border: 1px solid var(--cream-200);
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 5px;
   text-align: center;
 }
@@ -1843,7 +1843,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-page-evolution__notes small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 10px;
   line-height: 1.45;
 }
@@ -1869,7 +1869,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-page-evolution__metrics dt {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 10px;
 }
 
@@ -1963,7 +1963,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-traffic-chart figcaption span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -1991,7 +1991,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-traffic-chart__grid text {
-  fill: var(--ink-400);
+  fill: var(--muted);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -2043,7 +2043,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   padding: 0 1% 18px 7.5%;
-  color: var(--ink-400);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 10px;
   text-align: center;
@@ -2067,7 +2067,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-traffic-chart__summary small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -2120,7 +2120,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 
 .case-traffic-chart__result span {
   max-width: 220px;
-  color: var(--ink-700) !important;
+  color: var(--muted) !important;
   font-size: 12px !important;
   font-weight: 700;
 }
@@ -2241,7 +2241,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   min-width: max-content;
   padding: 7px 9px;
   border-radius: 6px;
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
   font-size: 10px;
@@ -2305,7 +2305,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   gap: 14px;
   align-items: center;
   padding: 20px 0 0;
-  color: var(--ink-700) !important;
+  color: var(--text-body) !important;
   font-size: 14px;
   line-height: 1.55 !important;
 }
@@ -2379,7 +2379,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
   padding: 18px 18px 18px 44px;
   border: 1px solid var(--cream-200);
   border-radius: var(--radius-md);
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.5;
 }
 
@@ -2405,7 +2405,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-quote blockquote {
   padding-left: 28px;
   border-left: 3px solid var(--brand-600);
-  color: var(--ink-900);
+  color: var(--text-body);
   font-size: clamp(20px, 3vw, 28px);
   font-weight: 600;
   line-height: 1.55;
@@ -2414,7 +2414,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-quote blockquote + p {
   margin-top: 20px;
   padding-left: 31px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 14px;
   font-weight: 750;
 }
@@ -2462,14 +2462,14 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 .case-context-cta .button {
   min-width: 270px;
   border-color: var(--paper);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
 }
 
 .case-context-cta .button:hover {
   border-color: var(--brand-100);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--brand-100);
   transform: translateY(-2px);
 }
@@ -2508,7 +2508,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
 }
 
 .case-related__grid article > strong span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-family: var(--font-body);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -2907,7 +2907,7 @@ a.cases-catalog-card:hover .cases-catalog-card__arrow {
     top: 12px;
     left: 16px;
     content: attr(data-label);
-    color: var(--ink-400);
+    color: var(--muted);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.06em;

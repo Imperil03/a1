@@ -48,7 +48,7 @@
 .seo-reporting__metrics li {
   position: relative;
   padding-left: 19px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.58;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .seo-assessment__result li {
-  color: var(--ink-800);
+  color: var(--text-body);
   font-size: 15px;
 }
 
@@ -168,7 +168,7 @@
 
 .seo-scenarios__grid p {
   margin-top: 16px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.62;
 }
 
@@ -253,12 +253,12 @@
 
 .seo-reporting__note p {
   padding: 25px 30px;
-  color: var(--ink-800);
+  color: var(--text-body);
   line-height: 1.62;
 }
 
 .seo-reporting__note p:first-child {
-  color: var(--ink-700);
+  color: var(--text-body);
 }
 
 .seo-reporting__note p:last-child {
@@ -314,7 +314,7 @@
 }
 
 .seo-reading__title:hover {
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 @media (max-width: 1023px) {

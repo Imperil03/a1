@@ -56,7 +56,7 @@
 .service-hero__description {
   max-width: 900px;
   margin-top: 28px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 21px;
   line-height: 1.58;
 }
@@ -104,7 +104,7 @@
 .service-hero__facts dd {
   max-width: 250px;
   margin-top: 9px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.035em;
@@ -132,14 +132,14 @@
 .service-section-intro > p {
   max-width: 72ch;
   margin-top: 18px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.66;
 }
 
 .service-section-intro > .service-section-lead {
   max-width: 62ch;
   margin-top: 22px;
-  color: var(--ink-900);
+  color: var(--text-body);
   font-size: 21px;
   font-weight: 650;
   line-height: 1.5;
@@ -218,7 +218,7 @@
 .service-approach__outcomes li {
   position: relative;
   padding-left: 23px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -238,7 +238,7 @@
   margin: 0;
   padding: 25px 40px;
   border-top: 1px solid var(--brand-100);
-  color: var(--ink-700);
+  color: var(--text-body);
   background: var(--brand-50);
   font-size: 17px;
   font-weight: 600;
@@ -314,7 +314,7 @@
 
 .service-approach-v2__results > p {
   max-width: 38ch;
-  color: var(--ink-900);
+  color: var(--ink);
   font-size: 19px;
   line-height: 1.55;
 }
@@ -331,7 +331,7 @@
   min-height: 64px;
   padding: 15px 0 14px 22px;
   border-top: 1px solid var(--cream-200);
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -353,7 +353,7 @@
   padding: 24px 30px;
   border: 1px solid var(--brand-100);
   border-radius: 16px;
-  color: var(--ink-800);
+  color: var(--text-body);
   background: var(--brand-50);
   font-size: 17px;
   font-weight: 650;
@@ -448,7 +448,7 @@
 }
 
 .site-type-row__meta dt {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -470,7 +470,7 @@
 
 .site-type-row__copy {
   max-width: 72ch;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -602,7 +602,7 @@
   max-width: 980px;
   margin-left: 90px;
   padding: 2px 26px 28px 0;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.67;
 }
 
@@ -657,7 +657,7 @@
 }
 
 .service-list-intro {
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 700;
   line-height: 1.5;
 }
@@ -677,7 +677,7 @@
 
 .service-bridge {
   max-width: 68ch;
-  color: var(--ink-900);
+  color: var(--text-body);
   font-weight: 650;
   line-height: 1.55;
 }
@@ -686,7 +686,7 @@
   margin: 0;
   padding: 16px 26px 17px 90px;
   border-top: 1px solid var(--brand-100);
-  color: var(--ink-800);
+  color: var(--text-body);
   background: var(--brand-50);
   font-size: 15px;
   font-weight: 700;
@@ -839,7 +839,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 32px;
   padding: 6px 68px 28px 26px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.55;
 }
 
@@ -858,12 +858,12 @@
 
 .service-pricing__action p {
   max-width: 62ch;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.65;
 }
 
 .service-pricing__action p strong {
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 750;
 }
 
@@ -903,7 +903,7 @@
 
 .service-detail-panel__lead {
   margin-top: 20px;
-  color: var(--ink-900);
+  color: var(--text-body);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.48;
@@ -912,13 +912,13 @@
 .service-detail-panel > p:not(.service-detail-panel__lead) {
   max-width: 68ch;
   margin-top: 15px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.65;
 }
 
 .service-detail-panel ul {
   margin-top: 13px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.58;
 }
 
@@ -948,7 +948,7 @@
 
 .service-project-team__grid p {
   margin-top: 12px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -1025,12 +1025,12 @@
 .service-after-launch__grid p,
 .service-after-launch__grid ul {
   margin-top: 15px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.62;
 }
 
 .service-after-launch__grid article > p:first-of-type {
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 650;
 }
 
@@ -1061,7 +1061,7 @@
 
 .service-reasons__grid p {
   margin-top: 14px;
-  color: var(--ink-600);
+  color: var(--text-body);
   line-height: 1.62;
 }
 
@@ -1100,7 +1100,7 @@
 
 .service-faq .faq-answer ul {
   margin-block: 12px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.6;
 }
 

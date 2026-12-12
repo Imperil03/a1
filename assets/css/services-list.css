@@ -63,7 +63,7 @@
 .services-list .offer-copy {
   grid-area: copy;
   max-inline-size: 68ch;
-  color: var(--muted);
+  color: var(--text-body);
   font-size: clamp(16px, 1.03vw, 21px);
   line-height: 1.48;
 }

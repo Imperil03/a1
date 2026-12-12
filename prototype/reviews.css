@@ -54,7 +54,7 @@
   padding: 12px 12px 18px;
   border: 1px solid var(--cream-200);
   border-radius: var(--radius-xl);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: var(--shadow-soft);
   transition:
@@ -128,13 +128,13 @@
   gap: 10px 14px;
   align-items: center;
   margin-top: 20px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.4;
 }
 
 .reviews-rating strong {
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 25px;
   font-weight: 650;
@@ -176,7 +176,7 @@
   flex: none;
   padding: 0 18px;
   border: 0;
-  color: var(--ink-500);
+  color: var(--muted);
   background: transparent;
   cursor: pointer;
   font-size: 14px;
@@ -194,7 +194,7 @@
 }
 
 .review-filters button:hover {
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 .review-filters button[aria-pressed="true"] {
@@ -245,7 +245,7 @@
 
 .review-card blockquote {
   margin: 22px 0 28px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -283,7 +283,7 @@
 }
 
 .review-card__author small {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
 }

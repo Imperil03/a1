@@ -11,9 +11,7 @@
 
 /* Website formats inherit the homepage's service rows, including their responsive order. */
 .delivery-formats .format-row-group { background: transparent; }
-.format-rows .offer-copy p:first-child,
-.format-rows .offer-copy strong { color: var(--ink); }
-.format-rows .offer-copy strong { font-weight: 600; }
+.format-rows .offer-copy strong { color: var(--ink); font-weight: 600; }
 .format-rows .format-timing {
   color: var(--muted);
   font-size: clamp(15px, .95vw, 18px);

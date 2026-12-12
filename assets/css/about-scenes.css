@@ -1,6 +1,5 @@
 /* Тёмный вариант общей шапки и типографика страницы агентства. */
 :root {
-  --ink-700: #473d4c;
   --brand-600: #b73908;
   --night: #110e16;
   --ember: #ff6b2c;
@@ -198,7 +197,7 @@
   margin-top: clamp(40px, 4.3vw, 104px);
 }
 .studio-story p {
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: clamp(1rem, 1.27vw, 1.625rem);
   line-height: 1.6;
   text-wrap: pretty;
@@ -340,7 +339,7 @@
 .about-timeline p, .about-principles p, .about-insights p, .about-life p {
   max-width: 68ch;
   margin-top: 1em;
-  color: var(--ink-700);
+  color: var(--text-body);
 }
 
 /* Команда и принципы. */
@@ -355,8 +354,8 @@
 }
 .about-person-card__media--placeholder { background: #ddd7cf center / 35% auto no-repeat url("../a1-test-mark.svg"); }
 .about-person-card h3 { margin-top: .8em; }
-.about-person-card__role { margin-top: .35em; color: var(--ink-700); line-height: 1.35; }
-.about-person-card__phrase { margin-top: 1em; color: var(--ink-700); }
+.about-person-card__role { margin-top: .35em; color: var(--muted); line-height: 1.35; }
+.about-person-card__phrase { margin-top: 1em; color: var(--text-body); }
 .team-directory.is-interactive .about-team__grid {
   display: block;
   border-block: 1px solid #cac5c2;
@@ -389,7 +388,6 @@
 }
 .is-interactive .about-person-card__role {
   font-size: clamp(.96rem, 1.1vw, 1.55rem);
-  color: #5c5360;
   overflow-wrap: anywhere;
 }
 .person-choice {
@@ -622,7 +620,7 @@
   margin: 0;
   max-width: 73ch;
   font-size: clamp(1.0625rem, 1.36vw, 1.625rem);
-  color: var(--ink-700);
+  color: var(--text-body);
   text-wrap: pretty;
 }
 .about-insights__link {
@@ -675,7 +673,7 @@
   font-size: clamp(1rem, 1.1vw, 1.5rem);
   margin-block: .9em 1.24em;
   line-height: 1.54;
-  color: var(--ink-700);
+  color: var(--text-body);
   text-wrap: pretty;
 }
 .blog-category {

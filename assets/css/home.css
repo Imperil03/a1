@@ -154,7 +154,7 @@ main>.system-demo>.system-inner {
 .benefit-proof p {
   font-size: 19px;
   line-height: 1.65;
-  color: #6d503e;
+  color: var(--text-body);
   max-width: 32ch;
 }
 
@@ -182,7 +182,6 @@ main>.system-demo>.system-inner {
 .benefit-reason p {
   font-size: 18px;
   line-height: 1.7;
-  color: var(--muted);
   max-width: 54ch;
 }
 
@@ -262,7 +261,7 @@ main>.system-demo>.system-inner {
   container-name: system;
   scroll-margin-top: 88px;
   background: #f7f5fb;
-  color: #281b35;
+  color: var(--ink);
   font-family: Onest,sans-serif;
 }
 
@@ -297,7 +296,7 @@ main>.system-demo>.system-inner {
   font-size: clamp(18px,1.4cqw,20px);
   line-height: 1.6;
   max-width: 54ch;
-  color: #665b72;
+  color: var(--text-body);
 }
 
 @container system (max-width:760px) {
@@ -326,12 +325,6 @@ main>.system-demo>.system-inner {
 
 :root[data-surface] .system-demo {
   background: var(--surface-canvas);
-}
-
-:root[data-surface] .director-label,
-:root[data-surface] .director-quote figcaption span,
-:root[data-surface] .system-heading>p {
-  color: var(--surface-muted);
 }
 
 .type-study main > .services-lab > .svc-root,
@@ -642,8 +635,8 @@ main>.system-demo>.system-inner {
   --route-check-size: 20px;
   --route-gap: 28px;
   --route-link-inset: 8px;
-  --route-ink: #261631;
-  --route-muted: #625b65;
+  --route-ink: var(--ink);
+  --route-muted: var(--text-body);
   --route-line: var(--action, #d34309);
   background: var(--surface-canvas, #f8f7f5);
   color: var(--route-ink);
@@ -802,7 +795,7 @@ main>.system-demo>.system-inner {
 
 .type-study #system[data-system-layout="route"] ::selection {
   background: #ffd9c4;
-  color: #261631;
+  color: var(--ink);
 }
 
 @media (max-width: 1099px) {
@@ -1907,7 +1900,7 @@ main>.system-demo>.system-inner {
 }
 
 .process-number {
-  color: var(--surface-muted);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
   font-weight: 435;
 }
@@ -1939,7 +1932,6 @@ main>.system-demo>.system-inner {
   margin-inline: calc(var(--process-number) + var(--process-indent)) 26px;
   padding-bottom: clamp(20px, 1.9vw, 36px);
   max-width: 59ch;
-  color: var(--muted);
   font-size: clamp(17px, 1.16vw, 23px);
   line-height: 1.55;
   text-wrap: pretty;
@@ -1977,7 +1969,6 @@ main>.system-demo>.system-inner {
 
 .process-contact {
   margin: .72em var(--team-inset) 0;
-  color: var(--muted);
 }
 
 .process-roles {
@@ -2004,7 +1995,6 @@ main>.system-demo>.system-inner {
 .process-roles p {
   margin-top: .3em;
   font-size: clamp(15px, 2.85cqi, 22px);
-  color: var(--muted);
   line-height: 1.35;
 }
 
@@ -2044,6 +2034,7 @@ main>.system-demo>.system-inner {
 .process-portrait--eduard { --crop: 1.16; --focus-y: 24%; }
 
 .process-together {
+  --text-body: var(--paper);
   padding: 1.12em var(--team-inset) 1.3em;
   color: var(--paper);
   background: var(--ink);

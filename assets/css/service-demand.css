@@ -1,6 +1,7 @@
 .service-content > .demand-section {
   --demand-accent: #ff9057;
   --surface-line: #4b414f;
+  --text-body: var(--paper);
   --muted: #d8cedd;
   padding-block: clamp(48px, 6vw, 110px) clamp(52px, 5.3vw, 96px);
   background: #110e16;

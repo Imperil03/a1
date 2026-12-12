@@ -61,7 +61,7 @@
 .medical-section__intro > p {
   max-width: var(--medical-section-copy-max);
   margin-bottom: 16px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 17px;
   line-height: 1.66;
 }
@@ -71,7 +71,7 @@
 }
 
 .medical-section__lead {
-  color: var(--ink-900) !important;
+  color: var(--text-body) !important;
   font-size: clamp(20px, 2.2vw, 28px);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -91,7 +91,7 @@
 }
 
 .medical-text-link:hover {
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 /* Hero */
@@ -132,7 +132,7 @@
 .medical-hero__description {
   max-width: 790px;
   margin-bottom: 12px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: clamp(17px, 1.55vw, 20px);
   line-height: 1.65;
 }
@@ -228,7 +228,7 @@
 
 .medical-specifics__list p {
   max-width: 62ch;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.68;
 }
@@ -292,7 +292,7 @@
 }
 
 .medical-site__sticky p {
-  color: var(--ink-600);
+  color: var(--text-body);
 }
 
 .medical-site__requirements {
@@ -321,7 +321,7 @@
 .medical-site__requirements p {
   margin-top: 9px;
   max-width: 72ch;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.62;
 }
@@ -427,7 +427,7 @@
 
 .medical-types__grid p {
   margin-bottom: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.62;
 }
@@ -476,7 +476,7 @@
 
 .medical-stack__grid p {
   margin: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.62;
 }
@@ -566,7 +566,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px 24px;
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 800;
   text-align: center;
   background: rgb(255 255 255 / 96%);
@@ -723,7 +723,7 @@
   height: 32px;
   place-items: center;
   border: 1px solid var(--cream-300);
-  color: var(--ink-900);
+  color: var(--ink);
   font-size: 20px;
   font-weight: 500;
   line-height: 1;
@@ -761,7 +761,7 @@
   max-width: 72ch;
   margin: 0;
   padding: 0 36px 16px 98px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -811,7 +811,7 @@
 .medical-pricing__list p {
   max-width: 68ch;
   margin-top: 8px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.58;
 }
@@ -892,7 +892,7 @@
 
 .medical-faq__list details p {
   margin: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 17px;
   line-height: 1.65;
 }

@@ -46,10 +46,12 @@
   --paper: #ffffff;
   --ink-900: #1c1c1a;
   --ink-800: #2e2e2a;
-  --ink-700: #3f3f3a;
-  --ink-600: #51514b;
-  --ink-500: #626159;
-  --ink-400: #77756d;
+  /* Генерируется из assets/css/base.css при сборке сайта. */
+  /* shared:text-colors */
+  --ink: #291537;
+  --text-body: #473d4c;
+  --muted: #625e58;
+  /* /shared:text-colors */
   --accent-50: #f0f0ed;
   --accent-100: #e2e1dc;
   --accent-200: #cfcdc5;
@@ -97,7 +99,7 @@ body {
   min-width: 320px;
   min-height: 100dvh;
   margin: 0;
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--cream-50);
   font-family: var(--font-body);
   font-size: 17px;
@@ -214,7 +216,7 @@ address {
 
 /* Shared breadcrumbs for every current internal page. */
 .site-breadcrumbs {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 650;
   line-height: 1.4;
@@ -256,7 +258,7 @@ address {
 
 .site-breadcrumbs li[aria-current="page"] {
   max-width: min(70vw, 680px);
-  color: var(--ink-700);
+  color: var(--text-body);
   overflow-wrap: anywhere;
 }
 
@@ -320,7 +322,7 @@ address {
 .button--contact {
   min-height: 48px;
   border-color: var(--brand-100);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
 }
 
@@ -581,7 +583,7 @@ address {
 
 .mega-menu__label {
   margin: 0 12px 12px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -629,7 +631,7 @@ address {
 }
 
 .mega-menu__directions button > span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -679,7 +681,7 @@ address {
 .mega-panel__header p {
   max-width: 740px;
   margin-top: 9px;
-  color: var(--ink-500);
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -767,7 +769,7 @@ address {
 
 .mega-menu__consultation p {
   margin-top: 4px;
-  color: var(--ink-500);
+  color: var(--text-body);
   font-size: 14px;
 }
 
@@ -910,7 +912,7 @@ address {
   min-height: 42px;
   align-items: center;
   padding: 7px 12px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 14px;
   font-weight: 650;
 }
@@ -951,7 +953,7 @@ address {
 }
 
 .mobile-services > li > .mobile-service-label {
-  color: var(--ink-500);
+  color: var(--muted);
   cursor: default;
 }
 
@@ -982,7 +984,7 @@ address {
 
 .mobile-company ul a {
   padding-inline: 12px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 14px;
 }
 
@@ -1006,7 +1008,7 @@ address {
 
 .mobile-menu__contacts p {
   margin-top: 5px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -1026,7 +1028,7 @@ address {
   overflow: hidden;
   border: 1px solid var(--cream-200);
   border-radius: var(--radius-xl);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: 0 24px 80px rgb(14 17 23 / 28%);
 }
@@ -1171,7 +1173,7 @@ address {
 
 .city-model-dialog__roles dd {
   margin: 0;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1236,13 +1238,13 @@ address {
 
 .city-model-dialog__breadcrumbs {
   margin: 16px 0 0;
-  color: var(--ink-600);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.55;
 }
 
 .city-model-dialog__breadcrumbs strong {
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 .city-model-dialog__common {
@@ -1260,7 +1262,7 @@ address {
 }
 
 .city-model-dialog__common p {
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -1270,7 +1272,7 @@ address {
   padding: 16px 18px;
   border-left: 3px solid var(--brand-600);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  color: var(--ink-700);
+  color: var(--text-body);
   background: var(--cream-100);
   font-size: 14px;
   line-height: 1.55;
@@ -1306,7 +1308,7 @@ address {
 .section-heading p {
   max-width: 800px;
   margin-top: 22px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 20px;
   line-height: 1.55;
 }
@@ -1447,7 +1449,7 @@ address {
   padding: 6px 10px;
   border: 1px solid var(--cream-300);
   border-radius: 999px;
-  color: var(--ink-500);
+  color: var(--muted);
   background: rgb(255 255 255 / 60%);
   font-size: 11px;
   font-weight: 750;
@@ -1495,7 +1497,7 @@ address {
 }
 
 .case-card__result span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -1524,7 +1526,7 @@ address {
   place-items: center;
   border: 1px solid var(--cream-300);
   border-radius: 50%;
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   transition:
     color 180ms ease,
@@ -1582,7 +1584,7 @@ address {
   width: 100%;
   aspect-ratio: 1;
   place-items: center;
-  color: var(--ink-400);
+  color: var(--muted);
   border: 1px dashed var(--cream-300);
   border-radius: var(--radius-lg);
   background:
@@ -1610,7 +1612,7 @@ address {
 }
 
 .team-member figcaption strong {
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 650;
@@ -1618,7 +1620,7 @@ address {
 }
 
 .team-member figcaption span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.4;
   hyphens: auto;
@@ -1648,11 +1650,15 @@ address {
 
 .director-quote__label {
   margin-bottom: 20px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.director-quote blockquote {
+  color: var(--text-body);
 }
 
 .director-quote blockquote p:first-child {
@@ -1666,13 +1672,13 @@ address {
 .director-quote blockquote p + p {
   max-width: 52ch;
   margin-top: 22px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 20px;
   line-height: 1.6;
 }
 
 .director-quote blockquote strong {
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 750;
 }
 
@@ -1689,7 +1695,7 @@ address {
 }
 
 .director-quote figcaption span {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 14px;
 }
 
@@ -1738,7 +1744,7 @@ address {
 
 .process-grid p {
   margin-top: 18px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 15px;
 }
 
@@ -1752,7 +1758,7 @@ address {
   place-items: center;
   border: 1px solid var(--cream-300);
   border-radius: 50%;
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   transition:
     color 180ms ease,
@@ -1823,7 +1829,7 @@ address {
 
 .rating-summary small {
   grid-column: 1 / -1;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -1875,14 +1881,14 @@ address {
 }
 
 .review-card__source strong {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
 }
 
 .review-card blockquote {
   flex: 1;
   margin-top: 18px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.65;
 }
@@ -1921,7 +1927,7 @@ address {
 
 .review-card footer small {
   overflow: hidden;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -1998,7 +2004,7 @@ address {
 .faq-answer {
   max-width: 760px;
   padding: 0 40px 24px 0;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 15px;
 }
 
@@ -2074,7 +2080,7 @@ address {
 .contact-card__copy > p {
   max-width: 680px;
   margin-top: 20px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 20px;
   line-height: 1.55;
 }
@@ -2084,7 +2090,7 @@ address {
   align-items: center;
   gap: 8px;
   margin-top: 28px;
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -2144,7 +2150,7 @@ address {
 
 .contact-director span,
 .contact-director em {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -2952,5 +2958,5 @@ address {
 /* У будущих разделов сохраняется подпись, пока нет готовой страницы. */
 a[data-planned-href] {
   pointer-events: none;
-  color: var(--ink-700, #56515a);
+  color: var(--muted);
 }

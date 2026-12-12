@@ -28,7 +28,7 @@
   max-width: 70ch;
   margin: 0;
   font-size: clamp(18px, 1.35vw, 24px);
-  color: var(--muted);
+  color: var(--text-body);
   line-height: 1.5;
   text-wrap: pretty;
 }

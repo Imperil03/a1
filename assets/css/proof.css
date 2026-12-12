@@ -266,7 +266,7 @@
 }
 
 .type-study .clients-marquee__viewport:focus-visible {
-  outline: 2px solid var(--ink, #291537);
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 

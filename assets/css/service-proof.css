@@ -61,7 +61,7 @@
   padding:7px calc(var(--faq-icon) + var(--faq-gap)) clamp(24px,2vw,36px) 0;
   max-width:calc(65ch + var(--faq-icon) + var(--faq-gap));
   font-size:clamp(17px,1.23vw,23px);
-  color:var(--muted);
+  color:var(--text-body);
   line-height:1.56;
   text-wrap:pretty;
 }

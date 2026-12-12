@@ -10,12 +10,15 @@
 
 :root {
   font-family: Onest,sans-serif;
-  color: #291537;
+  color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
   color-scheme: light;
+  /* shared:text-colors */
   --ink: #291537;
-  --muted: #665b70;
+  --text-body: #473d4c;
+  --muted: #625e58;
+  /* /shared:text-colors */
   --orange: #f45b16;
   --action: #d34309;
   --line: #e8e0e8;
@@ -24,7 +27,6 @@
   --surface-canvas: #f8f7f5;
   --surface-strong: #e8e5e0;
   --surface-line: #dad6cf;
-  --surface-muted: #625e58;
   --surface-icon: #756b5f;
   --surface-control: #91897f;
   --hero-surface: linear-gradient(90deg, #fff 0%, #fff 40%, #f8f8f8 70%, #f0f0f0 100%);
@@ -41,6 +43,11 @@ html {
 
 body {
   margin: 0;
+}
+
+/* Низкая специфичность оставляет компонентам собственные подписи и тёмные темы. */
+:where(main p) {
+  color: var(--text-body);
 }
 
 a {
@@ -258,7 +265,7 @@ svg {
   font-size: 17px;
   line-height: 1.6;
   max-width: 75ch;
-  color: var(--muted);
+  color: var(--text-body);
 }
 
 .header-extras {
@@ -483,7 +490,7 @@ svg {
 :root[data-surface] .onest-footer li,
 :root[data-surface] .onest-footer address,
 :root[data-surface] .site-footer__bottom {
-  color: var(--surface-muted);
+  color: var(--muted);
 }
 
 :root[data-surface] .site-footer__bottom {
@@ -830,10 +837,6 @@ svg {
   }
 }
 
-:root[data-surface] .benefit-proof p {
-  color: var(--surface-muted);
-}
-
 :root[data-surface] .company-drop a:hover,
 :root[data-surface] .city-choice button:hover {
   background: var(--surface-panel);
@@ -876,7 +879,7 @@ svg {
   margin: 0 0 18px;
   font-size: 17px;
   line-height: 1.4;
-  color: #514958;
+  color: var(--muted);
 }
 
 .catalog-menu .catalog-tab {
@@ -899,7 +902,7 @@ svg {
 .catalog-tab .catalog-order {
   font-size: 13px;
   font-weight: 400;
-  color: #756d79;
+  color: var(--muted);
 }
 
 .catalog-tab > svg {
@@ -954,7 +957,7 @@ svg {
   font-size: 17px;
   font-weight: 400;
   line-height: 1.5;
-  color: #625e58;
+  color: var(--text-body);
 }
 
 .catalog-menu .catalog-links {
@@ -993,7 +996,7 @@ svg {
 }
 
 .catalog-links span {
-  color: #382c41;
+  color: var(--text-body);
 }
 
 .catalog-links svg {
@@ -1019,7 +1022,7 @@ svg {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
-  color: #625e58;
+  color: var(--text-body);
 }
 
 .catalog-menu:not([data-enhanced]) .catalog-rail {
@@ -1290,11 +1293,9 @@ svg {
 }
 
 #footer.a1-footer {
-  --footer-ink: #2b1738;
-  --footer-muted: #635569;
   --footer-rule: #ddd3df;
   --footer-accent: #a13814;
-  color: var(--footer-ink);
+  color: var(--ink);
   background: #f6f2f5;
 }
 
@@ -1337,7 +1338,7 @@ svg {
 
 #footer .footer-contact p {
   margin: 0;
-  color: var(--footer-muted);
+  color: var(--muted);
   font-size: clamp(16px, 1.2vw, 21px);
   line-height: 1.4;
 }
@@ -1407,7 +1408,7 @@ svg {
   align-items: center;
   min-height: 36px;
   padding-block: 4px;
-  color: var(--footer-ink);
+  color: var(--ink);
   font-size: clamp(15px, 1.02vw, 19px);
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -1424,7 +1425,7 @@ svg {
   gap: 4px;
   margin-top: 2px;
   font-style: normal;
-  color: var(--footer-muted);
+  color: var(--muted);
   line-height: 1.5;
 }
 
@@ -1446,7 +1447,7 @@ svg {
   margin-top: clamp(26px, 3.8vw, 52px);
   padding-top: 18px;
   border-color: var(--footer-rule);
-  color: var(--footer-muted);
+  color: var(--muted);
 }
 
 #footer.a1-footer .site-footer__bottom a {
@@ -1544,7 +1545,7 @@ button:disabled {
 .section-heading p {
   font-size: 19px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--text-body);
   max-width: 61ch;
 }
 

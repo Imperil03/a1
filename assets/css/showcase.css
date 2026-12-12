@@ -47,7 +47,7 @@ main>.services-lab {
 .hero-description {
   font-size: clamp(19px,1.6vw,24px);
   line-height: 1.5;
-  color: #685273;
+  color: var(--text-body);
   max-width: 59ch;
   margin-top: 32px;
 }
@@ -259,7 +259,7 @@ main>.services-lab {
   padding: 0 40px 28px 0;
   font-size: 19px;
   line-height: 1.7;
-  color: var(--muted);
+  color: var(--text-body);
   max-width: 70ch;
 }
 
@@ -481,8 +481,6 @@ main>.services-lab {
   container-name: services;
   scroll-margin-top: 88px;
   background: #fff;
-  --svc-ink: #27222b;
-  --svc-muted: #655d69;
   --svc-accent: #ac390c;
   --svc-line: #e4e0e6;
   --svc-font: Onest,sans-serif;
@@ -494,7 +492,7 @@ main>.services-lab {
   font-size: 18px;
   font-weight: 400;
   line-height: 1.6;
-  color: var(--svc-ink);
+  color: var(--ink);
   font-synthesis: none;
   letter-spacing: 0;
 }
@@ -543,7 +541,7 @@ main>.services-lab {
   max-width: 60ch;
   font-size: clamp(17px,1.5cqw,20px);
   line-height: 1.6;
-  color: var(--svc-muted);
+  color: var(--text-body);
 }
 
 .svc-root svg {
@@ -693,7 +691,7 @@ main>.services-lab {
   font-size: 14px;
   line-height: 1.5;
   font-weight: 550;
-  color: #6d503e;
+  color: var(--muted);
 }
 
 .home-hero--flow .hero-description {
@@ -701,7 +699,6 @@ main>.services-lab {
   max-width: 53ch;
   font-size: 18px;
   line-height: 1.6;
-  color: #66554e;
 }
 
 .home-hero--flow .hero-facts {
@@ -739,7 +736,6 @@ main>.services-lab {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #66554e;
 }
 
 @media (min-width: 600px) {
@@ -901,7 +897,7 @@ main>.services-lab {
 .type-study .home-hero--flow .hero-title .hero-category {
   max-width: none;
   margin: 0 0 clamp(24px, 2vw, 36px);
-  color: #6d503e;
+  color: var(--muted);
   font-size: clamp(16px, 1.1vw, 20px);
   font-weight: 500;
   line-height: 1.4;
@@ -1291,12 +1287,6 @@ main>.services-lab {
   --hero-border: var(--surface-line);
 }
 
-:root[data-surface] .type-study .home-hero--flow .hero-title .hero-category,
-:root[data-surface] .home-hero--flow .hero-description,
-:root[data-surface] .home-hero--flow .hero-facts dd {
-  color: var(--surface-muted);
-}
-
 .type-study #cases .case-2 {
   background: #f3dcaf;
 }
@@ -1330,7 +1320,7 @@ main>.services-lab {
 }
 
 .type-study[data-a1-delight] ::selection {
-  color: #291537;
+  color: var(--ink);
   background: #ffd3b5;
 }
 
@@ -1356,7 +1346,7 @@ main>.services-lab {
 }
 
 .type-study[data-a1-delight] .case-tile[data-a1-launch]:focus-visible > svg {
-  background: var(--ink, #291537);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -1383,7 +1373,7 @@ main>.services-lab {
 
 @media (min-width: 760px) and (hover: hover) and (pointer: fine) {
   .type-study[data-a1-delight] .case-tile[data-a1-launch]:hover > svg {
-    background: var(--ink, #291537);
+    background: var(--ink);
     color: #fff;
   }
 }
@@ -1605,7 +1595,7 @@ body[data-hero-variant="dotfield"] .showreel-stage[data-dotfield-motion="running
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--ink, #2b1739);
+  color: var(--ink);
   isolation: isolate;
   overflow: visible;
   text-decoration: none;
@@ -1706,7 +1696,7 @@ body[data-hero-variant="dotfield"] .showreel-stage[data-dotfield-motion="running
 
 .type-study.project-led #cases .case-description {
   margin: 10px 0 0;
-  color: var(--muted);
+  color: var(--text-body);
   font-size: clamp(15px, 1.05vw, 18px);
   line-height: 1.55;
   overflow-wrap: anywhere;

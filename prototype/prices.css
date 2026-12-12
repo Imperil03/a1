@@ -40,7 +40,7 @@
   max-width: 900px;
   gap: 10px;
   margin-top: clamp(22px, 2.8vw, 32px);
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: clamp(17px, 1.45vw, 20px);
   line-height: 1.55;
 }
@@ -96,7 +96,7 @@
   padding: 11px 12px;
   border: 1px solid transparent;
   border-radius: 10px;
-  color: var(--ink-700);
+  color: var(--text-body);
   background: transparent;
   font: inherit;
   font-size: 14px;
@@ -189,7 +189,7 @@
 
 .price-section__heading > p {
   max-width: 760px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.58;
 }
@@ -239,7 +239,7 @@
 .price-item__copy p {
   max-width: 720px;
   margin-top: 9px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -256,7 +256,7 @@
 }
 
 .price-item__price {
-  color: var(--ink-900);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(18px, 1.7vw, 24px);
   font-weight: 650;
@@ -313,14 +313,14 @@
 }
 
 .price-section--featured .price-item__order {
-  color: var(--ink-900);
+  color: var(--ink);
   border-color: var(--paper);
   background: var(--paper);
 }
 
 .price-section--featured .price-item__order:hover,
 .price-section--featured .price-item__order:focus-visible {
-  color: var(--ink-900);
+  color: var(--ink);
   border-color: var(--brand-100);
   background: var(--brand-100);
 }
@@ -372,7 +372,7 @@
 .price-factors__grid p {
   max-width: 58ch;
   margin-top: 13px;
-  color: var(--ink-600);
+  color: var(--text-body);
   line-height: 1.62;
 }
 
@@ -422,14 +422,14 @@
   width: fit-content;
   min-height: 60px;
   margin-top: 18px;
-  color: var(--ink-900);
+  color: var(--ink);
   border-color: var(--paper);
   background: var(--paper);
 }
 
 .price-closing__action:hover,
 .price-closing__action:focus-visible {
-  color: var(--ink-900);
+  color: var(--ink);
   border-color: var(--brand-100);
   background: var(--brand-100);
 }
@@ -480,7 +480,7 @@
 
   .price-filter h2 {
     padding: 0;
-    color: var(--ink-500);
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;

@@ -48,7 +48,7 @@
 
 .complex-breaks__situation {
   max-width: 70ch;
-  color: var(--ink-900) !important;
+  color: var(--ink) !important;
   font-size: clamp(18px, 1.6vw, 21px);
   font-weight: 600;
   line-height: 1.58 !important;
@@ -103,7 +103,7 @@
   grid-column: 2;
   max-width: 62ch;
   margin-top: 14px;
-  color: var(--ink-600);
+  color: var(--text-body);
   line-height: 1.64;
 }
 
@@ -140,6 +140,7 @@
 }
 
 .complex-diagnostics__card--result {
+  --text-body: var(--paper);
   border-color: var(--brand-600);
   color: var(--paper);
   background: var(--brand-700);
@@ -161,6 +162,7 @@
   display: grid;
   gap: 10px 24px;
   margin-top: 18px;
+  color: var(--text-body);
 }
 
 .complex-diagnostics__card li,
@@ -216,7 +218,7 @@
   gap: 20px;
   align-items: center;
   padding: 22px 26px;
-  color: var(--ink-900);
+  color: var(--ink);
   cursor: pointer;
   font-weight: 750;
   line-height: 1.5;
@@ -249,7 +251,7 @@
 
 .complex-disclosure > div {
   padding: 0 26px 28px;
-  color: var(--ink-700);
+  color: var(--text-body);
 }
 
 .complex-disclosure[open] summary {
@@ -272,7 +274,7 @@
 .complex-diagnostics__action p,
 .complex-pricing__action p {
   max-width: 74ch;
-  color: var(--ink-800);
+  color: var(--text-body);
   font-weight: 650;
   line-height: 1.6;
 }
@@ -302,7 +304,7 @@
 }
 
 .complex-priorities__condition {
-  color: var(--ink-600);
+  color: var(--text-body);
 }
 
 .complex-priorities__action {
@@ -311,7 +313,7 @@
   gap: 8px;
   margin: 0;
   padding: 0;
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -338,7 +340,7 @@
   margin-top: 18px;
   padding: 2px 0 2px 24px;
   border-left: 4px solid var(--brand-500);
-  color: var(--ink-900);
+  color: var(--text-body);
   font-weight: 650;
   line-height: 1.6;
 }
@@ -384,7 +386,7 @@
 }
 
 .complex-scenario dt {
-  color: var(--ink-500);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.04em;
@@ -400,7 +402,7 @@
 
 .complex-scenario__copy {
   min-width: 0;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.66;
 }
 
@@ -411,7 +413,7 @@
 }
 
 .complex-scenario__copy > p:first-child {
-  color: var(--ink-900);
+  color: var(--ink);
   font-weight: 650;
 }
 
@@ -469,7 +471,7 @@
   padding: 22px 26px;
   border: 1px solid var(--brand-100);
   border-radius: 16px;
-  color: var(--ink-800);
+  color: var(--text-body);
   background: var(--brand-50);
   font-weight: 650;
   line-height: 1.58;
@@ -548,7 +550,7 @@
 }
 
 .complex-process__copy {
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.64;
 }
 

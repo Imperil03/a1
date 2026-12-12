@@ -26,17 +26,18 @@ def prefix(page):
 
 
 @lru_cache(maxsize=None)
-def version(asset):
-    content = (ROOT / asset).read_bytes()
+def version(asset, source=None):
+    # Для файлов текущей сборки считаем версию до записи на диск, в том числе при --check.
+    content = source.encode('utf-8') if source is not None else (ROOT / asset).read_bytes()
     if asset.endswith(('.css', '.js')):
         content = content.replace(b'\r\n', b'\n')
     return sha256(content).hexdigest()[:10]
 
 
-def stamp(text, asset, *, url=None):
+def stamp(text, asset, *, url=None, source=None):
     url = url or asset
     result, edits = re.subn(re.escape(url) + r'(?:\?v=[\w-]+)?(?=")',
-                            url + '?v=' + version(asset), text)
+                            url + '?v=' + version(asset, source), text)
     if edits != 1:
         raise ValueError(f'Ожидается одно подключение {asset}, найдено {edits}')
     return result
@@ -61,4 +62,4 @@ def run(description, render):
         target = ROOT / path
         target.parent.mkdir(exist_ok=True, parents=True)
         target.write_bytes(text.encode('utf-8'))
-    print(f'Страниц: {len(pages)}, обновлено: {len(changes)}.')
+    print(f'Файлов: {len(pages)}, обновлено: {len(changes)}.')

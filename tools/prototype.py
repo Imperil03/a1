@@ -62,7 +62,17 @@ def navigation(page, name):
     return indent(html, '    ').lstrip()
 
 
+def shared_text_styles():
+    """Копируем только роли цветов из основной темы, без её сетки, шрифтов и сбросов."""
+    start, end = '/* shared:text-colors */', '/* /shared:text-colors */'
+    base = read('assets/css/base.css')
+    palette = base[base.index(start):base.index(end) + len(end)]
+    return replace(read('prototype/styles.css'), start, end, palette)
+
+
 def pages():
+    styles = shared_text_styles()
+    yield 'prototype/styles.css', styles
     for file in sorted((ROOT / 'prototype').rglob('index.html')):
         page = file.relative_to(ROOT).as_posix()
         html = read(page)
@@ -81,6 +91,10 @@ def pages():
         tags = '\n    '.join(f'<script src="{name}.js" defer></script>' for name in scripts)
         html = replace(html, '<!-- prototype:scripts -->', '<!-- /prototype:scripts -->',
                        f'<!-- prototype:scripts -->\n    {tags}\n    <!-- /prototype:scripts -->')
-        for asset in ['styles.css', *(name + '.js' for name in scripts)]:
+        # Старые страницы разрешают локальные адреса относительно каталога prototype/.
+        for asset in re.findall(r'<link rel="stylesheet" href="([\w-]+\.css)(?:\?v=[\w-]+)?"', html):
+            html = stamp(html, 'prototype/' + asset, url=asset,
+                         source=styles if asset == 'styles.css' else None)
+        for asset in (name + '.js' for name in scripts):
             html = stamp(html, 'prototype/' + asset, url=asset)
         yield page, html

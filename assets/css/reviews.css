@@ -203,7 +203,7 @@
   font-weight: 400;
   white-space: nowrap;
   line-height: 1.45;
-  color: var(--surface-muted);
+  color: var(--muted);
 }
 
 #reviews .review-card blockquote {
@@ -213,7 +213,7 @@
   font-weight: 415;
   line-height: 1.43;
   letter-spacing: -.007em;
-  color: inherit;
+  color: var(--text-body);
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
@@ -239,7 +239,7 @@
   line-height: 1.33;
   font-weight: 460;
   letter-spacing: -.005em;
-  color: var(--surface-muted);
+  color: var(--muted);
   text-decoration: none;
   cursor: pointer;
 }

@@ -1,7 +1,7 @@
 /* Editorial sections for the web-development service */
 .delivery-intro .sc-intro-copy {
   margin: 0;
-  color: var(--surface-muted);
+  color: var(--text-body);
 }
 
 .delivery-process .delivery-intro {
@@ -203,7 +203,7 @@
   max-width: 54ch;
   font-size: var(--handover-text);
   line-height: 1.48;
-  color: #3e2948;
+  color: var(--text-body);
 }
 .delivery-follow-up {
   margin-top: var(--handover-space);

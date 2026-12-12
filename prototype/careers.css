@@ -25,7 +25,7 @@
 .careers-application__copy > p,
 .careers-growth article > p {
   max-width: 72ch;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 18px;
   line-height: 1.7;
 }
@@ -38,7 +38,7 @@
 
 .careers-section-lead {
   margin-top: 24px;
-  color: var(--ink-900) !important;
+  color: var(--text-body) !important;
   font-size: clamp(20px, 2vw, 25px) !important;
   font-weight: 750;
   line-height: 1.4 !important;
@@ -77,7 +77,7 @@
 .careers-hero__intro {
   max-width: 800px;
   margin-top: 20px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.7;
 }
@@ -112,7 +112,7 @@
 .careers-hero-benefits dd {
   max-width: 38ch;
   margin-top: 14px;
-  color: var(--ink-600);
+  color: var(--text-body);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -176,7 +176,7 @@
   padding: 8px 11px;
   border: 1px solid var(--cream-300);
   border-radius: 999px;
-  color: var(--ink-700);
+  color: var(--text-body);
   background: var(--cream-50);
   font-size: 13px;
   font-weight: 650;
@@ -233,7 +233,7 @@
 
 .vacancy-card__intro {
   max-width: 78ch;
-  color: var(--ink-800);
+  color: var(--text-body);
   font-size: 18px;
   line-height: 1.7;
 }
@@ -267,7 +267,7 @@
 
 .vacancy-card li {
   padding-left: 4px;
-  color: var(--ink-700);
+  color: var(--text-body);
   line-height: 1.6;
 }
 
@@ -337,7 +337,7 @@
 .careers-benefits__list p {
   max-width: 72ch;
   margin-top: 14px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 17px;
   line-height: 1.7;
 }
@@ -386,7 +386,7 @@
 .career-project-card p {
   max-width: 54ch;
   margin-top: 18px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -435,7 +435,7 @@
 
 .careers-workflow__grid p {
   margin-top: 18px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.7;
 }
@@ -486,7 +486,7 @@
 
 .careers-team__heading p {
   margin-top: 18px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 20px;
   font-weight: 750;
 }
@@ -580,14 +580,14 @@
 
 .career-person__role {
   margin-top: 7px !important;
-  color: var(--brand-700) !important;
+  color: var(--muted) !important;
   font-size: 13px !important;
   font-weight: 750;
 }
 
 .career-person p {
   margin-top: 14px;
-  color: var(--ink-700);
+  color: var(--text-body);
   font-size: 14px;
   line-height: 1.58;
 }
@@ -606,7 +606,7 @@
   border: 1px solid var(--cream-300);
   border-radius: var(--radius-lg);
   background: var(--cream-50);
-  color: var(--ink-800);
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -668,7 +668,7 @@
   gap: 18px;
   padding: clamp(28px, 4vw, 42px);
   border-radius: var(--radius-xl);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
 }
 
@@ -703,7 +703,7 @@
   padding: 12px 14px;
   border: 1px solid var(--cream-300);
   border-radius: var(--radius-md);
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--cream-50);
   font: inherit;
 }
@@ -761,7 +761,7 @@
 
 .career-form__file-name {
   min-width: 0;
-  color: var(--ink-600);
+  color: var(--muted);
   font-size: 13px !important;
   font-weight: 600 !important;
   overflow-wrap: anywhere;
@@ -774,7 +774,7 @@
 
 .careers-application__action {
   margin-bottom: 4px;
-  color: var(--ink-900);
+  color: var(--ink);
 }
 
 .career-dialog {
@@ -815,7 +815,7 @@
   place-items: center;
   border: 1px solid var(--cream-300);
   border-radius: 50%;
-  color: var(--ink-900);
+  color: var(--ink);
   background: var(--paper);
   box-shadow: var(--shadow-soft);
   cursor: pointer;
