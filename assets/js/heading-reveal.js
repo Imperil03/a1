@@ -8,7 +8,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 759px)');
   const chapter = root.dataset.headingEntrance === 'chapter';
-  const targets = [...root.querySelectorAll('h2, [data-service-reveal], .svc-additional > h3')];
+  const targets = [...root.querySelectorAll('h2')];
   const running = new Map();
   const waiting = new Set();
 

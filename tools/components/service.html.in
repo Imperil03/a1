@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" data-surface="warm">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fcfbf9">
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+    {assets}
+  </head>
+  <body class="type-study project-led service-page" data-heading-entrance="chapter" data-motion-tempo="soft">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    {header}
+    <main id="main-content" tabindex="-1">
+      <section class="service-opening showreel-stage" data-source-section="service-hero-title" aria-labelledby="service-hero-title">
+        <div class="home-hero home-hero--flow" id="hero">
+          <div class="hero-inner">
+            <div class="service-breadcrumbs">
+              <nav aria-label="Хлебные крошки" class="site-breadcrumbs">
+                <ol><li><a href="{root}">Главная</a></li><li aria-current="page">{heading}</li></ol>
+              </nav>
+            </div>
+            <div class="hero-layout">
+              <div class="service-hero-lead">
+                <div class="hero-title">
+                  <h1 class="hero-category" id="service-hero-title">{heading}</h1>
+                  <p class="hero-statement"><span class="type-line type-line--accent">{accent}</span> <span class="type-line">{continuation}</span></p>
+                </div>
+                <div class="hero-copy">
+                  <p class="hero-description">{lead}</p>
+                  <a class="service-action cta-motion" href="#contact-title"><span class="cta-motion__label">{action}</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+                </div>
+              </div>
+              <div class="hero-reel-slot">
+                <div class="showreel-player service-reel">
+                  <video aria-label="{film_label}" controls muted loop playsinline preload="none"
+                         width="{film_width}" height="{film_height}" poster="{poster}" src="{film}"></video>
+                  {video_control}
+                </div>
+              </div>
+              <dl aria-label="Ключевые показатели" class="hero-facts">
+                {facts}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+      <nav class="service-index" aria-label="Разделы страницы услуги" data-section-index>
+        <button type="button" hidden aria-expanded="false" aria-controls="service-index-links" aria-label="Выбрать раздел страницы">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8"/></svg>
+          <span>{heading}</span><svg class="index-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="service-index-links">{links}</div>
+      </nav>
+      {sections}
+      {contact}
+    </main>
+    {footer}
+  </body>
+</html>

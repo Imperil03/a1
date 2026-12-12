@@ -1,6 +1,6 @@
-"""Статический блок отзывов A1. Для проверки без записи добавьте --check."""
+"""Общий компонент отзывов для tools/site.py."""
 from html import escape
-from assembly import ROOT, data, prefix as page_prefix, read, replace, run, stamp
+from assembly import ROOT, prefix as page_prefix, replace
 
 START = '<!-- reviews:begin -->'
 END = '<!-- reviews:end -->'
@@ -93,15 +93,4 @@ def render_reviews(page, data):
 
 
 def assemble(source, page, data):
-    result = replace(source, START, END, render_reviews(page, data))
-    result = stamp(result, 'assets/css/reviews.css')
-    return stamp(result, 'assets/js/galleries.js')
-
-
-def pages():
-    spec = data('reviews')
-    return {p['file']: assemble(read(p['file']), p, spec) for p in spec['pages']}
-
-
-if __name__ == '__main__':
-    run(__doc__, pages)
+    return replace(source, START, END, render_reviews(page, data))

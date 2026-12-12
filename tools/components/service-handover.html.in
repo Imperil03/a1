@@ -1,0 +1,16 @@
+<header class="delivery-handover__intro">
+  <h2 class="service-content__title" id="{id}">{heading}</h2>
+  <p>{intro}</p>
+</header>
+<div class="delivery-handover__panel">
+  <div class="delivery-handover__access">
+    <h3>{list_heading}</h3>
+    <ul role="list">
+      {items}
+    </ul>
+  </div>
+  {warranty}
+</div>
+<div class="delivery-follow-up">
+  {follow_up}
+</div>

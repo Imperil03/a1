@@ -4,32 +4,31 @@ from textwrap import indent
 
 import prototype
 import reviews
-import service_demand
+import service
 import team
-from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, stamp, version
+from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, services, stamp, version
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
-PAGES = (HOME, DEVELOPMENT, ABOUT)
+PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
 
 
-def styles_and_scripts(page):
+def styles_and_scripts(page, *, is_service=False):
     root = prefix(page)
     css = ['base', 'contact']
     js = ['navigation', 'heading-reveal']
-    if page in (HOME, DEVELOPMENT):
+    if page == HOME or is_service:
         css += ['showcase', 'services-list', 'team']
-        js += ['hero-dotfield-glitch', 'home-cases', 'offer-stack', 'team-entrance']
+        js += ['home-cases', 'offer-stack', 'team-entrance']
     if page == HOME:
         css += ['home']
         js += ['home']
-    if page == DEVELOPMENT:
-        css += ['service-page', 'service-content', 'service-delivery', 'service-formats',
-                'service-process', 'service-demand', 'service-proof']
-        js += ['service-page', 'service-platforms', 'service-content', 'service-demand']
-    if page in (HOME, ABOUT):
-        css += ['proof']
-        js += ['marquee']
+    if is_service:
+        css.append('service')
+        js.append('service')
+    else:
+        css.append('proof')
+        js.append('marquee')
     if page == ABOUT:
         css += ['about-scenes']
         js += ['about-scenes']
@@ -57,34 +56,35 @@ def video_control(label, described_by=None):
         description=f' aria-describedby="{escape(described_by)}"' if described_by else '')
 
 
-def layout(page, name):
+def layout(page, name, spec=None):
     root = prefix(page)
-    service = page == DEVELOPMENT
+    development = page == DEVELOPMENT
     dev = root + 'prototype/razrabotka-sajtov/'
     slots = dict(root=root, current=' aria-current="page"' if page == ABOUT else '',
-                 development='./' if service else dev,
-                 types=('#' if service else dev + '#') + 'site-types-title',
-                 tech='#service-stage-5' if service else dev + '#service-tech-title')
+                 development='./' if development else dev,
+                 types=('#' if development else dev + '#') + 'site-types-title',
+                 tech='#service-stage-5' if development else dev + '#service-tech-title')
     if name == 'contact':
-        content = data('components/contact')['development' if service else 'default']
+        content = data('components/contact')[(spec or {}).get('contact', 'default')]
         response = content['response']
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
         if len(content['copy']) > 1:
             # В сетке под заголовком для текста выделена одна строка.
             copy = f'<div class="contact-paragraphs">{copy}</div>'
         slots.update(
-            source=' data-source-section="contact-title"' if service else '',
+            source=' data-source-section="contact-title"' if spec is not None else '',
             copy=copy,
             response=f'<p class="response-time">{escape(response)}</p>' if response else '',
             messenger=escape(content['messenger']))
     if name == 'cases':
+        anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
             case_film=version('assets/project-led/case-estee.mp4'),
             case_poster=version('assets/project-led/case-estee-poster.webp'),
             video_control=indent(video_control('Воспроизвести ролик о клинике «Кожа»',
                                                'kozha-film-description'), '          ').lstrip(),
-            case_section=' aria-labelledby="service-cases-title" data-source-section="service-cases-title"' if service else '',
-            case_heading=' data-service-reveal id="service-cases-title"' if service else '')
+            case_section=f' aria-labelledby="{anchor}" data-source-section="{anchor}"' if anchor else '',
+            case_heading=f' id="{anchor}"' if anchor else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)
     return '\n'.join(line for line in html.splitlines() if line.strip())
 
@@ -146,6 +146,12 @@ def redirect(page, destination, title, label):
 '''
 
 
+def build_service(path, spec):
+    shared = {name: layout(path, name, spec) for name in (*COMMON, 'cases')}
+    return service.render(path, spec, assets=styles_and_scripts(path, is_service=True),
+                          shared=shared, video_control=video_control('Воспроизвести видео'))
+
+
 def build_pages():
     team_info = data('team')
     review_info = data('reviews')
@@ -159,18 +165,14 @@ def build_pages():
                 source = stamp(source, 'assets/apparel-showreel/four-project-reel' + suffix)
         for name in COMMON:
             source = insert(source, name, layout(path, name))
-        if path in (HOME, DEVELOPMENT):
+        if path == HOME:
             source = insert(source, 'cases', layout(path, 'cases'))
-        if path == DEVELOPMENT:
-            for suffix in ('.mp4', '.webp'):
-                source = stamp(source, 'assets/service-development/hero-development' + suffix)
-            source = insert(source, 'video-control', video_control('Воспроизвести видео'))
-            source = insert(source, 'service-demand', service_demand.render_demand(prefix(path)))
-        if path in (HOME, ABOUT):
-            for name in ('credentials', 'clients'):
-                source = insert(source, name, proof_list(path, name))
+        for name in ('credentials', 'clients'):
+            source = insert(source, name, proof_list(path, name))
         source = team.assemble(teams[path], team_info['people'], source)
         result[path] = reviews.assemble(source, ratings[path], review_info)
+    for path, spec in services():
+        result[path] = build_service(path, spec)
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
         result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
     old_home = 'prototype/index.html'

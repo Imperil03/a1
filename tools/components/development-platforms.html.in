@@ -1,0 +1,18 @@
+<div class="delivery-stack" id="service-platforms" data-platform-strip>
+  <div class="delivery-stack__window" role="group" aria-label="Платформы и сервисы">
+    <ul class="delivery-stack__brands" role="list">
+      <li class="brand-b24"><a href="{root}prototype/prices/#price-crm"><img src="{root}assets/onest/Bitrix24-logo-ru.svg" width="195" height="35" alt="Битрикс24" loading="lazy" decoding="async"></a></li>
+      <li class="brand-amo"><a href="{root}prototype/prices/#price-crm"><img src="{root}assets/onest/AmoCRM_id__hPmmft_1.svg" width="83" height="25" alt="amoCRM" loading="lazy" decoding="async"></a></li>
+      <li class="brand-bitrix">
+        <a href="https://www.1c-bitrix.ru/partners/321338.php" aria-label="Сертифицированный партнёр 1С-Битрикс" title="Сертифицированный партнёр 1С-Битрикс">
+          <img src="{root}assets/service-development/1c-bitrix-logo.svg" width="344" height="67" alt="1С-Битрикс" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="brand-wordpress"><img src="{root}assets/service-development/platforms/wordpress.webp" width="820" height="279" alt="WordPress" loading="lazy" decoding="async"></li>
+      <li class="brand-joomla"><img src="{root}assets/service-development/platforms/joomla.svg" width="381" height="79" alt="Joomla!" loading="lazy" decoding="async"></li>
+      <li class="brand-modx"><img src="{root}assets/service-development/platforms/modx.png" width="320" height="101" alt="MODX" loading="lazy" decoding="async"></li>
+      <li class="brand-tilda"><img src="{root}assets/service-development/platforms/tilda.svg" width="560" height="560" alt="Tilda" loading="lazy" decoding="async"></li>
+      <li class="brand-laravel"><img src="{root}assets/service-development/platforms/laravel.svg" width="934" height="345" alt="Laravel" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
+</div>

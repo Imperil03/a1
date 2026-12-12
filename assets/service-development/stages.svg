@@ -1,0 +1,466 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter x="-30%" y="-35%" width="170%" height="190%" id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#281333" flood-opacity=".13"/></filter>
+    <filter x="-30%" y="-35%" width="170%" height="190%" id="pin"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#281333" flood-opacity=".14"/></filter>
+    <pattern width="28" height="28" patternUnits="userSpaceOnUse" id="grid"><circle cx="14" cy="14" r="1.8" fill="#827694" opacity=".32"/></pattern>
+    <linearGradient id="paper" x2="1" y2="0"><stop offset="0%" stop-color="#2B163C" stop-opacity="1"/><stop offset="100%" stop-color="#1D112F" stop-opacity="1"/></linearGradient>
+    <linearGradient id="petal" x2="0" y2="1"><stop offset="0%" stop-color="#FFE9BB" stop-opacity="1"/><stop offset="18%" stop-color="#FF9755" stop-opacity="1"/><stop offset="56%" stop-color="#FD521B" stop-opacity="1"/><stop offset="85%" stop-color="#DE3A47" stop-opacity="1"/><stop offset="100%" stop-color="#9544C5" stop-opacity="1"/></linearGradient>
+    <linearGradient id="rib" x2="1" y2="0"><stop offset="0%" stop-color="#FFC39D" stop-opacity="1"/><stop offset="32%" stop-color="#FF825B" stop-opacity="1"/><stop offset="74%" stop-color="#B04164" stop-opacity="1"/><stop offset="100%" stop-color="#6834B1" stop-opacity="1"/></linearGradient>
+    <linearGradient id="mint" x2="1" y2="0"><stop offset="0%" stop-color="#E4F3E9" stop-opacity="1"/><stop offset="100%" stop-color="#B7E4D4" stop-opacity="1"/></linearGradient>
+  </defs>
+  <symbol id="persona" viewBox="0 0 1200 820" font-family="Onest, Arial, sans-serif" fill="black" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="#EDE9F8" stroke="none" stroke-width="0" />
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="url(#grid)" stroke="none" stroke-width="0" />
+    <text x="60" y="99" font-size="59" font-weight="590" letter-spacing="-2.5" fill="#291537" text-anchor="start" >Портрет пользователя</text>
+    <path d="M64 149H1136" fill="none" stroke="#D4CDE4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M365 304C426.0 304 426.0 402 487 402" fill="none" stroke="#674BD6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M835 304C774.0 304 774.0 402 713 402" fill="none" stroke="#674BD6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M365 639C426.0 639 426.0 540 487 540" fill="none" stroke="#674BD6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M835 639C774.0 639 774.0 540 713 540" fill="none" stroke="#674BD6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="600" cy="470" r="172" fill="none" stroke="#987FDD" stroke-width="2.5"/>
+    <circle cx="600" cy="470" r="142" fill="#291537" stroke="none" stroke-width="0"/>
+    <circle cx="600" cy="429" r="47" fill="#F8F4FF" stroke="none" stroke-width="0"/>
+    <path d="M509 555C509 465 691 465 691 555Q600 605 509 555Z" fill="#F8F4FF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="460" cy="370" r="10" fill="#FFFFFF" stroke="#674BD6" stroke-width="4"/>
+    <circle cx="460" cy="570" r="10" fill="#FFFFFF" stroke="#674BD6" stroke-width="4"/>
+    <circle cx="740" cy="370" r="10" fill="#FFFFFF" stroke="#674BD6" stroke-width="4"/>
+    <circle cx="740" cy="570" r="10" fill="#FFFFFF" stroke="#674BD6" stroke-width="4"/>
+    <g transform="rotate(-3.4 224 306)" >
+    <rect x="68" y="206" width="312" height="200" rx="7" fill="#FFE399" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="97" y="258" font-size="31" font-weight="570" letter-spacing="-0.8" fill="#6E5316" text-anchor="start" >Цель</text>
+    <text x="97" y="319" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Сравнить</text>
+    <text x="97" y="367" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >варианты</text></g>
+    <g transform="rotate(2.6 976 306)" >
+    <rect x="820" y="206" width="312" height="200" rx="7" fill="#CFC0FF" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="849" y="258" font-size="31" font-weight="570" letter-spacing="-0.8" fill="#4D3188" text-anchor="start" >Поведение</text>
+    <text x="849" y="319" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Смотрит</text>
+    <text x="849" y="367" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >с телефона</text></g>
+    <g transform="rotate(2.8 224 640)" >
+    <rect x="68" y="540" width="312" height="200" rx="7" fill="#BCEDDE" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="97" y="592" font-size="31" font-weight="570" letter-spacing="-0.8" fill="#205B51" text-anchor="start" >Вопрос</text>
+    <text x="97" y="653" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Что входит</text>
+    <text x="97" y="701" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >в цену?</text></g>
+    <g transform="rotate(-2.9 976 640)" >
+    <rect x="820" y="540" width="312" height="200" rx="7" fill="#FFB591" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="849" y="592" font-size="31" font-weight="570" letter-spacing="-0.8" fill="#872E09" text-anchor="start" >Барьер</text>
+    <text x="849" y="653" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Нужно</text>
+    <text x="849" y="701" font-size="43" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >звонить</text></g>
+    <g transform="translate(675 535) rotate(-11) scale(1.12)" filter="url(#pin)">
+    <path d="M0 0L12 72L28 49L43 77L57 69L42 42L70 38Z" fill="#F76521" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </symbol>
+  <symbol id="prototype" viewBox="0 0 1200 820" font-family="Onest, Arial, sans-serif" fill="black" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="#E2E9FA" stroke="none" stroke-width="0" />
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="url(#grid)" stroke="none" stroke-width="0" />
+    <text x="58" y="104" font-size="48" font-weight="590" letter-spacing="-1.6" fill="#291537" text-anchor="start" >Карта сайта</text>
+    <text x="516" y="104" font-size="48" font-weight="590" letter-spacing="-1.6" fill="#291537" text-anchor="start" >Прототип</text>
+    <path d="M103 297V600Q103 634 140 634H170M103 419H170M103 524H170" fill="none" stroke="#8F9CBC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="56" y="215" width="315" height="92" rx="14" fill="#5547CB" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <g transform="translate(83 241) scale(1.75000)" >
+    <path d="M5 2H14L20 8V22H5ZM14 2V8H20M9 13h7m-7 4h5" fill="none" stroke="#FFFFFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="142" y="275" font-size="37" font-weight="540" letter-spacing="-0.8" fill="#FFFFFF" text-anchor="start" >Главная</text>
+    <g transform="translate(161 399) scale(1.75000)" >
+    <path d="M5 2H14L20 8V22H5ZM14 2V8H20M9 13h7m-7 4h5" fill="none" stroke="#291537" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="220" y="433" font-size="37" font-weight="540" letter-spacing="-0.8" fill="#291537" text-anchor="start" >О компании</text>
+    <g transform="translate(161 504) scale(1.75000)" >
+    <path d="M5 2H14L20 8V22H5ZM14 2V8H20M9 13h7m-7 4h5" fill="none" stroke="#291537" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="220" y="538" font-size="37" font-weight="540" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Услуги</text>
+    <g transform="translate(161 614) scale(1.75000)" >
+    <path d="M5 2H14L20 8V22H5ZM14 2V8H20M9 13h7m-7 4h5" fill="none" stroke="#291537" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="220" y="648" font-size="37" font-weight="540" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Контакты</text>
+    <path d="M373 261H487M469 245L487 261L469 277" fill="none" stroke="#5547CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="516" y="165" width="620" height="579" rx="0" fill="#FFFFFF" stroke="#5547CB" stroke-width="3" filter="url(#shadow)"/>
+    <rect x="508.0" y="157.0" width="16" height="16" rx="1" fill="#FFFFFF" stroke="#5547CB" stroke-width="3" />
+    <rect x="508.0" y="736.0" width="16" height="16" rx="1" fill="#FFFFFF" stroke="#5547CB" stroke-width="3" />
+    <rect x="1128.0" y="157.0" width="16" height="16" rx="1" fill="#FFFFFF" stroke="#5547CB" stroke-width="3" />
+    <rect x="1128.0" y="736.0" width="16" height="16" rx="1" fill="#FFFFFF" stroke="#5547CB" stroke-width="3" />
+    <rect x="548" y="202" width="125" height="26" rx="4" fill="#433D57" stroke="none" stroke-width="0" />
+    <rect x="766" y="208" width="59" height="14" rx="5" fill="#CFCBD9" stroke="none" stroke-width="0" />
+    <rect x="846" y="208" width="59" height="14" rx="5" fill="#CFCBD9" stroke="none" stroke-width="0" />
+    <rect x="926" y="208" width="59" height="14" rx="5" fill="#CFCBD9" stroke="none" stroke-width="0" />
+    <rect x="1008" y="197" width="98" height="35" rx="6" fill="#ECEBF4" stroke="none" stroke-width="0" />
+    <path d="M516 263H1136" fill="none" stroke="#DDDCE4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="547" y="309" width="229" height="26" rx="4" fill="#554F67" stroke="none" stroke-width="0" />
+    <rect x="547" y="347" width="171" height="26" rx="4" fill="#554F67" stroke="none" stroke-width="0" />
+    <rect x="548" y="400" width="245" height="10" rx="4" fill="#BCB8C6" stroke="none" stroke-width="0" />
+    <rect x="548" y="422" width="231" height="10" rx="4" fill="#BCB8C6" stroke="none" stroke-width="0" />
+    <rect x="548" y="444" width="156" height="10" rx="4" fill="#BCB8C6" stroke="none" stroke-width="0" />
+    <rect x="547" y="490" width="176" height="52" rx="8" fill="#5547CB" stroke="none" stroke-width="0" />
+    <path d="M573 516H658M681 506L691 516L681 526" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="829" y="302" width="277" height="240" rx="6" fill="#ECEAF2" stroke="#C2BFD2" stroke-width="2" />
+    <path d="M832 305l271 234M832 539l271 -234" fill="none" stroke="#C2BFD2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M516 579H1136" fill="none" stroke="#DDDCE4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="547" y="609" width="169" height="71" rx="6" fill="#ECEAF2" stroke="#C2BFD2" stroke-width="2" />
+    <path d="M550 612l163 65M550 677l163 -65" fill="none" stroke="#C2BFD2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="547" y="697" width="100" height="11" rx="4" fill="#9F9AAF" stroke="none" stroke-width="0" />
+    <rect x="742" y="609" width="169" height="71" rx="6" fill="#ECEAF2" stroke="#C2BFD2" stroke-width="2" />
+    <path d="M745 612l163 65M745 677l163 -65" fill="none" stroke="#C2BFD2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="742" y="697" width="100" height="11" rx="4" fill="#9F9AAF" stroke="none" stroke-width="0" />
+    <rect x="937" y="609" width="169" height="71" rx="6" fill="#ECEAF2" stroke="#C2BFD2" stroke-width="2" />
+    <path d="M940 612l163 65M940 677l163 -65" fill="none" stroke="#C2BFD2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="937" y="697" width="100" height="11" rx="4" fill="#9F9AAF" stroke="none" stroke-width="0" />
+    <g transform="translate(671 518) rotate(-8) scale(1.02)" filter="url(#pin)">
+    <path d="M0 0L12 72L28 49L43 77L57 69L42 42L70 38Z" fill="#291537" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </symbol>
+  <symbol id="content" viewBox="0 0 1200 820" font-family="Onest, Arial, sans-serif" fill="black" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="#FAE2D0" stroke="none" stroke-width="0" />
+    <path d="M-9 465L509-20M-30 712L767-30M451 837L1210 118M705 837L1222 342" fill="none" stroke="#EECBB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="rotate(-6 598 410)" >
+    <rect x="253" y="68" width="689" height="717" rx="10" fill="#FFBF87" stroke="none" stroke-width="0" filter="url(#shadow)"/></g>
+    <rect x="261" y="56" width="678" height="710" rx="13" fill="#FCFBF9" stroke="none" stroke-width="0" filter="url(#shadow)"/>
+    <text x="318" y="137" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#291537" text-anchor="start" >B</text>
+    <g transform="translate(20 0) skewX(-9)" >
+    <text x="387" y="137" font-size="40" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="start" >I</text></g>
+    <text x="456" y="137" font-size="40" font-weight="520" letter-spacing="-0.8" fill="#291537" text-anchor="start" >U</text>
+    <path d="M455 144h28" fill="none" stroke="#291537" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M527 99v44M748 99v44" fill="none" stroke="#CEC6CD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(571 100) scale(1.70833)" >
+    <path d="M3 6h.5M8 6h13M3 12h.5M8 12h13M3 18h.5M8 18h13" fill="none" stroke="#291537" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g transform="translate(654 100) scale(1.70833)" >
+    <path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 1 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2" fill="none" stroke="#291537" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g transform="translate(789 100) scale(1.70833)" >
+    <path d="M3 3H21V21H3ZM3 17l6-6 10 10M14 7a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0" fill="none" stroke="#291537" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <path d="M262 181H938" fill="none" stroke="#E4DBDA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="323" y="275" font-size="65" font-weight="615" letter-spacing="-2.3" fill="#291537" text-anchor="start" >Заголовок</text>
+    <rect x="321" y="329" width="285" height="31" rx="3" fill="#FFDA97" stroke="none" stroke-width="0" />
+    <rect x="324" y="337" width="525" height="15" rx="5" fill="#817986" stroke="none" stroke-width="0" />
+    <rect x="324" y="374" width="557" height="15" rx="5" fill="#817986" stroke="none" stroke-width="0" />
+    <rect x="324" y="411" width="476" height="15" rx="5" fill="#817986" stroke="none" stroke-width="0" />
+    <rect x="324" y="448" width="373" height="15" rx="5" fill="#817986" stroke="none" stroke-width="0" />
+    <path d="M315 323v42M609 323v42" fill="none" stroke="#BF4D1D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="321" y="509" width="230" height="192" rx="9" fill="#D2C1FF" stroke="none" stroke-width="0" />
+    <circle cx="491" cy="570" r="25" fill="#8558CC" stroke="none" stroke-width="0"/>
+    <path d="M323 652L401 572L469 640L504 606L550 649V696H323Z" fill="#6C4AB4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="577" y="551" font-size="39" font-weight="580" letter-spacing="-1.1" fill="#291537" text-anchor="start" >Подзаголовок</text>
+    <rect x="579" y="592" width="281" height="14" rx="5" fill="#AFA7AF" stroke="none" stroke-width="0" />
+    <rect x="579" y="628" width="296" height="14" rx="5" fill="#AFA7AF" stroke="none" stroke-width="0" />
+    <rect x="579" y="664" width="171" height="14" rx="5" fill="#AFA7AF" stroke="none" stroke-width="0" />
+    <g transform="rotate(-6 173 253)" >
+    <rect x="95.0" y="211" width="156" height="84" rx="13" fill="#FFCB50" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="173" y="266" font-size="37" font-weight="560" letter-spacing="-0.8" fill="#291537" text-anchor="middle" >H1</text></g>
+    <g transform="rotate(4 939 418)" >
+    <rect x="747.0" y="376" width="384" height="84" rx="13" fill="#E45412" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="939" y="431" font-size="37" font-weight="560" letter-spacing="-0.8" fill="#FFFFFF" text-anchor="middle" >Основной текст</text></g>
+    <g transform="rotate(-5 246 695)" >
+    <rect x="99.0" y="653" width="294" height="84" rx="13" fill="#392555" stroke="none" stroke-width="0" filter="url(#pin)"/>
+    <text x="246" y="708" font-size="37" font-weight="560" letter-spacing="-0.8" fill="#FFFFFF" text-anchor="middle" >Иллюстрация</text></g>
+  </symbol>
+  <symbol id="design" viewBox="0 0 1200 820" font-family="Onest, Arial, sans-serif" fill="black" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="url(#paper)" stroke="none" stroke-width="0" />
+    <g transform="translate(22 36) scale(.94) rotate(-34 852 363)" >
+    <g transform="translate(1068.00 364.00) rotate(33.00)" >
+    <rect x="-141.2845709387879" y="-46" width="282.5691418775758" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1067.24 376.42) rotate(38.66)" >
+    <rect x="-144.07073423253746" y="-46" width="288.1414684650749" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1064.96 388.65) rotate(44.28)" >
+    <rect x="-146.15590494098618" y="-46" width="292.31180988197235" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1061.25 400.53) rotate(49.84)" >
+    <rect x="-147.47672620730515" y="-46" width="294.9534524146103" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1056.19 411.90) rotate(55.31)" >
+    <rect x="-147.99306554568506" y="-46" width="295.9861310913701" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1049.94 422.61) rotate(60.66)" >
+    <rect x="-147.68923424660957" y="-46" width="295.37846849321915" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1042.65 432.58) rotate(65.86)" >
+    <rect x="-146.57446407035502" y="-46" width="293.14892814071004" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1034.51 441.72) rotate(70.88)" >
+    <rect x="-144.682626744626" y="-46" width="289.365253489252" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1025.72 450.03) rotate(75.71)" >
+    <rect x="-142.07120478924887" y="-46" width="284.14240957849773" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1016.48 457.50) rotate(80.32)" >
+    <rect x="-138.81954493889452" y="-46" width="277.63908987778905" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1006.98 464.18) rotate(84.70)" >
+    <rect x="-135.02644723269668" y="-46" width="270.05289446539336" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(997.38 470.15) rotate(88.83)" >
+    <rect x="-130.80716302505812" y="-46" width="261.61432605011623" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(987.84 475.52) rotate(92.70)" >
+    <rect x="-126.28989313156713" y="-46" width="252.57978626313425" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(978.49 480.42) rotate(96.30)" >
+    <rect x="-121.61189251208853" y="-46" width="243.22378502417706" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(969.39 484.97) rotate(99.63)" >
+    <rect x="-116.91529984826269" y="-46" width="233.83059969652538" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(960.60 489.34) rotate(102.70)" >
+    <rect x="-112.34281873158939" y="-46" width="224.68563746317878" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(952.13 493.65) rotate(105.49)" >
+    <rect x="-108.03338168701163" y="-46" width="216.06676337402325" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(943.95 498.02) rotate(108.03)" >
+    <rect x="-104.11792877844854" y="-46" width="208.2358575568971" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(936.00 502.56) rotate(110.32)" >
+    <rect x="-100.71542906121209" y="-46" width="201.43085812242418" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(928.20 507.35) rotate(112.38)" >
+    <rect x="-97.92926576746255" y="-46" width="195.8585315349251" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(920.43 512.41) rotate(114.21)" >
+    <rect x="-95.84409505901384" y="-46" width="191.68819011802768" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(912.59 517.75) rotate(115.86)" >
+    <rect x="-94.52327379269485" y="-46" width="189.0465475853897" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(904.55 523.33) rotate(117.32)" >
+    <rect x="-94.00693445431494" y="-46" width="188.0138689086299" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(896.20 529.07) rotate(118.64)" >
+    <rect x="-94.31076575339043" y="-46" width="188.62153150678085" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(887.43 534.86) rotate(119.84)" >
+    <rect x="-95.42553592964497" y="-46" width="190.85107185928993" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(878.17 540.56) rotate(120.95)" >
+    <rect x="-97.31737325537401" y="-46" width="194.63474651074802" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(868.37 546.00) rotate(121.99)" >
+    <rect x="-99.92879521075113" y="-46" width="199.85759042150227" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(858.00 551.00) rotate(123.00)" >
+    <rect x="-103.18045506110548" y="-46" width="206.36091012221095" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(847.09 555.36) rotate(124.01)" >
+    <rect x="-106.9735527673033" y="-46" width="213.9471055346066" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(835.68 558.91) rotate(125.05)" >
+    <rect x="-111.19283697494186" y="-46" width="222.3856739498837" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(823.88 561.45) rotate(126.16)" >
+    <rect x="-115.71010686843285" y="-46" width="231.4202137368657" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(811.79 562.85) rotate(127.36)" >
+    <rect x="-120.38810748791145" y="-46" width="240.7762149758229" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(799.58 562.96) rotate(128.68)" >
+    <rect x="-125.0847001517373" y="-46" width="250.1694003034746" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(787.41 561.70) rotate(130.14)" >
+    <rect x="-129.65718126841062" y="-46" width="259.31436253682125" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(775.47 559.00) rotate(131.79)" >
+    <rect x="-133.96661831298837" y="-46" width="267.93323662597675" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(763.94 554.87) rotate(133.62)" >
+    <rect x="-137.88207122155143" y="-46" width="275.76414244310286" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(753.00 549.33) rotate(135.68)" >
+    <rect x="-141.2845709387879" y="-46" width="282.5691418775758" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(742.83 542.45) rotate(137.97)" >
+    <rect x="-144.07073423253743" y="-46" width="288.14146846507487" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(733.57 534.35) rotate(140.51)" >
+    <rect x="-146.15590494098618" y="-46" width="292.31180988197235" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(725.34 525.16) rotate(143.30)" >
+    <rect x="-147.47672620730515" y="-46" width="294.9534524146103" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(718.22 515.06) rotate(146.37)" >
+    <rect x="-147.99306554568506" y="-46" width="295.9861310913701" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(712.27 504.24) rotate(149.70)" >
+    <rect x="-147.68923424660957" y="-46" width="295.37846849321915" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(707.47 492.88) rotate(153.30)" >
+    <rect x="-146.57446407035502" y="-46" width="293.14892814071004" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(703.80 481.18) rotate(157.17)" >
+    <rect x="-144.682626744626" y="-46" width="289.365253489252" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(701.19 469.33) rotate(161.30)" >
+    <rect x="-142.07120478924887" y="-46" width="284.14240957849773" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(699.52 457.50) rotate(165.68)" >
+    <rect x="-138.81954493889452" y="-46" width="277.63908987778905" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(698.66 445.82) rotate(170.29)" >
+    <rect x="-135.0264472326967" y="-46" width="270.0528944653934" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(698.45 434.41) rotate(175.12)" >
+    <rect x="-130.80716302505812" y="-46" width="261.61432605011623" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(698.72 423.34) rotate(180.14)" >
+    <rect x="-126.28989313156715" y="-46" width="252.5797862631343" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(699.31 412.65) rotate(185.34)" >
+    <rect x="-121.61189251208857" y="-46" width="243.22378502417715" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(700.06 402.36) rotate(190.69)" >
+    <rect x="-116.91529984826269" y="-46" width="233.83059969652538" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(700.81 392.41) rotate(196.16)" >
+    <rect x="-112.34281873158943" y="-46" width="224.68563746317886" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(701.44 382.76) rotate(201.72)" >
+    <rect x="-108.03338168701163" y="-46" width="216.06676337402325" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(701.85 373.33) rotate(207.34)" >
+    <rect x="-104.11792877844857" y="-46" width="208.23585755689714" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(702.00 364.00) rotate(213.00)" >
+    <rect x="-100.7154290612121" y="-46" width="201.4308581224242" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(701.85 354.67) rotate(218.66)" >
+    <rect x="-97.92926576746257" y="-46" width="195.85853153492513" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(701.44 345.24) rotate(224.28)" >
+    <rect x="-95.84409505901384" y="-46" width="191.68819011802768" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(700.81 335.59) rotate(229.84)" >
+    <rect x="-94.52327379269487" y="-46" width="189.04654758538973" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(700.06 325.64) rotate(235.31)" >
+    <rect x="-94.00693445431494" y="-46" width="188.0138689086299" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(699.31 315.35) rotate(240.66)" >
+    <rect x="-94.31076575339043" y="-46" width="188.62153150678085" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(698.72 304.66) rotate(245.86)" >
+    <rect x="-95.42553592964495" y="-46" width="190.8510718592899" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(698.45 293.59) rotate(250.88)" >
+    <rect x="-97.31737325537401" y="-46" width="194.63474651074802" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(698.66 282.18) rotate(255.71)" >
+    <rect x="-99.92879521075112" y="-46" width="199.85759042150224" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(699.52 270.50) rotate(260.32)" >
+    <rect x="-103.1804550611055" y="-46" width="206.360910122211" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(701.19 258.67) rotate(264.70)" >
+    <rect x="-106.97355276730329" y="-46" width="213.94710553460658" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(703.80 246.82) rotate(268.83)" >
+    <rect x="-111.19283697494184" y="-46" width="222.38567394988368" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(707.47 235.12) rotate(272.70)" >
+    <rect x="-115.71010686843289" y="-46" width="231.42021373686578" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(712.27 223.76) rotate(276.30)" >
+    <rect x="-120.38810748791141" y="-46" width="240.77621497582282" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(718.22 212.94) rotate(279.63)" >
+    <rect x="-125.08470015173731" y="-46" width="250.16940030347462" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(725.34 202.84) rotate(282.70)" >
+    <rect x="-129.65718126841062" y="-46" width="259.31436253682125" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(733.57 193.65) rotate(285.49)" >
+    <rect x="-133.96661831298837" y="-46" width="267.93323662597675" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(742.83 185.55) rotate(288.03)" >
+    <rect x="-137.88207122155143" y="-46" width="275.76414244310286" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(753.00 178.67) rotate(290.32)" >
+    <rect x="-141.28457093878788" y="-46" width="282.56914187757576" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(763.94 173.13) rotate(292.38)" >
+    <rect x="-144.07073423253743" y="-46" width="288.14146846507487" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(775.47 169.00) rotate(294.21)" >
+    <rect x="-146.15590494098618" y="-46" width="292.31180988197235" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(787.41 166.30) rotate(295.86)" >
+    <rect x="-147.47672620730515" y="-46" width="294.9534524146103" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(799.58 165.04) rotate(297.32)" >
+    <rect x="-147.99306554568506" y="-46" width="295.9861310913701" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(811.79 165.15) rotate(298.64)" >
+    <rect x="-147.68923424660957" y="-46" width="295.37846849321915" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(823.88 166.55) rotate(299.84)" >
+    <rect x="-146.57446407035502" y="-46" width="293.14892814071004" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(835.68 169.09) rotate(300.95)" >
+    <rect x="-144.68262674462596" y="-46" width="289.3652534892519" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(847.09 172.64) rotate(301.99)" >
+    <rect x="-142.07120478924892" y="-46" width="284.14240957849785" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(858.00 177.00) rotate(303.00)" >
+    <rect x="-138.81954493889452" y="-46" width="277.63908987778905" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(868.37 182.00) rotate(304.01)" >
+    <rect x="-135.02644723269674" y="-46" width="270.0528944653935" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(878.17 187.44) rotate(305.05)" >
+    <rect x="-130.80716302505812" y="-46" width="261.61432605011623" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(887.43 193.14) rotate(306.16)" >
+    <rect x="-126.28989313156711" y="-46" width="252.57978626313422" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(896.20 198.93) rotate(307.36)" >
+    <rect x="-121.61189251208853" y="-46" width="243.22378502417706" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(904.55 204.67) rotate(308.68)" >
+    <rect x="-116.91529984826269" y="-46" width="233.83059969652538" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(912.59 210.25) rotate(310.14)" >
+    <rect x="-112.34281873158943" y="-46" width="224.68563746317886" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(920.43 215.59) rotate(311.79)" >
+    <rect x="-108.0333816870116" y="-46" width="216.0667633740232" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(928.20 220.65) rotate(313.62)" >
+    <rect x="-104.11792877844853" y="-46" width="208.23585755689706" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(936.00 225.44) rotate(315.68)" >
+    <rect x="-100.71542906121208" y="-46" width="201.43085812242415" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(943.95 229.98) rotate(317.97)" >
+    <rect x="-97.92926576746254" y="-46" width="195.85853153492508" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(952.13 234.35) rotate(320.51)" >
+    <rect x="-95.84409505901382" y="-46" width="191.68819011802765" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(960.60 238.66) rotate(323.30)" >
+    <rect x="-94.52327379269485" y="-46" width="189.0465475853897" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(969.39 243.03) rotate(326.37)" >
+    <rect x="-94.00693445431494" y="-46" width="188.0138689086299" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(978.49 247.58) rotate(329.70)" >
+    <rect x="-94.31076575339044" y="-46" width="188.62153150678088" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(987.84 252.48) rotate(333.30)" >
+    <rect x="-95.42553592964497" y="-46" width="190.85107185928993" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(997.38 257.85) rotate(337.17)" >
+    <rect x="-97.317373255374" y="-46" width="194.634746510748" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1006.98 263.82) rotate(341.30)" >
+    <rect x="-99.92879521075112" y="-46" width="199.85759042150224" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1016.48 270.50) rotate(345.68)" >
+    <rect x="-103.18045506110553" y="-46" width="206.36091012221107" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1025.72 277.97) rotate(350.29)" >
+    <rect x="-106.97355276730337" y="-46" width="213.94710553460675" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1034.51 286.28) rotate(355.12)" >
+    <rect x="-111.19283697494193" y="-46" width="222.38567394988385" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1042.65 295.42) rotate(360.14)" >
+    <rect x="-115.71010686843283" y="-46" width="231.42021373686566" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1049.94 305.39) rotate(365.34)" >
+    <rect x="-120.38810748791141" y="-46" width="240.77621497582282" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1056.19 316.10) rotate(370.69)" >
+    <rect x="-125.08470015173735" y="-46" width="250.1694003034747" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1061.25 327.47) rotate(376.16)" >
+    <rect x="-129.65718126841065" y="-46" width="259.3143625368213" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1064.96 339.35) rotate(381.72)" >
+    <rect x="-133.9666183129884" y="-46" width="267.9332366259768" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g>
+    <g transform="translate(1067.24 351.58) rotate(387.34)" >
+    <rect x="-137.88207122155146" y="-46" width="275.7641424431029" height="92" rx="23" fill="url(#petal)" stroke="url(#rib)" stroke-width="2.8" /></g></g>
+    <rect x="88" y="108" width="362" height="256" rx="0" fill="none" stroke="#D5BDFF" stroke-width="3" />
+    <rect x="79.5" y="99.5" width="17" height="17" rx="1" fill="#FFFFFF" stroke="#C6ACFF" stroke-width="3" />
+    <rect x="79.5" y="355.5" width="17" height="17" rx="1" fill="#FFFFFF" stroke="#C6ACFF" stroke-width="3" />
+    <rect x="441.5" y="99.5" width="17" height="17" rx="1" fill="#FFFFFF" stroke="#C6ACFF" stroke-width="3" />
+    <rect x="441.5" y="355.5" width="17" height="17" rx="1" fill="#FFFFFF" stroke="#C6ACFF" stroke-width="3" />
+    <text x="265" y="321" font-size="238" font-weight="540" letter-spacing="-10" fill="#FFF9ED" text-anchor="middle" >Aa</text>
+    <text x="82" y="463" font-size="56" font-weight="540" letter-spacing="-1.6" fill="#FFFFFF" text-anchor="start" >Onest</text>
+    <text x="286" y="461" font-size="38" font-weight="430" letter-spacing="-0.8" fill="#D5C2EF" text-anchor="start" >Medium</text>
+    <rect x="86" y="507" width="82" height="71" rx="13" fill="#FF5A20" stroke="none" stroke-width="0" />
+    <rect x="184" y="507" width="82" height="71" rx="13" fill="#FFB58A" stroke="none" stroke-width="0" />
+    <rect x="282" y="507" width="82" height="71" rx="13" fill="#D2BCFF" stroke="none" stroke-width="0" />
+    <rect x="380" y="507" width="82" height="71" rx="13" fill="#FEF7EB" stroke="none" stroke-width="0" />
+    <rect x="84" y="651" width="428" height="94" rx="47" fill="#FF672D" stroke="none" stroke-width="0" />
+    <text x="128" y="710" font-size="35" font-weight="560" letter-spacing="-0.8" fill="#220D30" text-anchor="start" >Обсудить проект</text>
+    <g transform="translate(433 677) scale(1.70833)" >
+    <path d="M3 12H21M15 6l6 6-6 6" fill="none" stroke="#220D30" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g transform="translate(404 329) rotate(-8) scale(0.96)" filter="url(#pin)">
+    <path d="M0 0L12 72L28 49L43 77L57 69L42 42L70 38Z" fill="#B69ADD" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </symbol>
+  <symbol id="development" viewBox="0 0 1200 820" font-family="Onest, Arial, sans-serif" fill="black" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="#E8E4F5" stroke="none" stroke-width="0" />
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="url(#grid)" stroke="none" stroke-width="0" />
+    <text x="65" y="108" font-size="49" font-weight="590" letter-spacing="-1.5" fill="#291537" text-anchor="start" >Форма заявки</text>
+    <text x="798" y="108" font-size="49" font-weight="590" letter-spacing="-1.5" fill="#291537" text-anchor="start" >Интеграции</text>
+    <path d="M621 455H650C756 455 664 240 773 240H806" fill="none" stroke="#674BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M787 225l17 15-17 15" fill="none" stroke="#674BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M621 455H650C756 455 664 455 773 455H806" fill="none" stroke="#674BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M787 440l17 15-17 15" fill="none" stroke="#674BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M621 455H650C756 455 664 670 773 670H806" fill="none" stroke="#674BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M787 655l17 15-17 15" fill="none" stroke="#674BD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="56" y="187" width="564" height="538" rx="26" fill="#291936" stroke="none" stroke-width="0" filter="url(#shadow)"/>
+    <circle cx="106" cy="246" r="9" fill="#FF985A" stroke="none" stroke-width="0"/>
+    <circle cx="139" cy="246" r="9" fill="#FFE8AB" stroke="none" stroke-width="0"/>
+    <circle cx="172" cy="246" r="9" fill="#A3E5CD" stroke="none" stroke-width="0"/>
+    <path d="M57 301H619" fill="none" stroke="#514262" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="99" y="373" font-size="38" font-family="Consolas,monospace" letter-spacing="-1.1"><tspan fill="#FFAE71">&lt;form</tspan><tspan fill="#D6BCFF"> method=</tspan><tspan fill="#ACE7CB">&quot;post&quot;</tspan><tspan fill="#FFAE71">&gt;</tspan></text>
+    <text x="140" y="446" font-size="38" font-family="Consolas,monospace" letter-spacing="-1.1"><tspan fill="#FFAE71">&lt;input</tspan><tspan fill="#D6BCFF"> type=</tspan><tspan fill="#ACE7CB">&quot;tel&quot;</tspan><tspan fill="#FFAE71">&gt;</tspan></text>
+    <text x="140" y="519" font-size="38" font-family="Consolas,monospace" letter-spacing="-1.1"><tspan fill="#FFAE71">&lt;button&gt;</tspan></text>
+    <text x="186" y="570" font-size="38" font-family="Consolas,monospace" letter-spacing="-1.1"><tspan fill="#FFFFFF">Отправить</tspan></text>
+    <text x="140" y="621" font-size="38" font-family="Consolas,monospace" letter-spacing="-1.1"><tspan fill="#FFAE71">&lt;/button&gt;</tspan></text>
+    <text x="99" y="684" font-size="38" font-family="Consolas,monospace" letter-spacing="-1.1"><tspan fill="#FFAE71">&lt;/form&gt;</tspan></text>
+    <circle cx="620" cy="455" r="15" fill="#F65B17" stroke="#FFFFFF" stroke-width="6"/>
+    <rect x="837" y="184" width="109" height="111" rx="23" fill="#FFBA92" stroke="none" stroke-width="0" />
+    <g transform="translate(863 211) scale(2.37500)" >
+    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21V20C4 12 20 12 20 20V21Z" fill="none" stroke="#291537" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="970" y="252" font-size="39" font-weight="590" letter-spacing="-0.8" fill="#291537" text-anchor="start" >CRM</text>
+    <rect x="837" y="399" width="109" height="111" rx="23" fill="#D2BCFF" stroke="none" stroke-width="0" />
+    <g transform="translate(863 426) scale(2.37500)" >
+    <path d="M3 5H21Q22 5 22 7V18Q22 20 20 20H4Q2 20 2 18V7Q2 5 3 5ZM3 7l9 7 9-7" fill="none" stroke="#291537" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="970" y="467" font-size="39" font-weight="590" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Почта</text>
+    <rect x="837" y="614" width="109" height="111" rx="23" fill="#A5DFCA" stroke="none" stroke-width="0" />
+    <g transform="translate(863 641) scale(2.37500)" >
+    <path d="M3 21V14M9 21V8M15 21V12M21 21V3" fill="none" stroke="#291537" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="970" y="682" font-size="34" font-weight="590" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Аналитика</text>
+  </symbol>
+  <symbol id="launch" viewBox="0 0 1200 820" font-family="Onest, Arial, sans-serif" fill="black" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect x="0" y="0" width="1200" height="820" rx="0" fill="url(#mint)" stroke="none" stroke-width="0" />
+    <circle cx="1160" cy="726" r="300" fill="none" stroke="#ADD5C7" stroke-width="2"/>
+    <circle cx="1160" cy="726" r="465" fill="none" stroke="#ADD5C7" stroke-width="2"/>
+    <circle cx="1160" cy="726" r="624" fill="none" stroke="#ADD5C7" stroke-width="2"/>
+    <circle cx="62" cy="0" r="300" fill="none" stroke="#ADD5C7" stroke-width="2"/>
+    <circle cx="62" cy="0" r="465" fill="none" stroke="#ADD5C7" stroke-width="2"/>
+    <circle cx="62" cy="0" r="624" fill="none" stroke="#ADD5C7" stroke-width="2"/>
+    <rect x="108" y="66" width="984" height="684" rx="24" fill="#FFFFFF" stroke="none" stroke-width="0" filter="url(#shadow)"/>
+    <path d="M108 165H1092" fill="none" stroke="#DAE9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="163" cy="116" r="9" fill="#B7CEC4" stroke="none" stroke-width="0"/>
+    <circle cx="194" cy="116" r="9" fill="#B7CEC4" stroke="none" stroke-width="0"/>
+    <circle cx="225" cy="116" r="9" fill="#B7CEC4" stroke="none" stroke-width="0"/>
+    <g transform="translate(925 95) scale(1.70833)" >
+    <path d="M2 4H22V18H2ZM8 22h8m-4-4v4" fill="none" stroke="#437064" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <g transform="translate(994 95) scale(1.70833)" >
+    <path d="M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM11 18h2" fill="none" stroke="#437064" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <circle cx="248" cy="298" r="80" fill="#DFF6E8" stroke="none" stroke-width="0"/>
+    <circle cx="248" cy="298" r="60" fill="#0B8159" stroke="none" stroke-width="0"/>
+    <g transform="translate(206 256) scale(3.50000)" >
+    <path d="M4 12l5 5L20 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="371" y="294" font-size="63" font-weight="610" letter-spacing="-2.3" fill="#291537" text-anchor="start" >Сайт опубликован</text>
+    <text x="375" y="351" font-size="38" font-weight="460" letter-spacing="-0.8" fill="#655D71" text-anchor="start" >Проверка после запуска</text>
+    <path d="M173 410H1027" fill="none" stroke="#DDDDE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(175 441) scale(1.83333)" >
+    <path d="M4 4H20V22H4ZM8 2v4m8-4v4M8 14l3 3 5-6" fill="none" stroke="#291537" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="248" y="477" font-size="38" font-weight="520" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Формы и интеграции</text>
+    <text x="956" y="477" font-size="35" font-weight="530" letter-spacing="-0.8" fill="#136144" text-anchor="end" >Работают</text>
+    <g transform="translate(984 443) scale(1.79167)" >
+    <path d="M4 12l5 5L20 6" fill="none" stroke="#157954" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <path d="M173 516H1027" fill="none" stroke="#DDDDE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(175 547) scale(1.83333)" >
+    <path d="M3 21V14M9 21V8M15 21V12M21 21V3" fill="none" stroke="#291537" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="248" y="583" font-size="38" font-weight="520" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Сбор данных</text>
+    <text x="956" y="583" font-size="35" font-weight="530" letter-spacing="-0.8" fill="#136144" text-anchor="end" >Настроен</text>
+    <g transform="translate(984 549) scale(1.79167)" >
+    <path d="M4 12l5 5L20 6" fill="none" stroke="#157954" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <path d="M173 622H1027" fill="none" stroke="#DDDDE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <g transform="translate(175 653) scale(1.83333)" >
+    <path d="M2 12a10 10 0 1 1 20 0a10 10 0 1 1-20 0M2 12H22M12 2C5 6 5 18 12 22C19 18 19 6 12 2" fill="none" stroke="#291537" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="248" y="689" font-size="38" font-weight="520" letter-spacing="-0.8" fill="#291537" text-anchor="start" >Индексация</text>
+    <text x="956" y="689" font-size="35" font-weight="530" letter-spacing="-0.8" fill="#136144" text-anchor="end" >Разрешена</text>
+    <g transform="translate(984 655) scale(1.79167)" >
+    <path d="M4 12l5 5L20 6" fill="none" stroke="#157954" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </symbol>
+</svg>

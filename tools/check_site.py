@@ -1,22 +1,25 @@
 """Проверка ссылок, ресурсов и подключений статического сайта без сетевых запросов."""
 from collections import Counter, defaultdict
 from hashlib import sha256
+from functools import lru_cache
 from html.parser import HTMLParser
+from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
-from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, read
+from assembly import ABOUT, HOME, ROOT, read, services
 
 BASE = 'https://imperil03.github.io/a1/'
-DESIGNED = {HOME, DEVELOPMENT, ABOUT}
+SERVICES = dict(services())
+DESIGNED = {HOME, ABOUT, *SERVICES}
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us')
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
-MEDIA = {'src', 'poster', 'data-menu-art', 'data-case-video-src', 'data-trial-src'}
+MEDIA = {'src', 'poster', 'data-menu-art', 'data-case-video-src'}
 
 
 class Page(HTMLParser):
-    def __init__(self, name):
+    def __init__(self, name, source=None):
         super().__init__()
         self.base = urljoin(BASE, name)
         self.ids = Counter()
@@ -27,7 +30,14 @@ class Page(HTMLParser):
         self.headings = 0
         self.is_service = False
         self.hero = {}
-        self.feed(read(name))
+        self.sections = []
+        self.menu = []
+        self.h2 = set()
+        self.stage_count = 0
+        self.stage_art = 0
+        self.robots = ''
+        self.in_menu = False
+        self.feed(read(name) if source is None else source)
         self.close()
 
     def handle_starttag(self, tag, attributes):
@@ -40,14 +50,28 @@ class Page(HTMLParser):
         if tag == 'h1':
             self.headings += 1
         classes = attrs.get('class', '').split()
+        if tag == 'meta' and attrs.get('name') == 'robots':
+            self.robots = attrs.get('content', '')
+        if tag == 'h2':
+            self.h2.add(attrs.get('id'))
+        if 'beat' in classes and tag == 'li':
+            self.stage_count += 1
+        if 'stage-art' in classes and tag == 'svg' and attrs.get('aria-label'):
+            self.stage_art += 1
         if tag == 'body':
             self.is_service = 'service-page' in classes
+        if tag == 'section' and 'data-source-section' in attrs:
+            self.sections.append(attrs['data-source-section'])
+        if tag == 'div' and attrs.get('id') == 'service-index-links':
+            self.in_menu = True
+        if tag == 'a' and self.in_menu:
+            self.menu.append(attrs['href'].removeprefix('#'))
         for name in ('hero-category', 'hero-statement'):
             if name in classes:
                 self.hero[name] = (tag, attrs.get('role'))
         if 'id' in attrs:
             self.ids[attrs['id']] += 1
-        for key in ('aria-controls', 'aria-labelledby', 'aria-describedby'):
+        for key in ('aria-controls', 'aria-labelledby', 'aria-describedby', 'aria-details'):
             self.controls.update(attrs.get(key, '').split())
         if 'company-link' in attrs.get('class', '').split():
             self.company.append((urljoin(self.base, attrs['href']), attrs.get('target', '_self')))
@@ -61,19 +85,43 @@ class Page(HTMLParser):
             asset = attrs.get('src') or attrs['href']
             self.resources[urlsplit(urljoin(self.base, asset)).path] += 1
 
+    def handle_endtag(self, tag):
+        if tag == 'div':
+            self.in_menu = False
+
+
+@lru_cache(maxsize=None)
+def svg_ids(path):
+    root = ElementTree.parse(ROOT / path)
+    return {node.attrib['id'] for node in root.iter() if 'id' in node.attrib}
+
 
 def inspect(pages):
+    for name in DESIGNED - pages.keys():
+        yield f'{name} — нет собранной страницы'
     references = set()
     for name, page in pages.items():
         for key, count in (page.ids | page.resources).items():
             if count > 1:
                 yield f'{name} — повтор {key}'
+        if name.startswith('preview/') and page.is_service != (name in SERVICES):
+            yield f'{name} — страница услуги и файл в tools/services не соответствуют друг другу'
         if name in DESIGNED:
             if page.company != [(BASE + 'about_us/', '_self')]:
                 yield f'{name} — проверьте ссылку «О компании»'
             if page.headings != 1:
                 yield f'{name} — найдено H1 {page.headings}'
             if page.is_service:
+                if set(page.robots.lower().replace(' ', '').split(',')) != {'noindex', 'nofollow'}:
+                    yield f'{name} — предпросмотр должен оставаться закрытым от индексации'
+                if not page.stage_count or page.stage_count != page.stage_art:
+                    yield f'{name} — проверьте количество и подписи иллюстраций этапов'
+                if set(page.menu) - page.h2:
+                    yield f'{name} — пункты меню услуги должны вести к H2'
+                if not page.menu or page.sections != ['service-hero-title', *page.menu, 'contact-title']:
+                    yield f'{name} — порядок разделов и ссылок меню не совпадает'
+                if len(page.sections) != len(set(page.sections)):
+                    yield f'{name} — повторный раздел услуги'
                 if page.hero.get('hero-category') != ('h1', None):
                     yield f'{name} — название услуги над слоганом должно быть H1'
                 if page.hero.get('hero-statement') != ('p', None):
@@ -97,6 +145,8 @@ def inspect(pages):
             path += 'index.html'
         if path not in FILES:
             yield f'{name} — не найден {path}'
+        elif path.endswith('.svg') and parts.fragment and unquote(parts.fragment) not in svg_ids(path):
+            yield f'{name} — не найдена иллюстрация {path}#{parts.fragment}'
         elif path in pages and parts.fragment and unquote(parts.fragment) not in pages[path].ids:
             yield f'{name} — не найден {path}#{parts.fragment}'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):

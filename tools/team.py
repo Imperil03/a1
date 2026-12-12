@@ -1,6 +1,6 @@
-"""Сборка общей галереи команды. По умолчанию обновляет страницы, с --check только проверяет."""
+"""Общий компонент команды для tools/site.py."""
 from html import escape
-from assembly import ROOT, data, prefix as page_prefix, read, replace, run, stamp
+from assembly import ROOT, prefix as page_prefix, replace
 
 START = '<!-- team:begin -->'
 END = '<!-- team:end -->'
@@ -101,16 +101,4 @@ def render_directory(page, people, prefix):
 
 
 def assemble(page, people, source):
-    result = replace(source, START, END, render_team(page, people))
-    if page.get("layout") != "directory":
-        result = stamp(result, "assets/css/team.css")
-    return stamp(result, "assets/js/galleries.js")
-
-
-def pages():
-    spec = data("team")
-    return {p["file"]: assemble(p, spec["people"], read(p["file"])) for p in spec["pages"]}
-
-
-if __name__ == "__main__":
-    run(__doc__, pages)
+    return replace(source, START, END, render_team(page, people))

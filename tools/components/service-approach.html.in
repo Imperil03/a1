@@ -1,0 +1,19 @@
+<h2 class="service-content__title" id="{id}">{heading}</h2>
+<div class="demand-layout">
+  <figure class="demand-example">
+    <a class="demand-film" href="{mp4}" aria-label="Посмотреть {label}" aria-details="demand-decisions" data-film-label="{label}">
+      <video id="demand-movie" muted playsinline preload="none" width="{width}" height="{height}" aria-hidden="true"
+             poster="{poster}"{summary}>
+        {sources}
+        Посмотреть {label}
+      </video>
+    </a>
+    <figcaption><span>Пример:</span> {caption}</figcaption>
+  </figure>
+  <div class="demand-copy">
+    <div class="demand-decisions" id="demand-decisions">
+      {points}
+    </div>
+    <p class="demand-outcome"><span>{outcome}</span></p>
+  </div>
+</div>

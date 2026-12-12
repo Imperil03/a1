@@ -153,7 +153,7 @@ svg {
   width: 100%;
   position: relative;
   z-index: 20;
-  background: var(--paper);
+  background: var(--hero-surface);
 }
 
 .site-header-inner {
@@ -505,10 +505,6 @@ svg {
   background: var(--surface-strong);
 }
 
-.site-header {
-  background: var(--hero-surface);
-}
-
 .type-study {
   --type-gutter: clamp(22px, 3.4vw, 96px);
   --type-section-gap: clamp(80px, 8.5vw, 192px);
@@ -666,8 +662,9 @@ svg {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 18px;
-    font-size: 17px;
+    min-width: 230px;
+    padding: 16px;
+    font-size: 19px;
   }
 
   .type-study .services-drop {
@@ -796,7 +793,7 @@ svg {
     top: calc(100% - 4px);
     left: var(--type-gutter);
     right: var(--type-gutter);
-    padding: 24px;
+    padding: 16px;
     max-height: 70svh;
   }
 
@@ -1108,12 +1105,6 @@ svg {
     display: block;
   }
 
-  .type-study .company-drop {
-    min-width: 230px;
-    padding: 16px;
-    font-size: 19px;
-  }
-
   .type-study .company-drop,
     .type-study .catalog-menu {
     z-index: 2;
@@ -1196,10 +1187,6 @@ svg {
 }
 
 @media (max-width: 759px) {
-  .type-study #site-nav {
-    padding: 16px;
-  }
-
   .type-study .services-drop.catalog-menu {
     max-height: none;
     overflow: visible;

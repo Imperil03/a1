@@ -16,9 +16,28 @@ def read(path):
     return (ROOT / path).read_text(encoding='utf-8')
 
 
+def unique_keys(pairs):
+    values = {}
+    for key, value in pairs:
+        if key in values:
+            raise ValueError(f'Повтор поля JSON «{key}»')
+        values[key] = value
+    return values
+
+
 @lru_cache(maxsize=None)
 def data(path):
-    return json.loads(read('tools/' + path + '.json'))
+    return json.loads(read('tools/' + path + '.json'), object_pairs_hook=unique_keys)
+
+
+def services():
+    """Один JSON на услугу, вложенные каталоги повторяют адрес внутри preview/."""
+    directory = ROOT / 'tools/services'
+    for path in sorted(directory.rglob('*.json')):
+        slug = path.relative_to(directory).with_suffix('').as_posix()
+        if not re.fullmatch(r'[a-z0-9]+(?:[-/][a-z0-9]+)*', slug) or slug == 'company/about':
+            raise ValueError(f'Недопустимый адрес услуги {slug}')
+        yield f'preview/{slug}/index.html', data('services/' + slug)
 
 
 def prefix(page):
@@ -29,7 +48,7 @@ def prefix(page):
 def version(asset, source=None):
     # Для файлов текущей сборки считаем версию до записи на диск, в том числе при --check.
     content = source.encode('utf-8') if source is not None else (ROOT / asset).read_bytes()
-    if asset.endswith(('.css', '.js')):
+    if asset.endswith(('.css', '.js', '.svg')):
         content = content.replace(b'\r\n', b'\n')
     return sha256(content).hexdigest()[:10]
 

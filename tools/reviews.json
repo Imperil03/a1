@@ -5,15 +5,6 @@
       "title": "Отзывы"
     },
     {
-      "file": "preview/razrabotka-sajtov/index.html",
-      "title": "Отзывы клиентов",
-      "all_reviews": true,
-      "direct_sources": [
-        "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/114932458",
-        "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779"
-      ]
-    },
-    {
       "file": "about_us/index.html",
       "title": "Отзывы"
     }

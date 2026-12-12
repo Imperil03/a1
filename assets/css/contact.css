@@ -6,6 +6,7 @@
 
 .contact-panel {
   display: grid;
+  padding: 0;
   grid-template-columns: 1.3fr .7fr;
   gap: 80px;
   align-items: center;
@@ -90,7 +91,6 @@
 
 @media (max-width:1150px) {
   .contact-panel {
-    padding: 48px;
     gap: 40px;
   }
 }
@@ -98,7 +98,6 @@
 @media (max-width:800px) {
   .contact-panel {
     grid-template-columns: 1fr;
-    padding: 40px 28px;
     gap: 44px;
   }
 
@@ -138,10 +137,6 @@
     padding-bottom: 64px;
   }
 
-  .contact-panel {
-    padding: 34px 24px;
-  }
-
   .contact-panel h2 {
     font-size: 42px;
   }
@@ -175,10 +170,6 @@
 
 .contact-panel :focus-visible {
   outline-color: #ffb77f;
-}
-
-.contact-panel {
-  padding: 0;
 }
 
 .type-study .contact-panel h2 {
