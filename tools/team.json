@@ -1,0 +1,82 @@
+{
+  "pages": [
+    {
+      "file": "index.html",
+      "heading_id": "home-team-title",
+      "heading": "Команда, которая отвечает за результат",
+      "intro": "Средний опыт наших специалистов в digital — более 10 лет. Для каждого проекта формируем команду с учётом его задач и необходимой экспертизы."
+    },
+    {
+      "file": "preview/razrabotka-sajtov/index.html",
+      "heading_id": "service-project-team-title",
+      "heading": "Команда вашего проекта",
+      "intro": "Формируем команду под конкретную задачу. В зависимости от проекта подключаем специалистов по аналитике, проектированию, дизайну, разработке, контенту и SEO."
+    }
+  ],
+  "people": [
+    {
+      "name": "Илья Кириллов",
+      "role": "Руководитель отдела интернет-маркетинга",
+      "portrait": "kirillov.jpg",
+      "crop": "kirillov",
+      "width": 900,
+      "height": 1350
+    },
+    {
+      "name": "Виктория Костецкая",
+      "role": "Руководитель отдела технического сопровождения",
+      "portrait": "kostetskaya.jpg",
+      "crop": "kostetskaya",
+      "width": 900,
+      "height": 1350
+    },
+    {
+      "name": "Константин Ивачев",
+      "role": "Веб-разработчик",
+      "portrait": "ivachev-2026.webp",
+      "crop": "ivachev-2026",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "name": "Анастасия Плаксина",
+      "role": "Специалист по Яндекс Директу",
+      "portrait": "plaxina.jpg",
+      "crop": "plaxina",
+      "width": 1200,
+      "height": 899
+    },
+    {
+      "name": "Анатолий Давыдов",
+      "role": "Специалист по Яндекс Директу",
+      "portrait": "davidov-color.webp",
+      "crop": "davidov",
+      "width": 649,
+      "height": 965
+    },
+    {
+      "name": "Эдуард Буторин",
+      "role": "Директор A1-Интернет Эксперт",
+      "portrait": "butorin.jpg",
+      "crop": "butorin",
+      "width": 900,
+      "height": 1350
+    },
+    {
+      "name": "Егор Соколан",
+      "role": "Контент-менеджер"
+    },
+    {
+      "name": "Ирина Авдоненкова",
+      "role": "Офис-менеджер",
+      "portrait": "avdonenkova-office.webp",
+      "crop": "avdonenkova",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "Марина Соколан",
+      "role": "Контент-менеджер"
+    }
+  ]
+}

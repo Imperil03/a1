@@ -13,9 +13,9 @@
     if (!cards.length || !navigation) return;
     const previous = navigation.querySelector('[data-track-prev]');
     const next = navigation.querySelector('[data-track-next]');
-    const status = navigation.querySelector(team ? '.team-range' : '.review-position');
-    const visual = status.querySelector(team ? '.team-range-value' : '.review-position-visual');
-    const announcement = status.querySelector(team ? '.team-announcement' : '.review-position-announcement');
+    const status = navigation.querySelector(team ? '.team-announcement' : '.review-position');
+    const visual = status.querySelector('.review-position-visual');
+    const announcement = status.querySelector('.review-position-announcement');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const tolerance = 2;
     let targets = [];
@@ -47,7 +47,7 @@
 
     function updatePosition() {
       const viewport = track.getBoundingClientRect();
-      // A small preview of the next card does not count as a displayed review.
+      // Ignore a partially visible neighbour during a swipe.
       const visible = cards.map((card, index) => ({ box: card.getBoundingClientRect(), index }))
         .filter(({ box }) => Math.min(box.right, viewport.right) - Math.max(box.left, viewport.left) > box.width / 2);
       if (!visible.length) return;
@@ -56,14 +56,19 @@
       const range = first === last ? String(first) : `${first}–${last}`;
       if (range === lastRange) return;
       lastRange = range;
+      if (team) {
+        // Announce names after navigation, without a visible position indicator.
+        if (status.getAttribute('aria-live') === 'polite') {
+          status.textContent = visible.map(({ index }) => cards[index].querySelector('strong').textContent).join(', ');
+        }
+        return;
+      }
       const current = document.createElement('strong');
       current.textContent = range;
       visual.replaceChildren(current, document.createTextNode(` / ${cards.length}`));
-      const single = team ? 'Сотрудник' : 'Отзыв';
-      const multiple = team ? 'Сотрудники' : 'Отзывы';
       announcement.textContent = first === last
-        ? `${single} ${first} из ${cards.length}`
-        : `${multiple} ${first}–${last} из ${cards.length}`;
+        ? `Отзыв ${first} из ${cards.length}`
+        : `Отзывы ${first}–${last} из ${cards.length}`;
     }
 
     function settle() {
