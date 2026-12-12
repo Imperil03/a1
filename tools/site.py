@@ -8,14 +8,14 @@ import reviews
 import service
 import team
 from assembly import (ABOUT, ADVERTISING_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL,
-                      PRICES, PRICES_URL, ROOT, data, prefix, read, replace, run, services, stamp, version)
+                      PRICES, PRICES_URL, ROOT, SEO, SEO_URL, data, prefix, read, replace, run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
 
 
-def styles_and_scripts(page, *, is_service=False):
+def styles_and_scripts(page, *, is_service=False, selection=False):
     root = prefix(page)
     css = ['base']
     js = ['navigation', 'heading-reveal']
@@ -32,6 +32,8 @@ def styles_and_scripts(page, *, is_service=False):
         js += ['home']
     if is_service:
         css.append('service')
+        if selection:
+            css.append('service-selection')
         js.append('service')
     elif page in PAGES:
         css.append('proof')
@@ -69,7 +71,8 @@ def video_control(label, described_by=None):
 def layout(page, name, spec=None):
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
-    slots = dict(root=root, current=' aria-current="page"' if page == ABOUT else '',
+    seo = '' if page == SEO else root + SEO_URL
+    slots = dict(root=root, seo=seo or './', seo_models=seo, current=' aria-current="page"' if page == ABOUT else '',
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
@@ -158,7 +161,9 @@ def redirect(page, destination, title, label):
 
 def build_service(path, spec):
     shared = {name: layout(path, name, spec) for name in (*COMMON, 'cases')}
-    return service.render(path, spec, assets=styles_and_scripts(path, is_service=True),
+    selection = any('sc-choice' in classes.split() for _, _, classes, _ in service.sections_for(spec))
+    assets = styles_and_scripts(path, is_service=True, selection=selection)
+    return service.render(path, spec, assets=assets,
                           shared=shared, video_control=video_control('Воспроизвести видео'))
 
 

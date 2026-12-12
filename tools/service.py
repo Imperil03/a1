@@ -5,6 +5,7 @@ from textwrap import indent
 import re
 
 import reviews
+import service_selection as selection
 import team
 from assembly import data, prefix, read, version
 
@@ -357,6 +358,10 @@ def director(section, root):
 # Порядок разделов и ссылок в закреплённом меню задаётся один раз.
 CASES_HEADING = 'service-cases-title'
 SECTIONS = (
+    ('journey', 'seo-growth-title', 'sc-choice sc-journey', selection.journey),
+    ('models', 'seo-formats-title', 'sc-choice sc-models', selection.models),
+    ('potential', 'seo-assessment-title', 'sc-choice sc-assessment', selection.assessment),
+    ('needs', 'seo-scenarios-title', 'sc-choice sc-choice-scenarios', selection.points),
     ('scenarios', 'service-scenarios-title', 'sc-block sc-tasks', scenarios),
     ('diagnostics', 'service-diagnostics-title', 'sc-block sc-diagnosis', diagnostics),
     ('directions', 'service-directions-title', 'sc-block sc-scope', directions),
@@ -369,19 +374,28 @@ SECTIONS = (
     ('channels', 'service-channels-title', 'service-formats', channels),
     ('cases', CASES_HEADING, '', None),
     ('process', 'service-process-title', 'sc-service-process delivery-process', process),
+    ('implementation', 'seo-delivery-title', 'sc-choice sc-implementation', selection.implementation),
+    ('results', 'seo-reporting-title', 'sc-choice sc-choice-report', selection.report),
+    ('rates', 'seo-pricing-title', 'sc-choice sc-choice-pricing', selection.pricing),
     ('handover', 'service-after-launch-title', 'delivery-handover', handover),
     ('report', 'service-report-title', 'sc-block sc-report', report),
     ('retainer', 'service-pricing-title', 'sc-block sc-pricing', retainer),
     ('reporting', 'service-reporting-title', 'service-reporting service-dark', comparison),
     ('pricing', 'service-pricing-title', 'service-pricing', pricing),
     ('team', 'service-project-team-title', 'home-section team-section', None),
+    ('benefits', 'seo-reasons-title', 'sc-choice sc-benefits', selection.points),
     ('reviews', 'reviews-title', 'home-section reviews-section', None),
     ('faq', 'service-faq-title', 'home-section faq-section', faq),
+    ('reading', 'seo-reading-title', 'sc-choice sc-reading', selection.reading),
 )
 
 
 def sections_for(spec):
     by_key = {row[0]: row for row in SECTIONS if row[0] in spec}
+    steps = spec.get('process', {})
+    if steps.get('variant') == 'accordion' and 'result_label' in steps:
+        key, anchor, *_ = by_key['process']
+        by_key[key] = (key, anchor, 'sc-choice sc-choice-scope', selection.scope)
     order = spec.get('order', list(by_key))
     if len(set(order)) != len(order) or set(order) != by_key.keys():
         raise ValueError('Проверьте состав и порядок разделов услуги в order')
@@ -395,7 +409,10 @@ def render(page, spec, *, assets, shared, video_control):
     for section in ('hero', 'cases', 'process', 'team', 'reviews', 'faq'):
         if section not in spec:
             raise ValueError(f'{page} — отсутствует раздел {section}')
-    for section in ('formats', 'approach', 'tasks', 'quality', 'landing', 'assessment',
+    if ('models' in spec) != ('rates' in spec):
+        raise ValueError(f'{page} — форматы и отдельный прайс нужны вместе')
+    for section in ('journey', 'models', 'potential', 'needs', 'implementation', 'results', 'rates', 'benefits',
+                    'formats', 'approach', 'tasks', 'quality', 'landing', 'assessment',
                     'channels', 'process', 'reporting', 'pricing', 'faq',
                     'scenarios', 'diagnostics', 'directions'):
         field = {'approach': 'points', 'assessment': 'columns', 'reporting': 'columns',
@@ -406,6 +423,8 @@ def render(page, spec, *, assets, shared, video_control):
     links, sections = [], []
     for key, heading_id, classes, renderer in sections_for(spec):
         section = spec[key]
+        if key == 'rates':
+            section = dict(section, models=spec['models']['items'])
         if key == 'process' and section.get('variant') == 'timeline':
             classes, renderer = 'sc-block sc-workflow', timeline
         links.append(f'<a href="#{heading_id}">{esc(section["nav"])}</a>')

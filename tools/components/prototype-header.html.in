@@ -166,11 +166,11 @@
             </div>
           </div>
           <ul class="mega-panel__links">
-            <li><a class="mega-panel__hub-link" href="seo/">SEO-продвижение</a></li>
-            <li><a href="seo/prodvizhenie-po-poziciyam/">Продвижение по позициям</a></li>
-            <li><a href="seo/prodvizhenie-po-trafiku/">Продвижение по трафику</a></li>
-            <li><a href="seo/prodvizhenie-po-lidam/">Продвижение по лидам</a></li>
-            <li><a href="seo/geo/">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
+            <li><a class="mega-panel__hub-link" href="{seo}">SEO-продвижение</a></li>
+            <li><a href="{seo}#model-positions">Продвижение по позициям</a></li>
+            <li><a href="{seo}#model-traffic">Продвижение по трафику</a></li>
+            <li><a href="{seo}#model-leads">Продвижение по лидам</a></li>
+            <li><a href="{seo}#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
             <li><a href="seo/audit/">SEO-аудит</a></li>
             <li><a href="seo/1c-bitrix/">SEO для 1С-Битрикс</a></li>
             <li><a href="seo/tilda/">SEO для Tilda</a></li>
@@ -360,11 +360,11 @@
           <details>
             <summary>SEO-продвижение</summary>
             <ul>
-              <li><a class="mobile-service-hub" href="seo/">SEO-продвижение</a></li>
-              <li><a href="seo/prodvizhenie-po-poziciyam/">Продвижение по позициям</a></li>
-              <li><a href="seo/prodvizhenie-po-trafiku/">Продвижение по трафику</a></li>
-              <li><a href="seo/prodvizhenie-po-lidam/">Продвижение по лидам</a></li>
-              <li><a href="seo/geo/">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
+              <li><a class="mobile-service-hub" href="{seo}">SEO-продвижение</a></li>
+              <li><a href="{seo}#model-positions">Продвижение по позициям</a></li>
+              <li><a href="{seo}#model-traffic">Продвижение по трафику</a></li>
+              <li><a href="{seo}#model-leads">Продвижение по лидам</a></li>
+              <li><a href="{seo}#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
               <li><a href="seo/audit/">SEO-аудит</a></li>
               <li><a href="seo/yandex/">Продвижение в Яндексе</a></li>
               <li><a href="seo/google/">Продвижение в Google</a></li>

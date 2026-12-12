@@ -7,6 +7,7 @@
 | [Главная](https://imperil03.github.io/a1/) | [index.html](index.html) вне границ общих блоков и [home.css](assets/css/home.css) |
 | [О компании](https://imperil03.github.io/a1/about_us/) | [about_us/index.html](about_us/index.html) вне границ общих блоков и [about-scenes.css](assets/css/about-scenes.css) |
 | [Разработка сайтов](https://imperil03.github.io/a1/preview/razrabotka-sajtov/) | [Данные услуги](tools/services/razrabotka-sajtov.json) и [единый шаблон](docs/pages/service-template.md). HTML страницы целиком генерируется. |
+| [SEO-продвижение](https://imperil03.github.io/a1/preview/seo/) | [Данные услуги](tools/services/seo.json) и [особенности страницы](docs/pages/seo-promotion.md). Описания и прайс используют единый список форматов. |
 | [Контекстная реклама](https://imperil03.github.io/a1/preview/kontekstnaya-reklama/) | [Данные услуги](tools/services/kontekstnaya-reklama.json) и [особенности страницы](docs/pages/contextual-advertising.md). HTML собирается тем же шаблоном. |
 | [Комплексный интернет-маркетинг](https://imperil03.github.io/a1/preview/complex-marketing/) | [Данные услуги](tools/services/complex-marketing.json) и [состав страницы](docs/pages/complex-marketing.md). HTML собирается общим шаблоном. |
 | [Цены](https://imperil03.github.io/a1/prices/) | [Тексты и цены](tools/prices.json), [шаблон](tools/components/prices.html.in) и [правила каталога](docs/pages/prices.md). HTML собирается через `tools/site.py`. |
@@ -47,7 +48,7 @@ python -B tools/test_services.py
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Откройте [главную](http://127.0.0.1:4173/), [разработку сайтов](http://127.0.0.1:4173/preview/razrabotka-sajtov/), [контекстную рекламу](http://127.0.0.1:4173/preview/kontekstnaya-reklama/) и [о компании](http://127.0.0.1:4173/about_us/). Для загрузки внешних символов SVG, модулей и видео используйте HTTP. Если порт занят, выберите свободный.
+Откройте [главную](http://127.0.0.1:4173/), [разработку сайтов](http://127.0.0.1:4173/preview/razrabotka-sajtov/), [SEO-продвижение](http://127.0.0.1:4173/preview/seo/), [контекстную рекламу](http://127.0.0.1:4173/preview/kontekstnaya-reklama/) и [о компании](http://127.0.0.1:4173/about_us/). Для загрузки внешних символов SVG, модулей и видео используйте HTTP. Если порт занят, выберите свободный.
 
 ## Устройство проекта
 

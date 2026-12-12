@@ -1,0 +1,427 @@
+/* Вариант услуги с отдельным сравнением форматов и прайсом. */
+.service-page .service-opening .hero-title h1.hero-statement {
+  font-size: clamp(38px, 3.95vw, 104px);
+  text-wrap: balance;
+}
+.service-page #hero .hero-facts dt {
+  font-size: clamp(18px, 1.58vw, 36px);
+  white-space: normal;
+  line-height: 1.17;
+}
+.service-page #hero .hero-facts dd { margin-top: .55em; text-wrap: pretty; }
+@media (min-width: 600px) {
+  .service-page #hero .hero-facts { grid-template-columns: 23fr 30fr 37fr; }
+  .service-page #hero .hero-facts > div { padding-inline: clamp(12px, 1.25vw, 26px); }
+  .service-page #hero .hero-facts > div:first-child { padding-left: 0; }
+  .service-page #hero .hero-facts > div:last-child { padding-right: 0; }
+}
+@media (max-width: 999px) {
+  .service-page .service-opening .hero-title h1.hero-statement { font-size: clamp(30px, 6.8vw, 62px); }
+}
+@media (max-width: 599px) {
+  .service-page .service-opening .hero-title h1.hero-statement { font-size: clamp(27px, 8.05vw, 48px); }
+  .service-page .service-opening .hero-title h1.hero-statement .type-line { display: inline; }
+  .service-page #hero .hero-facts { gap: 18px; }
+  .service-page #hero .hero-facts > div { display: grid; padding-block: 0 18px; }
+  .service-page #hero .hero-facts dt { font-size: clamp(20px, 5.35vw, 25px); margin-bottom: 0; }
+  .service-page #hero .hero-facts dd { margin-top: 0; }
+}
+
+/* При длинном оглавлении у каждой ссылки остаётся собственная область фокуса. */
+.service-index > div { gap: clamp(17px, 1.4vw, 40px); justify-content: safe space-between; }
+.service-index:not([data-compact]) a { font-size: clamp(13px, .94vw, 20px); }
+.service-index[data-compact] > div { gap: 0; justify-content: stretch; }
+.service-content > .sc-choice {
+  --choice-accent: #b83c09;
+  --choice-icon: clamp(45px, 4vw, 78px);
+  --choice-lead: clamp(18px, 1.35vw, 25px);
+  --choice-space: clamp(22px, 2.2vw, 48px);
+  --choice-line: var(--surface-line);
+  padding-block: clamp(62px, 6vw, 132px);
+}
+.sc-choice .sc-service-section-intro { gap: clamp(18px, 1.6vw, 34px); }
+.sc-choice .service-content__title { max-width: 27ch; }
+.sc-choice .sc-term { display: inline-block; max-width: 100%; }
+.sc-choice .service-content__title em { font-style: normal; color: var(--choice-accent); }
+.sc-choice .sc-intro-copy { max-width: 74ch; font-size: var(--choice-lead); line-height: 1.5; }
+.sc-choice .offer-symbol {
+  display: block;
+  width: var(--choice-icon);
+  height: var(--choice-icon);
+  stroke-width: 2;
+}
+.sc-choice .offer-symbol-accent { stroke: var(--choice-accent); }
+.sc-choice-link {
+  display: inline-flex;
+  gap: .65em;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 550;
+  font-size: var(--choice-lead);
+  line-height: 1.3;
+  color: var(--choice-accent);
+}
+.sc-choice-link svg { flex: none; width: 1.3em; height: 1.3em; }
+.sc-choice-link:is(:hover, :focus-visible), .sc-reading__link:is(:hover, :focus-visible) .sc-choice-link {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.sc-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--sc-gap);
+}
+.sc-checklist { margin-top: var(--choice-space); }
+.sc-checklist li {
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr);
+  gap: .8em;
+  align-items: baseline;
+  padding-block: .72em;
+  font-size: var(--choice-lead);
+  line-height: 1.42;
+  border-top: 1px solid var(--choice-line);
+}
+.sc-checklist li:last-child { padding-bottom: 0; }
+.sc-checklist svg {
+  width: 1.1em;
+  height: 1.1em;
+  align-self: start;
+  margin-top: .17em;
+  stroke-width: 2;
+  color: var(--choice-accent);
+}
+.sc-choice :is(details, li[id], summary) { scroll-margin-top: var(--service-anchor-gap); }
+
+/* Путь от поиска до обращения. */
+.service-content > :is(.sc-journey, .sc-implementation) {
+  --choice-accent: #ff9665;
+  --choice-line: #65526f;
+  --text-body: #f3eaf5;
+  background: var(--ink);
+  color: var(--paper);
+}
+.sc-journey .sc-pair {
+  border-top: 1px solid var(--choice-line);
+  padding-top: var(--section-heading-gap);
+}
+.sc-journey__copy h3 {
+  margin-bottom: .6em;
+  max-width: 19ch;
+  font-size: clamp(34px, 3.3vw, 66px);
+  line-height: 1.06;
+}
+.sc-journey__copy p { max-width: 43ch; font-size: var(--choice-lead); }
+.sc-journey__steps {
+  --step-gap: clamp(26px, 2.3vw, 44px);
+  display: grid;
+  gap: var(--step-gap);
+}
+.sc-journey__steps li {
+  display: grid;
+  grid-template-columns: var(--choice-icon) 1fr;
+  column-gap: var(--choice-space);
+  align-items: center;
+  position: relative;
+}
+.sc-journey__steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--choice-icon) * .5);
+  top: calc(50% + var(--choice-icon) * .5 + 6px);
+  height: calc(100% - var(--choice-icon) + var(--step-gap) - 12px);
+  border-left: 1px solid var(--choice-line);
+}
+.sc-journey__steps h3 { font-size: clamp(24px, 1.8vw, 36px); }
+.sc-journey__steps p { margin-top: .25em; }
+.sc-journey__steps li:last-child h3 { color: var(--choice-accent); }
+
+/* Все описания открыты для сравнения. */
+.sc-models .service-content__title,
+.sc-choice-pricing .service-content__title,
+.sc-benefits .service-content__title { max-width: none; }
+.sc-models__list { border-bottom: 1px solid var(--choice-line); }
+.sc-models__list li {
+  display: grid;
+  grid-template-columns: var(--choice-icon) minmax(0, .85fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 12px var(--choice-space);
+  border-top: 1px solid var(--choice-line);
+  padding-block: var(--choice-space);
+}
+.sc-models__list h3 { max-width: 21ch; font-size: clamp(23px, 2vw, 40px); }
+.sc-models__list p { max-width: 74ch; }
+.sc-models__list li:target h3 { color: var(--choice-accent); }
+.sc-models .sc-choice-link { margin-top: 1em; }
+.sc-models .sc-choice-link svg { transform: rotate(90deg); }
+
+/* Предварительная оценка и её итоги. */
+.sc-assessment, .sc-choice-pricing { background: var(--surface-canvas); }
+.sc-choice-note {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  background: var(--surface-panel);
+  border-radius: 16px;
+  padding: clamp(24px, 3.25vw, 72px);
+  font-size: var(--choice-lead);
+  line-height: 1.48;
+}
+.sc-choice-note .offer-symbol { margin-bottom: var(--choice-space); }
+.sc-choice-note p:last-child {
+  margin-top: 1em;
+  font-size: clamp(21px, 1.69vw, 34px);
+  line-height: 1.3;
+  font-weight: 530;
+  letter-spacing: -.018em;
+  color: var(--ink);
+}
+.sc-assessment__outcome {
+  margin-top: var(--section-heading-gap);
+  border-top: 1px solid var(--choice-line);
+  padding-top: var(--section-heading-gap);
+  grid-template-rows: auto 1fr;
+  justify-items: start;
+}
+.sc-assessment__outcome h3 { max-width: 24ch; }
+.sc-assessment__outcome .sc-checklist { grid-area: 1 / 2 / span 2; margin: 0; width: 100%; }
+.sc-assessment__outcome li { border: 0; padding: 0; }
+.sc-assessment__outcome li + li { margin-top: .6em; }
+.sc-assessment__outcome .sc-button { align-self: start; min-height: 58px; }
+
+/* Задачи и преимущества. */
+.sc-choice-scenarios .sc-container, .sc-reading .sc-container {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  column-gap: var(--sc-gap);
+}
+.sc-choice-scenarios .sc-service-section-intro, .sc-reading .sc-service-section-intro { margin: 0; }
+.sc-choice-scenarios .service-content__title { max-width: 14ch; }
+@media (min-width: 961px) and (min-height: 570px) {
+  .sc-choice-scenarios .sc-service-section-intro {
+    position: sticky;
+    top: calc(var(--service-anchor-gap) + 28px);
+  }
+}
+.sc-points h3 { font-size: clamp(23px, 2vw, 40px); }
+.sc-points p { margin-top: .65em; max-width: 67ch; }
+.sc-points li + li {
+  margin-top: var(--choice-space);
+  padding-top: var(--choice-space);
+  border-top: 1px solid var(--choice-line);
+}
+.sc-benefits .sc-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--section-heading-gap) var(--sc-gap);
+}
+.sc-benefits .sc-points li {
+  display: grid;
+  grid-template-columns: var(--choice-icon) minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--choice-space);
+  border-top: 1px solid var(--choice-line);
+  padding-top: var(--choice-space);
+  margin: 0;
+}
+.sc-benefits .offer-symbol { grid-row: span 2; }
+.sc-benefits .sc-points p { grid-column: 2; }
+
+/* У результата собственная колонка, он виден до открытия подробностей. */
+.service-content > .sc-choice-scope { background: var(--surface-canvas); }
+.sc-work {
+  --work-gap: clamp(20px, 2vw, 42px);
+  --number-size: clamp(44px, 3.2vw, 80px);
+  --work-columns: var(--number-size) minmax(0, .8fr) minmax(0, 1.2fr) auto;
+  border-bottom: 1px solid var(--choice-line);
+}
+.sc-work details { border-top: 1px solid var(--choice-line); }
+.sc-work summary {
+  display: grid;
+  grid-template-columns: var(--work-columns);
+  gap: 14px var(--work-gap);
+  align-items: start;
+  padding-block: var(--choice-space);
+}
+.sc-work-number, .sc-work-title, .sc-prices h3, .sc-factors h3 {
+  font-size: clamp(21px, 1.85vw, 38px);
+  line-height: 1.2;
+  font-weight: 550;
+  letter-spacing: -.025em;
+}
+.sc-work-number { font-variant-numeric: tabular-nums; color: var(--choice-accent); }
+.sc-work-title { text-wrap: balance; }
+.sc-work-result { color: var(--text-body); line-height: 1.45; text-wrap: pretty; }
+.sc-work-result strong { color: var(--choice-accent); font-weight: 620; }
+.sc-choice summary > svg {
+  width: clamp(36px, 3vw, 56px);
+  height: auto;
+  padding: .33em;
+  border: 1px solid var(--choice-line);
+  border-radius: 50%;
+  color: var(--choice-accent);
+}
+.sc-choice summary:is(:hover, :focus-visible) > svg,
+.sc-choice [open] > summary > svg { border-color: var(--choice-accent); }
+.sc-choice [open] > summary > svg { color: white; background: var(--choice-accent); }
+.sc-choice summary > svg path { transform-origin: center; }
+.sc-choice [open] > summary > svg path { transform: rotate(45deg); }
+.sc-work-body {
+  margin-inline-start: calc(var(--number-size) + var(--work-gap));
+  max-width: 70ch;
+  padding-bottom: var(--choice-space);
+  color: var(--text-body);
+}
+.sc-work-body ul { list-style: disc; padding-left: 1.22em; margin-top: .5em; }
+.sc-work-body li + li { margin-top: .3em; }
+.sc-work-body li::marker { color: var(--choice-accent); }
+.sc-work-body strong { font-weight: 580; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-choice summary > svg { transition: border-color .2s ease-out; }
+  .sc-choice summary > svg path { transition: transform .25s ease-out; }
+  .sc-choice details[open] > :not(summary) { animation: sc-open .24s ease-out; }
+  @keyframes sc-open { from { transform: translateY(-5px); opacity: .45; } }
+}
+
+/* Внедрение и отчётность. */
+.sc-implementation__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: var(--choice-space);
+  font-size: var(--choice-lead);
+}
+.sc-implementation__art {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 24px);
+}
+.sc-implementation__art img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(8px, 1vw, 16px);
+}
+.sc-implementation__note {
+  margin-top: var(--section-heading-gap);
+  padding-top: var(--choice-space);
+  border-top: 1px solid var(--choice-line);
+  font-size: var(--choice-lead);
+}
+.sc-implementation__note p { margin: 0; }
+.sc-choice-report .sc-choice-note {
+  --choice-accent: #ff9665;
+  color: var(--paper);
+  background: var(--ink);
+}
+.sc-choice-report .sc-choice-note p { color: #f3eaf5; }
+.sc-choice-report .sc-choice-note p:last-child { color: var(--paper); }
+
+/* Прайс и переходы обратно к описаниям. */
+.sc-prices li, .sc-factors summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-block: clamp(20px, 1.8vw, 42px);
+  border-top: 1px solid var(--choice-line);
+}
+.sc-prices a { text-decoration: underline; text-decoration-color: var(--surface-line); text-underline-offset: .2em; }
+.sc-prices a:is(:hover, :focus-visible) { color: var(--choice-accent); text-decoration-color: currentColor; }
+.sc-prices strong {
+  flex: none;
+  color: var(--choice-accent);
+  font-size: clamp(24px, 2.3vw, 46px);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.sc-factors { border-bottom: 1px solid var(--choice-line); }
+.sc-factors summary > svg { flex: none; }
+.sc-factors .sc-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7em var(--sc-gap);
+  margin: 0 0 var(--choice-space);
+}
+.sc-factors li { border-top: 0; padding: 0; }
+.sc-choice-pricing__note { max-width: 68ch; margin-top: var(--choice-space); font-size: var(--choice-lead); }
+
+/* Единственный материал блога остаётся одним переходом. */
+.sc-reading { background: var(--surface-panel); }
+.sc-reading .sc-container { align-items: center; }
+.sc-reading .service-content__title { font-size: clamp(38px, 4.2vw, 96px); }
+.sc-reading__link {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  gap: var(--choice-space);
+  align-items: center;
+}
+.sc-reading__link img { height: auto; width: 100%; border-radius: 14px; }
+.sc-reading__link h3 { font-size: clamp(23px, 2.1vw, 44px); }
+.sc-reading__link .sc-choice-link { margin-top: .7em; }
+
+@media (max-width: 960px) {
+  .sc-choice-scenarios .sc-container, .sc-reading .sc-container { display: block; }
+  .sc-choice-scenarios .sc-service-section-intro, .sc-reading .sc-service-section-intro {
+    margin-bottom: var(--section-heading-gap);
+  }
+  .sc-choice .service-content__title { max-width: none; }
+  .sc-work summary {
+    grid-template-columns: var(--number-size) minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+  .sc-work-result { grid-area: 2 / 2 / auto / 3; }
+  .sc-work summary > svg { grid-area: 1 / 3 / span 2; }
+  .sc-models__list li { grid-template-columns: var(--choice-icon) minmax(0, 1fr); }
+  .sc-models__list .offer-symbol { grid-row: span 2; }
+  .sc-models__list p { grid-column: 2; }
+  .sc-models__list h3 { max-width: none; }
+  .sc-benefits .sc-points li { display: block; }
+  .sc-benefits .offer-symbol { margin-bottom: .7em; }
+  .sc-assessment__outcome .sc-button { text-align: left; }
+}
+@media (max-width: 759px) {
+  .sc-pair, .sc-factors .sc-checklist, .sc-benefits .sc-points { grid-template-columns: minmax(0, 1fr); }
+  .sc-assessment__outcome .sc-checklist { grid-area: auto; }
+  .sc-assessment__outcome h3, .sc-journey__copy h3 { max-width: none; }
+  .sc-assessment__outcome { gap: 24px; }
+  .sc-benefits .sc-points { gap: 28px; }
+  .sc-benefits .sc-points li { display: grid; align-items: center; column-gap: 14px; }
+  .sc-benefits .sc-points p { grid-column: 1 / -1; }
+  .sc-benefits .offer-symbol { grid-row: auto; margin-bottom: 0; }
+  .sc-implementation__note { gap: .9em; }
+  .sc-choice .sc-pair p { max-width: 66ch; }
+  .sc-prices li { align-items: start; flex-direction: column; gap: 13px; }
+  .sc-factors .sc-checklist { gap: .8em; }
+}
+@media (max-width: 620px) {
+  .service-content > .sc-choice {
+    --choice-space: 20px;
+    --section-heading-gap: 32px;
+    --choice-icon: 42px;
+    padding-block: 54px;
+  }
+  .sc-choice .service-content__title { font-size: clamp(30px, 9vw, 48px); }
+  .sc-choice .sc-intro-copy, .sc-choice .sc-checklist li, .sc-implementation__copy { font-size: 17px; }
+  .sc-journey__copy h3 { font-size: clamp(26px, 7.5vw, 34px); }
+  .sc-journey__steps { --step-gap: 24px; }
+  .sc-journey__steps li { column-gap: 16px; }
+  .sc-journey__steps h3 { font-size: 22px; }
+  .sc-models__list li { column-gap: 14px; align-items: center; }
+  .sc-models__list .offer-symbol { grid-row: auto; }
+  .sc-models__list p { grid-column: 1 / -1; }
+  .sc-choice h3 { text-wrap: pretty; }
+  .sc-models__list h3, .sc-benefits .sc-points h3 { font-size: clamp(20px, 5.4vw, 26px); }
+  .sc-work summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 10px; }
+  .sc-work summary > svg { grid-area: 1 / 3; width: 32px; }
+  .sc-work-title { text-wrap: pretty; font-size: clamp(19px, 5vw, 22px); }
+  .sc-work-number { font-size: 1.1em; }
+  .sc-work-result { grid-area: 2 / 1 / auto / -1; }
+  .sc-work-body { margin: 0; }
+  .sc-reading__link { grid-template-columns: 24% minmax(0, 1fr); gap: 16px; align-items: start; }
+  .sc-reading__link h3 { font-size: clamp(20px, 5.4vw, 26px); }
+  .sc-reading__link .sc-choice-link { margin-top: 4px; }
+}

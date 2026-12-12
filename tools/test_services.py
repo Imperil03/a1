@@ -5,7 +5,7 @@ from unittest import TestCase, main
 
 import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL,
-                      PRICES, PRICES_URL, ROOT, data, read, services, unique_keys)
+                      PRICES, PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys)
 from check_site import BASE, Page
 from service import sections_for
 
@@ -75,7 +75,7 @@ class ServiceTests(TestCase):
         self.assertEqual(page.controls - page.ids.keys(), set())
 
     def test_development_navigation(self):
-        for path in (HOME, ABOUT, DEVELOPMENT, ADVERTISING):
+        for path in (HOME, ABOUT, *dict(services())):
             with self.subTest(path=path):
                 page = Page(path)
                 target = BASE + 'preview/razrabotka-sajtov/'
@@ -119,7 +119,7 @@ class ServiceTests(TestCase):
                          ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽ в месяц', 'От 30 000 ₽'])
         for i in range(1, 8):
             self.assertIn('service-stage-' + str(i), page.ids)
-        for path in (HOME, ABOUT, PRICES, DEVELOPMENT, ADVERTISING, 'prototype/seo/index.html'):
+        for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
             links = Page(path).links
             with self.subTest(path=path):
                 self.assertGreaterEqual(links.count(BASE + ADVERTISING_URL), 3 if path == HOME else 2)
@@ -154,6 +154,51 @@ class ServiceTests(TestCase):
         spec['process']['items'] = []
         with self.assertRaisesRegex(ValueError, 'process.items'):
             build_service(MARKETING, spec)
+
+    def test_seo_structure_and_copy(self):
+        page = Page(SEO)
+        source = read(SEO)
+        self.assertEqual(page.hero['hero-statement'], ('h1', None))
+        self.assertEqual(Page(DEVELOPMENT).hero['hero-category'], ('h1', None))
+        self.assertEqual(page.stage_details, 9)
+        self.assertEqual(source.count('<strong>Результат:</strong>'), 9)
+        self.assertEqual(source.count('<details id="faq-'), 10)
+        self.assertEqual(source.count('<li id="model-'), 5)
+        self.assertEqual(source.count('₽/мес.'), 5)
+        self.assertIn('href="#seo-pricing-title"', source)
+        self.assertIn('href="../../prototype/blog/neyroseti-v-seo/"', source)
+        self.assertNotIn('hero-development.mp4', source)
+        self.assertNotIn('от 3 месяцев', source)
+
+        def block(html, name):
+            start = html.index(f'id="{name}"')
+            return html[start:html.index('</section>', start)]
+
+        for name in ('cases', 'team', 'reviews'):
+            self.assertEqual(block(source, name), block(read(DEVELOPMENT), name))
+
+    def test_models_and_rates_share_data(self):
+        spec = deepcopy(dict(services())[SEO])
+        spec['models']['items'][0].update(title='Марка & проект', price='A < B')
+        source = build_service(SEO, spec)
+        self.assertEqual(source.count('Марка &amp; проект'), 2)
+        self.assertEqual(source.count('A &lt; B'), 1)
+        self.assertIn('id="service-stage-1" open', source)
+        self.assertNotIn('id="service-stage-2" open', source)
+        del spec['rates']
+        with self.assertRaisesRegex(ValueError, 'форматы'):
+            build_service(SEO, spec)
+
+    def test_seo_navigation(self):
+        for path in (HOME, ABOUT, PRICES, *dict(services())):
+            page = Page(path)
+            url = BASE + SEO_URL
+            self.assertGreaterEqual(page.links.count(url), 3 if path == HOME else 2)
+            for model in ('positions', 'traffic', 'leads', 'geo'):
+                self.assertIn((BASE + SEO if path == SEO else url) + '#model-' + model, page.links)
+        old = 'prototype/blog/index.html'
+        self.assertEqual(prototype.navigation(old, 'header').count(f'href="../{SEO_URL}"'), 2)
+        self.assertIn(f'href="../{SEO_URL}"', prototype.navigation(old, 'footer'))
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []

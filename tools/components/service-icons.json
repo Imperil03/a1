@@ -21,5 +21,19 @@
   "start": "<path d=\"M10 34c0-15 13-27 28-25M30 6l8 3-4 8M45 15a20 20 0 0 1 4 21M9 41a22 22 0 0 0 19 10\"/><path d=\"m24 23 29 11-13 4 9 11-6 5-9-12-5 11z\"/>",
   "target": "<path d=\"M49 25a21 21 0 1 1-14-14M40 27a12 12 0 1 1-10-8M29 31l15-15M44 16l-1-6 8-7 1 6 6 1-8 7z\"/><circle cx=\"29\" cy=\"31\" r=\"3\"/>",
   "channels": "<rect x=\"6\" y=\"6\" width=\"11\" height=\"11\" rx=\"3\"/><circle cx=\"30\" cy=\"11.5\" r=\"5.5\"/><path d=\"m48 5 7 12H41zM11 24v3c0 5 3 7 8 7h22c5 0 7-2 7-7v-3M30 24v17\"/><rect x=\"19\" y=\"41\" width=\"22\" height=\"13\" rx=\"4\"/>",
-  "region": "<path d=\"m6 17 14-6 10 4M6 17v36l14-6 19 6 15-6V35M20 11v36M39 43v10M54 18c0 8-12 19-12 19S30 26 30 18a12 12 0 1 1 24 0z\"/><circle cx=\"42\" cy=\"18\" r=\"4.5\"/>"
+  "region": "<path d=\"m6 17 14-6 10 4M6 17v36l14-6 19 6 15-6V35M20 11v36M39 43v10M54 18c0 8-12 19-12 19S30 26 30 18a12 12 0 1 1 24 0z\"/><circle cx=\"42\" cy=\"18\" r=\"4.5\"/>",
+  "integrated": "<path d=\"M9 9h42a3 3 0 0 1 3 3v31a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3ZM6 18h48M12 13.5h.1m4 0h.1M22 52h16m-8-6v6\"/><path class=\"offer-symbol-accent\" d=\"M29 29a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-2 4 5 5M36 37v-6m5 6V27m5 10V23\"/>",
+  "positions": "<path d=\"M7 11h29M7 20h20M7 31h21M7 41h18M7 50h31\"/><path class=\"offer-symbol-accent\" d=\"M45 43V9m-10 10L45 9l10 10\"/>",
+  "traffic": "<path d=\"M8 8v43h45M17 42V32m10 10v-7m10 7V30m10 12V24\"/><path class=\"offer-symbol-accent\" d=\"m15 24 10-8 10 5L51 7m-11 0h11v11\"/>",
+  "leads": "<path d=\"M31 44H20L9 52V12a4 4 0 0 1 4-4h34a4 4 0 0 1 4 4v15M18 19h24M18 27h12\"/><path class=\"offer-symbol-accent\" d=\"M54 43a12 12 0 1 1-24 0 12 12 0 0 1 24 0Zm-17 0 4 4 7-8\"/>",
+  "geo": "<path d=\"M30 8A22 22 0 1 0 52 30M8 30h44M13 17h17M13 43h34M30 8c-14 12-14 32 0 44 7-6 11-14 11-22\"/><path class=\"offer-symbol-accent\" d=\"M45 3c.9 9 4 12 12 13-8 1-11 4-12 13-1-9-4-12-12-13 8-1 11-4 12-13Z\"/>",
+  "find": "<path d=\"M9 16h30m-30 7h18M9 41h11M9 48h22\"/><path class=\"offer-symbol-accent\" d=\"M45 32a11 11 0 1 1-22 0 11 11 0 0 1 22 0Zm-3 8 11 11\"/>",
+  "pointer": "<path d=\"M6 10h46v28H39M20 38H6M6 19h46M12 14h.2m4 0h.2\"/><path class=\"offer-symbol-accent\" d=\"M22 25l24 10-11 3-4 12Z\"/>",
+  "choose": "<path d=\"M7 10h19v39H7ZM35 10h18v39H35ZM12 17h9m19 0h8M12 24h9\"/><path class=\"offer-symbol-accent\" d=\"m39 32 4 5 8-10\"/>",
+  "call": "<path d=\"M34 36h-9L13 46V36H7V10h44v16\"/><path class=\"offer-symbol-accent\" d=\"M16 20h25m-25 7h16M53 44a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM40 44l3 3 5-6\"/>",
+  "routes": "<path d=\"M7 47h8c13 0 12-34 27-34h10M42 5l10 8-10 8\"/><path class=\"offer-symbol-accent\" d=\"M7 13h8c5 0 8 5 10 11m9 13c3 7 6 10 11 10h7m-10-8 10 8-10 8\"/>",
+  "clock": "<path d=\"M11 12v12h12M11 24A21 21 0 1 1 10 39\"/><path class=\"offer-symbol-accent\" d=\"M31 16v15l10 6\"/>",
+  "collaboration": "<path d=\"M25 21a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 46v-3a13 10 0 0 1 26 0v3\"/><path class=\"offer-symbol-accent\" d=\"M50 20a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM35 34c8-5 20-1 20 8v4\"/>",
+  "plan": "<path d=\"M10 8h40v45H10ZM31 21h12M31 37h12\"/><path class=\"offer-symbol-accent\" d=\"m16 20 4 4 6-8m-10 20 4 4 6-8\"/>",
+  "network": "<path d=\"M6 38h13v13H6ZM41 38h13v13H41ZM12 37V28h36v9m-18-9V18\"/><path class=\"offer-symbol-accent\" d=\"M23 5h14v13H23Z\"/>"
 }

@@ -17,6 +17,8 @@ ADVERTISING_URL = 'preview/kontekstnaya-reklama/'
 ADVERTISING = ADVERTISING_URL + 'index.html'
 MARKETING_URL = 'preview/complex-marketing/'
 MARKETING = MARKETING_URL + 'index.html'
+SEO_URL = 'preview/seo/'
+SEO = SEO_URL + 'index.html'
 
 
 def read(path):

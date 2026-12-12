@@ -3,7 +3,7 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import ADVERTISING_URL, DEVELOPMENT_URL, MARKETING_URL, PRICES_URL, ROOT, data, read, replace, services, stamp
+from assembly import ADVERTISING_URL, DEVELOPMENT_URL, MARKETING_URL, PRICES_URL, ROOT, SEO_URL, data, read, replace, services, stamp
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -45,6 +45,7 @@ def navigation(page, name):
     html = template.format(
         **slots, channels='#channels' if contacts else '',
         marketing='../' + MARKETING_URL,
+        seo='../' + SEO_URL,
         development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,
         company=' class="is-current"' if route.startswith('company/') else '',
         motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),

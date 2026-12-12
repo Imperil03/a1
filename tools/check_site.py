@@ -166,6 +166,8 @@ def inspect(pages):
             yield f'{name} — ссылка на прежнюю версию разработки сайтов'
         elif path == 'prototype/prices/index.html':
             yield f'{name} — ссылка на прежнюю версию цен'
+        elif path == 'prototype/seo/index.html':
+            yield f'{name} — ссылка на прежнюю версию SEO-продвижения'
         elif path == 'prototype/kontekstnaya-reklama/index.html':
             yield f'{name} — ссылка на прежнюю версию контекстной рекламы'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):

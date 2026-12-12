@@ -2,12 +2,12 @@
 from html import escape
 from textwrap import indent
 
-from assembly import ADVERTISING_URL, DEVELOPMENT_URL, MARKETING_URL, PRICES, data, prefix, read
+from assembly import ADVERTISING_URL, DEVELOPMENT_URL, MARKETING_URL, PRICES, SEO_URL, data, prefix, read
 
 LINKS = {
     'complex': MARKETING_URL,
     'development': DEVELOPMENT_URL,
-    'seo': 'prototype/seo/',
+    'seo': SEO_URL,
     'ads': ADVERTISING_URL,
 }
 

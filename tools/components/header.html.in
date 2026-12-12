@@ -75,15 +75,15 @@
                   <p class="catalog-description">Комплексно продвигаем сайты в Яндексе и Google: собираем семантику, усиливаем техническую оптимизацию, контент, перелинковку и аналитику, чтобы сайт рос не только по позициям, но и по заявкам.</p>
                   <ul class="catalog-links" style="--catalog-link-rows: 6">
                     <li>
-                      <a class="catalog-destination" href="{root}prototype/seo/" rel="noopener" target="_blank">SEO-продвижение<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                      <a class="catalog-destination" href="{seo}" rel="noopener" target="_blank">SEO-продвижение<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                     </li>
-                    <li><span class="catalog-destination">Продвижение по позициям</span>
+                    <li><a class="catalog-destination" href="{seo_models}#model-positions">Продвижение по позициям</a>
                     </li>
-                    <li><span class="catalog-destination">Продвижение по трафику</span>
+                    <li><a class="catalog-destination" href="{seo_models}#model-traffic">Продвижение по трафику</a>
                     </li>
-                    <li><span class="catalog-destination">Продвижение по лидам</span>
+                    <li><a class="catalog-destination" href="{seo_models}#model-leads">Продвижение по лидам</a>
                     </li>
-                    <li><span class="catalog-destination">Продвижение в нейропоиске и ИИ-ответах — GEO</span>
+                    <li><a class="catalog-destination" href="{seo_models}#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a>
                     </li>
                     <li><span class="catalog-destination">SEO-аудит</span>
                     </li>
