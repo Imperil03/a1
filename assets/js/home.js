@@ -8,13 +8,17 @@
   const player = stage.querySelector('.showreel-player');
   const video = player.querySelector('video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const data = navigator.connection;
+  const compactSource = video.querySelector('source[media]');
+  const compact = compactSource && matchMedia(compactSource.media);
   // Matches the breakpoint where the hero gains its second column.
   const desktopLayout = matchMedia('(min-width: 1000px)');
   let geometry;
   let frame = 0;
   let lastProgress = -1;
   let inView = false;
-  let userPaused = false;
+  let intention = 'auto';
+  let resumeAt = 0;
 
   // The same player stays in normal flow on compact screens and expands on desktop.
   video.controls = false;
@@ -65,9 +69,7 @@
     stage.dataset.enhanced = '';
     const base = stage.getBoundingClientRect();
     const rect = origin.getBoundingClientRect();
-    const palette = document.querySelector('.palette-bar:not([hidden])');
-    const toolbar = palette?.getBoundingClientRect().height || 0;
-    const availableHeight = Math.max(180, innerHeight - toolbar - 24);
+    const availableHeight = Math.max(180, innerHeight - 24);
     const width = reduced.matches ? rect.width : Math.min(document.documentElement.clientWidth, availableHeight * 16 / 9);
     const height = width * 9 / 16;
     stage.style.setProperty('--reel-width', `${width}px`);
@@ -75,7 +77,7 @@
     const destination = runway.getBoundingClientRect();
     const originalPageY = rect.top + scrollY;
     const destinationPageY = destination.top + scrollY + 40;
-    const viewportTop = toolbar + Math.max(12, (innerHeight - toolbar - height) / 2);
+    const viewportTop = Math.max(12, (innerHeight - height) / 2);
     const start = Math.max(0, originalPageY - innerHeight * .7);
     geometry = {
       ox: rect.left - base.left,
@@ -97,14 +99,36 @@
     video.setAttribute('aria-pressed', String(playing));
   }
   function playback() {
-    if (inView && !document.hidden && !userPaused && !reduced.matches) video.play().catch(syncPlaybackState);
-    else video.pause();
+    const automatic = intention === 'auto' && !reduced.matches && !data?.saveData;
+    if (!inView || document.hidden || (!automatic && intention !== 'play')) {
+      video.pause();
+    } else if (video.paused) {
+      video.play().catch(syncPlaybackState);
+    }
   }
   function togglePlayback() {
     if (video.controls) return;
-    if (video.paused) { userPaused = false; video.play().catch(syncPlaybackState); }
-    else { userPaused = true; video.pause(); }
+    intention = video.paused ? 'play' : 'pause';
+    playback();
   }
+  // При смене формата сервер иногда позволяет перемотку только после буферизации.
+  function restoreFrame() {
+    if (!resumeAt || !video.seekable.length) return;
+    if (video.seekable.end(video.seekable.length - 1) < resumeAt) return;
+    if (video.currentTime < resumeAt) video.currentTime = resumeAt;
+    resumeAt = 0;
+  }
+  video.addEventListener('loadedmetadata', restoreFrame);
+  video.addEventListener('progress', restoreFrame);
+  video.addEventListener('canplay', restoreFrame);
+  compact?.addEventListener('change', () => {
+    const source = compact.matches ? compactSource : video.querySelector('source:not([media])');
+    if (!source || video.currentSrc === source.src) return;
+    resumeAt = resumeAt || video.currentTime;
+    video.preload = resumeAt > 0 && !data?.saveData ? 'auto' : 'none';
+    video.load();
+    playback();
+  });
   video.addEventListener('click', togglePlayback);
   video.addEventListener('keydown', event => {
     if (video.controls || ![' ', 'Enter'].includes(event.key)) return;
@@ -122,7 +146,11 @@
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', measure, { passive: true });
   document.addEventListener('visibilitychange', playback);
-  reduced.addEventListener('change', () => { measure(); playback(); });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches && intention === 'play') intention = 'auto';
+    measure();
+  });
+  data?.addEventListener?.('change', playback);
   desktopLayout.addEventListener('change', measure);
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(origin);
   if ('IntersectionObserver' in window) {

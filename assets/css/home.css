@@ -1,4 +1,10 @@
-/* Только главная страница: система, преимущества, этапы и директор. */
+/* На телефоне у шоурила отдельный монтаж с более крупными деталями. */
+@media (max-width: 759px) {
+  .type-study .hero-reel-slot,
+  .showreel-player {
+    aspect-ratio: 4 / 3;
+  }
+}
 
 .benefits-section {
   background: #fff;

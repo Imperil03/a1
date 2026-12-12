@@ -6,7 +6,7 @@ import prototype
 import reviews
 import service_demand
 import team
-from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, version
+from assembly import ABOUT, DEVELOPMENT, HOME, ROOT, data, prefix, read, replace, run, stamp, version
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, DEVELOPMENT, ABOUT)
@@ -154,6 +154,9 @@ def build_pages():
     result = {}
     for path in PAGES:
         source = insert(read(path), 'assets', styles_and_scripts(path))
+        if path == HOME:
+            for suffix in ('.mp4', '-mobile.mp4', '-poster.jpg'):
+                source = stamp(source, 'assets/apparel-showreel/four-project-reel' + suffix)
         for name in COMMON:
             source = insert(source, name, layout(path, name))
         if path in (HOME, DEVELOPMENT):
