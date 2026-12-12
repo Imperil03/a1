@@ -1324,3 +1324,35 @@
   });
   motion.addEventListener('change', measure);
 })();
+
+// На мобильной главной блоки выше отзывов могут изменить высоту после перехода по ссылке.
+(() => {
+  if (!['#reviews', '#reviews-title'].includes(location.hash) ||
+      !matchMedia('(max-width: 880px)').matches ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  const target = document.getElementById(location.hash.slice(1));
+  const heading = document.getElementById('reviews-title');
+  if (!target || !heading) return;
+
+  const arrival = new AbortController();
+  const { signal } = arrival;
+  const stop = () => arrival.abort();
+  const align = () => {
+    if (!signal.aborted && heading.getBoundingClientRect().top < 0) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  };
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange', 'pagehide']) {
+    window.addEventListener(type, stop, { passive: true, signal });
+  }
+  window.addEventListener('scroll', align, { passive: true, signal });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
+  window.addEventListener('load', () => {
+    Promise.resolve(document.fonts?.ready).then(() => requestAnimationFrame(align));
+    setTimeout(stop, 2500);
+  }, { once: true, signal });
+})();
