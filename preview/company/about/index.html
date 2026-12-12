@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/home.css?v=def7e419f3">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="../assets/css/reviews.css?v=dc34808468">
+    <link rel="stylesheet" href="../assets/css/reviews.css?v=2fc8575271">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=1">
     <link rel="stylesheet" href="../assets/css/about-scenes.css?v=7">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -723,91 +723,93 @@
       <section aria-labelledby="reviews-title" class="home-section reviews-section" id="reviews">
         <div class="section-inner">
       <!-- reviews:begin -->
-      <header class="reviews-heading">
-        <h2 id="reviews-title">Отзывы</h2>
-        <ul aria-label="Площадки отзывов" class="reviews-platforms" role="list">
-          <li><a class="reviews-platform" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="28" height="28"><span>Яндекс Карты</span><span class="review-platform-rating" aria-label="4,5 из 5">4,5</span></a></li>
-          <li><span class="reviews-platform"><img src="../assets/reviews/google-maps.webp" alt="" width="28" height="28"><span>Google Maps</span></span></li>
-          <li><a class="reviews-platform" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="28" height="28"><span>2ГИС</span><span class="review-platform-rating" aria-label="4,9 из 5">4,9</span></a></li>
-        </ul>
-        <div class="review-navigation" role="group" aria-label="Навигация по отзывам" hidden>
-          <span class="review-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
-          <div class="track-controls">
-            <button type="button" aria-controls="review-track" aria-label="Предыдущий отзыв" data-track-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
-            <button type="button" aria-controls="review-track" aria-label="Следующий отзыв" data-track-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+      <h2 id="reviews-title">Отзывы</h2>
+      <div class="reviews-layout">
+        <div class="reviews-sidebar">
+          <ul aria-label="Площадки отзывов" class="reviews-platforms" role="list">
+            <li><a class="reviews-platform" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="28" height="28"><span>Яндекс Карты</span><span class="review-platform-rating" aria-label="4,5 из 5">4,5</span></a></li>
+            <li><span class="reviews-platform"><img src="../assets/reviews/google-maps.webp" alt="" width="28" height="28"><span>Google Maps</span></span></li>
+            <li><a class="reviews-platform" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="28" height="28"><span>2ГИС</span><span class="review-platform-rating" aria-label="4,9 из 5">4,9</span></a></li>
+          </ul>
+          <div class="review-navigation" role="group" aria-label="Навигация по отзывам" hidden>
+            <span class="review-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
+            <div class="track-controls">
+              <button type="button" aria-controls="review-track" aria-label="Предыдущий отзыв" data-track-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+              <button type="button" aria-controls="review-track" aria-label="Следующий отзыв" data-track-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+            </div>
           </div>
         </div>
-      </header>
-      <ul aria-label="Отзывы клиентов" class="review-track" data-reviews-controller="enhanced" id="review-track" tabindex="0">
-        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="0" aria-hidden="true">ТФ</span>
-            <div class="review-meta"><strong>Татьяна Фоминина</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2026-10-13">13 октября 2026</time></div>
-          </header>
-          <blockquote class="review-excerpt" cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/305836077">«Брали тариф для стартапов, чтобы продвинуть молодой сайт. Результатом довольны, позиции в поиске заметно подросли»</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="18" height="18">Отзывы в 2ГИС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-          </div>
-        </li>
-        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="1" aria-hidden="true">АВ</span>
-            <div class="review-meta"><strong>Анна Воробьева</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-10-07">7 октября 2024</time></div>
-          </header>
-          <blockquote class="review-excerpt" cite="https://yandex.com/maps/user/fb1bk0z0h60b09md56c0b0yerr">«Спасибо, что разработали для меня сайт. Сделали все как я хотела. Работает все без нареканий. Буду вас всем советовать»</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="18" height="18">Отзывы на Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-          </div>
-        </li>
-        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="2" aria-hidden="true">КЛ</span>
-            <div class="review-meta"><strong>Кира Лебедева</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-10-07">7 октября 2024</time></div>
-          </header>
-          <blockquote class="review-excerpt" cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/114932458">«Помогли с разработкой сайта,все быстро и понятно. Работают настоящие специалисты»</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="18" height="18">Отзывы в 2ГИС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-          </div>
-        </li>
-        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="0" aria-hidden="true">МП</span>
-            <div class="review-meta"><strong>Максим Певцов</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-09-10">10 сентября 2024</time></div>
-          </header>
-          <blockquote class="review-excerpt" cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779">«Разработали сайт по определённой тематике, всё понравилось…»</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="18" height="18">Отзывы в 2ГИС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-            <details class="review-disclosure" name="a1-reviews">
-              <summary><span class="review-more">Читать полностью</span><span class="review-close">Свернуть</span></summary>
-              <blockquote cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779">«Хорошая веб-студия, хорошо выполняют свою работу в разработке сайтов, цена приемлема, каждый сможет себе позволить. Разработали сайт по определённой тематике, всё понравилось.»</blockquote>
-            </details>
-          </div>
-        </li>
-        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="1" aria-hidden="true">ЕК</span>
-            <div class="review-meta"><strong>Евгений Карасев</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-09-01">1 сентября 2024</time></div>
-          </header>
-          <blockquote class="review-excerpt" cite="https://yandex.com/maps/user/f78q7jgbz1b82rc8bd30jmpv6w">«С этими людьми действительно приятно сотрудничать…»</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="18" height="18">Отзывы на Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-            <details class="review-disclosure" name="a1-reviews">
-              <summary><span class="review-more">Читать полностью</span><span class="review-close">Свернуть</span></summary>
-              <blockquote cite="https://yandex.com/maps/user/f78q7jgbz1b82rc8bd30jmpv6w">«С этими людьми действительно приятно сотрудничать. Они знают свое дело. За краткое время они успели сделать продвижение моего интернет - проекта. Я доволен! Спасибо.»</blockquote>
-            </details>
-          </div>
-        </li>
-        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="2" aria-hidden="true">МС</span>
-            <div class="review-meta"><strong>Мария Сверчкова</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-06-03">3 июня 2024</time></div>
-          </header>
-          <blockquote class="review-excerpt" cite="https://yandex.com/maps/user/b5eyjzft84mfbcmfe4bux614nw">«Специалисты помогли с продвижением моего интернет магазина. Результат не заставил себя долго ждать!»</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="18" height="18">Отзывы на Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-          </div>
-        </li>
-      </ul>
+        <ul aria-label="Отзывы клиентов" class="review-track" data-reviews-controller="enhanced" id="review-track" tabindex="0">
+          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="0" aria-hidden="true">ТФ</span>
+              <div class="review-meta"><strong>Татьяна Фоминина</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2026-10-13">13 октября 2026</time></div>
+            </header>
+            <blockquote class="review-excerpt" cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/305836077">«Брали тариф для стартапов, чтобы продвинуть молодой сайт. Результатом довольны, позиции в поиске заметно подросли»</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="18" height="18">Отзывы в 2ГИС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+            </div>
+          </li>
+          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="1" aria-hidden="true">АВ</span>
+              <div class="review-meta"><strong>Анна Воробьева</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-10-07">7 октября 2024</time></div>
+            </header>
+            <blockquote class="review-excerpt" cite="https://yandex.com/maps/user/fb1bk0z0h60b09md56c0b0yerr">«Спасибо, что разработали для меня сайт. Сделали все как я хотела. Работает все без нареканий. Буду вас всем советовать»</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="18" height="18">Отзывы на Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+            </div>
+          </li>
+          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="2" aria-hidden="true">КЛ</span>
+              <div class="review-meta"><strong>Кира Лебедева</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-10-07">7 октября 2024</time></div>
+            </header>
+            <blockquote class="review-excerpt" cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/114932458">«Помогли с разработкой сайта,все быстро и понятно. Работают настоящие специалисты»</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="18" height="18">Отзывы в 2ГИС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+            </div>
+          </li>
+          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="0" aria-hidden="true">МП</span>
+              <div class="review-meta"><strong>Максим Певцов</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-09-10">10 сентября 2024</time></div>
+            </header>
+            <blockquote class="review-excerpt" cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779">«Разработали сайт по определённой тематике, всё понравилось…»</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews"><img src="../assets/reviews/2gis.png" alt="" width="18" height="18">Отзывы в 2ГИС<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+              <details class="review-disclosure" name="a1-reviews">
+                <summary><span class="review-more">Читать полностью</span><span class="review-close">Свернуть</span></summary>
+                <blockquote cite="https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779">«Хорошая веб-студия, хорошо выполняют свою работу в разработке сайтов, цена приемлема, каждый сможет себе позволить. Разработали сайт по определённой тематике, всё понравилось.»</blockquote>
+              </details>
+            </div>
+          </li>
+          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="1" aria-hidden="true">ЕК</span>
+              <div class="review-meta"><strong>Евгений Карасев</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-09-01">1 сентября 2024</time></div>
+            </header>
+            <blockquote class="review-excerpt" cite="https://yandex.com/maps/user/f78q7jgbz1b82rc8bd30jmpv6w">«С этими людьми действительно приятно сотрудничать…»</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="18" height="18">Отзывы на Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+              <details class="review-disclosure" name="a1-reviews">
+                <summary><span class="review-more">Читать полностью</span><span class="review-close">Свернуть</span></summary>
+                <blockquote cite="https://yandex.com/maps/user/f78q7jgbz1b82rc8bd30jmpv6w">«С этими людьми действительно приятно сотрудничать. Они знают свое дело. За краткое время они успели сделать продвижение моего интернет - проекта. Я доволен! Спасибо.»</blockquote>
+              </details>
+            </div>
+          </li>
+          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="2" aria-hidden="true">МС</span>
+              <div class="review-meta"><strong>Мария Сверчкова</strong><img src="../assets/reviews/stars-five.svg" alt="5 из 5" width="108" height="20"><time datetime="2024-06-03">3 июня 2024</time></div>
+            </header>
+            <blockquote class="review-excerpt" cite="https://yandex.com/maps/user/b5eyjzft84mfbcmfe4bux614nw">«Специалисты помогли с продвижением моего интернет магазина. Результат не заставил себя долго ждать!»</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="https://yandex.ru/maps/org/a1_internet_ekspert/1121826185/reviews/"><img src="../assets/reviews/yandex-maps.svg" alt="" width="18" height="18">Отзывы на Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+            </div>
+          </li>
+        </ul>
+      </div>
       <!-- reviews:end -->
           <a class="about-more" href="company/reviews/">Все отзывы о компании <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
         </div>

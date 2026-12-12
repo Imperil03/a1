@@ -45,29 +45,29 @@ def card_html(item, platform, prefix, direct, index):
     disclosure = ''
     if item.get('full_quote'):
         disclosure = f'''
-            <details class="review-disclosure" name="a1-reviews">
-              <summary><span class="review-more">Читать полностью</span><span class="review-close">Свернуть</span></summary>
-              <blockquote cite="{cite}">{escape(item["full_quote"])}</blockquote>
-            </details>'''
+              <details class="review-disclosure" name="a1-reviews">
+                <summary><span class="review-more">Читать полностью</span><span class="review-close">Свернуть</span></summary>
+                <blockquote cite="{cite}">{escape(item["full_quote"])}</blockquote>
+              </details>'''
     href = cite if direct else escape(platform['url'])
     label = escape(platform['direct_label'] if direct else platform['source_label'])
-    return f'''        <li class="review-card">
-          <header class="review-author">
-            <span class="review-initials" data-tone="{index % 3}" aria-hidden="true">{initials}</span>
-            <div class="review-meta"><strong>{author}</strong>{stars}{stamp}</div>
-          </header>
-          <blockquote class="review-excerpt" cite="{cite}">{quote}</blockquote>
-          <div class="review-actions">
-            <a class="review-source" href="{href}">{logo}{label}{ARROW}</a>{disclosure}
-          </div>
-        </li>'''
+    return f'''          <li class="review-card">
+            <header class="review-author">
+              <span class="review-initials" data-tone="{index % 3}" aria-hidden="true">{initials}</span>
+              <div class="review-meta"><strong>{author}</strong>{stars}{stamp}</div>
+            </header>
+            <blockquote class="review-excerpt" cite="{cite}">{quote}</blockquote>
+            <div class="review-actions">
+              <a class="review-source" href="{href}">{logo}{label}{ARROW}</a>{disclosure}
+            </div>
+          </li>'''
 
 
 def render_reviews(page, data):
     # Страницы с <base> могут разрешать ресурсы от другого каталога.
     prefix = page.get('asset_prefix', '../' * (len(Path(page['file']).parts) - 1))
     platforms = data['platforms']
-    sources = '\n'.join('          ' + platform_html(p, prefix) for p in platforms.values())
+    sources = '\n'.join('            ' + platform_html(p, prefix) for p in platforms.values())
     direct = set(page.get('direct_sources', []))
     cards = '\n'.join(card_html(item, platforms[item['platform']], prefix, item['cite'] in direct, index)
                       for index, item in enumerate(data['reviews']))
@@ -75,22 +75,24 @@ def render_reviews(page, data):
     if page.get('all_reviews'):
         more = f'\n      <a class="text-link service-all-reviews" href="{prefix}prototype/company/reviews/">Все отзывы</a>'
     return f'''{START}
-      <header class="reviews-heading">
-        <h2 id="reviews-title">{escape(page["title"])}</h2>
-        <ul aria-label="Площадки отзывов" class="reviews-platforms" role="list">
+      <h2 id="reviews-title">{escape(page["title"])}</h2>
+      <div class="reviews-layout">
+        <div class="reviews-sidebar">
+          <ul aria-label="Площадки отзывов" class="reviews-platforms" role="list">
 {sources}
-        </ul>
-        <div class="review-navigation" role="group" aria-label="Навигация по отзывам" hidden>
-          <span class="review-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
-          <div class="track-controls">
-            <button type="button" aria-controls="review-track" aria-label="Предыдущий отзыв" data-track-prev>{ARROW}</button>
-            <button type="button" aria-controls="review-track" aria-label="Следующий отзыв" data-track-next>{ARROW}</button>
+          </ul>
+          <div class="review-navigation" role="group" aria-label="Навигация по отзывам" hidden>
+            <span class="review-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
+            <div class="track-controls">
+              <button type="button" aria-controls="review-track" aria-label="Предыдущий отзыв" data-track-prev>{ARROW}</button>
+              <button type="button" aria-controls="review-track" aria-label="Следующий отзыв" data-track-next>{ARROW}</button>
+            </div>
           </div>
         </div>
-      </header>
-      <ul aria-label="Отзывы клиентов" class="review-track" data-reviews-controller="enhanced" id="review-track" tabindex="0">
+        <ul aria-label="Отзывы клиентов" class="review-track" data-reviews-controller="enhanced" id="review-track" tabindex="0">
 {cards}
-      </ul>{more}
+        </ul>
+      </div>{more}
       {END}'''
 
 

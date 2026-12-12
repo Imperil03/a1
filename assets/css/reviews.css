@@ -10,25 +10,32 @@
 
 #reviews > .section-inner {
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 2fr);
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(28px, 3.5vw, 88px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--section-heading-gap) 24px;
+  align-items: center;
   padding-block: clamp(70px, 6.1vw, 136px);
 }
 
-#reviews .reviews-heading {
-  grid-row: 1 / span 2;
+#reviews .reviews-layout {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 2fr);
+  column-gap: clamp(28px, 3.5vw, 88px);
+  align-items: start;
+}
+
+#reviews .reviews-sidebar {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: clamp(20px, 2.1vw, 50px);
-  margin: 0;
+  gap: clamp(22px, 2.2vw, 50px);
 }
 
 #reviews h2 {
+  grid-area: 1 / 1;
   margin: 0;
-  font-size: clamp(45px, 4.5vw, 96px);
+  font-size: var(--type-heading);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -.035em;
@@ -42,12 +49,19 @@
   padding: 0;
 }
 
+#reviews .reviews-platforms {
+  display: grid;
+  grid-auto-rows: 1fr;
+  flex: 1;
+}
+
 #reviews .reviews-platforms li + li { border-top: 1px solid var(--review-rule); }
 
 #reviews .reviews-platform {
   display: flex;
   align-items: center;
   gap: 16px;
+  height: 100%;
   min-height: clamp(62px, 4.7vw, 99px);
   padding-block: clamp(13px, 1.2vw, 22px);
   color: inherit;
@@ -250,12 +264,16 @@
 #reviews .review-disclosure[open] summary { position: absolute; bottom: 0; right: 0; }
 #reviews .review-actions:has([open]) .review-source { max-width: calc(100% - 6.25em); }
 
-#reviews :is(.service-all-reviews, .about-more) { grid-column: 2; justify-self: start; }
+#reviews :is(.service-all-reviews, .about-more) {
+  grid-area: 1 / 2;
+  justify-self: end;
+  margin: 0;
+}
+
 #reviews .service-all-reviews {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: clamp(12px, 1.8vw, 24px);
   text-decoration: underline;
   text-underline-offset: .2em;
   color: #b23d09;
@@ -264,26 +282,31 @@
 }
 
 @media (max-width: 1150px) {
-  #reviews > .section-inner { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  #reviews .reviews-layout { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
   #reviews .review-track { --reviews-visible: 2; grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 880px) {
-  #reviews > .section-inner { display: block; padding-block: clamp(34px, 6.4vw, 66px); }
-  #reviews .reviews-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
+  #reviews > .section-inner {
+    padding-block: clamp(34px, 6.4vw, 66px);
+    gap: 0 16px;
   }
-  #reviews h2 { font-size: var(--type-heading); }
+  #reviews .reviews-layout, #reviews .reviews-sidebar { display: contents; }
   #reviews .review-navigation { grid-area: 1 / 2; }
-  #reviews .reviews-platforms { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 4px; }
+  #reviews .reviews-platforms {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin-block: 16px 20px;
+  }
   #reviews .reviews-platforms li + li { border: none; }
-  #reviews .reviews-platform { min-height: 44px; gap: 7px; padding: 6px 0; font-size: 15px; }
+  #reviews .reviews-platform { height: auto; min-height: 44px; gap: 7px; padding: 6px 0; font-size: 15px; }
   #reviews .review-platform-rating { font-size: 16px; font-weight: 650; margin-left: 0; }
-  #reviews .review-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #reviews .review-track { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #reviews :is(.service-all-reviews, .about-more) { grid-area: auto / 1 / auto / -1; justify-self: start; }
+  #reviews .service-all-reviews { margin-top: clamp(12px, 1.8vw, 24px); }
+  #reviews .about-more { margin-top: clamp(22px, 2.35vw, 44px); }
 }
 
 @media (max-width: 700px) {
