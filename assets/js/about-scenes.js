@@ -708,3 +708,109 @@
     document.fonts.ready.then(resize);
   }
 })();
+
+// Альбом сохраняет доступ к оригиналам даже без JavaScript.
+(() => {
+  'use strict';
+  const album = document.querySelector('.office-album');
+  if (!album) return;
+  const row = album.querySelector('#office-track');
+  const shots = [...row.querySelectorAll('.office-shot')];
+  const previous = album.querySelector('.office-window .office-prev');
+  const next = album.querySelector('.office-window .office-next');
+  const modal = album.querySelector('.office-modal');
+  const enlarged = modal.querySelector('.office-enlarged');
+  const close = modal.querySelector('.office-close');
+  const announcement = modal.querySelector('[aria-live]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let opener = null;
+  let touch = null;
+
+  function updateArrows() {
+    const end = row.scrollWidth - row.clientWidth;
+    previous.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft >= end - 2;
+    previous.hidden = next.hidden = end <= 2;
+  }
+  function align(i, instant = false) {
+    const start = row.getBoundingClientRect().left;
+    const left = row.scrollLeft + shots[i].getBoundingClientRect().left - start;
+    row.scrollTo({left, behavior: instant || reduce.matches ? 'instant' : 'smooth'});
+  }
+  function step(direction) {
+    const edge = row.getBoundingClientRect().left;
+    const offsets = shots.map(shot => shot.getBoundingClientRect().left - edge);
+    if (direction > 0) {
+      const target = offsets.findIndex(x => x > 3);
+      if (target !== -1) align(target);
+    } else {
+      let target = offsets.length - 1;
+      while (target > 0 && offsets[target] >= -3) target--;
+      align(target);
+    }
+  }
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  row.addEventListener('keydown', event => {
+    if (event.target !== row) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  row.addEventListener('scroll', updateArrows, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(updateArrows).observe(row);
+  window.addEventListener('resize', updateArrows, {passive:true});
+  updateArrows();
+  album.classList.add('is-ready');
+
+  if (!modal.showModal) return;
+  const img = document.createElement('img');
+  img.draggable = false;
+  for (const button of modal.querySelectorAll('button')) button.hidden = false;
+  function show(target) {
+    index = (target + shots.length) % shots.length;
+    const thumb = shots[index].querySelector('img');
+    img.src = thumb.src;
+    img.alt = thumb.alt;
+    if (!img.isConnected) enlarged.append(img);
+    announcement.textContent = (index + 1) + ' из ' + shots.length + '. ' + thumb.alt;
+  }
+  shots.forEach((shot,i) => {
+    shot.setAttribute('aria-haspopup','dialog');
+    shot.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = shot;
+      modal.showModal();
+      show(i);
+      close.focus({preventScroll:true});
+    });
+  });
+  close.addEventListener('click', () => modal.close());
+  modal.querySelector('.office-prev').addEventListener('click', () => show(index-1));
+  modal.querySelector('.office-next').addEventListener('click', () => show(index+1));
+  modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+  modal.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(index + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  modal.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  modal.addEventListener('touchend', event => {
+    if (!touch) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > 1.5*Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  modal.addEventListener('close', () => {
+    opener?.focus({preventScroll:true});
+    opener = null;
+    img.remove();
+    img.removeAttribute('src');
+    announcement.textContent = '';
+  });
+})();

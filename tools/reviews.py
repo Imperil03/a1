@@ -61,7 +61,8 @@ def card_html(item, platform, prefix, direct):
 
 
 def render_reviews(page, data):
-    prefix = '../' * (len(Path(page['file']).parts) - 1)
+    # Страницы с <base> могут разрешать ресурсы от другого каталога.
+    prefix = page.get('asset_prefix', '../' * (len(Path(page['file']).parts) - 1))
     platforms = data['platforms']
     sources = '\n'.join('            ' + platform_html(p, prefix) for p in platforms.values())
     direct = set(page.get('direct_sources', []))

@@ -12,6 +12,11 @@
         "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/114932458",
         "https://2gis.ru/surgut/firm/5489290327035063/tab/reviews/review/110266779"
       ]
+    },
+    {
+      "file": "preview/company/about/index.html",
+      "title": "Отзывы",
+      "asset_prefix": "../"
     }
   ],
   "platforms": {
