@@ -262,8 +262,8 @@
   font-size: 14px;
 }
 
-/* Крупный проект, пара, крупный проект с другой стороны. Неполная пара не остаётся одна. */
-@media (min-width: 960px) {
+/* На средних экранах крупные работы чередуются с парами. */
+@media (960px <= width < 1600px) {
   .works:not([data-view="list"]) > .work:nth-child(3n+1 of :not([hidden])):not(:nth-last-child(2 of :not([hidden]))) {
     --work-title: clamp(34px, 3.25vw, 70px);
     --work-body: clamp(17px, 1.36vw, 26px);
@@ -282,6 +282,103 @@
 
   .works:not([data-view="list"]) > .work:nth-child(6n+4 of :not([hidden])):not(:nth-last-child(2 of :not([hidden]))) .work-details {
     grid-area: 1 / 1;
+  }
+}
+
+/* На широких экранах заголовок, фильтры и работы выровнены по ширине прайса. */
+@media (min-width: 1600px) {
+  #cases {
+    --work-gap: clamp(36px, 2.4vw, 48px);
+    max-width: calc(1800px + 2 * var(--type-gutter));
+    margin-inline: auto;
+  }
+
+  .cases-title { font-size: clamp(76px, 4.2vw, 80px); }
+  .cases-heading button { font-size: clamp(17px, 1.1vw, 20px); }
+
+  .works:not([data-view="list"]) {
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    row-gap: clamp(64px, 4.25vw, 80px);
+  }
+
+  .works:not([data-view="list"]) .work {
+    --work-title: clamp(23px, 1.46vw, 28px);
+    --work-body: clamp(17px, 1vw, 19px);
+    --work-number: clamp(48px, 2.95vw, 56px);
+    --result-gap: 22px;
+    gap: clamp(22px, 1.4vw, 28px);
+  }
+
+  .works:not([data-view="list"]) .work-copy p { margin-top: 14px; }
+  .works:not([data-view="list"]) .work-result { gap: 6px 14px; }
+  .works:not([data-view="list"]) .work-result span { max-width: 18ch; }
+  .works:not([data-view="list"]) .work-link { gap: 8px; }
+  .works:not([data-view="list"]) :is(.work-link, .work-result) {
+    font-size: clamp(16px, .9vw, 17px);
+  }
+
+  .works:not([data-view="list"]) .work-details {
+    grid-template-areas: "copy copy copy" "result link share";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: 1fr auto;
+    column-gap: 10px;
+  }
+
+  /* Один результат фильтра — обложка слева от описания. */
+  .works:not([data-view="list"]) > .work:nth-child(1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    --work-title: clamp(34px, 2.1vw, 42px);
+    --work-number: clamp(60px, 3.8vw, 76px);
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: clamp(60px, 4vw, 88px);
+  }
+
+  /* В полной галерее шесть долей дают один разворот, три карточки и две горизонтальные. */
+  .works:not([data-view="list"]):not(:has(> [hidden])) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work { grid-column: span 2; }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:first-child {
+    --work-title: clamp(42px, 2.8vw, 54px);
+    --work-body: clamp(19px, 1.15vw, 22px);
+    --work-number: clamp(70px, 4.6vw, 86px);
+    --result-gap: clamp(26px, 1.65vw, 34px);
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: var(--work-gap);
+    align-items: center;
+  }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:first-child .work-details {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "copy copy" "result share" "link link";
+    grid-template-rows: auto auto auto;
+    padding-inline-start: clamp(12px, 1.2vw, 32px);
+  }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:first-child h2 { max-width: 15em; }
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:first-child .work-copy p {
+    max-width: 54ch;
+    margin-top: 22px;
+  }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:first-child :is(.work-link, .work-result) {
+    font-size: clamp(17px, 1vw, 20px);
+    column-gap: 20px;
+  }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:first-child .work-result span { max-width: 26ch; }
+
+  .works:not([data-view="list"]):not(:has(> [hidden])) > .work:nth-last-child(-n+2) {
+    grid-column: span 3;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto;
+    gap: clamp(22px, 1.65vw, 32px);
   }
 }
 
