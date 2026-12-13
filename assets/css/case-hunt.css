@@ -128,9 +128,10 @@
 .hunt-actions svg { width: 22px; height: 22px; }
 .hunt-actions .hunt-close { width: 48px; padding: 0; }
 .hunt-actions .hunt-replay { background: var(--ink); color: var(--paper); }
-.hunt-hint svg { color: var(--case-link); }
 
 .hunt-board {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.55vw, 28px);
@@ -139,109 +140,66 @@
 .hunt-scene { position: relative; isolation: isolate; container-type: inline-size; }
 .hunt-scene .project-cover { aspect-ratio: 16/9; animation: none; }
 .hunt-scene .project-cover-video { display: none; }
-.hunt-scene button {
+.hunt-runner, .hunt-trace {
+  --face-size: clamp(29px, 3.5vw, 48px);
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  border: 0;
+  grid-area: var(--wide-cell);
+  inset: calc(var(--face-size) * .85) 0 0;
+  margin: auto;
+  width: min(11.8em, 100% - 12px);
+  height: clamp(38px, 9.8vw, 54px);
+  border-radius: clamp(9px, 2vw, 12px);
   padding: 0;
-  background: transparent;
-  border-radius: 16px;
+  font-size: clamp(13px, 3.65vw, 18px);
+  font-weight: 560;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Герой прячется за верхним краем самой игровой кнопки. */
+.hunt-runner {
+  z-index: 3;
+  border: 0;
+  color: white;
+  background: var(--case-link);
+  filter: drop-shadow(0 4px 6px rgb(41 21 55 / .3));
+  pointer-events: auto;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hunt-runner .hunt-face {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -74%;
+  background: inherit;
+}
+
+.hunt-runner.is-away { opacity: 0; pointer-events: none; }
+#cases .hunt-runner:focus-visible { outline-color: white; outline-offset: 3px; }
+
+.hunt-trace {
+  z-index: 1;
+  border: 2px dashed rgb(255 255 255 / .95);
+  background: rgb(41 21 55 / .16);
+  filter: drop-shadow(0 1px 3px rgb(41 21 55 / .55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hunt-trace { animation: hunt-trace 500ms ease-out both; }
+}
+
+@keyframes hunt-trace {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hunt-actions button:hover { background: var(--surface-strong); }
   .hunt-actions .hunt-replay:hover { background: var(--case-link); }
-  .hunt-scene button:hover { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .65); }
-}
-
-/* Координаты следуют за слоем 3:2 внутри object-fit: contain на любой ширине. */
-.hunt-plane {
-  --face-size: clamp(28px, 12cqw, 56px);
-  --dx: 0%;
-  --dy: -29%;
-  --tilt: -8deg;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.project-cover--inset .hunt-plane {
-  width: auto;
-  height: 76%;
-  aspect-ratio: 3/2;
-}
-
-.hunt-board[data-round="2"] .hunt-plane { --face-size: clamp(25px, 10cqw, 47px); }
-.hunt-board[data-round="3"] .hunt-plane { --face-size: clamp(22px, 8cqw, 38px); }
-
-.hunt-plane[data-side="left"] { --dx: -37%; --dy: 0%; --tilt: -24deg; }
-.hunt-plane[data-side="right"] { --dx: 37%; --dy: 0%; --tilt: 24deg; }
-
-.hunt-plane .hunt-face {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  translate: calc(-50% + var(--dx)) calc(-50% + var(--dy));
-  rotate: var(--tilt);
-  filter: drop-shadow(0 2px 3px rgb(41 21 55 / .24));
-}
-
-.hunt-plane.is-hinted { z-index: 1; }
-.hunt-plane.is-hinted .hunt-face { outline: 2px solid white; outline-offset: 2px; }
-.hunt-plane.is-escaping .hunt-face { opacity: 0; }
-
-.hunt-remark {
-  position: absolute;
-  z-index: 1;
-  left: clamp(3em, var(--at-x), 100% - 3em);
-  top: clamp(1.8em, var(--at-y), 100% - 1.8em);
-  translate: -50% -50%;
-  padding: .45em .8em;
-  border-radius: 1em 1em 1em .18em;
-  color: var(--ink);
-  background: var(--paper);
-  font-size: clamp(15px, 5cqw, 23px);
-  font-weight: 560;
-  line-height: 1.15;
-  box-shadow: 0 4px 14px rgb(41 21 55 / .23);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hunt-plane.is-hinted g {
-    transform-origin: center;
-    animation: hunt-blink 220ms 120ms ease-in-out;
-  }
-  .hunt-plane.is-escaping .hunt-face {
-    animation: hunt-duck 205ms cubic-bezier(.45, 0, .65, 1);
-  }
-  .hunt-remark { animation: hunt-reply 900ms ease-out both; }
-  .hunt-board[data-round="3"] .hunt-remark { animation-duration: 1200ms; }
-  .hunt-board:not([data-round="1"]) .hunt-plane:not(.is-escaping) .hunt-face {
-    animation: hunt-duck 270ms var(--case-motion-ease) reverse;
-  }
-}
-
-/* Направление ухода противоположно смещению из укрытия. */
-@keyframes hunt-duck {
-  0% { opacity: 1; }
-  52% { opacity: 1; }
-  100% {
-    translate: calc(-50% - 2.4 * var(--dx)) calc(-50% - 2.4 * var(--dy));
-    scale: .66;
-    opacity: 0;
-  }
-}
-
-@keyframes hunt-reply {
-  0%, 12% { opacity: 0; transform: translateY(.35em) scale(.86); }
-  27%, 80% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(-.25em); }
 }
 
 @media (max-width: 760px) {
@@ -252,18 +210,14 @@
   .hunt-actions .hunt-close { width: 44px; }
   .hunt-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .hunt-scene .project-cover { aspect-ratio: 3/2; }
-  .hunt-scene button { border-radius: 12px; }
+  .hunt-runner, .hunt-trace { grid-area: var(--narrow-cell); }
   .hunt-score { font-size: 18px; }
   #hunt-message { font-size: 16px; min-height: 2lh; }
 }
 
 @media (max-width: 530px) {
   .hunt-header { grid-template-columns: minmax(0, 1fr) 44px; }
-  .hunt-actions { display: contents; }
-  .hunt-actions .hunt-close { grid-area: 1 / 2; }
-  .hunt-actions button:is(.hunt-replay, .hunt-hint) {
-    grid-area: 3 / 1 / auto / -1;
-    justify-self: start;
+  .hunt-actions button.hunt-replay {
     padding: 0;
     background: transparent;
     color: var(--case-link);
@@ -271,14 +225,14 @@
   }
   .hunt-header { row-gap: 4px; margin-bottom: 12px; }
   #hunt-message { grid-row: 2; }
-  #hunt-title { font-size: clamp(26px, 7.8vw, 34px); }
+  #hunt-title { font-size: clamp(22px, 6.9vw, 34px); }
   .hunt-title { gap: 10px; }
   .hunt-score { font-size: 16px; }
 }
 
 /* Финал. Слева вопрос и действие, справа те же обложки, сначала вразброс. */
 .case-hunt:not([data-stage]) :is(.hunt-ending, .hunt-buddy),
-.case-hunt[data-stage] :is(.hunt-title, #hunt-message, .hunt-scene button) {
+.case-hunt[data-stage] :is(.hunt-title, #hunt-message, .hunt-runner, .hunt-trace) {
   display: none;
 }
 
@@ -296,7 +250,6 @@
   margin-bottom: 22px;
 }
 
-.case-hunt[data-stage] .hunt-actions { display: flex; }
 .hunt-ending { display: grid; }
 
 /* Общая нижняя линия у игровой кнопки и ссылки. Смена текста их не сдвигает. */
@@ -340,8 +293,6 @@
 .hunt-ending .button svg { flex: none; width: 1.2em; height: 1.2em; }
 
 .case-hunt[data-stage] .hunt-board {
-  position: relative;
-  isolation: isolate;
   width: min(100%, max(380px, 71svh));
   margin-inline: auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -706,9 +706,12 @@ class ServiceTests(TestCase):
         self.assertIn('class="hunt-trigger" type="button" hidden', catalog)
         self.assertIn('aria-controls="case-hunt"', catalog)
         self.assertEqual(catalog.count('id="case-hunt"'), 1)
-        self.assertIn('aria-label="Сыграть в «Найди меня»"', catalog)
+        self.assertIn('aria-label="Сыграть в «Поймай кнопку»"', catalog)
         game = catalog.split('<dialog id="case-hunt"', 1)[1].split('</dialog>', 1)[0]
         self.assertIn('class="hunt-board"', game)
+        self.assertIn('class="hunt-runner" type="button"', game)
+        self.assertIn('>Оставить заявку</button>', game)
+        self.assertNotIn('<form', game)
         self.assertIn('А вашим клиентам легко оставить заявку?', game)
         self.assertIn('Навести порядок', game)
         self.assertIn('Написать в Telegram', game)

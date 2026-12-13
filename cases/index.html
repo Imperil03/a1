@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../assets/css/project-cover.css?v=af249d769f">
     <link rel="stylesheet" href="../assets/css/cases.css?v=b190d9c04a">
     <link rel="stylesheet" href="../assets/css/case-catalog.css?v=75a17884b9">
-    <link rel="stylesheet" href="../assets/css/case-hunt.css?v=2028c0692d">
+    <link rel="stylesheet" href="../assets/css/case-hunt.css?v=8dd8fe8039">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <link rel="stylesheet" href="../assets/css/mobile-menu.css?v=3d15c7d257" media="(max-width: 759px)">
@@ -22,7 +22,7 @@
     <script defer src="../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
     <script defer src="../assets/js/home-cases.js?v=1887782db9"></script>
     <script defer src="../assets/js/cases.js?v=fee372cc0e"></script>
-    <script defer src="../assets/js/case-hunt.js?v=0fc376c7ba"></script>
+    <script defer src="../assets/js/case-hunt.js?v=aaa4c45d14"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../assets/footer-critter/load.js?v=4086066624"></script>
@@ -204,7 +204,7 @@
             <h1 id="cases-title" tabindex="-1">Кейсы</h1>
             <span class="cases-count">
               <span data-case-count aria-hidden="true">6</span>
-              <button class="hunt-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-hunt" aria-label="Сыграть в «Найди меня»" title="Сыграть в «Найди меня»">
+              <button class="hunt-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-hunt" aria-label="Сыграть в «Поймай кнопку»" title="Сыграть в «Поймай кнопку»">
                 <svg class="hunt-face" aria-hidden="true" viewBox="0 0 32 24">
                   <g fill="white"><ellipse cx="9" cy="12" rx="7" ry="10"/><ellipse cx="23" cy="12" rx="7" ry="10"/></g>
                   <g fill="currentColor"><circle cx="11" cy="13" r="3.5"/><circle cx="25" cy="13" r="3.5"/></g>
@@ -235,14 +235,10 @@
         <dialog id="case-hunt" class="case-hunt" aria-labelledby="hunt-title" aria-describedby="hunt-message">
           <div class="hunt-header">
             <div class="hunt-title">
-              <h2 id="hunt-title" tabindex="-1" autofocus>Найди меня</h2>
+              <h2 id="hunt-title" tabindex="-1" autofocus>Поймай кнопку</h2>
               <span class="hunt-score" aria-live="polite"></span>
             </div>
             <div class="hunt-actions">
-              <button class="hunt-hint" type="button">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17v-1.1c0-2.7-3.5-3.6-3.5-8a6.5 6.5 0 0 1 13 0c0 4.4-3.5 5.3-3.5 8V17H9ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg>
-                Подсказка
-              </button>
               <button class="hunt-replay" type="button" hidden>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
                 Ещё раз
@@ -256,7 +252,7 @@
           <div class="hunt-ending">
             <div class="hunt-question">
               <h2 id="hunt-question" tabindex="-1">А вашим клиентам легко оставить заявку?</h2>
-              <p id="hunt-reason">Вы попробовали три раза. Клиент может уйти после первой попытки.</p>
+              <p id="hunt-reason">Вы искали кнопку три раза. Клиент может уйти после первой попытки.</p>
               <button class="button button-primary hunt-tidy" type="button">
                 Навести порядок
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
@@ -269,6 +265,8 @@
             </div>
           </div>
           <div class="hunt-board" role="group" aria-label="Обложки кейсов">
+            <button class="hunt-runner" type="button" aria-label="Оставить заявку — игровая кнопка">Оставить заявку</button>
+            <span class="hunt-trace" aria-hidden="true" hidden></span>
             <span class="hunt-buddy" aria-hidden="true">
               <svg class="hunt-grin" viewBox="0 0 28 14"><path d="M3 3C7 13 21 13 25 3"/></svg>
             </span>

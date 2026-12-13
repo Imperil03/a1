@@ -20,7 +20,7 @@
             <h1 id="cases-title" tabindex="-1">Кейсы</h1>
             <span class="cases-count">
               <span data-case-count aria-hidden="true">{count}</span>
-              <button class="hunt-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-hunt" aria-label="Сыграть в «Найди меня»" title="Сыграть в «Найди меня»">
+              <button class="hunt-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-hunt" aria-label="Сыграть в «Поймай кнопку»" title="Сыграть в «Поймай кнопку»">
                 <svg class="hunt-face" aria-hidden="true" viewBox="0 0 32 24">
                   <g fill="white"><ellipse cx="9" cy="12" rx="7" ry="10"/><ellipse cx="23" cy="12" rx="7" ry="10"/></g>
                   <g fill="currentColor"><circle cx="11" cy="13" r="3.5"/><circle cx="25" cy="13" r="3.5"/></g>
@@ -47,14 +47,10 @@
         <dialog id="case-hunt" class="case-hunt" aria-labelledby="hunt-title" aria-describedby="hunt-message">
           <div class="hunt-header">
             <div class="hunt-title">
-              <h2 id="hunt-title" tabindex="-1" autofocus>Найди меня</h2>
+              <h2 id="hunt-title" tabindex="-1" autofocus>Поймай кнопку</h2>
               <span class="hunt-score" aria-live="polite"></span>
             </div>
             <div class="hunt-actions">
-              <button class="hunt-hint" type="button">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17v-1.1c0-2.7-3.5-3.6-3.5-8a6.5 6.5 0 0 1 13 0c0 4.4-3.5 5.3-3.5 8V17H9ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg>
-                Подсказка
-              </button>
               <button class="hunt-replay" type="button" hidden>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
                 Ещё раз
@@ -68,7 +64,7 @@
           <div class="hunt-ending">
             <div class="hunt-question">
               <h2 id="hunt-question" tabindex="-1">А вашим клиентам легко оставить заявку?</h2>
-              <p id="hunt-reason">Вы попробовали три раза. Клиент может уйти после первой попытки.</p>
+              <p id="hunt-reason">Вы искали кнопку три раза. Клиент может уйти после первой попытки.</p>
               <button class="button button-primary hunt-tidy" type="button">
                 Навести порядок
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
@@ -81,6 +77,8 @@
             </div>
           </div>
           <div class="hunt-board" role="group" aria-label="Обложки кейсов">
+            <button class="hunt-runner" type="button" aria-label="Оставить заявку — игровая кнопка">Оставить заявку</button>
+            <span class="hunt-trace" aria-hidden="true" hidden></span>
             <span class="hunt-buddy" aria-hidden="true">
               <svg class="hunt-grin" viewBox="0 0 28 14"><path d="M3 3C7 13 21 13 25 3"/></svg>
             </span>
