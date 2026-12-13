@@ -367,7 +367,12 @@ class ServiceTests(TestCase):
             if office.get('details'):
                 address += ', ' + office['details']
             card = source.split(f'id="{slug}"', 1)[1].split('</article>', 1)[0]
-            self.assertIn(f'>{escape(address)}</span>', card)
+            self.assertIn(f'data-value="{escape(address)}"', card)
+            self.assertIn(f'>{escape(address)}</span>', card.replace('&#10;', ' '))
+            self.assertIn(f'src="../assets/contacts/city-{slug}.webp?v=', card)
+            self.assertEqual(card.count('<img '), 1)
+            self.assertIn('alt=""', card)
+            self.assertIn('loading="lazy"', card)
             self.assertIn(f'title="2ГИС — {office["city"]}, {escape(address)}"', block)
             self.assertNotIn(escape(address), block.split('</iframe>', 1)[1])
             self.assertIn('Коснитесь карты для управления', block)

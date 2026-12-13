@@ -186,23 +186,58 @@
   grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
   gap: var(--contacts-columns);
 }
-.contacts-offices { display: grid; grid-auto-rows: 1fr; gap: clamp(14px, 1.1 * var(--layout-vw), 22px); }
+.contacts-offices {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 1.1 * var(--layout-vw), 22px);
+  container-type: inline-size;
+}
 .office {
+  /* При промежуточной ширине оставляем место длинной строке адреса с копированием. */
+  --office-art-width: min(44cqi, 100cqi - 280px, 286px);
   display: grid;
   position: relative;
   isolation: isolate;
-  grid-template-columns: 1fr auto;
-  align-content: center;
-  align-items: center;
-  gap: clamp(2px, 2 * var(--layout-vw) - 26px, 14px) 12px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start;
   min-width: 0;
-  padding: 16px clamp(20px, 1.8 * var(--layout-vw), 40px);
+  padding: 4.5cqi var(--office-art-width) 3cqi 5cqi;
   background: var(--paper);
   border: 1px solid var(--surface-line);
   border-radius: var(--contacts-radius);
 }
+.contacts-page .office h3 {
+  font-size: clamp(25px, 6.2cqi, 42px);
+  margin-bottom: clamp(6px, 1.6cqi, 12px);
+}
+.office-art {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0 auto;
+  width: var(--office-art-width);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0 var(--contacts-radius) var(--contacts-radius) 0;
+  pointer-events: none;
+}
+.office-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  transform-origin: right bottom;
+}
 .office.is-current { background: #fff4eb; border-color: var(--action); }
+.office:not(.is-current) .office-art img { filter: saturate(.72); }
 .office:not(.is-current):hover { border-color: var(--surface-control); }
+@media (hover: hover) {
+  .office:not(.is-current):hover .office-art img { filter: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .office-art img { transition: filter .35s, transform .45s cubic-bezier(.22, 1, .36, 1); }
+  .office.is-current .office-art img { transform: scale(1.035); }
+}
 .office-select, .office-phone, .careers-link {
   display: inline-flex;
   align-items: center;
@@ -211,8 +246,9 @@
   font-weight: 550;
 }
 .office-select {
+  justify-self: start;
   color: var(--contacts-link);
-  font-size: clamp(15px, 1.09 * var(--layout-vw), 20px);
+  font-size: clamp(15px, 2.7cqi, 18px);
 }
 .office-select svg, .careers-link svg { width: 1.16em; height: 1.16em; flex: none; }
 .office-select::after {
@@ -230,15 +266,31 @@
   outline-offset: 3px;
 }
 .office address {
-  grid-column: 1/-1;
+  width: fit-content;
+  max-width: 100%;
   color: var(--text-body);
   font-size: var(--type-card-copy);
-  text-wrap: balance;
+  white-space: pre-line;
   line-height: 1.4;
-  min-height: 44px;
+  min-height: 2.8em;
 }
 .office-phone, .office .contact-copy-button { position: relative; z-index: 1; }
-.office-phone { grid-column: 1/-1; justify-self: start; letter-spacing: -.01em; }
+.office-phone {
+  justify-self: start;
+  margin-top: clamp(0px, 3cqi - 12px, 9px);
+  font-size: clamp(18px, 3.8cqi, 26px);
+  letter-spacing: -.02em;
+}
+/* В узкой колонке адрес занимает всю строку, а вид города остаётся возле телефона. */
+@container (max-width: 449px) {
+  .office {
+    --office-art-width: min(36cqi, 146px);
+    grid-template-rows: auto 1fr auto auto;
+    padding: 16px 5cqi 8px;
+  }
+  .office-art { height: var(--office-art-width); }
+  .office-select { gap: 5px; }
+}
 
 /* Карточки и ссылки подвала переключают виджет с меткой выбранного офиса. */
 .office-maps { min-width: 0; container-type: inline-size; }
@@ -424,7 +476,6 @@
 
 @media (max-width: 1199px) {
   .contacts-offices { gap: 12px; }
-  .office { padding: 14px 18px; }
 }
 @media (max-width: 1050px) {
   .contacts-person { gap: 16px; }
@@ -443,7 +494,6 @@
   .contacts-person img { transform: none; }
   .channel-actions .button { padding-inline: 10px; font-size: 15px; }
   .office-layout { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); }
-  .office-select { font-size: 14px; gap: 5px; }
   .contacts-documents { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .company-download { font-size: 15px; padding-inline: 12px; }
 }
@@ -473,10 +523,6 @@
   .contacts-person img { object-position: 50% 17%; transform: scale(1.32); }
   .contacts-person strong { font-size: 22px; max-width: none; letter-spacing: -.025em; }
   .contacts-person figcaption span { font-size: 15px; line-height: 1.35; margin-top: 6px; }
-  .office { padding: 11px 18px; gap: 0 8px; }
-  .office-select { font-size: 14px; gap: 4px; }
-  .office address { justify-content: space-between; }
-  .office-phone { font-size: 18px; }
   .office-map { min-height: clamp(320px, 54svh, 440px); scroll-margin-top: 24px; }
   .billing h2, .company-summary h2 { margin-bottom: 10px; }
   .billing-channels { margin-block: 10px; }
@@ -534,7 +580,6 @@
   .contacts-person strong { font-size: 20px; }
   .contacts-person { grid-template-columns: 76px minmax(0,1fr); gap: 12px; }
   .contacts-person picture { min-height: 85px; }
-  .office { padding-inline: 14px; }
   .contacts-phone { letter-spacing: -.04em; }
   .company-download { gap: 8px; font-size: 15px; }
 }
@@ -543,7 +588,6 @@
   .company-numbers { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .company-numbers > div { flex-direction: column; align-items: flex-start; gap: 0; }
   .channel-actions .button { padding-inline: 8px; }
-  .office-select { font-size: 13px; }
   .contacts-person strong { font-size: 19px; }
   .contacts-person figcaption span { font-size: 14px; }
   .billing-channels .contacts-email { letter-spacing: -.02em; }

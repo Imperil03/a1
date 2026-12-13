@@ -243,9 +243,13 @@ def build_contacts():
     widget = read('tools/components/contacts-map.html.in').strip()
     for slug, office in info['offices'].items():
         city = escape(office['city'])
-        address = fields[slug + '_office'].replace('улица ', 'ул. ', 1)
+        street = escape(office['address'].replace('улица ', 'ул. ', 1))
+        lines = [street, escape(office['details'])] if office.get('details') else [street]
+        address = ', '.join(lines)
+        illustration = f'assets/contacts/city-{slug}.webp'
         cards.append(card.format(
-            slug=slug, city=city, address=address,
+            slug=slug, city=city, address=address, address_lines=',&#10;'.join(lines),
+            illustration=f'{root}{illustration}?v={version(illustration)}',
             phone=escape(office.get('phone', info['phone'])),
             phone_label=escape(office.get('phone_label', info['phone_label']))))
         maps.append(widget.format(slug=slug, city=city, address=address,
