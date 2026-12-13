@@ -401,6 +401,27 @@ class ServiceTests(TestCase):
                     self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, links)
                     self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
 
+    def test_advertising_evolution(self):
+        section = dict(services())[ADVERTISING]['evolution']
+        example = section['comparison']
+        block = read(ADVERTISING).split('data-source-section="ads-evolution-title"', 1)[1]
+        block = block.split('data-source-section="service-tasks-title"', 1)[0]
+        comparison, details = block.split('<details class="direct-work">')
+        self.assertIn('id="direct-before">Раньше', comparison)
+        self.assertIn('id="direct-today">Сейчас', comparison)
+        self.assertEqual(comparison.count('type="range"'), 3)
+        self.assertEqual(comparison.count('type="radio"'), 3)
+        self.assertEqual(comparison.count(' checked>'), 1)
+        for item in example['before']['items']:
+            self.assertIn(escape(item['phrase']), comparison)
+        for item in example['now']['items']:
+            self.assertIn(escape(item['result']), comparison)
+        for text in section['copy']:
+            self.assertIn(escape(text), details.replace('<strong>', '').replace('</strong>', ''))
+        for item in section['items']:
+            self.assertIn(escape(item['heading']), details)
+            self.assertIn(escape(item['copy']), details)
+
     def test_marketing(self):
         spec = deepcopy(dict(services())[MARKETING])
         source = build_service(MARKETING, spec)

@@ -180,11 +180,29 @@ def action(section):
 
 
 def evolution(section, heading_id, root):
+    example = section['comparison']
+    before, now = example['before'], example['now']
+    sliders = [f'''<label class="direct-bid">
+  <span>{esc(item['phrase'])}</span>
+  <input type="range" min="1" max="9" value="{int(item['level'])}" aria-label="{esc(before['bid'])} — {esc(item['phrase'])}">
+</label>''' for item in before['items']]
+    goals, captions = [], []
+    for index, item in enumerate(now['items']):
+        checked = ' checked' if index == 0 else ''
+        goals.append(f'<label><input type="radio" name="direct-goal" value="{index}"{checked}>'
+                     f'<span>{esc(item["label"])}</span></label>')
+        captions.append(f'<strong>{esc(item["result"])}</strong>')
     highlight = esc(section['highlight'])
     copy = paragraphs(section['copy']).replace(highlight, f'<strong>{highlight}</strong>', 1)
     points = [f'<li><h4>{esc(p["heading"])}</h4><p>{esc(p["copy"])}</p></li>' for p in section['items']]
     return component('service-evolution', intro=selection.heading(section, heading_id),
-                     copy=copy, image=media(root, section['image']), subheading=esc(section['subheading']),
+                     example=esc(example['label']), before=esc(before['title']), now=esc(now['title']),
+                     phrases=esc(before['phrases']), bid=esc(before['bid']), sliders='\n'.join(sliders),
+                     manual=esc(before['description']), automatic=esc(now['description']),
+                     objective=esc(now['objective']), audience=esc(now['audience']),
+                     goals='\n'.join(goals), captions=''.join(captions), arrow=selection.ARROW,
+                     token=media(root, now['token']), person=media(root, now['person']),
+                     client=media(root, now['client']), copy=copy, subheading=esc(section['subheading']),
                      items='\n'.join(points), plus=selection.PLUS)
 
 

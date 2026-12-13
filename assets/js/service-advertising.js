@@ -1,6 +1,17 @@
 (() => {
   'use strict';
 
+  // Ползунки демонстрируют независимую настройку ставок. Без JS виден нативный range.
+  document.querySelectorAll('.direct-bid input').forEach(slider => {
+    const update = () => {
+      const level = (slider.valueAsNumber - slider.min) / (slider.max - slider.min);
+      slider.style.setProperty('--level', (level * 100) + '%');
+    };
+    update();
+    slider.setAttribute('data-level', '');
+    slider.addEventListener('input', update);
+  });
+
   // Статичный кадр по умолчанию. Движение идёт только в видимой части страницы.
   function initLeadFlow() {
     const flow = document.querySelector('.lead-flow');
