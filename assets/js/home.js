@@ -3,6 +3,7 @@
   'use strict';
   const stage = document.querySelector('.showreel-stage');
   if (!stage) return;
+  const layout = stage.querySelector('.hero-layout');
   const origin = stage.querySelector('.hero-reel-slot');
   const runway = stage.querySelector('.showreel-runway');
   const player = stage.querySelector('.showreel-player');
@@ -70,7 +71,7 @@
     const base = stage.getBoundingClientRect();
     const rect = origin.getBoundingClientRect();
     const availableHeight = Math.max(180, innerHeight - 24);
-    const width = reduced.matches ? rect.width : Math.min(document.documentElement.clientWidth, availableHeight * 16 / 9);
+    const width = reduced.matches ? rect.width : Math.min(layout.getBoundingClientRect().width, availableHeight * 16 / 9);
     const height = width * 9 / 16;
     stage.style.setProperty('--reel-width', `${width}px`);
     stage.style.setProperty('--reel-height', `${height}px`);

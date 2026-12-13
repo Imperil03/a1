@@ -1,3 +1,20 @@
+/* Шкала главной. Крупная фраза первого экрана сохраняет общий размер заголовка страницы. */
+.type-study {
+  --type-heading: clamp(clamp(28px, 6vw + 9px, 40px), 4.2 * var(--layout-vw), 80px);
+  --type-copy: clamp(18px, 1.16 * var(--layout-vw), 21px);
+  --home-item-title: clamp(22px, 1.72 * var(--layout-vw), 32px);
+  --home-card-title: clamp(22px, 1.6 * var(--layout-vw), 30px);
+  --home-card-copy: clamp(16px, 1.04 * var(--layout-vw), 19px);
+  --home-result-size: clamp(36px, 2.45 * var(--layout-vw), 46px);
+}
+
+@media (max-width: 700px) {
+  .type-study {
+    --type-copy: 17px;
+    --home-item-title: 21px;
+  }
+}
+
 /* На телефоне у шоурила отдельный монтаж с более крупными деталями. */
 @media (max-width: 759px) {
   .type-study .hero-reel-slot,
@@ -6,7 +23,15 @@
   }
 }
 
-.home-hero .hero-description { text-wrap: pretty; }
+.type-study .home-hero--flow .hero-description {
+  max-width: 65ch;
+  font-size: var(--type-copy);
+  text-wrap: pretty;
+}
+
+.type-study .home-hero--flow .hero-facts dt {
+  font-size: clamp(30px, 2.05 * var(--layout-vw), 38px);
+}
 
 @media (min-width: 1000px) and (max-width: 1199px) {
   .type-study .home-hero--flow .hero-reel-slot { margin-top: -3vw; }
@@ -14,6 +39,75 @@
   .type-study .home-hero--flow .hero-facts {
     grid-column: 1 / -1;
     max-width: 600px;
+  }
+}
+
+/* Настройки общих компонентов только на главной. */
+.type-study.project-led #cases .project-case h3 { font-size: var(--home-card-title); }
+.type-study.project-led #cases .case-result strong { font-size: var(--home-result-size); }
+.type-study.project-led #cases .case-result > span { font-size: clamp(15px, var(--layout-vw), 18px); }
+
+#services .services-list { --service-price-size: var(--home-card-title); }
+#services .offer-title { font-size: var(--home-item-title); }
+#services .offer-copy { font-size: var(--home-card-copy); }
+
+.type-study #team .section-heading > .project-team-intro > p {
+  max-width: 68ch;
+  font-size: var(--type-copy);
+}
+
+.type-study #team .project-team-actions .text-link { font-size: var(--home-card-copy); }
+#credentials h3 { font-size: var(--home-item-title); }
+#credentials .credential-grid strong { font-size: var(--type-copy); }
+#credentials .credential-grid span { font-size: var(--home-card-copy); }
+.type-study #reviews h2 { font-size: var(--type-heading); }
+.type-study #reviews .review-excerpt {
+  font-size: var(--type-copy);
+  line-height: 1.52;
+}
+
+@media (min-width: 701px) {
+  .type-study #team .people-grid figcaption strong { font-size: clamp(18px, 1.28 * var(--layout-vw), 24px); }
+  .type-study #team .people-grid figcaption span { font-size: clamp(15px, 1.03 * var(--layout-vw), 18px); }
+  .type-study #reviews .reviews-platform { font-size: var(--type-copy); }
+  .type-study #reviews .review-platform-rating { font-size: var(--home-result-size); }
+}
+
+.type-study #faq .faq-list summary {
+  min-height: 80px;
+  padding-block: clamp(22px, 1.4 * var(--layout-vw), 27px);
+  font-size: var(--home-item-title);
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.type-study #faq .faq-answer {
+  max-width: 68ch;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+  font-size: clamp(44px, 3.92 * var(--layout-vw), 74px);
+}
+
+.type-study #contact[data-contact-layout="dialogue"] .contact-copy { font-size: var(--type-copy); }
+#footer .footer-contact h2 { font-size: clamp(35px, 3.68 * var(--layout-vw), 68px); }
+
+@media (max-width: 700px) {
+  .type-study #faq .section-inner { gap: 28px; }
+  .type-study #faq .faq-list summary {
+    min-height: 68px;
+    padding-block: 22px;
+    gap: 16px;
+    font-size: calc(var(--home-item-title) - 1px);
+  }
+  .type-study #faq .faq-answer {
+    padding-inline-end: 0;
+    padding-bottom: 24px;
+  }
+  .type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
+    font-size: clamp(36px, 10.8vw, 46px);
   }
 }
 
@@ -359,33 +453,31 @@
 }
 
 .type-study .benefit-layout {
-  gap: clamp(40px, 5vw, 112px);
+  gap: clamp(38px, 4.4 * var(--layout-vw), 84px);
 }
 
 .type-study .benefit-proof {
-  padding: clamp(32px, 3vw, 68px);
-}
-
-.type-study .benefit-proof h3 {
-  font-size: clamp(36px, 3.5vw, 72px);
-  font-weight: 500;
+  padding: clamp(28px, 2.8 * var(--layout-vw), 54px);
 }
 
 .type-study .benefit-proof p,
 .type-study .benefit-reason p {
-  font-size: clamp(19px, 1.35vw, 26px);
-  line-height: 1.6;
+  font-size: var(--type-copy);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .type-study .benefit-reasons {
-  gap: clamp(44px, 4vw, 88px);
+  --benefit-row-gap: clamp(38px, 3.65 * var(--layout-vw), 70px);
+  gap: var(--benefit-row-gap);
 }
 
 .type-study .benefit-reason h3 {
-  font-size: clamp(27px, 2.4vw, 48px);
+  font-size: calc(var(--home-item-title) + 2px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.025em;
+  text-wrap: balance;
 }
 
 .type-study #advantages .brand-phrase {
@@ -401,7 +493,7 @@
 .type-study #advantages .benefit-proof h3 {
   container-type: inline-size;
   max-width: none;
-  font-size: clamp(24px, 1.6vw, 30px);
+  font-size: clamp(21px, 1.4 * var(--layout-vw), 26px);
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -.02em;
@@ -445,7 +537,6 @@
 
   @supports (grid-template-rows: subgrid) {
     .type-study #advantages .benefit-reasons {
-      --benefit-row-gap: clamp(44px, 4vw, 88px);
       grid-template-rows: repeat(4, auto);
       row-gap: 0;
     }
@@ -552,6 +643,15 @@
   .type-study .system-heading h2 {
     font-size: 40px;
     line-height: 1.1;
+  }
+
+  .type-study #advantages .section-heading h2 {
+    font-size: min(var(--type-heading), clamp(27px, 8.55vw - 4px, 40px));
+  }
+
+  .type-study .benefit-layout,
+  .type-study .benefit-reasons {
+    gap: 32px;
   }
 
   .type-study .benefit-proof {
@@ -942,7 +1042,7 @@
   min-width: 0;
   max-width: none;
   margin: 0;
-  font-size: clamp(30px, 2.35vw, 36px);
+  font-size: max(25px, var(--home-item-title));
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -.01em;
@@ -954,7 +1054,7 @@
 }
 
 .type-study #director blockquote p:first-child {
-  font-size: max(17px, .7em);
+  font-size: var(--type-copy);
   line-height: 1.5;
 }
 
@@ -1021,10 +1121,6 @@
     gap: 32px;
     padding: 28px;
   }
-
-  .type-study #director blockquote {
-    font-size: 30px;
-  }
 }
 
 @media (max-width: 899px) {
@@ -1079,6 +1175,10 @@
     margin: 0;
     font-size: clamp(23px, 6vw, 25px);
     line-height: 1.4;
+  }
+
+  .type-study #director blockquote p:first-child {
+    font-size: max(17px, .7em);
   }
 }
 
@@ -1852,16 +1952,6 @@
   display: block;
 }
 
-.type-study .process-section .section-heading h2 {
-  font-size: clamp(36px, 4.4 * var(--layout-vw), 92px);
-}
-
-@media (max-width: 390px) {
-  .type-study .process-section .section-heading h2 {
-    font-size: clamp(28px, 10.5vw - 5px, 36px);
-  }
-}
-
 .process-symbols {
   position: absolute;
   width: 0;
@@ -1869,7 +1959,7 @@
 }
 
 .project-process {
-  font-size: clamp(22px, 4.5vw, 32px);
+  font-size: var(--home-item-title);
 }
 
 .process-step {
@@ -1907,10 +1997,14 @@
 
 .process-step p {
   margin-top: .7em;
-  font-size: clamp(16px, 2.4vw, 20px);
+  font-size: clamp(16px, 2.3vw, 18px);
   line-height: 1.5;
   text-wrap: pretty;
   scroll-margin-top: 5em;
+}
+
+@media (min-width: 701px) {
+  .process-step p { line-height: 1.55; }
 }
 
 .process-number {
@@ -1973,7 +2067,7 @@
     display: grid;
     grid-template-columns: 1fr var(--path-width) 1fr;
     grid-auto-rows: 1fr;
-    font-size: clamp(24px, 2.12 * var(--layout-vw), 44px);
+    font-size: var(--home-card-title);
   }
 
   /* Начало правой колонки сдвинуто на одну строку относительно левой. */
@@ -2006,11 +2100,11 @@
   }
 
   .process-step:not(:last-child) {
-    padding-bottom: 2.2em;
+    padding-bottom: clamp(50px, 4.3 * var(--layout-vw), 82px);
   }
 
   .process-step p {
-    font-size: clamp(17px, 1.29 * var(--layout-vw), 25px);
+    font-size: var(--type-copy);
     text-wrap: balance;
   }
 
