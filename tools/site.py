@@ -120,6 +120,11 @@ def office_data():
     return slots
 
 
+def city_illustration(root, slug):
+    path = f'assets/contacts/city-{slug}.webp'
+    return f'{root}{path}?v={version(path)}'
+
+
 def layout(page, name, spec=None):
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
@@ -146,6 +151,13 @@ def layout(page, name, spec=None):
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
+    if name == 'header':
+        options = [
+            component('city-option', slug=escape(slug), city=escape(office['city']),
+                      illustration=city_illustration(root, slug))
+            for slug, office in data('components/offices')['offices'].items()
+        ]
+        return component(name, city_options='\n'.join(options), **slots)
     if name == 'footer':
         poster = 'assets/footer-critter/still.webp'
         slots['critter_poster'] = f'{root}{poster}?v={version(poster)}'
@@ -272,10 +284,9 @@ def build_contacts():
         street = escape(office['address'].replace('улица ', 'ул. ', 1))
         lines = [street, escape(office['details'])] if office.get('details') else [street]
         address = ', '.join(lines)
-        illustration = f'assets/contacts/city-{slug}.webp'
         cards.append(card.format(
             slug=slug, city=city, address=address, address_lines=',&#10;'.join(lines),
-            illustration=f'{root}{illustration}?v={version(illustration)}',
+            illustration=city_illustration(root, slug),
             phone=escape(office.get('phone', info['phone'])),
             phone_label=escape(office.get('phone_label', info['phone_label']))))
         maps.append(widget.format(slug=slug, city=city, address=address,

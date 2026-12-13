@@ -131,10 +131,9 @@
     </div>
     <div class="header-extras">
       <details class="city-choice">
-        <summary>Выбрать город</summary>
-        <div>
-          <button data-city="Сургут" value="surgut" type="button">Сургут</button>
-          <button data-city="Тюмень" value="tyumen" type="button">Тюмень</button>
+        <summary aria-controls="city-menu">Выбрать город</summary>
+        <div class="city-drop" id="city-menu" role="group" aria-label="Выбрать город">
+          {city_options}
         </div>
       </details>
       <a class="header-phone" href="tel:{phone}">{phone_label}</a>

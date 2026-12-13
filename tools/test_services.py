@@ -143,6 +143,21 @@ class ServiceTests(TestCase):
                                      for href in Page(path, company + catalog).links))
                 self.assertEqual(Page(path, source).links.count(BASE + PRICES_URL), 1)
 
+    def test_city_choices(self):
+        offices = data('components/offices')['offices']
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                header = site_builder['layout'](path, 'header')
+                options = header.split('id="city-menu"', 1)[1].split('</details>', 1)[0]
+                self.assertEqual(options.count('data-city='), len(offices))
+                self.assertEqual(options.count('loading="lazy"'), len(offices))
+                for slug, office in offices.items():
+                    city = escape(office['city'])
+                    self.assertIn(f'data-city="{city}" value="{slug}"', options)
+                    self.assertIn(f'<span>{city}</span>', options)
+                    art = f'assets/contacts/city-{slug}.webp'
+                    self.assertIn(BASE + art + '?v=' + version(art), Page(path, options).links)
+
     def test_development_navigation(self):
         for path in (HOME, ABOUT, *dict(services())):
             with self.subTest(path=path):

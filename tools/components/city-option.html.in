@@ -1,0 +1,4 @@
+<button type="button" data-city="{city}" value="{slug}" aria-pressed="false">
+  <span>{city}</span>
+  <img src="{illustration}" alt="" width="768" height="768" loading="lazy" decoding="async">
+</button>

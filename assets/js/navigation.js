@@ -6,19 +6,21 @@
   if (!menuButton || !menu) return;
   const header = menu.closest('header');
   const catalog = header.querySelector('.catalog-menu');
-  function setMenu(open) {
+  const chooser = header.querySelector('.city-choice');
+  function setMenu(open, keep) {
     menu.classList.toggle('is-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    if (!open) header.querySelectorAll('details[open]').forEach(item => { item.open = false; });
+    header.querySelectorAll('details[open]').forEach(item => {
+      if (item !== keep) item.open = false;
+    });
   }
   menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
   document.addEventListener('click', event => {
     if (!menu.classList.contains('is-open') && !header.querySelector('details[open]')) return;
     if (!header.contains(event.target) || event.target.closest('.site-header a[href]')) setMenu(false);
   });
-  const chooser = header.querySelector('.city-choice');
-  const summary = chooser.querySelector('summary');
+  const citySummary = chooser.querySelector('summary');
   const cities = [...chooser.querySelectorAll('button[data-city]')];
   const storageKey = 'a1:city';
   // Корень сайта может быть подпапкой GitHub Pages. У городской ветки приоритет.
@@ -34,7 +36,8 @@
     if (remember) {
       try { localStorage.setItem(storageKey, slug); } catch { /* Выбор действует на странице. */ }
     }
-    summary.textContent = selected.dataset.city;
+    citySummary.textContent = selected.dataset.city;
+    citySummary.setAttribute('aria-label', selected.dataset.city + ' — выбрать город');
     cities.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
     document.querySelectorAll('[data-office-list]').forEach(list => {
       const first = list.querySelector('[data-office]');
@@ -50,19 +53,34 @@
   cities.forEach(button => button.addEventListener('click', () => {
     selectCity(button.value, true);
     chooser.open = false;
-    summary.focus();
+    citySummary.focus({ preventScroll: true });
     document.dispatchEvent(new CustomEvent('a1:citychange', { detail: button.value }));
   }));
 
-  // Обе подписи в шапке работают как единые раскрытия.
+  function moveFocus(event, items) {
+    const index = items.indexOf(event.target);
+    if (index < 0) return;
+    const next = {
+      ArrowDown: (index + 1) % items.length,
+      ArrowUp: (index + items.length - 1) % items.length,
+      Home: 0, End: items.length - 1
+    }[event.key];
+    if (typeof next !== 'number') return;
+    event.preventDefault();
+    items[next].focus();
+  }
+  chooser.addEventListener('keydown', event => moveFocus(event, cities));
+
+  // У города, компании и услуг общий механизм раскрытия.
   const desktop = matchMedia('(min-width: 760px)');
-  const hover = matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)');
+  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const canHover = pop => hover.matches && (desktop.matches || pop === chooser);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const pops = [...header.querySelectorAll('.nav-pop')];
+  const pops = [...header.querySelectorAll('.nav-pop, .city-choice')];
   const services = catalog.closest('details');
   const states = new Map(pops.map(pop => {
     const summary = pop.querySelector('summary');
-    const panel = pop.querySelector('.catalog-menu, .company-drop');
+    const panel = pop.querySelector(':scope > div');
     const bridge = document.createElement('span');
     bridge.className = 'nav-pointer-bridge';
     bridge.setAttribute('aria-hidden', 'true');
@@ -74,10 +92,10 @@
   function fitMenu() {
     for (const [pop, { summary, panel, bridge }] of states) {
       bridge.hidden = true;
-      if (!desktop.matches || !pop.open) continue;
+      if (!pop.open || (!desktop.matches && pop !== chooser)) continue;
       const bounds = panel.getBoundingClientRect();
       panel.style.setProperty('--menu-available', Math.max(180, innerHeight - bounds.top - 16) + 'px');
-      if (!hover.matches) continue;
+      if (!canHover(pop)) continue;
 
       // Оставляем проход от кнопки к панели за пределами прокручиваемой области.
       const trigger = summary.getBoundingClientRect();
@@ -97,7 +115,7 @@
 
   function open(pop) {
     clearTimeout(states.get(pop).timer);
-    chooser.open = false;
+    if (pop === chooser && menu.classList.contains('is-open')) setMenu(false, chooser);
     for (const other of pops) {
       if (other !== pop) other.open = false;
     }
@@ -105,27 +123,24 @@
     fitMenu();
   }
 
-  chooser.addEventListener('toggle', () => {
-    if (chooser.open) pops.forEach(pop => { pop.open = false; });
-  });
-
   for (const [pop, state] of states) {
     const { summary } = state;
     function scheduleClose() {
       clearTimeout(state.timer);
       state.timer = setTimeout(() => {
-        if ((hover.matches && pop.matches(':hover')) || pop.contains(document.activeElement)) return;
+        if (canHover(pop) && pop.matches(':hover')) return;
+        if (pop.contains(document.activeElement) && (!state.byHover || pop.querySelector(':focus-visible'))) return;
         pop.open = false;
       }, 220);
     }
     pop.addEventListener('pointerenter', event => {
-      if (!hover.matches || event.pointerType === 'touch' || state.suppressed) return;
+      if (!canHover(pop) || event.pointerType === 'touch' || state.suppressed) return;
       if (!pop.open) state.byHover = true;
       open(pop);
     });
     pop.addEventListener('pointerleave', () => {
       state.suppressed = false;
-      if (hover.matches) scheduleClose();
+      if (canHover(pop)) scheduleClose();
     });
     pop.addEventListener('focusin', () => clearTimeout(state.timer));
     pop.addEventListener('focusout', scheduleClose);
@@ -150,9 +165,14 @@
       state.suppressed = pop.open && pop.matches(':hover');
     });
     summary.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowDown') return;
+      if (event.key !== 'ArrowDown' && !(pop === chooser && event.key === 'ArrowUp')) return;
       event.preventDefault();
       open(pop);
+      if (pop === chooser) {
+        const current = cities.find(city => city.getAttribute('aria-pressed') === 'true');
+        (current || (event.key === 'ArrowUp' ? cities.at(-1) : cities[0])).focus();
+        return;
+      }
       const first = pop.querySelector('.catalog-tab[aria-expanded=true]') || pop.querySelector('.catalog-tab, .company-drop a');
       first.focus();
     });
@@ -170,9 +190,6 @@
       const restore = pop.contains(document.activeElement);
       pop.open = false;
       if (restore) state.summary.focus();
-    } else if (chooser.open) {
-      chooser.open = false;
-      summary.focus();
     } else if (menu.classList.contains('is-open')) {
       setMenu(false);
       menuButton.focus();
@@ -240,7 +257,7 @@
   tabs.forEach((tab, index) => {
     const panel = panels[index];
     function preview(event) {
-      if (index === selected || !hover.matches || event.pointerType === 'touch') return;
+      if (index === selected || !canHover(services) || event.pointerType === 'touch') return;
       if (toPanel && event.offsetX > tab.clientWidth * .6) return;
       if (panels[selected].querySelector(':focus-visible')) return;
       select(index);
@@ -265,18 +282,7 @@
       else goBack();
     });
   });
-  list.addEventListener('keydown', event => {
-    const index = actions.indexOf(event.target);
-    if (index < 0) return;
-    const next = {
-      ArrowDown: (index + 1) % actions.length,
-      ArrowUp: (index + actions.length - 1) % actions.length,
-      Home: 0, End: actions.length - 1
-    }[event.key];
-    if (typeof next !== 'number') return;
-    event.preventDefault();
-    actions[next].focus();
-  });
+  list.addEventListener('keydown', event => moveFocus(event, actions));
 
   // «Импульс A1». Один растр для всех направлений. При переключении
   // волна проходит только по пикселям, меняющим форму или цвет.
@@ -511,7 +517,7 @@
     animation.addEventListener('cancel', finish, { once: true });
   }
 
-  root.querySelectorAll('.faq-list > details, .site-header .city-choice')
+  root.querySelectorAll('.faq-list > details')
     .forEach(disclosure => {
       const panel = disclosure.querySelector(
         ':scope > .faq-answer, :scope > div',

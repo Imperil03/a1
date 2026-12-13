@@ -9,13 +9,13 @@
     <meta name="description" content="Разрабатывает и дорабатывает сайты на 1С-Битрикс, MODX и WordPress, реализует новые функции и поддерживает работоспособность проектов.">
     <link rel="icon" href="../../../assets/favicon.svg">
     <link rel="preload" href="../../../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../../assets/css/base.css?v=311f67c236">
+    <link rel="stylesheet" href="../../../assets/css/base.css?v=821dae6051">
     <link rel="stylesheet" href="../../../assets/css/contact.css?v=52a68f9bf6">
     <link rel="stylesheet" href="../../../assets/css/blog.css?v=49cdfe29c0">
     <link rel="stylesheet" href="../../../assets/css/blog-author.css?v=43625cff5c">
     <link rel="stylesheet" href="../../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../../assets/css/heading-reveal.css?v=7f6dc65512">
-    <script defer src="../../../assets/js/navigation.js?v=40544b2ce8"></script>
+    <script defer src="../../../assets/js/navigation.js?v=b7e3422f33"></script>
     <script defer src="../../../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
     <script defer src="../../../assets/js/blog.js?v=603f32320d"></script>
     <script defer src="../../../assets/js/blog-author.js?v=f75e89956d"></script>
@@ -158,10 +158,16 @@
         </div>
         <div class="header-extras">
           <details class="city-choice">
-            <summary>Выбрать город</summary>
-            <div>
-              <button data-city="Сургут" value="surgut" type="button">Сургут</button>
-              <button data-city="Тюмень" value="tyumen" type="button">Тюмень</button>
+            <summary aria-controls="city-menu">Выбрать город</summary>
+            <div class="city-drop" id="city-menu" role="group" aria-label="Выбрать город">
+              <button type="button" data-city="Сургут" value="surgut" aria-pressed="false">
+                <span>Сургут</span>
+                <img src="../../../assets/contacts/city-surgut.webp?v=2ca9809aa3" alt="" width="768" height="768" loading="lazy" decoding="async">
+              </button>
+              <button type="button" data-city="Тюмень" value="tyumen" aria-pressed="false">
+                <span>Тюмень</span>
+                <img src="../../../assets/contacts/city-tyumen.webp?v=66b39fdbe0" alt="" width="768" height="768" loading="lazy" decoding="async">
+              </button>
             </div>
           </details>
           <a class="header-phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
