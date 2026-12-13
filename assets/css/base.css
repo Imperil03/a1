@@ -1527,6 +1527,24 @@ ol {
   list-style: none;
 }
 
+/* Хлебные крошки на светлых внутренних страницах. */
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7em;
+  color: var(--muted);
+  font-size: clamp(13px, .95vw, 16px);
+  line-height: 1.5;
+}
+
+.breadcrumb-list li + li::before { content: "/"; margin-right: .7em; }
+.breadcrumb-list a {
+  text-decoration: underline;
+  text-decoration-color: var(--surface-control);
+  text-underline-offset: .24em;
+}
+.breadcrumb-list a:hover { text-decoration-color: currentColor; }
+
 summary {
   cursor: pointer;
 }
@@ -1904,8 +1922,7 @@ button:disabled {
   pointer-events: none;
 }
 
-#footer .footer-critters[data-critter-fallback] > .footer-critters__poster,
-#footer .footer-critters noscript > .footer-critters__poster {
+#footer .footer-critters[data-critter-fallback] > .footer-critters__poster {
   display: block;
 }
 

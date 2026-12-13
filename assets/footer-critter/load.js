@@ -2,6 +2,8 @@ const host = document.querySelector('[data-critter-host]');
 const target = host?.querySelector('[data-critter-mount]');
 
 if (target) {
+  // До запуска модуля, при отключённых сценариях и при ошибке доступен один и тот же постер.
+  delete host.dataset.critterFallback;
   const showPoster = () => { host.dataset.critterFallback = 'true'; };
   const mount = () => {
     import('./scene.js?v=3')

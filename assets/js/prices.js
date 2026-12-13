@@ -8,14 +8,14 @@
   const select = picker.querySelector('select');
   const label = picker.querySelector('span');
   const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = [...directory.querySelectorAll('.price-section')];
+  // «Все услуги» ведёт к началу прайса, остальные ссылки — к разделам.
+  const sections = links.slice(1).map(link => document.getElementById(link.hash.slice(1)));
   const last = sections[sections.length - 1];
   let active = -1;
   let frame = 0;
-  let layoutChanged = true;
+  let thresholds;
   let lastOffset = 0;
 
-  // Оба меню используют одни и те же адреса, порядок и подписи.
   for (const link of links) select.add(new Option(link.textContent, link.hash));
   picker.hidden = false;
   nav.classList.add('is-ready');
@@ -27,44 +27,51 @@
     }
   });
 
-  function updateNavigation() {
-    frame = 0;
+  // Измеряем разделы только при изменении вёрстки. Прокрутке достаточно scrollY.
+  function measure() {
     const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0;
-    if (layoutChanged) {
-      // Нижняя граница каталога ограничивает закреплённое меню. При переходе
-      // к последней секции оставляем над ней место для разницы высот.
-      const navTop = parseFloat(getComputedStyle(nav).top) || 0;
-      const space = nav.offsetHeight + navTop - last.offsetHeight - padding;
-      const inset = Math.max(0, Math.ceil(space) + 2);
-      if (inset !== lastOffset) {
-        // Шрифт может загрузиться уже после перехода по прямой ссылке.
-        // Уточняем позицию, только если читатель не ушёл с этого якоря.
-        const aligned = location.hash === '#' + last.id &&
-          Math.abs(last.getBoundingClientRect().top - padding - lastOffset) < 2;
-        lastOffset = inset;
-        last.style.setProperty('--price-last-offset', lastOffset + 'px');
-        if (aligned) last.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    }
-    // Первый пункт «Все услуги» относится к началу прайса над первой секцией.
-    let next = 0;
-    for (const section of sections) {
-      const threshold = offset + (next === 0 ? padding + 2 : Math.min(innerHeight * .2, 180));
-      const limit = section === last ? Math.max(threshold, padding + lastOffset + 2) : threshold;
-      if (section.getBoundingClientRect().top > limit) break;
-      next++;
-    }
-    if (next === active && !layoutChanged) return;
-    layoutChanged = false;
-    if (active >= 0) links[active].removeAttribute('aria-current');
-    active = next;
-    const current = links[active];
-    current.setAttribute('aria-current', 'location');
-    select.selectedIndex = active;
-    label.textContent = current.textContent;
+    const navTop = parseFloat(getComputedStyle(nav).top) || 0;
+    const space = nav.offsetHeight + navTop - last.offsetHeight - padding;
+    const inset = Math.max(0, Math.ceil(space) + 2);
+    const y = window.scrollY;
+    const positions = sections.map(section => section.getBoundingClientRect().top + y);
 
-    // На низком экране прокручиваем только список направлений.
+    // При переходе к короткому последнему разделу оставляем место для всего меню.
+    if (inset !== lastOffset) {
+      const aligned = location.hash === '#' + last.id &&
+        Math.abs(positions[positions.length - 1] - y - padding - lastOffset) < 2;
+      lastOffset = inset;
+      last.style.setProperty('--price-last-offset', inset + 'px');
+      if (aligned) last.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+
+    const trigger = offset + Math.min(innerHeight * .2, 180);
+    return positions.map((top, i) => {
+      if (i === 0) return top - offset - padding - 2;
+      if (sections[i] === last) return top - Math.max(trigger, padding + inset + 2);
+      return top - trigger;
+    });
+  }
+
+  function updateNavigation() {
+    frame = 0;
+    const resized = !thresholds;
+    if (resized) thresholds = measure();
+    let next = 0;
+    const y = window.scrollY;
+    while (next < thresholds.length && y >= thresholds[next]) next++;
+
+    if (next === active && !resized) return;
+    const current = links[next];
+    if (next !== active) {
+      if (active >= 0) links[active].removeAttribute('aria-current');
+      active = next;
+      current.setAttribute('aria-current', 'location');
+      select.selectedIndex = next;
+      label.textContent = current.textContent;
+    }
+
     if (nav.scrollHeight > nav.clientHeight) {
       const item = current.getBoundingClientRect();
       const box = nav.getBoundingClientRect();
@@ -78,32 +85,30 @@
   }
 
   function scheduleLayout() {
-    layoutChanged = true;
+    thresholds = null;
     scheduleUpdate();
   }
 
-  // Нативные details работают без сценария, включая Enter и пробел.
-  for (const details of directory.querySelectorAll('.price-row details')) {
-    const summary = details.querySelector('summary');
-    const sync = () => summary.setAttribute('aria-expanded', String(details.open));
-    sync();
-    details.addEventListener('toggle', () => {
-      sync();
-      scheduleUpdate();
-    });
-    summary.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && details.open) details.open = false;
-    });
+  // Нативные details работают и без сценария. Событие toggle перехватываем на пути к строке.
+  function syncRow(details) {
+    details.querySelector('summary').setAttribute('aria-expanded', String(details.open));
   }
+  directory.querySelectorAll('details').forEach(syncRow);
+  directory.addEventListener('toggle', event => {
+    if (event.target.tagName !== 'DETAILS') return;
+    syncRow(event.target);
+    scheduleLayout();
+  }, true);
+  directory.addEventListener('keydown', event => {
+    if (event.key === 'Escape') event.target.closest('details[open]')?.removeAttribute('open');
+  });
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleLayout);
   window.addEventListener('pageshow', scheduleLayout);
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(scheduleLayout);
-    observer.observe(directory);
-    observer.observe(nav);
-    observer.observe(last);
+    for (const element of [document.body, directory, nav, last]) observer.observe(element);
   }
   updateNavigation();
 })();

@@ -14,21 +14,7 @@
   padding-block: clamp(8px, 1vw, 22px) clamp(24px, 2vw, 40px);
   background: var(--hero-surface);
 }
-.prices-intro .site-breadcrumbs ol {
-  display: flex;
-  gap: .7em;
-  margin-bottom: clamp(12px, 1vw, 22px);
-  color: var(--muted);
-  font-size: clamp(13px, .95vw, 16px);
-  line-height: 1.5;
-}
-.prices-intro .site-breadcrumbs li + li::before { content: "/"; margin-right: .7em; }
-.prices-intro .site-breadcrumbs a {
-  text-decoration: underline;
-  text-decoration-color: var(--surface-control);
-  text-underline-offset: .24em;
-}
-.prices-intro .site-breadcrumbs a:hover { text-decoration-color: currentColor; }
+.prices-intro .breadcrumb-list { margin-bottom: clamp(12px, 1vw, 22px); }
 .prices-intro h1 {
   font-size: clamp(38px, 4.2vw, 80px);
   font-weight: 550;
@@ -48,7 +34,7 @@
 .price-directory {
   --nav-width: clamp(220px, 18vw, 250px);
   --price-gap: clamp(24px, 2.2vw, 32px);
-  --price-inset: clamp(24px, 2.2vw, 32px);
+  --price-inset: var(--price-gap);
   --price-scroll-gap: 0px;
   --price-accent: #b4390a;
   --price-surface: #fff;
@@ -165,11 +151,13 @@
   list-style: none;
 }
 .price-line::-webkit-details-marker { display: none; }
-.price-line svg {
+summary.price-line::before {
+  content: "";
   width: var(--row-icon);
   height: var(--row-icon);
   color: var(--muted);
-  stroke-width: 2;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9 5 7 7-7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .price-name { grid-column: 2; font-weight: 500; text-wrap: pretty; }
 div.price-line .price-name { grid-column: 1 / 3; }
@@ -192,8 +180,10 @@ div.price-line .price-name { grid-column: 1 / 3; }
   letter-spacing: normal;
 }
 .price-row:has(details[open]), .price-row:target { background: var(--surface-canvas); }
-.price-row details[open] svg { transform: rotate(90deg); color: var(--price-accent); }
-.price-row summary:is(:hover,:focus-visible) :is(svg,.price-name) { color: var(--price-accent); }
+.price-row details[open] summary::before { transform: rotate(90deg); }
+.price-row details[open] summary::before,
+.price-row summary:is(:hover,:focus-visible)::before,
+.price-row summary:is(:hover,:focus-visible) .price-name { color: var(--price-accent); }
 .prices-page .price-line:focus-visible { border-radius: 4px; }
 .price-description {
   margin-left: calc(var(--row-icon) + var(--row-space));
@@ -366,9 +356,10 @@ div.price-line .price-name { grid-column: 1 / 3; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .price-nav a { transition: color .16s ease, background-color .16s ease; }
-  .price-line svg { transition: transform .2s ease; }
+  summary.price-line::before { transition: transform .2s ease; }
 }
 @media (forced-colors: active) {
+  summary.price-line::before { forced-color-adjust: none; color: ButtonText; }
   .price-nav__links a[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
   .price-picker { border-color: ButtonText; }
 }

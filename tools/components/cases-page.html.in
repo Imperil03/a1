@@ -14,9 +14,7 @@
     {header}
     <main id="main-content" tabindex="-1">
       <section id="cases" aria-labelledby="cases-title">
-        <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
-          <ol><li><a href="{root}">Главная</a></li><li aria-current="page">Кейсы</li></ol>
-        </nav>
+        {breadcrumbs}
         <header class="cases-heading">
           <div class="cases-title">
             <h1 id="cases-title">Кейсы</h1>

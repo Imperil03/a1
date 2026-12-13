@@ -50,18 +50,14 @@
   padding: clamp(8px, .65vw, 14px) var(--contacts-pad) var(--contacts-edge);
   background: var(--hero-surface);
 }
-.contacts-path ol, .contacts-path a {
+.contacts-path { margin-bottom: clamp(10px, 1vw, 24px); }
+.contacts-path .breadcrumb-list { align-items: center; line-height: inherit; }
+.contacts-path a {
   display: flex;
   align-items: center;
-  gap: .7em;
+  min-height: 44px;
+  text-decoration-color: currentColor;
 }
-.contacts-path {
-  color: var(--muted);
-  font-size: clamp(13px, .95vw, 16px);
-  margin-bottom: clamp(10px, 1vw, 24px);
-}
-.contacts-path a { min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
-.contacts-path li + li::before { content: "/"; margin-right: .7em; }
 .contacts-hero {
   --portrait-inset: clamp(14px, 1.2vw, 26px);
   display: grid;

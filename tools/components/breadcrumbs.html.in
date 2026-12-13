@@ -1,0 +1,3 @@
+<nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+  <ol class="breadcrumb-list"><li><a href="{root}">Главная</a></li><li aria-current="page">{label}</li></ol>
+</nav>

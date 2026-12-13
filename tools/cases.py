@@ -3,7 +3,7 @@ from html import escape
 from textwrap import indent
 import re
 
-from assembly import CASES, CASES_URL, data, prefix, read, version
+from assembly import CASES, CASES_URL, breadcrumbs, component, data, prefix, read, version
 
 
 def nested(fragment, spaces):
@@ -78,9 +78,8 @@ def render_catalog(assets, shared, video_control):
     filters = '\n'.join(
         f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}" '
         f'aria-controls="cases-list">{escape(label)}</button>' for key, label in categories.items())
-    source = read('tools/components/cases-page.html.in').format(
-        root=prefix(CASES), assets=nested(assets, 4), count=len(collection['projects']),
-        projects=nested(render_projects(CASES, video_control), 10), filters=nested(filters, 12),
-        header=nested(shared['header'], 4), contact=nested(shared['contact'], 6),
-        footer=nested(shared['footer'], 4))
+    source = component(
+        'cases-page', breadcrumbs=breadcrumbs(CASES, 'Кейсы'), assets=assets,
+        count=len(collection['projects']), projects=render_projects(CASES, video_control),
+        filters=filters, header=shared['header'], contact=shared['contact'], footer=shared['footer'])
     return '\n'.join(line for line in source.splitlines() if line.strip()) + '\n'

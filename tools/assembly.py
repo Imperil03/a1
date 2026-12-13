@@ -1,7 +1,9 @@
 """Общие операции статической сборки A1. Все пути считаются от корня сайта."""
 from functools import lru_cache
 from hashlib import sha256
+from html import escape
 from pathlib import Path
+from textwrap import indent
 import argparse
 import json
 import re
@@ -25,10 +27,23 @@ MARKETING_URL = 'preview/complex-marketing/'
 MARKETING = MARKETING_URL + 'index.html'
 SEO_URL = 'preview/seo/'
 SEO = SEO_URL + 'index.html'
+LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 
 
 def read(path):
     return (ROOT / path).read_text(encoding='utf-8')
+
+
+def component(name, **slots):
+    """Сохраняем отступ многострочного фрагмента в готовом HTML."""
+    template = read(f'tools/components/{name}.html.in').rstrip()
+    for spaces, key in re.findall(r'^([ ]+)\{(\w+)\}$', template, re.M):
+        slots[key] = indent(slots[key], spaces).lstrip()
+    return template.format(**slots)
+
+
+def breadcrumbs(page, label):
+    return component('breadcrumbs', root=prefix(page), label=escape(label))
 
 
 def unique_keys(pairs):

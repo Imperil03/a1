@@ -17,9 +17,7 @@
         <div class="home-hero home-hero--flow" id="hero">
           <div class="hero-inner">
             <div class="service-breadcrumbs">
-              <nav aria-label="Хлебные крошки" class="site-breadcrumbs">
-                <ol><li><a href="{root}">Главная</a></li><li aria-current="page">{heading}</li></ol>
-              </nav>
+              {breadcrumbs}
             </div>
             <div class="hero-layout">
               <div class="service-hero-lead">

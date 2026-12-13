@@ -16,7 +16,8 @@ from check_site import BASE, Page
 from service import sections_for
 
 # site — также имя встроенного модуля Python.
-build_service = run_path(str(ROOT / 'tools/site.py'))['build_service']
+site_builder = run_path(str(ROOT / 'tools/site.py'))
+build_service = site_builder['build_service']
 
 
 class ServiceTests(TestCase):
@@ -95,6 +96,44 @@ class ServiceTests(TestCase):
         self.assertEqual(prototype.navigation(path, 'header').count(href), 2)
         self.assertEqual(prototype.navigation(path, 'footer').count(href), 1)
 
+    def test_prices_components_and_assets(self):
+        """В прайсе по одному общему блоку и только нужные ресурсы."""
+        source = read(PRICES)
+        page = Page(PRICES, source)
+        normalized = ' '.join(source.split())
+        for name in ('header', 'contact', 'footer'):
+            with self.subTest(component=name):
+                expected = site_builder['layout'](PRICES, name)
+                self.assertEqual(normalized.count(' '.join(expected.split())), 1)
+        self.assertEqual(source.count('class="price-directory"'), 1)
+        self.assertEqual(source.count('class="price-factors"'), 1)
+        self.assertEqual(source.count('as="font"'), 1)
+        self.assertNotIn('data-motion-tempo', source)
+        self.assertNotIn('data-price-section', source)
+        resources = (
+            'css/base.css', 'css/contact.css', 'css/prices.css', 'css/cta-motion.css',
+            'css/heading-reveal.css', 'js/navigation.js', 'js/heading-reveal.js',
+            'js/prices.js', 'js/contact-stroke.js', 'js/cta-motion.js', 'footer-critter/load.js',
+        )
+        root = urlsplit(BASE).path + 'assets/'
+        self.assertCountEqual(page.resources.elements(), [root + asset for asset in resources])
+
+    def test_shared_breadcrumbs(self):
+        for path in (PRICES, CONTACTS, CASES, *dict(services())):
+            with self.subTest(path=path):
+                source = read(path)
+                self.assertEqual(source.count('aria-label="Хлебные крошки"'), 1)
+                self.assertEqual(source.count('class="breadcrumb-list"'), 1)
+
+    def test_shared_footer_scene(self):
+        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, *dict(services())):
+            with self.subTest(path=path):
+                source = read(path)
+                self.assertEqual(source.count('data-critter-host='), 1)
+                self.assertEqual(source.count('data-critter-fallback='), 1)
+                self.assertEqual(source.count('assets/footer-critter/still.jpg'), 1)
+                self.assertEqual(source.count('assets/footer-critter/load.js?v='), 1)
+
     def test_prices(self):
         source = read(PRICES)
         page = Page(PRICES, source)
@@ -118,8 +157,6 @@ class ServiceTests(TestCase):
             self.assertEqual(parse_qs(link.query), {'text': [spec['draft'].format(title=section['title'])]})
         self.assertLess(source.index('id="price-factors-title"'), source.index('id="contact-title"'))
         self.assertIn('data-contact-layout="dialogue"', source)
-        for asset in ('css/contact.css', 'js/contact-stroke.js'):
-            self.assertEqual(source.count(f'assets/{asset}?v='), 1)
         self.assertNotIn('Рассчитать стоимость проекта', source)
         self.assertEqual([s['id'] for s in sections[:3]], ['development', 'seo', 'ads'])
         self.assertEqual(sections[-1]['id'], 'complex')

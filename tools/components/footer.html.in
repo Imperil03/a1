@@ -32,7 +32,7 @@
         </div>
       </section>
     </div>
-    <div class="footer-critters" data-critter-host="" id="footer-critters">
+    <div class="footer-critters" data-critter-host="" data-critter-fallback="true" id="footer-critters">
       <div aria-hidden="true" data-critter-mount="">
       </div>
       <div class="footer-directory">
@@ -121,7 +121,8 @@
         </nav>
       </div>
       <div aria-hidden="true" class="footer-critters__landing" data-critter-landing="">
-      </div><img alt="" class="footer-critters__poster" decoding="async" height="270" loading="lazy" src="{root}assets/footer-critter/still.jpg" width="1178"/><noscript><img alt="" class="footer-critters__poster" decoding="async" height="270" loading="lazy" src="{root}assets/footer-critter/still.jpg" width="1178"/></noscript>
+      </div>
+      <img alt="" class="footer-critters__poster" decoding="async" height="270" loading="lazy" src="{root}assets/footer-critter/still.jpg" width="1178"/>
     </div>
     <div class="site-footer__bottom">
       <div>© 2026 A1-Интернет Эксперт. Все права защищены.</div>

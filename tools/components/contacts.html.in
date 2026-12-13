@@ -15,9 +15,7 @@
     <main id="main-content" tabindex="-1">
       <section class="contacts-intro" aria-labelledby="contacts-title">
         <div class="contacts-path">
-          <nav aria-label="Хлебные крошки">
-            <ol><li><a href="{root}">Главная</a></li><li aria-current="page">Контакты</li></ol>
-          </nav>
+          {breadcrumbs}
         </div>
         <div class="contacts-hero">
           <div id="channels" tabindex="-1">

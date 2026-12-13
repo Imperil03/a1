@@ -3,7 +3,8 @@ from html import escape
 from textwrap import indent
 from urllib.parse import quote
 
-from assembly import ADVERTISING_URL, DEVELOPMENT_URL, MARKETING_URL, PRICES, SEO_URL, data, prefix, read
+from assembly import (ADVERTISING_URL, DEVELOPMENT_URL, LINK_ARROW, MARKETING_URL, PRICES,
+                      SEO_URL, breadcrumbs, component, data, prefix)
 
 LINKS = {
     'development': DEVELOPMENT_URL,
@@ -11,8 +12,6 @@ LINKS = {
     'ads': ADVERTISING_URL,
     'complex': MARKETING_URL,
 }
-ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
-CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
 
 
 def row_html(item, row_id):
@@ -28,7 +27,7 @@ def row_html(item, row_id):
     anchor = f' id="price-{escape(item["id"])}"' if 'id' in item else ''
     if item.get('description'):
         body = f'''<details>
-  <summary class="price-line" aria-controls="{row_id}">{CHEVRON}{values}</summary>
+  <summary class="price-line" aria-controls="{row_id}">{values}</summary>
   <p class="price-description" id="{row_id}">{escape(item["description"])}</p>
 </details>'''
     else:
@@ -41,14 +40,14 @@ def section_html(section, spec):
     anchor = 'price-' + escape(key)
     title = escape(section['title'])
     lines = [
-        f'<section class="price-section" id="{anchor}" aria-labelledby="{anchor}-title" data-price-section="{escape(key)}">',
+        f'<section class="price-section" id="{anchor}" aria-labelledby="{anchor}-title">',
         '  <div class="price-heading">',
         f'    <h2 id="{anchor}-title">{title}</h2>',
     ]
     if key in LINKS:
         url = prefix(PRICES) + LINKS[key]
         more = escape(spec['more'])
-        lines.append(f'    <a class="price-more" href="{url}" aria-label="{more} — {title}">{more}{ARROW}</a>')
+        lines.append(f'    <a class="price-more" href="{url}" aria-label="{more} — {title}">{more}{LINK_ARROW}</a>')
     lines.extend(['  </div>', f'  <p class="price-intro">{escape(section["intro"])}</p>'])
 
     # У коротких направлений один список без промежуточного заголовка.
@@ -69,7 +68,7 @@ def section_html(section, spec):
         f'  <a class="button button-primary price-action cta-motion" data-cta-arrow="diagonal" '
         f'href="{url}" target="_blank" rel="noopener noreferrer">',
         f'    <span class="cta-motion__label">{escape(section["action"])}</span>'
-        f'<span class="cta-motion__arrow" aria-hidden="true">{ARROW}</span>',
+        f'<span class="cta-motion__arrow" aria-hidden="true">{LINK_ARROW}</span>',
         '  </a>',
         '</section>',
     ])
@@ -86,12 +85,10 @@ def render(*, assets, header, contact, footer):
         f'<article><h3>{escape(item["title"])}</h3><p>{escape(item["description"])}</p></article>'
         for item in factors['items'])
     catalog = '\n'.join(section_html(s, spec) for s in spec['sections'])
-    return read('tools/components/prices.html.in').format(
-        root=prefix(PRICES), assets=indent(assets, '    ').lstrip(),
-        header=indent(header, '    ').lstrip(), footer=indent(footer, '    ').lstrip(),
-        heading=escape(spec['heading']), contact=indent(contact, '      ').lstrip(),
-        intro='\n            '.join(f'<p>{escape(p)}</p>' for p in spec['intro']),
-        nav_heading=escape(spec['nav_heading']), links=indent(links, '              ').lstrip(),
-        sections=indent(catalog, '            ').lstrip(), factors_heading=escape(factors['heading']),
-        factors=indent(cards, '            ').lstrip(), note_heading=escape(factors['note_heading']),
-        note=escape(factors['note']))
+    return component(
+        'prices', assets=assets, header=header, footer=footer, contact=contact,
+        breadcrumbs=breadcrumbs(PRICES, 'Цены'), heading=escape(spec['heading']),
+        intro='\n'.join(f'<p>{escape(p)}</p>' for p in spec['intro']),
+        nav_heading=escape(spec['nav_heading']), links=links, sections=catalog,
+        factors_heading=escape(factors['heading']), factors=cards,
+        note_heading=escape(factors['note_heading']), note=escape(factors['note'])) + '\n'

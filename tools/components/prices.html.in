@@ -9,15 +9,13 @@
     <meta name="description" content="Стартовые цены на разработку сайтов, SEO-продвижение, контекстную рекламу, комплексный интернет-маркетинг, CRM, дизайн и поддержку сайтов.">
     {assets}
   </head>
-  <body class="type-study prices-page" data-heading-entrance="chapter" data-motion-tempo="soft">
+  <body class="type-study prices-page" data-heading-entrance="chapter">
     <a class="skip-link" href="#main-content">К содержимому</a>
     {header}
     <main id="main-content" tabindex="-1">
       <header class="prices-intro">
         <div class="container">
-          <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
-            <ol><li><a href="{root}">Главная</a></li><li aria-current="page">Цены</li></ol>
-          </nav>
+          {breadcrumbs}
           <h1 id="prices-title">{heading}</h1>
           <div class="prices-intro__copy">
             {intro}

@@ -7,15 +7,7 @@ import re
 import reviews
 import service_selection as selection
 import team
-from assembly import data, prefix, read, version
-
-
-def component(name, **slots):
-    """Сохраняем отступ многострочного фрагмента в готовом HTML."""
-    template = read(f'tools/components/{name}.html.in').rstrip()
-    for spaces, key in re.findall(r'^([ ]+)\{(\w+)\}$', template, re.M):
-        slots[key] = indent(slots[key], spaces).lstrip()
-    return template.format(**slots)
+from assembly import LINK_ARROW, breadcrumbs, component, data, prefix, version
 
 
 def media(root, path):
@@ -148,8 +140,7 @@ def handover(section, heading_id, root):
     articles = []
     for article in section['follow_up']:
         links = '\n    '.join(
-            f'<a href="{root}{esc(link["path"])}">{esc(link["label"])} '
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>'
+            f'<a href="{root}{esc(link["path"])}">{esc(link["label"])} {LINK_ARROW}</a>'
             for link in article['links'])
         articles.append(f'''<article>
   <h3>{esc(article["heading"])}</h3>
@@ -261,7 +252,7 @@ def item_heading(item, root):
         return f'<h3>{heading}</h3>'
     planned = f' data-planned-href="{esc(item["planned"])}"' if 'planned' in item else ''
     return (f'<h3 id="{esc(item["id"])}"><a href="{root}{esc(item["path"])}"{planned}>{heading}'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>')
+            f'{LINK_ARROW}</a></h3>')
 
 
 def channels(section, heading_id, root):
@@ -534,7 +525,8 @@ def render(page, spec, *, assets, shared, video_control):
     if 'rates' in spec and hero.get('price_link'):
         price_link = (f' <a class="sc-price-jump" href="#seo-pricing-title">'
                       f'{esc(hero["price_link"])} {selection.ARROW}</a>')
-    return component('service', root=root, assets=assets, header=shared['header'], footer=shared['footer'],
+    return component('service', assets=assets, header=shared['header'], footer=shared['footer'],
+                     breadcrumbs=breadcrumbs(page, hero['heading']),
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
                      hero_variant=' service-opening--compact' if hero.get('compact') else '',
                      heading=esc(hero['heading']), hero_title=hero_title(hero),

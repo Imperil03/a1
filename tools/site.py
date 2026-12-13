@@ -14,7 +14,8 @@ import service
 import team
 from assembly import (ABOUT, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
-                      ROOT, SEO, SEO_URL, data, prefix, read, replace, run, services, stamp, version)
+                      ROOT, SEO, SEO_URL, breadcrumbs, component, data, prefix, read, replace,
+                      run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
@@ -243,14 +244,13 @@ def build_contacts():
             phone_label=escape(office.get('phone_label', info['phone_label']))))
         maps.append(widget.format(slug=slug, city=city, address=address,
                                   map_data=map_widget_data(office['point'], city, address)))
-    return read('tools/components/contacts.html.in').format(
-        **fields, root=root, careers=root + CAREERS_URL,
-        header=indent(layout(CONTACTS, 'header'), '    ').lstrip(),
-        footer=indent(layout(CONTACTS, 'footer'), '    ').lstrip(),
+    return component(
+        'contacts', **fields, root=root, careers=root + CAREERS_URL,
+        breadcrumbs=breadcrumbs(CONTACTS, 'Контакты'),
+        header=layout(CONTACTS, 'header'), footer=layout(CONTACTS, 'footer'),
         portrait=version('assets/contacts/butorin.webp'),
-        office_cards=indent('\n'.join(cards), '            ').lstrip(),
-        office_maps=indent('\n'.join(maps), '            ').lstrip(),
-        assets=indent(styles_and_scripts(CONTACTS), '    ').lstrip())
+        office_cards='\n'.join(cards), office_maps='\n'.join(maps),
+        assets=styles_and_scripts(CONTACTS)) + '\n'
 
 
 def build_pages():
