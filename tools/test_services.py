@@ -265,25 +265,44 @@ class ServiceTests(TestCase):
         page = Page(CONTACTS, source)
         self.assertIn('channels', page.ids)
         self.assertIn('requisites', page.ids)
-        self.assertNotIn('href="#requisites"', source)
-        self.assertNotIn('>hr@a1-reklama.ru<', source)
+        self.assertIn('all-requisites', page.ids)
+        self.assertNotIn('aria-controls="all-requisites"', source)
+        self.assertNotIn('requisites-toggle', source)
+        self.assertEqual(source.count('<table '), 1)
+        self.assertEqual(source.count('<tbody>'), 4)
+        self.assertIn('>hr@a1-reklama.ru<', source)
+        self.assertIn(BASE + 'prototype/company/careers/', page.links)
         self.assertIn('data-copy-all', source)
-        for asset in ('two-cities.mp4', 'two-cities-mobile.mp4', 'two-cities.webp'):
-            self.assertEqual(source.count('assets/contacts/' + asset + '?v='), 1)
+        for unused in ('<video', 'two-cities', 'contact-stroke.js', 'css/contact.css',
+                       'id="contact"', 'class="contacts-requests"', 'Открыть в Яндекс Картах',
+                       'assets/contacts/office-'):
+            self.assertNotIn(unused, source)
+        for asset in ('css/heading-reveal.css', 'js/heading-reveal.js',
+                      'contacts/butorin.webp', 'js/contacts.js'):
+            self.assertEqual(source.count('assets/' + asset + '?v='), 1)
+        self.assertIn('assets/onest/butorin.jpg', source)
+        self.assertIn('Руководитель A1-Интернет Эксперт', source.replace('<br>', ''))
         for asset in ('telegram.svg', 'max.svg'):
-            self.assertEqual(source.count('assets/contacts/' + asset), 2)
+            self.assertEqual(source.count('assets/contacts/' + asset), 1)
         self.assertEqual(source.count('scope="rowgroup"'), 4)
         self.assertEqual(source.count('scope="row"'), 25)
+        self.assertIn('>Адрес регистрации</th>', source)
+        self.assertNotIn('КПП', source.split('<section id="all-requisites"')[0])
         for href in ('tel:' + info['phone'], 'mailto:' + info['email'], info['telegram'], info['max']):
             self.assertIn(href, page.links)
         self.assertIn('mailto:hr@a1-reklama.ru?subject=', source)
         for slug, office in info['offices'].items():
             self.assertIn(slug, page.ids)
             self.assertIn('map-' + slug, page.ids)
-            self.assertIn(office['address'], source)
-            self.assertIn(office['map'], page.links)
-            self.assertIn('pt=' + office['point'] + ',', source)
+            self.assertIn(office['address'].replace('улица ', 'ул. ', 1), source)
+            self.assertIn('tel:' + office.get('phone', info['phone']), page.links)
+            block = source.split(f'id="map-{slug}"', 1)[1].split('</figure>', 1)[0]
+            self.assertIn('loading="lazy"', block)
+            self.assertNotIn('<a ', block)
+            point = office['point']
+            self.assertIn(f'https://yandex.ru/map-widget/v1/?ll={point}&amp;pt={point},', block)
         self.assertEqual(source.count('<iframe '), len(info['offices']))
+        self.assertEqual(source.count('class="office-select"'), len(info['offices']))
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
             with self.subTest(path=path):
                 links = Page(path).links

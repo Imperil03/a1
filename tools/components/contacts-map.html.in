@@ -1,0 +1,6 @@
+<figure class="office-map" id="map-{slug}" tabindex="-1" aria-label="Карта офиса, {city}">
+  <iframe class="map-frame" loading="lazy" allowfullscreen
+          title="Яндекс Карты — {city}, {address}"
+          src="https://yandex.ru/map-widget/v1/?ll={point}&amp;pt={point},pm2orgm&amp;z=17"></iframe>
+  <figcaption>{city} · {caption}<span class="map-hint">Коснитесь карты для управления</span></figcaption>
+</figure>

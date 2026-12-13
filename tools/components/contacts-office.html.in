@@ -1,0 +1,9 @@
+<article class="office" id="{slug}" data-office="{slug}" aria-labelledby="city-{slug}">
+  <h3 id="city-{slug}">{city}</h3>
+  <a class="office-select" href="#map-{slug}" aria-controls="map-{slug}" aria-labelledby="city-{slug} show-{slug}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+    <span id="show-{slug}">Показать на карте</span>
+  </a>
+  <address class="copy-line"><span data-copy="адрес" data-city-name="{city}">{address}</span></address>
+  <a class="office-phone" href="tel:{phone}">{phone_label}</a>
+</article>
