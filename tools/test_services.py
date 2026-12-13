@@ -639,6 +639,34 @@ class ServiceTests(TestCase):
             self.assertIn(BASE + BLOG_URL, Page(previous).links)
             self.assertIn('assets/js/redirect.js', read(previous))
 
+    def test_about_scenes(self):
+        """У панорамы и фотоальбома есть статичные версии, у авторов реальные адреса."""
+        source = read(ABOUT)
+        page = Page(ABOUT, source)
+        expected = Page(ABOUT, site_builder['styles_and_scripts'](ABOUT)).resources
+        self.assertEqual(page.resources, expected)
+        self.assertEqual(set(page.resources.values()), {1})
+        root = urlsplit(BASE).path + 'assets/'
+        for file in ('css/about-scenes.css', 'js/about-scenes.js', 'js/galleries.js',
+                     'js/heading-reveal.js', 'css/heading-reveal.css'):
+            self.assertEqual(page.resources[root + file], 1, file)
+        for name in ('northern-lights', 'photographer'):
+            asset = f'assets/about-scenes/{name}.webp'
+            self.assertEqual(page.links.count(f'{BASE}{asset}?v={version(asset)}'), 1)
+        self.assertIn('class="studio-switch"', source)
+        self.assertIn('class="instant-camera"', source)
+        self.assertIn('class="team-mark"', source)
+        self.assertEqual(source.count('class="principle-art '), 5)
+        self.assertEqual(source.count('class="office-shot"'), 8)
+        self.assertEqual(source.count('class="person-articles"'), len(blog.authors()))
+        for slug in blog.authors():
+            self.assertEqual(page.links.count(BASE + blog.author_path(slug).removesuffix('index.html')), 1)
+        articles = data('blog')['articles']
+        for slug in ('struktura-sajta', 'poisk-i-rsya', 'celi-v-analitike', 'neyroseti-v-seo'):
+            cover = articles[slug]['cover']
+            self.assertIn(f'covers.svg#{cover}-motion', source)
+            self.assertIn(BASE + blog.article_path(slug).removesuffix('index.html'), page.links)
+
     def test_blog_authors(self):
         people = {person['name']: person for person in data('team')['people']}
         articles = data('blog')['articles']

@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../assets/css/base.css?v=2cc840a1ef">
     <link rel="stylesheet" href="../assets/css/contact.css?v=c3cea29b48">
     <link rel="stylesheet" href="../assets/css/proof.css?v=59a8d98fce">
-    <link rel="stylesheet" href="../assets/css/about-scenes.css?v=bafdd175f6">
+    <link rel="stylesheet" href="../assets/css/about-scenes.css?v=db8c081008">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -22,7 +22,7 @@
     <script defer src="../assets/js/navigation.js?v=8fc376aefd"></script>
     <script defer src="../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
     <script defer src="../assets/js/marquee.js?v=b2c537a209"></script>
-    <script defer src="../assets/js/about-scenes.js?v=ce46b922fa"></script>
+    <script defer src="../assets/js/about-scenes.js?v=cc922939d7"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -222,10 +222,17 @@
         <div class="container">
           <h2 id="studio-title" tabindex="-1"><span class="studio-name">A1-Интернет Эксперт:</span> <em>от&nbsp;веб-студии</em> до&nbsp;агентства полного цикла</h2>
         </div>
-        <div class="studio-river" aria-hidden="true">
+        <div class="studio-river">
           <div class="studio-scenery">
             <img src="../assets/about-scenes/sunset.webp" width="2172" height="724" alt="" decoding="async">
-            <canvas class="studio-lights" width="1086" height="362"></canvas>
+            <img class="studio-night" src="../assets/about-scenes/northern-lights.webp?v=f05572cc9a" width="2172" height="724" alt="" loading="lazy" decoding="async" hidden>
+            <canvas class="studio-lights" width="1086" height="362" aria-hidden="true"></canvas>
+            <button class="studio-switch" type="button" aria-label="Северное сияние в Сургуте" aria-pressed="false" title="Увидеть северное сияние" hidden>
+              <svg viewBox="0 0 30 40" class="scene-pointer" aria-hidden="true">
+                <path fill="currentColor" d="M5 1h2v5H5zM0 8h4v2H0zm12-5h2v2h-2v2h-2V5h2z"/>
+                <use href="../assets/blog/covers.svg#cursor" x="7" y="8"/>
+              </svg>
+            </button>
           </div>
         </div>
         <div class="container studio-story">
@@ -309,9 +316,9 @@
             <h2 id="about-team-title">Люди, которые работают над вашими проектами</h2>
           </div>
           <div class="team-directory">
-            <div class="team-view" aria-hidden="true" hidden>
+            <div class="team-view" hidden>
               <div class="team-view__photos"></div>
-              <div class="team-view__caption"><strong></strong><p></p></div>
+              <div class="team-view__caption" aria-hidden="true"><strong></strong><p></p></div>
             </div>
             <ul class="about-team__grid" aria-label="Команда A1-Интернет Эксперт">
               <li>
@@ -341,6 +348,7 @@
                     <h3>Илья Кириллов</h3>
                     <p class="about-person-card__role">Руководитель отдела трафика</p>
                     <p class="about-person-card__phrase">Руководит рекламными проектами, помогает команде решать сложные задачи, контролирует эффективность кампаний и расходование бюджета.</p>
+                    <a class="person-articles" href="../blog/authors/ilya-kirillov/" aria-label="Статьи автора — Илья Кириллов">Статьи автора<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
                 </article>
               </li>
@@ -351,6 +359,7 @@
                     <h3>Анатолий Давыдов</h3>
                     <p class="about-person-card__role">Специалист по интернет-рекламе</p>
                     <p class="about-person-card__phrase">Настраивает рекламные кампании, анализирует их результаты и оптимизирует расходы на привлечение клиентов.</p>
+                    <a class="person-articles" href="../blog/authors/anatoliy-davydov/" aria-label="Статьи автора — Анатолий Давыдов">Статьи автора<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
                 </article>
               </li>
@@ -361,6 +370,7 @@
                     <h3>Анастасия Плаксина</h3>
                     <p class="about-person-card__role">Специалист по интернет-рекламе</p>
                     <p class="about-person-card__phrase">Ведёт рекламные кампании, анализирует их эффективность и помогает увеличивать количество целевых обращений в рамках бюджета.</p>
+                    <a class="person-articles" href="../blog/authors/anastasiya-plaksina/" aria-label="Статьи автора — Анастасия Плаксина">Статьи автора<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
                 </article>
               </li>
@@ -371,6 +381,7 @@
                     <h3>Виктория Костецкая</h3>
                     <p class="about-person-card__role">Руководитель отдела технической поддержки сайтов</p>
                     <p class="about-person-card__phrase">Организует техническую поддержку и развитие сайтов, распределяет задачи между специалистами, контролирует сроки и качество работ.</p>
+                    <a class="person-articles" href="../blog/authors/viktoriya-kostetskaya/" aria-label="Статьи автора — Виктория Костецкая">Статьи автора<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
                 </article>
               </li>
@@ -381,6 +392,7 @@
                     <h3>Константин Ивачев</h3>
                     <p class="about-person-card__role">Веб-разработчик / Bitrix-разработчик</p>
                     <p class="about-person-card__phrase">Разрабатывает и дорабатывает сайты на 1С-Битрикс, MODX и WordPress, реализует новые функции и поддерживает работоспособность проектов.</p>
+                    <a class="person-articles" href="../blog/authors/konstantin-ivachev/" aria-label="Статьи автора — Константин Ивачев">Статьи автора<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
                 </article>
               </li>
@@ -415,22 +427,67 @@
           <h2 id="principles-title">Наши принципы</h2>
           <div class="about-principles__list">
             <article>
+              <svg class="principle-art art-explore" viewBox="0 0 120 92" aria-hidden="true">
+                <path class="art-cream" d="M7 19h76v53H7z"/>
+                <path d="M7 31h76M15 25h.1m6 0h.1m6 0h.1M16 44h24M16 52h16m-16 9h23"/>
+                <g class="explore-lens">
+                  <path class="art-orange" d="m84 58 21 21a5 5 0 0 0 7-7L91 51z"/>
+                  <circle cx="72" cy="39" r="26" class="art-cream"/>
+                  <circle cx="72" cy="39" r="20" fill="#ffe0c3"/>
+                  <path class="art-accent" d="m60 45 7-8 7 5 10-12m-8 1 8-1v8"/>
+                </g>
+              </svg>
               <h3>Сначала разбираемся — потом предлагаем</h3>
               <p>Изучаем ваш бизнес, текущую ситуацию, цели и возможности. Это помогает определить, какие решения действительно нужны, на чём стоит сосредоточиться и как рационально использовать бюджет.</p>
             </article>
             <article>
+              <svg class="principle-art art-agree" viewBox="0 0 120 92" aria-hidden="true">
+                <rect x="12" y="16" width="79" height="58" rx="8" class="art-cream"/>
+                <path class="art-orange" d="M20 16H83a8 8 0 0 1 8 8v8H12v-8a8 8 0 0 1 8-8Z"/>
+                <path d="M28 10v12m47-12v12M26 44h6m10 0h6m10 0h6M26 55h6m10 0h6m10 0h6"/>
+                <g class="agreement-stamp">
+                  <circle cx="87" cy="61" r="22" class="art-cream"/>
+                  <path class="art-accent" pathLength="1" d="m76 61 8 8 14-17"/>
+                </g>
+              </svg>
               <h3>Соблюдаем договорённости</h3>
               <p>До начала работ согласовываем задачи, сроки и стоимость. Держим вас в курсе хода проекта и заранее обсуждаем изменения, которые могут повлиять на сроки или бюджет.</p>
             </article>
             <article>
+              <svg class="principle-art art-explain" viewBox="0 0 120 92" aria-hidden="true">
+                <path class="art-orange" d="M20 10h42a12 12 0 0 1 12 12v15a12 12 0 0 1-12 12H34L20 59V49A12 12 0 0 1 8 37V22A12 12 0 0 1 20 10Z"/>
+                <path d="M21 26h38m-38 9h15"/>
+                <g class="answer-bubble">
+                  <path class="art-cream" d="M60 34h39a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-2v10L82 72H60a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12Z"/>
+                  <path class="art-accent" pathLength="1" d="M61 48h37M61 57h22"/>
+                </g>
+              </svg>
               <h3>Объясняем свои решения</h3>
               <p>Рассказываем, что делаем, зачем это необходимо и какого результата ожидаем. Объясняем сложные вопросы понятным языком, подкрепляем рекомендации данными и показываем результаты работы.</p>
             </article>
             <article>
+              <svg class="principle-art art-deliver" viewBox="0 0 120 92" aria-hidden="true">
+                <rect class="art-cream" x="7" y="14" width="91" height="63" rx="7"/>
+                <path d="M7 28h91M15 21h.1m6 0h.1m6 0h.1"/>
+                <rect class="art-orange" x="19" y="39" width="51" height="25" rx="12.5"/>
+                <circle class="switch-dot" cx="57" cy="51.5" r="8" fill="#fff"/>
+                <path class="art-accent" d="m78 35 4-6m6 14 6 1"/>
+                <path class="art-cream switch-pointer" d="m72 51 34 11-14 5 9 12-7 5-9-13-8 12z"/>
+              </svg>
               <h3>Доводим рекомендации до реализации</h3>
               <p>Помогаем внедрять предложенные решения: формируем конкретные задачи, подключаем необходимых специалистов и контролируем выполнение согласованных работ.</p>
             </article>
             <article>
+              <svg class="principle-art art-grow" viewBox="0 0 120 92" aria-hidden="true">
+                <path class="art-cream" d="m11 66 47-17 50 17-50 17z"/>
+                <g class="grow-middle">
+                  <path class="art-cream" d="m11 48 47-17 50 17-50 17z"/>
+                </g>
+                <g class="grow-top">
+                  <path class="art-orange" d="M11 30 58 13l50 17-50 17z"/>
+                  <path d="M43 30h31m-15-7v14"/>
+                </g>
+              </svg>
               <h3>Работаем на долгую перспективу</h3>
               <p>Учитываем планы развития вашего бизнеса. Создаём решения, которые позволяют в дальнейшем расширять сайт, добавлять новые возможности и развивать интернет-маркетинг без необоснованных затрат на переделки.</p>
             </article>
@@ -571,7 +628,10 @@
 
           <div class="about-insights__articles">
             <article class="blog-card">
-              <div class="blog-card__media blog-card__media--web" aria-hidden="true"></div>
+              <svg class="blog-card__media cover-windows" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../assets/blog/covers.svg#windows"/>
+                <use class="blog-card__motion" href="../assets/blog/covers.svg#windows-motion"/>
+              </svg>
               <div class="blog-card__body">
                 <h3><a href="../blog/struktura-sajta/">Как подготовить структуру сайта до начала дизайна</a></h3>
                 <p class="blog-card__description">Объясняем, как учесть поисковый спрос и потребности клиентов при проектировании сайта, чтобы избежать переделок в процессе разработки.</p>
@@ -579,7 +639,10 @@
               </div>
             </article>
             <article class="blog-card">
-              <div class="blog-card__media blog-card__media--ads" aria-hidden="true"></div>
+              <svg class="blog-card__media cover-speaker" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../assets/blog/covers.svg#speaker"/>
+                <use class="blog-card__motion" href="../assets/blog/covers.svg#speaker-motion"/>
+              </svg>
               <div class="blog-card__body">
                 <h3><a href="../blog/poisk-i-rsya/">Поисковая реклама и РСЯ: в чём разница и что выбрать</a></h3>
                 <p class="blog-card__description">Рассказываем, чем отличаются рекламные форматы, для каких задач они подходят и когда их стоит использовать вместе.</p>
@@ -587,7 +650,10 @@
               </div>
             </article>
             <article class="blog-card">
-              <div class="blog-card__media blog-card__media--analytics" aria-hidden="true"></div>
+              <svg class="blog-card__media cover-funnel" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../assets/blog/covers.svg#funnel"/>
+                <use class="blog-card__motion" href="../assets/blog/covers.svg#funnel-motion"/>
+              </svg>
               <div class="blog-card__body">
                 <h3><a href="../blog/celi-v-analitike/">Как правильно настроить цели в веб-аналитике</a></h3>
                 <p class="blog-card__description">Объясняем, как отличать реальные обращения клиентов от обычных действий на сайте и корректно оценивать результаты продвижения.</p>
@@ -595,7 +661,10 @@
               </div>
             </article>
             <article class="blog-card">
-              <div class="blog-card__media blog-card__media--seo" aria-hidden="true"></div>
+              <svg class="blog-card__media cover-robot" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../assets/blog/covers.svg#robot"/>
+                <use class="blog-card__motion" href="../assets/blog/covers.svg#robot-motion"/>
+              </svg>
               <div class="blog-card__body">
                 <h3><a href="../blog/neyroseti-v-seo/">Нейросети в SEO: как ускорить работу и не потерять качество</a></h3>
                 <p class="blog-card__description">Разбираем, какие SEO-задачи можно передать нейросети, где нужен контроль специалиста и как выстроить процесс от исходных данных до публикации.</p>
@@ -614,8 +683,22 @@
             <p>Ценим открытое общение, взаимное уважение и возможность профессионально развиваться внутри команды.</p>
           </div>
 
-          <div class="about-life__gallery" aria-hidden="true">
-            <canvas class="team-mark" width="720" height="540"></canvas>
+          <div class="about-life__gallery">
+            <button class="instant-camera" type="button" aria-label="Показать следующую фотографию из альбома" title="Показать фото из альбома" hidden>
+              <img src="../assets/about-scenes/photographer.webp?v=51d9f8a668" width="840" height="1050" loading="lazy" decoding="async" alt="">
+              <span class="camera-eyes" aria-hidden="true"></span>
+              <svg viewBox="0 0 30 40" class="scene-pointer" aria-hidden="true">
+                <path fill="currentColor" d="M5 1h2v5H5zM0 8h4v2H0zm12-5h2v2h-2v2h-2V5h2z"/>
+                <use href="../assets/blog/covers.svg#cursor" x="7" y="8"/>
+              </svg>
+            </button>
+            <div class="instant-print">
+              <div class="instant-frame">
+                <canvas class="team-mark" width="720" height="540" aria-hidden="true"></canvas>
+              </div>
+              <button class="instant-open" type="button" aria-label="Показать фотографию из альбома" hidden></button>
+            </div>
+            <span class="visually-hidden" role="status" aria-atomic="true"></span>
           </div>
         </div>
 

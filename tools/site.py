@@ -323,6 +323,10 @@ def build_pages():
                 source = stamp(source, 'assets/apparel-showreel/four-project-reel' + suffix)
             for image in ('monitor', 'notebook'):
                 source = stamp(source, f'assets/home/{image}.webp')
+        if path == ABOUT:
+            for image in ('northern-lights', 'photographer'):
+                asset = f'assets/about-scenes/{image}.webp'
+                source = stamp(source, asset, url=prefix(path) + asset)
         for name in COMMON:
             source = insert(source, name, layout(path, name))
         if path == HOME:

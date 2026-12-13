@@ -43,8 +43,10 @@
     width = signal.clientWidth;
     height = signal.clientHeight;
     const scale = Math.min(window.devicePixelRatio || 1, 1.5);
-    signal.width = Math.floor(width * scale);
-    signal.height = Math.floor(height * scale);
+    const w = Math.floor(width * scale);
+    const h = Math.floor(height * scale);
+    if (signal.width !== w) signal.width = w;
+    if (signal.height !== h) signal.height = h;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
   }
 
@@ -113,8 +115,11 @@
   };
   function sizeCut() {
     const cell = Math.max(6, Math.round(width / 165));
-    const w = cut.width = Math.ceil(width / cell);
-    const h = cut.height = Math.ceil(height / cell);
+    const w = Math.ceil(width / cell);
+    const h = Math.ceil(height / cell);
+    if (pixels && cut.width === w && cut.height === h) return;
+    cut.width = w;
+    cut.height = h;
     pixels = mask.createImageData(w, h);
     thresholds = new Float32Array(w * h);
     for (let i = 0; i < thresholds.length; i++) {
@@ -156,6 +161,8 @@
   }
 
   function renderScenes(p) {
+    // Подгружаем вторую панораму, когда начинается переход к мосту.
+    if (p > 0 && nightImage.hidden) nightImage.hidden = false;
     const out = smooth(range(.014, .46, p));
     const reading = p >= .46;
     hero.style.visibility = reading ? 'hidden' : 'visible';
@@ -222,7 +229,7 @@
   const sign = mark.getContext('2d');
   const particles = [];
   function paintMark() {
-    if (!particles.length) return;
+    if (!particles.length || mark.parentElement.querySelector('.instant-sheet')) return;
     const rect = mark.getBoundingClientRect();
     const t = enhanced ? 1 - smooth(range(innerHeight, innerHeight * .44, rect.top)) : 0;
     sign.clearRect(0, 0, 720, 540);
@@ -259,11 +266,84 @@
   // Неподвижная панорама. Мелкие детали рисуются на координатной сетке
   // иллюстрации независимо от её ширины и частоты обновления дисплея.
   const riverContext = one('.studio-lights').getContext('2d');
+  const sky = river.querySelector('.studio-switch');
+  const nightImage = river.querySelector('.studio-night');
+  let night = false;
+  let nightStart = 0;
+  let skyTransition;
   let previousRiver = -Infinity;
+  function enableSky() {
+    if (nightImage.naturalWidth) sky.hidden = false;
+  }
+  if (nightImage.complete) enableSky();
+  else nightImage.addEventListener('load', enableSky, {once: true});
+  function switchTime() {
+    night = !night;
+    nightStart = performance.now() / 1000;
+    story.classList.toggle('is-night', night);
+    sky.setAttribute('aria-pressed', String(night));
+    sky.title = night ? 'Вернуть закат' : 'Увидеть северное сияние';
+    requestPaint();
+  }
+  // Меняем фон и текст вместе. Граница между сценами идёт от солнца или луны.
+  function stopSky() { skyTransition?.skipTransition(); }
+  sky.addEventListener('click', () => {
+    if (!document.startViewTransition || reduced.matches) {
+      switchTime();
+      return;
+    }
+    if (skyTransition) {
+      stopSky();
+      return;
+    }
+    const root = document.documentElement;
+    const rect = sky.getBoundingClientRect();
+    const area = story.getBoundingClientRect();
+    root.style.setProperty('--sun-x', (rect.left + rect.width / 2 - area.left) + 'px');
+    root.style.setProperty('--sun-y', (rect.top + rect.height / 2 - area.top) + 'px');
+    root.classList.add('changing-sky');
+    skyTransition = document.startViewTransition(switchTime);
+    skyTransition.finished.finally(() => {
+      root.classList.remove('changing-sky');
+      root.style.removeProperty('--sun-x');
+      root.style.removeProperty('--sun-y');
+      skyTransition = null;
+    });
+  });
+  reduced.addEventListener('change', stopSky);
+
+  const stars = Array.from({length: 55}, (_, i) => ({
+    x: Math.floor(88 + hash(58 + i) * 940),
+    y: Math.floor(58 + hash(127 + i) * 98),
+    speed: 1.1 + hash(i)
+  }));
+  function paintStars(pen, time) {
+    for (let i = 0; i < stars.length; i++) {
+      const {x, y, speed} = stars[i];
+      const light = Math.sin(time * speed + i * 2.7);
+      if (light < 0) continue;
+      pen.globalAlpha = light * .85;
+      pen.fillStyle = i % 2 ? '#fff9df' : '#a2eeff';
+      pen.fillRect(x, y, 1, 1);
+      if (light > .88 && i % 5 === 0) {
+        pen.globalAlpha = (light - .88) * 3.6;
+        pen.fillRect(x - 1, y, 3, 1);
+        pen.fillRect(x, y - 2, 1, 5);
+      }
+    }
+    // Одна падающая звезда проходит над мостом после переключения.
+    const t = (time - nightStart - .6) / 1.4;
+    if (t > 0 && t < 1) {
+      pen.fillStyle = '#fffbe9';
+      for (let i = 0; i < 40; i++) {
+        pen.globalAlpha = Math.sin(Math.PI * t) * (1 - i / 40);
+        pen.fillRect(Math.round(631 - t * 230 + i * 2), Math.round(61 + t * 89 - i * .77), 2, i < 3 ? 2 : 1);
+      }
+    }
+    pen.globalAlpha = 1;
+  }
   const flight = [[0,0],[12,-6],[19,4],[27,-9],[31,7],[40,2]];
-  function paintRiver(time) {
-    const pen = riverContext;
-    pen.clearRect(0, 0, 1086, 362);
+  function paintBirds(pen, time) {
     // У птиц общий курс и разные фазы взмаха.
     pen.fillStyle = '#482840';
     const path = (time * 16 + 492) % 1200 - 80;
@@ -277,11 +357,24 @@
         pen.fillRect(x + wing * 3, y - beat * 2, 2, 1);
       }
     }
-    // Опорные точки следуют изгибу проезжей части от берега до берега.
-    const deck = [[108,240],[235,243],[334,248],[467,254],[586,261],[711,269]];
-    for (let i=0; i<8; i++) {
-      const dir = i % 2;
-      const pos = (hash(i+84) * 600 + time * (10 + 4 * hash(i+3))) % 603;
+  }
+  // Опорные точки следуют изгибу проезжей части от берега до берега.
+  const deck = [[108,240],[235,243],[334,248],[467,254],[586,261],[711,269]];
+  const cars = Array.from({length: 8}, (_, i) => ({
+    dir: i % 2, offset: hash(i + 84) * 600, speed: 10 + 4 * hash(i + 3)
+  }));
+  const reflections = Array.from({length: 52}, (_, i) => {
+    const y = 284 + Math.floor(hash(i + 14) * 77);
+    const x = 741 + (hash(i + 92) - .5) * (118 + (y - 284) * 1.6);
+    return {x, y, speed: 1.2 + hash(i + 77), phase: 40 * hash(i + 41)};
+  });
+  function paintRiver(time) {
+    const pen = riverContext;
+    pen.clearRect(0, 0, 1086, 362);
+    if (night) paintStars(pen, time);
+    else paintBirds(pen, time);
+    for (const {dir, offset, speed} of cars) {
+      const pos = (offset + time * speed) % 603;
       const x = Math.round(dir ? 711 - pos : 108 + pos);
       const k = Math.max(1, deck.findIndex(([end]) => end >= x));
       const [a,h] = deck[k-1], [b,v] = deck[k];
@@ -290,13 +383,12 @@
       pen.fillStyle = dir ? '#fff2bb' : '#ff5a10';
       pen.fillRect(x, y, x > 520 ? 2 : 3, 1.5);
     }
-    for (let i=0; i<52; i++) {
-      const fade = Math.sin(time * (1.2 + hash(i+77)) + 40 * hash(i+41));
+    for (let i = 0; i < reflections.length; i++) {
+      const {x, y, speed, phase} = reflections[i];
+      const fade = Math.sin(time * speed + phase);
       if (fade <= 0) continue;
-      const y = 284 + Math.floor(hash(i + 14) * 77);
-      const x = 741 + (hash(i + 92) - .5) * (118 + (y - 284)*1.6);
       pen.globalAlpha = fade * .78;
-      pen.fillStyle = i%2 ? '#ffe697' : '#ff9c45';
+      pen.fillStyle = night ? (i%2 ? '#b2f7ff' : '#fff1c3') : (i%2 ? '#ffe697' : '#ff9c45');
       pen.fillRect(Math.round(x + fade*4), y, Math.round(3 + fade * (y-261) * .13), 1);
     }
     pen.globalAlpha = 1;
@@ -325,11 +417,11 @@
     }));
   });
   let lastLevel = -1;
-  function drawProjects(force = false) {
+  function drawProjects() {
     if (!lights || projectMetric.querySelector('dt span').textContent !== '300+') return;
     const bounds = projectMetric.getBoundingClientRect();
     const level = enhanced ? smooth(range(innerHeight * 1.05, innerHeight * .60, bounds.top)) : 1;
-    if (level === lastLevel && !force) return;
+    if (level === lastLevel) return;
     lastLevel = level;
     lights.clearRect(0,0,panel.width,panel.height);
     // Ритм точек продолжается из первого экрана. У каждой лампы видны торец и фаска.
@@ -398,7 +490,8 @@
   function paint(now) {
     frame = 0;
     if (document.hidden) return;
-    if (visible.has(river) && !reduced.matches && riverContext) {
+    // На широком экране панорама попадает в область наблюдения ещё под первым кадром.
+    if (visible.has(river) && (!enhanced || scrollY >= step * .46) && !reduced.matches && riverContext) {
       if (now - previousRiver >= 65) {
         paintRiver(now / 1000);
         previousRiver = now;
@@ -432,6 +525,7 @@
   // Прокрутка остаётся нативной. После окончания короткого жеста
   // доводим до границы только переход от вступления к рассказу.
   let touching = false;
+  let pressY = 0;
   let settle = 0;
   let glide = 0;
   let direction = 1;
@@ -470,6 +564,7 @@
     clearTimeout(settle);
   }
   function scroll() {
+    stopSky();
     scrollActions(scrollY - previousY);
     requestPaint();
     if (scrollY !== previousY) direction = Math.sign(scrollY - previousY);
@@ -481,9 +576,17 @@
   }
   next.addEventListener('click', event => go(1, event.detail === 0));
   window.addEventListener('wheel', cancelSettle, {passive: true});
-  window.addEventListener('pointerdown', () => { touching = true; cancelSettle(); }, {passive:true});
+  window.addEventListener('pointerdown', () => {
+    touching = true;
+    pressY = scrollY;
+    cancelSettle();
+  }, {passive:true});
   function release() {
+    if (!touching) return;
     touching = false;
+    // После входа по #studio заголовок может стоять чуть выше границы сцен.
+    // Обычное нажатие на солнце не должно запускать доводку прокрутки.
+    if (Math.abs(pressY - scrollY) < 3) return;
     if (enhanced && !glide && progress > 0 && progress < 1) settle = setTimeout(finishGesture, 180);
   }
   window.addEventListener('pointerup', release, {passive:true});
@@ -519,6 +622,7 @@
       renderScenes(progress);
       if (progress < .46) paintSignal(0, 0);
     } else {
+      nightImage.hidden = false;
       for (const el of [hero, signal, title, ...title.children, story, pin, cut, crumbs]) {
         el.removeAttribute('style');
       }
@@ -526,18 +630,19 @@
       paintSignal(0, 0);
     }
     showYear();
-    drawProjects(true);
+    drawProjects();
     paintMark();
     lastY = -1;
     requestPaint();
   }
   let resizeFrame;
   function resize() {
+    stopSky();
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(setup);
   }
   window.addEventListener('resize', resize, {passive:true});
-  window.addEventListener('pageshow', resize);
+  window.addEventListener('pageshow', event => { if (event.persisted) resize(); });
   reduced.addEventListener('change', setup);
   document.addEventListener('visibilitychange', () => {
     cancelSettle();
@@ -547,7 +652,7 @@
     } else {
       lastY = -1;
       requestPaint();
-      if (enhanced) settle = setTimeout(finishGesture, 150);
+      if (enhanced && progress > 0 && progress < .91) settle = setTimeout(finishGesture, 150);
     }
   });
   // Имена и специализации доступны постоянно. На телефоне раскрывается
@@ -600,6 +705,7 @@
         const button = choices[i];
         item.classList.toggle('is-active',active);
         photos[i].classList.toggle('is-active',active);
+        photos[i].inert = !active;
         button.removeAttribute(mobile ? 'aria-pressed' : 'aria-expanded');
         button.setAttribute(mobile ? 'aria-expanded' : 'aria-pressed', String(active));
         button.querySelector('path').setAttribute('d', mobile ? (active ? icons.less : icons.more) : icons.next);
@@ -640,16 +746,27 @@
       const media = item.querySelector('.about-person-card__media');
       const photo = document.createElement('span');
       photo.className = media.className;
-      photo.setAttribute('aria-hidden','true');
       const original = media.querySelector('img');
       if (original) {
-        const copy = original.cloneNode();
+        const copy = new Image();
         copy.alt = '';
+        copy.loading = 'lazy';
+        copy.decoding = 'async';
+        copy.src = original.src;
         photo.append(copy);
       } else {
         const initials = head.textContent.trim().split(/\s+/).map(part => part[0]);
         monogram(media,initials);
         monogram(photo,initials);
+      }
+      const publications = item.querySelector('.person-articles');
+      if (publications) {
+        photo.append(publications);
+        publications.addEventListener('keydown', event => {
+          if (event.key !== 'Escape' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          choices[i].focus();
+        });
       }
       pictures.append(photo);
       photos.push(photo);
@@ -668,7 +785,11 @@
       item.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
       button.addEventListener('focus', () => choose(i));
       button.addEventListener('click', () => {
-        if (!compact.matches) { choose(i); return; }
+        if (!compact.matches) {
+          choose(i);
+          if (button.matches(':focus-visible')) publications?.focus();
+          return;
+        }
         const previousTop = item.getBoundingClientRect().top;
         open = open === i ? -1 : i;
         selected = i;
@@ -680,6 +801,11 @@
         }
       });
       button.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' && !compact.matches && publications) {
+          event.preventDefault();
+          publications.focus();
+          return;
+        }
         if (event.key === 'Escape' && compact.matches) { open = -1; render(); }
         if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
         event.preventDefault();
@@ -693,11 +819,35 @@
   }
   teamDirectory();
 
-
-
   if (ctx && digit && mask && sign) {
     setup();
     document.fonts.ready.then(resize);
+  }
+})();
+
+// В каждом принципе своя деталь. При чтении весь текст доступен сразу.
+(() => {
+  const drawings = document.querySelectorAll('.principle-art');
+  if (!drawings.length || !('IntersectionObserver' in window)) return;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  function draw(art) {
+    if (!motion.matches || document.hidden || art.getAnimations?.({subtree: true}).length) return;
+    art.classList.remove('is-drawing');
+    art.getBoundingClientRect();
+    art.classList.add('is-drawing');
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .65) draw(entry.target);
+      else if (!entry.isIntersecting) entry.target.classList.remove('is-drawing');
+    }
+  }, {threshold: [0, .65]});
+  for (const art of drawings) {
+    observer.observe(art);
+    art.closest('article').addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') draw(art);
+    });
+    art.addEventListener('pointerdown', () => draw(art), {passive: true});
   }
 })();
 
@@ -728,15 +878,18 @@
     if (!img.isConnected) enlarged.append(img);
     announcement.textContent = (index + 1) + ' из ' + shots.length + '. ' + thumb.alt;
   }
+  function openPhoto(i, source) {
+    opener = source;
+    modal.showModal();
+    show(i);
+    close.focus({preventScroll:true});
+  }
   shots.forEach((shot,i) => {
     shot.setAttribute('aria-haspopup','dialog');
     shot.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      opener = shot;
-      modal.showModal();
-      show(i);
-      close.focus({preventScroll:true});
+      openPhoto(i, shot);
     });
   });
   close.addEventListener('click', () => modal.close());
@@ -765,4 +918,76 @@
     img.removeAttribute('src');
     announcement.textContent = '';
   });
+
+  // В моментальной камере те же снимки, подписи и просмотр, что в альбоме.
+  const scene = document.querySelector('.about-life__gallery');
+  const camera = scene.querySelector('.instant-camera');
+  const print = scene.querySelector('.instant-open');
+  const frame = scene.querySelector('.instant-frame');
+  const status = scene.querySelector('[role="status"]');
+  const eyes = camera.querySelector('.camera-eyes');
+  const moving = matchMedia('(prefers-reduced-motion: no-preference)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const art = camera.querySelector('img');
+  let selected = -1;
+  let developed = -1;
+  if (!shots.length) return;
+
+  function revealCamera() {
+    if (!art.naturalWidth) return;
+    scene.classList.add('has-camera');
+    print.hidden = false;
+  }
+  camera.hidden = false;
+  if (art.complete) revealCamera();
+  else art.addEventListener('load', revealCamera, {once: true});
+
+  function takePhoto() {
+    selected = (selected + 1) % shots.length;
+    const current = selected;
+    const source = shots[current].querySelector('img');
+    const photo = new Image();
+    photo.alt = source.alt;
+    photo.onload = () => {
+      if (selected !== current) return;
+      developed = current;
+      const sheet = document.createElement('span');
+      sheet.className = 'instant-sheet';
+      sheet.append(photo);
+      // Новый отпечаток ложится поверх предыдущего, пока внизу остаётся стопка.
+      frame.querySelector('.instant-sheet[aria-hidden]')?.remove();
+      frame.querySelector('.instant-sheet')?.setAttribute('aria-hidden', 'true');
+      frame.prepend(sheet);
+      print.setAttribute('aria-label', 'Увеличить фото. ' + photo.alt);
+      print.setAttribute('aria-haspopup', 'dialog');
+      print.title = 'Увеличить фотографию';
+      camera.title = 'Следующий снимок';
+      status.textContent = photo.alt;
+      if (!moving.matches || document.hidden) return;
+      scene.classList.remove('is-printing');
+      void scene.offsetWidth;
+      scene.classList.add('is-printing');
+    };
+    photo.onerror = () => {
+      if (selected === current) status.textContent = 'Снимок не загрузился. Попробуйте следующий.';
+    };
+    photo.src = source.src;
+  }
+
+  camera.addEventListener('click', takePhoto);
+  print.addEventListener('click', () => {
+    if (developed < 0) takePhoto();
+    else openPhoto(developed, print);
+  });
+  function rest() { eyes.style.removeProperty('translate'); }
+  scene.addEventListener('pointermove', event => {
+    if (!moving.matches || !fine.matches || event.pointerType !== 'mouse') return;
+    const box = camera.getBoundingClientRect();
+    const x = event.clientX - box.left - eyes.offsetLeft - eyes.offsetWidth / 2;
+    const y = event.clientY - box.top - eyes.offsetTop - eyes.offsetHeight / 2;
+    const distance = Math.max(box.width * .4, Math.hypot(x, y));
+    eyes.style.translate = `${x * 28 / distance}% ${y * 38 / distance}%`;
+  }, {passive:true});
+  scene.addEventListener('pointerleave', rest);
+  moving.addEventListener('change', rest);
 })();

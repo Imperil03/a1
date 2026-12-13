@@ -1,5 +1,6 @@
 """Общий компонент команды для tools/site.py."""
 from html import escape
+import blog
 from assembly import ROOT, prefix as page_prefix, replace
 
 START = '<!-- team:begin -->'
@@ -67,6 +68,8 @@ def render_team(page, people, *, before_intro=""):
 def render_directory(page, people, prefix):
     """Тот же состав команды с подробным описанием и выбором профиля."""
     rows = []
+    publications = {person['name']: blog.url(page['file'], blog.author_path(slug))
+                    for slug, person in blog.authors().items()}
     for person in sorted(people, key=lambda p: p['profile']['order']):
         profile = {**person, **person['profile']}
         name = escape(profile['name'])
@@ -79,13 +82,18 @@ def render_directory(page, people, prefix):
                      f'height="{int(profile["height"])}" loading="lazy" decoding="async" alt="{name}"></figure>')
         else:
             media = '<div class="about-person-card__media about-person-card__media--placeholder" aria-hidden="true"></div>'
+        author_link = ''
+        if person['name'] in publications:
+            href = escape(publications[person['name']])
+            author_link = f'''
+                    <a class="person-articles" href="{href}" aria-label="Статьи автора — {name}">Статьи автора<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>'''
         rows.append(f'''              <li>
                 <article class="about-person-card">
                   {media}
                   <div class="about-person-card__copy">
                     <h3>{name}</h3>
                     <p class="about-person-card__role">{escape(profile["role"])}</p>
-                    <p class="about-person-card__phrase">{escape(profile["description"])}</p>
+                    <p class="about-person-card__phrase">{escape(profile["description"])}</p>{author_link}
                   </div>
                 </article>
               </li>''')
@@ -95,9 +103,9 @@ def render_directory(page, people, prefix):
             <h2 id="{escape(page["heading_id"])}">{escape(page["heading"])}</h2>
           </div>
           <div class="team-directory">
-            <div class="team-view" aria-hidden="true" hidden>
+            <div class="team-view" hidden>
               <div class="team-view__photos"></div>
-              <div class="team-view__caption"><strong></strong><p></p></div>
+              <div class="team-view__caption" aria-hidden="true"><strong></strong><p></p></div>
             </div>
             <ul class="about-team__grid" aria-label="Команда A1-Интернет Эксперт">
 {items}
