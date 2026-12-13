@@ -57,27 +57,16 @@ def image_url(path, root):
 
 def journey(section, heading_id, root):
     example = section['example']
-    illustration = component('service-search', caption=esc(example['caption']),
-                             query=esc(example['query']), page=esc(example['page']),
-                             detail=esc(example['detail']), tick=TICK,
-                             image=image_url(example['image'], root),
-                             outcome=esc(example['outcome']), explanation=esc(example['explanation']))
-    steps = [f'''<li>
-  <h4><span>{n:02}.</span> {esc(item["title"])}</h4>
-  <p>{esc(item["copy"])}</p>
-</li>''' for n, item in enumerate(section['items'], 1)]
-    return f'''{heading(section, heading_id)}
-<div class="sc-route">
-  <div class="sc-route__guide">
-    <h3>{esc(section["subheading"])}</h3>
-    {paragraphs(section["copy"])}
-    <ol class="sc-route__steps">
-{lines(steps, 6)}
-    </ol>
-  </div>
-{indent(illustration, '  ')}
-</div>
-<p class="sc-journey__closing">{esc(section["closing"])}</p>'''
+    queries = [f'''<div>
+  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{esc(item["query"])}</dt>
+  <dd>{esc(item["copy"])}</dd>
+</div>''' for item in section['items']]
+    story = component('service-search', subheading=esc(section['subheading']),
+                      copy=esc(section['copy']), queries=lines(queries, 6),
+                      image=image_url(example['image'], root), alt=esc(example['alt']),
+                      brand=esc(example['brand']), title=esc(example['title']),
+                      snippet=esc(example['snippet']), caption=esc(example['caption']))
+    return f'{heading(section, heading_id)}\n{story}'
 
 
 def models(section, heading_id, root):

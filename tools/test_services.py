@@ -440,16 +440,19 @@ class ServiceTests(TestCase):
         self.assertNotIn('showreel-control', opening)
         self.assertIn('href="#seo-formats-title"', opening)
         self.assertEqual(page.stage_details, 8)
-        self.assertEqual(page.menu[:3], ['seo-growth-title', 'seo-formats-title', 'seo-assessment-title'])
+        self.assertEqual(page.sections[1:4], ['seo-formats-title', 'seo-growth-title', 'seo-assessment-title'])
         self.assertEqual(page.menu[-1], 'service-faq-title')
         self.assertNotIn('seo-pricing-title', page.menu)
         self.assertNotIn('seo-reading-title', page.ids)
         self.assertNotIn('Полезные материалы по SEO-продвижению', source)
         self.assertNotIn('data-search-example', source)
-        self.assertIn('class="sc-search-story"', source)
-        self.assertIn('замена колодок в Сургуте', source)
+        story = source.split('class="sc-search-story"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(story.count('<dt>'), 3)
+        self.assertEqual(story.count('<dd>'), 3)
+        self.assertIn('assets/service-seo/kitchen.webp', story)
+        self.assertIn('Угловые кухни на заказ', story)
         self.assertEqual(page.menu, [
-            'seo-growth-title', 'seo-formats-title', 'seo-assessment-title', 'service-cases-title',
+            'seo-formats-title', 'seo-growth-title', 'seo-assessment-title', 'service-cases-title',
             'service-process-title', 'seo-delivery-title', 'seo-reporting-title',
             'service-project-team-title', 'reviews-title', 'service-faq-title',
         ])

@@ -1,15 +1,21 @@
-<figure class="sc-search-story" data-seo-reveal>
-  <figcaption>{caption}</figcaption>
-  <div class="sc-search-path">
-    <div class="sc-search-phrase">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      {query}
-    </div>
-    <div class="sc-search-destination">
-      <div><strong>{page}</strong><span>{detail}</span></div>
-      <img src="{image}" alt="" width="1080" height="720" loading="lazy" decoding="async">
-    </div>
-    <div class="sc-search-booking">{tick}<strong>{outcome}</strong></div>
+<div class="sc-search-story">
+  <div>
+    <h3>{subheading}</h3>
+    <p>{copy}</p>
+    <dl class="sc-search-queries">
+{queries}
+    </dl>
   </div>
-  <p>{explanation}</p>
-</figure>
+  <figure class="sc-search-preview" data-seo-reveal>
+    <img src="{image}" alt="{alt}" width="860" height="646" loading="lazy" decoding="async">
+    <div class="sc-search-result">
+      <span>
+        <svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M-15 -2L0 -15 15 -2V13H-15ZM-4 13V2H4V13"/></svg>
+        {brand}
+      </span>
+      <strong>{title}</strong>
+      <p>{snippet}</p>
+    </div>
+    <figcaption>{caption}</figcaption>
+  </figure>
+</div>
