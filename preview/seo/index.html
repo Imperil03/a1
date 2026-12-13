@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../../assets/css/team.css?v=04b3b63de3">
     <link rel="stylesheet" href="../../assets/css/service.css?v=17effc655c">
-    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=5eecafee62">
+    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=f1de7c2b30">
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=a1f8dda216">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -27,7 +27,7 @@
     <script defer src="../../assets/js/offer-stack.js?v=c706008281"></script>
     <script defer src="../../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../../assets/js/service.js?v=4c2d847cac"></script>
-    <script defer src="../../assets/js/service-selection.js?v=24ac2ff2f7"></script>
+    <script defer src="../../assets/js/service-selection.js?v=3c7001910a"></script>
     <script defer src="../../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -391,34 +391,99 @@
         <section class="sc-choice sc-assessment" data-source-section="seo-assessment-title" aria-labelledby="seo-assessment-title">
           <div class="sc-container">
             <header class="sc-service-section-intro">
-              <h2 class="service-content__title" id="seo-assessment-title">Насколько SEO перспективно для вашего бизнеса?</h2>
-              <div class="sc-intro-copy"><p>Перед началом продвижения оцениваем, насколько востребованы ваши товары и услуги в поиске, с какими компаниями предстоит конкурировать и какие возможности для роста есть у вашего сайта.</p><p>Это помогает определить, в какие направления стоит вкладывать бюджет в первую очередь.</p></div>
+              <h2 class="service-content__title" id="seo-assessment-title">Насколько SEO перспективно <em>для вашего бизнеса?</em></h2>
+              <div class="sc-intro-copy"><p>Перед началом продвижения изучаем спрос на ваши товары и услуги в поиске, анализируем конкурентов и состояние сайта, учитываем задачи вашего бизнеса.</p><p>Это помогает понять, какие возможности для роста есть у вашей компании, что стоит продвигать в первую очередь и какой бюджет потребуется.</p></div>
             </header>
-            <div class="sc-analysis">
-              <div class="sc-analysis__inputs">
-                <h3>Что анализируем</h3>
+            <div class="sc-analysis" data-analysis-map>
+              <div class="sc-analysis__column sc-analysis__inputs">
+                <h3>Что изучаем</h3>
                 <ul>
-                  <li><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M9 16h30m-30 7h18M9 41h11M9 48h22"/><path class="offer-symbol-accent" d="M45 32a11 11 0 1 1-22 0 11 11 0 0 1 22 0Zm-3 8 11 11"/></svg><span>Поисковый спрос на ваши товары и услуги.</span></li>
-                  <li><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M7 11h29M7 20h20M7 31h21M7 41h18M7 50h31"/><path class="offer-symbol-accent" d="M45 43V9m-10 10L45 9l10 10"/></svg><span>Конкурентов в Яндексе и Google.</span></li>
-                  <li><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M8 8v43h45M17 42V32m10 10v-7m10 7V30m10 12V24"/><path class="offer-symbol-accent" d="m15 24 10-8 10 5L51 7m-11 0h11v11"/></svg><span>Текущие позиции и посещаемость сайта.</span></li>
-                  <li><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M5 13h15m11 0h24M5 30h32m12 0h6M5 47h7m12 0h31"/><path class="offer-symbol-accent" d="M31 13a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm18 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM24 47a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z"/></svg><span>Состояние сайта и ограничения для продвижения.</span></li>
-                  <li><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="m6 17 14-6 10 4M6 17v36l14-6 19 6 15-6V35M20 11v36M39 43v10M54 18c0 8-12 19-12 19S30 26 30 18a12 12 0 1 1 24 0z"/><circle cx="42" cy="18" r="4.5"/></svg><span>Возможности роста по отдельным направлениям бизнеса.</span></li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-output-1 seo-assessment-title-output-2" disabled>
+                      <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span id="seo-assessment-title-input-1">Поисковый спрос на ваши товары и услуги</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-output-1 seo-assessment-title-output-2 seo-assessment-title-output-3 seo-assessment-title-output-5" disabled>
+                      <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M12 50V36m18 14V22"/><path class="offer-symbol-accent" d="M48 50V8"/></svg><span id="seo-assessment-title-input-2">Сайты конкурентов и их позиции в поиске</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-output-1 seo-assessment-title-output-2 seo-assessment-title-output-4" disabled>
+                      <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><rect x="7" y="9" width="46" height="42" rx="7"/><path class="offer-symbol-accent" d="M7 32h10l5-8 9 15 7-18 5 11h10"/></svg><span id="seo-assessment-title-input-3">Текущие позиции сайта и посещаемость из поиска</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-output-3 seo-assessment-title-output-4 seo-assessment-title-output-5" disabled>
+                      <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M5 13h15m11 0h24M5 30h32m12 0h6M5 47h7m12 0h31"/><path class="offer-symbol-accent" d="M31 13a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm18 17a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM24 47a6 6 0 1 1-12 0 6 6 0 1 1 12 0Z"/></svg><span id="seo-assessment-title-input-4">Содержание, удобство и техническое состояние сайта</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-output-1 seo-assessment-title-output-4 seo-assessment-title-output-5" disabled>
+                      <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="15"/><circle class="offer-symbol-accent" cx="30" cy="30" r="6"/></svg><span id="seo-assessment-title-input-5">Ваши бизнес-цели и приоритетные направления</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
                 </ul>
-                <details class="sc-analysis__situations">
-                  <summary>Когда стоит оценить потенциал SEO<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-                  <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Нужно продвинуть новый сайт.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Позиции и посещаемость перестали расти.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Посетители есть, но обращений мало.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Нужно продвигать новые услуги или регионы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Планируется разработка или редизайн сайта.</span></li></ul>
-                </details>
               </div>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-              <div class="sc-analysis__plan">
+              <svg class="sc-analysis__lines" aria-hidden="true" focusable="false"></svg>
+              <div class="sc-analysis__column sc-analysis__outputs">
                 <h3>Что вы узнаете</h3>
-                <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Какие товары и услуги перспективнее продвигать.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>За счёт чего можно увеличить поисковый трафик.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Какие изменения потребуются на сайте.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>С каких работ стоит начать продвижение.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Какой бюджет потребуется на SEO.</span></li></ul>
-                <a class="sc-button sc-button--primary" href="#contact-title">Оценить потенциал продвижения <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                <ul>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-input-1 seo-assessment-title-input-2 seo-assessment-title-input-3 seo-assessment-title-input-5" disabled>
+                      <span id="seo-assessment-title-output-1">Какие товары и услуги стоит продвигать в первую очередь</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-input-1 seo-assessment-title-input-2 seo-assessment-title-input-3" disabled>
+                      <span id="seo-assessment-title-output-2">За счёт чего можно привлечь больше посетителей из поиска</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-input-2 seo-assessment-title-input-4" disabled>
+                      <span id="seo-assessment-title-output-3">Какие изменения потребуются на сайте</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-input-3 seo-assessment-title-input-4 seo-assessment-title-input-5" disabled>
+                      <span id="seo-assessment-title-output-4">С каких работ стоит начать продвижение</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="sc-signal" aria-describedby="seo-assessment-title-input-2 seo-assessment-title-input-4 seo-assessment-title-input-5" disabled>
+                      <span id="seo-assessment-title-output-5">На какой ежемесячный бюджет ориентироваться</span>
+                      <i aria-hidden="true"></i>
+                    </button>
+                  </li>
+                </ul>
               </div>
+            </div>
+            <div class="sc-analysis__actions">
+              <details class="sc-analysis__situations">
+                <summary>В каких ситуациях это особенно полезно?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                <ul>
+                  <li>Вы запускаете новый сайт.</li>
+                  <li>Позиции сайта и посещаемость из поиска перестали расти.</li>
+                  <li>Посетители приходят на сайт, но редко обращаются.</li>
+                  <li>Вы хотите продвигать новые товары, услуги или выйти в другие регионы.</li>
+                  <li>Вы планируете переработать существующий сайт.</li>
+                  <li>Вы хотите понять, насколько оправданны текущие расходы на SEO.</li>
+                </ul>
+              </details>
+              <a class="sc-button sc-button--primary" href="#contact-title">Оценить потенциал продвижения <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
             </div>
             <div class="sc-analysis__note">
               <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M7 47h8c13 0 12-34 27-34h10M42 5l10 8-10 8"/><path class="offer-symbol-accent" d="M7 13h8c5 0 8 5 10 11m9 13c3 7 6 10 11 10h7m-10-8 10 8-10 8"/></svg>
-              <p>Если спрос в поиске ограничен или вам необходимо получить обращения в короткие сроки, предложим рассмотреть другие инструменты привлечения клиентов — контекстную рекламу или продвижение на картах.</p>
+              <p>Если возможности для роста в поиске ограничены, мы скажем об этом до начала продвижения. Если для решения ваших задач лучше подходят другие способы привлечения клиентов, предложим рассмотреть их.</p>
             </div>
           </div>
         </section>

@@ -466,6 +466,34 @@ class ServiceTests(TestCase):
         for name in ('cases', 'team', 'reviews'):
             self.assertEqual(block(source, name), block(read(DEVELOPMENT), name))
 
+    def test_seo_assessment_links(self):
+        spec = dict(services())[SEO]['potential']
+        source = read(SEO)
+        block = source.split('data-source-section="seo-assessment-title"', 1)[1].split('</section>', 1)[0]
+        forward = [[1, 2], [1, 2, 3, 5], [1, 2, 4], [3, 4, 5], [1, 4, 5]]
+        reverse = [[1, 2, 3, 5], [1, 2, 3], [2, 4], [3, 4, 5], [2, 4, 5]]
+        self.assertEqual(spec['connections'], forward)
+        buttons = block.split('class="sc-signal"')[1:]
+        self.assertEqual(len(buttons), 10)
+        for i, (button, related) in enumerate(zip(buttons, forward + reverse, strict=True)):
+            target = 'output' if i < 5 else 'input'
+            refs = ' '.join(f'seo-assessment-title-{target}-{n}' for n in related)
+            self.assertIn(f'aria-describedby="{refs}"', button.split('>', 1)[0])
+        self.assertIn('<h3>Что изучаем</h3>', block)
+        self.assertIn('<h3>Что вы узнаете</h3>', block)
+        self.assertIn('<details class="sc-analysis__situations">', block)
+        scenarios = block.split('<details class="sc-analysis__situations">', 1)[1].split('</details>', 1)[0]
+        self.assertEqual(scenarios.count('<li>'), 6)
+        self.assertIn('Вы хотите понять, насколько оправданны текущие расходы на SEO.', scenarios)
+        self.assertIn('href="#contact-title"', block)
+
+    def test_seo_assessment_invalid_links(self):
+        spec = deepcopy(dict(services())[SEO])
+        for targets in ([0], [6], [1, 1], []):
+            spec['potential']['connections'][0] = targets
+            with self.subTest(targets=targets), self.assertRaisesRegex(ValueError, 'связи'):
+                build_service(SEO, spec)
+
     def test_models_include_their_prices(self):
         spec = deepcopy(dict(services())[SEO])
         spec['models']['items'][0].update(title='Марка & проект', price='A < B')

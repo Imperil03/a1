@@ -43,5 +43,9 @@
   "lens": "<circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"m15 15 6 6M7 11l2-2 2 2 2-3\"/>",
   "pin": "<path d=\"M12 22s8-8 8-13a8 8 0 1 0-16 0c0 5 8 13 8 13z\"/><circle cx=\"12\" cy=\"9\" r=\"3\"/>",
   "edit": "<path d=\"M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M9 15l1-4L19 2l3 3-9 9-4 1Z\"/>",
-  "region": "<path d=\"m6 17 14-6 10 4M6 17v36l14-6 19 6 15-6V35M20 11v36M39 43v10M54 18c0 8-12 19-12 19S30 26 30 18a12 12 0 1 1 24 0z\"/><circle cx=\"42\" cy=\"18\" r=\"4.5\"/>"
+  "region": "<path d=\"m6 17 14-6 10 4M6 17v36l14-6 19 6 15-6V35M20 11v36M39 43v10M54 18c0 8-12 19-12 19S30 26 30 18a12 12 0 1 1 24 0z\"/><circle cx=\"42\" cy=\"18\" r=\"4.5\"/>",
+  "search": "<circle cx=\"25\" cy=\"25\" r=\"18\"/><path class=\"offer-symbol-accent\" d=\"m38 38 15 15\"/>",
+  "ranking": "<path d=\"M12 50V36m18 14V22\"/><path class=\"offer-symbol-accent\" d=\"M48 50V8\"/>",
+  "visits": "<rect x=\"7\" y=\"9\" width=\"46\" height=\"42\" rx=\"7\"/><path class=\"offer-symbol-accent\" d=\"M7 32h10l5-8 9 15 7-18 5 11h10\"/>",
+  "business-goals": "<circle cx=\"30\" cy=\"30\" r=\"24\"/><circle cx=\"30\" cy=\"30\" r=\"15\"/><circle class=\"offer-symbol-accent\" cx=\"30\" cy=\"30\" r=\"6\"/>"
 }

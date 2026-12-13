@@ -117,31 +117,37 @@ def models(section, heading_id, root):
 
 
 def assessment(section, heading_id, root):
-    checks = [f'<li>{symbol(icon)}<span>{esc(label)}</span></li>'
-              for icon, label in zip(section['icons'], section['items'], strict=True)]
-    return f'''{heading(section, heading_id)}
-<div class="sc-analysis">
-  <div class="sc-analysis__inputs">
-    <h3>{esc(section["list_heading"])}</h3>
-    <ul>
-{lines(checks, 6)}
-    </ul>
-    <details class="sc-analysis__situations">
-      <summary>{esc(section["scenarios_heading"])}{PLUS}</summary>
-      {checklist(section["scenarios"])}
-    </details>
-  </div>
-  {ARROW}
-  <div class="sc-analysis__plan">
-    <h3>{esc(section["outcome"])}</h3>
-    {checklist(section["results"])}
-    <a class="sc-button sc-button--primary" href="#contact-title">{esc(section["action"])} {ARROW}</a>
-  </div>
-</div>
-<div class="sc-analysis__note">
-  {symbol("routes")}
-  <p>{esc(section["note"])}</p>
-</div>'''
+    # В данных номера выводов начинаются с единицы, как в брифе.
+    links = section['connections']
+    reverse = [[] for _ in section['results']]
+    for i, targets in enumerate(links, 1):
+        if (not targets or any(type(n) is not int or not 1 <= n <= len(reverse) for n in targets)
+                or len(set(targets)) != len(targets)):
+            raise ValueError(f'Некорректные связи для пункта {i} в {heading_id}')
+        for n in targets:
+            reverse[n - 1].append(i)
+    if not all(reverse) or len(links) != len(section['items']):
+        raise ValueError(f'Проверьте связи обеих колонок в {heading_id}')
+
+    def column(side, labels, targets, other, icons):
+        rows = []
+        for n, (label, related, icon) in enumerate(zip(labels, targets, icons, strict=True), 1):
+            refs = ' '.join(f'{heading_id}-{other}-{i}' for i in related)
+            rows.append(f'''<li>
+  <button type="button" class="sc-signal" aria-describedby="{refs}" disabled>
+    {symbol(icon) if icon else ''}<span id="{heading_id}-{side}-{n}">{esc(label)}</span>
+    <i aria-hidden="true"></i>
+  </button>
+</li>''')
+        return '\n'.join(rows)
+
+    return component('service-assessment', intro=heading(section, heading_id),
+                     list_heading=esc(section['list_heading']), outcome=esc(section['outcome']),
+                     inputs=column('input', section['items'], links, 'output', section['icons']),
+                     outputs=column('output', section['results'], reverse, 'input', [None] * len(reverse)),
+                     scenarios_heading=esc(section['scenarios_heading']), plus=PLUS,
+                     scenarios='\n'.join(f'<li>{esc(text)}</li>' for text in section['scenarios']),
+                     action=esc(section['action']), arrow=ARROW, routes=symbol('routes'), note=esc(section['note']))
 
 
 def scenarios(section, heading_id, root):

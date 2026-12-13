@@ -75,6 +75,107 @@
     layout();
   }
 
+  function analysisMap(map) {
+    const svg = map.querySelector('.sc-analysis__lines');
+    const inputs = [...map.querySelectorAll('.sc-analysis__inputs .sc-signal')];
+    const outputs = [...map.querySelectorAll('.sc-analysis__outputs .sc-signal')];
+    const signals = [...inputs, ...outputs];
+    const markers = signals.map(button => button.querySelector('i'));
+    const nodes = new Map(signals.map(button => [button.querySelector('span').id, button]));
+    const compact = matchMedia('(max-width: 759px)');
+    let selected;
+
+    // У каждой пары одна линия. Направление подсветки зависит от выбранной колонки.
+    const edges = inputs.flatMap((from, row) =>
+      from.getAttribute('aria-describedby').split(' ').map(id => {
+        const to = nodes.get(id);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('pathLength', '1');
+        svg.append(path);
+        return {from, to, path, lane: (row + outputs.indexOf(to)) % outputs.length};
+      })
+    );
+
+    function draw() {
+      const frame = svg.getBoundingClientRect();
+      if (!frame.width || !frame.height) return;
+      const points = new Map(signals.map((button, i) => {
+        const dot = markers[i].getBoundingClientRect();
+        return [button, [dot.left + dot.width / 2 - frame.left, dot.top + dot.height / 2 - frame.top]];
+      }));
+      svg.setAttribute('viewBox', `0 0 ${frame.width} ${frame.height}`);
+      for (const {from, to, path, lane} of edges) {
+        const [x, y] = points.get(from);
+        const [endX, endY] = points.get(to);
+        if (compact.matches) {
+          // На телефоне линии идут по свободному полю слева от обеих колонок.
+          const rail = 3 + lane * 5;
+          const radius = 8;
+          path.setAttribute('d', `M${x} ${y} H${rail + radius} Q${rail} ${y} ${rail} ${y + radius} ` +
+            `V${endY - radius} Q${rail} ${endY} ${rail + radius} ${endY} H${endX}`);
+        } else {
+          const bend = (endX - x) * .47;
+          path.setAttribute('d', `M${x} ${y} C${x + bend} ${y} ${endX - bend} ${endY} ${endX} ${endY}`);
+        }
+      }
+    }
+
+    function select(button) {
+      if (button === selected) return;
+      selected = button;
+      const linked = new Set();
+      for (const {from, to, path} of edges) {
+        const on = button === from || button === to;
+        path.classList.toggle('is-linked', on);
+        path.classList.toggle('is-reversed', button === to);
+        if (on) {
+          linked.add(button === from ? to : from);
+          svg.append(path);
+        }
+      }
+      for (const item of signals) {
+        item.setAttribute('aria-pressed', String(item === button));
+        item.classList.toggle('is-linked', linked.has(item));
+      }
+    }
+
+    for (const group of [inputs, outputs]) {
+      group.forEach((button, i) => {
+        button.disabled = false;
+        button.addEventListener('click', () => select(button));
+        button.addEventListener('focus', () => select(button));
+        button.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse' && !map.querySelector(':focus-visible')) select(button);
+        });
+        button.addEventListener('keydown', event => {
+          const next = {ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: group.length - 1}[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          group[(next + group.length) % group.length].focus();
+        });
+      });
+    }
+
+    map.dataset.ready = '';
+    draw();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(draw);
+      [map, ...signals].forEach(element => observer.observe(element));
+    } else {
+      window.addEventListener('resize', draw);
+    }
+    document.fonts?.ready.then(draw);
+    if ('IntersectionObserver' in window) {
+      const entry = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return;
+        if (!selected) select(inputs[0]);
+        entry.disconnect();
+      }, {threshold: .1});
+      entry.observe(map);
+    } else select(inputs[0]);
+  }
+
+
   function searchExample(example) {
     const field = example.querySelector('select');
     const label = example.querySelector('[data-prompt]');
@@ -151,6 +252,7 @@
   }
 
   enablePreview();
+  document.querySelectorAll('[data-analysis-map]').forEach(analysisMap);
   document.querySelectorAll('[data-search-example]').forEach(searchExample);
   document.querySelectorAll('[data-needs]').forEach(solutions);
 })();
