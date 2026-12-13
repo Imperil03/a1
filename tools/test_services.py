@@ -371,7 +371,13 @@ class ServiceTests(TestCase):
         self.assertIn('action="mailto:hr@a1-reklama.ru"', source)
         self.assertNotIn('type="file"', source)
         self.assertEqual(source.count('href="./" aria-current="page">Вакансии'), 2)
-        self.assertEqual(source.count('type="checkbox"'), 9)
+        traits = source.split('id="fit-intro"', 1)[1].split('</ul>', 1)[0]
+        self.assertEqual(traits.count('<li>'), 9)
+        self.assertNotIn('<input', traits)
+        projects = source.split('class="project-stream"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(projects.count('class="project-icon"'), 4)
+        self.assertNotIn('<img', projects)
+        self.assertEqual(source.count('class="career-eyes"'), 2)
         self.assertEqual(source.count('<details class="vacancy"'), 3)
         for job in data('careers'):
             anchor = 'job-' + job['id']

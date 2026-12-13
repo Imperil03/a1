@@ -282,7 +282,7 @@
 .job-share[hidden] { display: none; }
 
 /* Работа в агентстве */
-.career-inner > h2 { margin-bottom: var(--section-heading-gap); }
+.career-inner:not(.career-split) > h2 { margin-bottom: var(--section-heading-gap); }
 .career-trio dt svg {
   width: 1.8em;
   height: 1.8em;
@@ -310,17 +310,25 @@
 .career-dark .career-link { text-decoration-color: #c2afce; }
 .career-dark .career-link:is(:hover, :focus-visible) { color: #ffab7e; }
 .career-dark a:focus-visible { outline-color: #ffab7e; }
+.project-stream { --project-icon: clamp(60px, 5vw, 88px); }
 .project-stream a {
   display: grid;
-  grid-template-columns: 18% 1fr auto;
+  grid-template-columns: var(--project-icon) minmax(0, 1fr) auto;
   gap: clamp(14px, 1.6vw, 36px);
-  align-items: center;
+  align-items: start;
   padding-block: 1.45em;
   border-bottom: 1px solid #644d70;
 }
 .project-stream a:first-child { padding-top: 0; }
-.project-stream img { width: 100%; height: auto; border-radius: 12px; }
-.project-stream svg { width: 1.6em; height: 1.6em; }
+.project-icon {
+  width: var(--project-icon);
+  height: auto;
+  margin-top: calc(var(--project-icon) * -.08);
+  color: var(--paper);
+  stroke-width: 2;
+}
+.project-stroke { stroke: var(--orange); stroke-width: 2.6; }
+.project-stream svg:last-child { width: 1.55em; height: 1.55em; }
 .project-stream a:is(:hover, :focus-visible) { color: #ffab7e; }
 .project-stream p { font-size: .96em; line-height: 1.45; margin-top: .5em; }
 .office-photo {
@@ -353,48 +361,18 @@
   .career-growth .office-photo { max-height: 76vh; }
 }
 
-/* Личный список для самопроверки */
+/* Условия совместной работы */
 .career-fit { grid-template-rows: auto 1fr; }
-.career-fit ul { grid-row: 1 / 3; grid-column: 2; }
-.career-fit li { border-bottom: 1px solid var(--surface-line); }
-.career-fit label {
-  display: flex;
-  align-items: baseline;
-  gap: 1em;
-  padding-block: .84em;
-  min-height: 48px;
+.fit-traits { grid-row: 1 / 3; grid-column: 2; }
+.fit-traits ul {
+  margin-top: 1.2em;
+  padding-left: 1.15em;
+  list-style: disc;
   color: var(--text-body);
-  cursor: pointer;
 }
-.career-fit li:first-child label { padding-top: .25em; }
-.career-fit label:is(:hover, :focus-within) { color: var(--career-link); }
-.career-fit input {
-  appearance: none;
-  position: relative;
-  top: .24em;
-  display: grid;
-  place-content: center;
-  border: 1.5px solid var(--surface-control);
-  border-radius: 6px;
-  width: 1.3em;
-  height: 1.3em;
-  flex: none;
-  cursor: pointer;
-  margin: 0;
-  background: transparent;
-  font: inherit;
-}
-.career-fit input:checked { background: var(--action); border-color: var(--action); }
-.career-fit input::after {
-  content: "";
-  display: block;
-  width: .38em;
-  height: .72em;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-10%) rotate(45deg) scale(0);
-}
-.career-fit input:checked::after { transform: translateY(-10%) rotate(45deg); }
+.fit-traits li { padding-left: .3em; }
+.fit-traits li + li { margin-top: .72em; }
+.fit-traits li::marker { color: var(--action); }
 .fit-note {
   max-width: 48ch;
   color: var(--ink);
@@ -506,10 +484,9 @@ html:has(#career-dialog[open]) { overflow: hidden; }
   .career-work article { grid-template-rows: auto 1fr; grid-template-columns: 36% 1fr; column-gap: 28px; }
   .career-work .office-photo { grid-row: 1 / 3; margin: 0; aspect-ratio: 1.05; }
   .career-growth .office-photo { aspect-ratio: 2; object-position: 50% 40%; }
-  .project-stream a { grid-template-columns: 110px 1fr auto; gap: 24px; }
   .career-fit { row-gap: 24px; }
-  .career-fit ul { grid-area: auto; }
-  .fit-note { padding: 0; border: none; max-width: 65ch; }
+  .fit-traits { grid-area: auto; }
+  .fit-note { margin-top: .5em; max-width: 65ch; }
   #application .career-split { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
   .career-folder { width: 100%; }
   .vacancy-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -555,10 +532,11 @@ html:has(#career-dialog[open]) { overflow: hidden; }
   .vacancy-actions { gap: 10px 20px; }
   .vacancy-actions .button { width: 100%; }
   .job-share { margin-inline: auto; }
-  .project-stream a { grid-template-columns: 74px 1fr auto; gap: 14px; }
+  .project-stream { --project-icon: clamp(42px, 12vw, 56px); }
+  .project-stream a { gap: 12px; align-items: center; }
   .project-stream a div { display: contents; }
-  .project-stream svg { grid-area: 1 / 3; width: 22px; }
-  .project-stream img { aspect-ratio: 1; object-fit: cover; }
+  .project-icon { margin: 0; }
+  .project-stream svg:last-child { grid-area: 1 / 3; width: 22px; height: 22px; }
   .project-stream p { grid-column: 1 / -1; margin: 0; }
   .project-stream h3 { overflow-wrap: anywhere; }
   .career-actions { gap: 10px 16px; }
@@ -585,7 +563,6 @@ html:has(#career-dialog[open]) { overflow: hidden; }
 @media (max-width: 377px) {
   .careers-stage .career-actions { flex-direction: column; align-items: stretch; margin-bottom: 14px; }
   .careers-stage .career-link { justify-content: center; }
-  .project-stream a { grid-template-columns: 56px 1fr 20px; gap: 12px; }
   .vacancy-pay { display: block; }
   .vacancy-pay strong { font-size: 20px; }
   .career-path ol { gap: .45em; }
@@ -598,16 +575,19 @@ html:has(#career-dialog[open]) { overflow: hidden; }
   .career-seat:is(:hover, :focus-visible) .career-eyes { animation: wink .36s ease; }
   .seat-pointer { transition: transform .45s var(--career-ease); }
   .career-seat:is(:hover, :focus-visible) .seat-pointer { transform: translate(-14%, -8%) rotate(-8deg); }
-  .vacancy-toggle, .vacancy-toggle::after, .project-stream svg, .career-fit input::after {
+  .vacancy-toggle, .vacancy-toggle::after, .project-stream svg:last-child {
     transition: transform .28s var(--career-ease), background-color .2s;
   }
-  .project-stream a:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  .project-stream a:is(:hover, :focus-visible) svg:last-child { transform: translate(3px, -3px); }
+  .project-stream a:is(:hover, :focus-visible) .project-stroke {
+    stroke-dasharray: 1;
+    animation: project-draw .52s var(--career-ease);
+  }
   .vacancy[open] .vacancy-body, #career-dialog[open] { animation: career-in .32s var(--career-ease); }
 }
+@keyframes project-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes wink { 50% { scale: 1 .09; } }
 @keyframes career-in { from { opacity: .5; transform: translateY(10px); } }
 @media (forced-colors: active) {
-  .career-fit input { appearance: auto; }
-  .career-fit input::after { display: none; }
   .vacancy-toggle::before, .vacancy-toggle::after { background: ButtonText; }
 }
