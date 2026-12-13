@@ -99,18 +99,57 @@ def folded_steps(section, heading_id, root):
             + indent('\n'.join(stages), '    ') + '\n  </ol>\n</div>')
 
 
-def process(section, heading_id, root):
+def stage_scene(scene, spec, root):
+    """Рисунки и сценарии принадлежат этапам, примеры не зависят от адреса страницы."""
+    name = scene['name']
+    if name not in ('questions', 'route', 'editor', 'phone', 'lead', 'crawler'):
+        raise ValueError(f'Неизвестный пример этапа — {name}')
+    slots = {key: esc(value) for key, value in scene.items() if key != 'name' and isinstance(value, str)}
+    if name in ('questions', 'phone', 'crawler'):
+        slots['projector'] = media(root, spec['process']['example_image'])
+    if name in ('phone', 'lead'):
+        slots['item'] = esc(spec['process']['example_item'])
+    if name == 'questions':
+        slots['findings'] = '\n'.join(
+            f'<li><b>{esc(label)}</b><span>{esc(fact)}</span>'
+            f'<b hidden>{esc(feature)}</b><span hidden>{esc(task)}</span></li>'
+            for label, fact, feature, task in scene['findings'])
+    elif name == 'route':
+        slots['sections'] = '\n'.join(
+            f'<div class="route-place route-{key}">{esc(label)}</div>'
+            for key, label in zip(('home', 'nav', 'service'), scene['sections'], strict=True))
+    elif name == 'editor':
+        slots['facts'] = '\n'.join(
+            f'<li><b>{esc(label)}</b> {esc(detail)}</li>'
+            for label, detail in scene['facts'])
+    elif name == 'phone':
+        lead = next((i for i, item in enumerate(spec['process']['items'], 1)
+                     if item.get('scene', {}).get('name') == 'lead'), None)
+        slots['submit'] = (f'<a class="phone-submit" href="#service-stage-{lead}" '
+                           'aria-label="Отправить — перейти к проверке заявки">Отправить</a>'
+                           if lead else '<span class="phone-submit">Отправить</span>')
+        slots['hint'] = ('«Отправить» ведёт к проверке заявки.' if lead
+                         else 'Теперь видны и номер, и кнопка.')
+    return component('service-scene-' + name, root=root, **slots)
+
+
+def process(section, heading_id, root, spec):
     sprite = media(root, section['sprite'])
     stages = []
     for n, stage in enumerate(section['items'], 1):
         name = esc(stage['heading'])
+        scene = stage.get('scene')
+        extra = ''
+        if scene:
+            extra = '\n' + indent(stage_scene(scene, spec, root), '    ')
+        exhibit = 'exhibit scene-host' if scene else 'exhibit'
         stages.append(f'''<li class="beat">
   <div class="chapter">
     <h3 id="service-stage-{n}"><span class="num" aria-hidden="true">{n:02}.</span> <span class="name">{name}</span></h3>
     <div class="work"><p>{esc(stage["work"])}</p></div>
     <p class="outcome"><span class="result-label">Результат этапа:</span> {esc(stage["result"])}</p>
   </div>
-  <div class="exhibit">
+  <div class="{exhibit}">{extra}
     <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. {name}">
       <svg class="stage-art" role="img" aria-label="{esc(stage["alt"])}" width="1200" height="820" viewBox="0 0 1200 820"><use href="{sprite}#{esc(stage["symbol"])}"/></svg>
       <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
@@ -487,6 +526,8 @@ def asset_groups(spec, sections):
             groups.add('offers')
         if renderer in (formats, approach, process, handover):
             groups.add('service-delivery')
+        if renderer is process and any(item.get('scene') for item in spec[key]['items']):
+            groups.add('service-scenes')
         if renderer in (tasks, quality, landing, assessment, channels, folded_steps, reporting, evolution):
             groups.add('service-advertising')
         if 'sc-block' in classes.split() or 'director' in spec[key] or (key == 'team' and 'details' in spec[key]):
@@ -526,6 +567,8 @@ def render(page, spec, *, plan, assets, shared, video_control):
                                        before_intro=context)
         elif key == 'reviews':
             content = reviews.render_reviews(dict(section, file=page), data('reviews'))
+        elif renderer is process:
+            content = process(section, heading_id, root, spec)
         else:
             content = renderer(section, heading_id, root)
         if 'director' in section:

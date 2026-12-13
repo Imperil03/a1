@@ -1,0 +1,28 @@
+<div class="stage-scene copy-edit" data-example="editor" role="group" aria-label="{heading}" hidden>
+  <strong class="scene-question">{heading}</strong>
+  <div class="copy-document">
+    <div class="copy-toolbar">
+      <span aria-hidden="true"><b>Б</b><i>К</i><u>Ч</u></span>
+      <button type="button" class="copy-undo" aria-label="Вернуть исходный текст" title="Вернуть исходный текст" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 9l6 6M3 9h11a7 7 0 0 1 7 7v4"/></svg>
+      </button>
+    </div>
+    <div class="copy-page">
+      <div class="copy-draft"><span>{draft}</span></div>
+      <ul class="copy-facts" role="list" hidden>
+        {facts}
+      </ul>
+      <span class="copy-cliche" hidden><span>{cliche}</span></span>
+    </div>
+  </div>
+  <div class="scene-foot">
+    <p role="status">
+      <span>Этот текст подошёл бы почти любой компании.</span>
+      <span hidden>{result}</span>
+      <span hidden>Редактор настаивает на фактах.</span>
+    </p>
+    <button class="scene-act" type="button"><span>Добавить конкретики</span><span hidden>Вернуть штамп</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>

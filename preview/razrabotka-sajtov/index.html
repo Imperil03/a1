@@ -16,7 +16,8 @@
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../../assets/css/team.css?v=04b3b63de3">
     <link rel="stylesheet" href="../../assets/css/service.css?v=17effc655c">
-    <link rel="stylesheet" href="../../assets/css/service-delivery.css?v=0e773d2383">
+    <link rel="stylesheet" href="../../assets/css/service-delivery.css?v=b78e3602fb">
+    <link rel="stylesheet" href="../../assets/css/service-scenes.css?v=20f15af356">
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -27,7 +28,8 @@
     <script defer src="../../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../../assets/js/service.js?v=8b823850a9"></script>
-    <script defer src="../../assets/js/service-delivery.js?v=b3667b7ef6"></script>
+    <script defer src="../../assets/js/service-delivery.js?v=3d8e6e77df"></script>
+    <script defer src="../../assets/js/service-scenes.js?v=488adfab8e"></script>
     <script defer src="../../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -426,9 +428,31 @@
                   <div class="work"><p>Изучаем ваш бизнес, продукцию или услуги, потребности клиентов и сайты конкурентов. Определяем задачи будущего сайта и требования к его функциональности.</p></div>
                   <p class="outcome"><span class="result-label">Результат этапа:</span> Согласованные задачи и требования к сайту.</p>
                 </div>
-                <div class="exhibit">
+                <div class="exhibit scene-host">
+                  <div class="stage-scene client-study" data-example="questions" role="group" aria-label="Как изучаем бизнес?" hidden>
+                    <strong class="scene-question">Как изучаем бизнес?</strong>
+                    <div class="study-brief">
+                      <div><strong>Прокат проекторов</strong><p>«Сейчас принимаем заказы по телефону. Хотим, чтобы клиенты сами бронировали технику на сайте».</p></div>
+                      <img src="../../assets/service-development/projector.webp?v=4c216d53c2" width="720" height="360" loading="lazy" decoding="async" alt="">
+                    </div>
+                    <ul class="study-findings" role="list" hidden>
+                      <li><b>Бизнес</b><span>Менеджер проверяет свободные даты в 1С.</span><b hidden>Календарь</b><span hidden>Сверять даты аренды с 1С</span></li>
+                      <li><b>Клиенты</b><span>Не знают, какой проектор подойдёт для их зала.</span><b hidden>Подбор</b><span hidden>Учитывать размер зала</span></li>
+                      <li><b>Конкуренты</b><span>Условия доставки можно узнать только по телефону.</span><b hidden>Доставка</b><span hidden>Показывать условия до бронирования</span></li>
+                    </ul>
+                    <div class="scene-foot">
+                      <p role="status">
+                        <span>Пример задачи для компании, которая запускает первый сайт.</span>
+                        <span hidden>Изучили процесс аренды, вопросы клиентов и сайты конкурентов.</span>
+                        <span hidden>Так появились три требования к будущему сайту.</span>
+                      </p>
+                      <button class="scene-act" type="button"><span>Что выяснили</span><span hidden>К требованиям</span><span hidden>Сначала</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
                   <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Аналитика и исследование">
-                    <svg class="stage-art" role="img" aria-label="Портрет пользователя. Цель, поведение, вопрос о цене и препятствие при обращении." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=58884e350f#persona"/></svg>
+                    <svg class="stage-art" role="img" aria-label="Портрет клиента проката. Ему важно выбрать проектор для зала и узнать, свободен ли он на нужную дату." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=a5190cbabd#persona"/></svg>
                     <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                   </button>
                 </div>
@@ -439,9 +463,41 @@
                   <div class="work"><p>Проектируем разделы, навигацию и содержание страниц. Создаём прототипы — предварительные макеты, которые позволяют согласовать устройство сайта до разработки дизайна.</p></div>
                   <p class="outcome"><span class="result-label">Результат этапа:</span> Структура сайта и прототипы ключевых страниц.</p>
                 </div>
-                <div class="exhibit">
+                <div class="exhibit scene-host">
+                  <div class="stage-scene site-route" data-example="route" role="group" aria-label="Как найти аренду проектора?" hidden>
+                    <strong class="scene-question">Как найти аренду проектора?</strong>
+                    <div class="route-map">
+                      <div class="route-query">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3Z"/></svg>
+                        <span>Главная</span>
+                      </div>
+                      <div class="route-body">
+                        <svg class="route-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                          <path class="route-long" d="M50 0V6Q50 11 46 11H25Q20 11 20 17V34H80V80H20"/>
+                          <path class="route-short" d="M50 0V60H75"/>
+                        </svg>
+                        <div class="route-place route-home">Каталог</div>
+                        <div class="route-place route-nav">Оборудование</div>
+                        <div class="route-place route-service">Для презентаций</div>
+                        <div class="route-place route-goal">
+                          <b>Аренда проекторов</b>
+                          <small>Подбор по залу и свободные даты</small>
+                        </div>
+                        <svg viewBox="0 0 21 33" aria-hidden="true" class="scene-pointer"><use href="../../assets/blog/covers.svg#cursor"/></svg>
+                      </div>
+                    </div>
+                    <div class="scene-foot">
+                      <p role="status">
+                        <span>Услуга спрятана за тремя разделами. В таком меню легко запутаться.</span>
+                        <span hidden>Выносим услугу в главное меню. Теперь до неё один переход.</span>
+                      </p>
+                      <button class="scene-act" type="button"><span>Упростить меню</span><span hidden>Сначала</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
                   <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Структура и прототипы">
-                    <svg class="stage-art" role="img" aria-label="Карта сайта и прототип главной страницы с навигацией и основными блоками." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=58884e350f#prototype"/></svg>
+                    <svg class="stage-art" role="img" aria-label="Карта сайта и прототип главной страницы с навигацией и основными блоками." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=a5190cbabd#prototype"/></svg>
                     <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                   </button>
                 </div>
@@ -452,9 +508,39 @@
                   <div class="work"><p>Готовим и редактируем тексты, подбираем фотографии и иллюстрации. Работаем с вашими материалами или подготавливаем новые в соответствии с согласованным объёмом работ.</p></div>
                   <p class="outcome"><span class="result-label">Результат этапа:</span> Тексты и визуальные материалы для страниц сайта.</p>
                 </div>
-                <div class="exhibit">
+                <div class="exhibit scene-host">
+                  <div class="stage-scene copy-edit" data-example="editor" role="group" aria-label="Что стоит за общими словами?" hidden>
+                    <strong class="scene-question">Что стоит за общими словами?</strong>
+                    <div class="copy-document">
+                      <div class="copy-toolbar">
+                        <span aria-hidden="true"><b>Б</b><i>К</i><u>Ч</u></span>
+                        <button type="button" class="copy-undo" aria-label="Вернуть исходный текст" title="Вернуть исходный текст" disabled>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 9l6 6M3 9h11a7 7 0 0 1 7 7v4"/></svg>
+                        </button>
+                      </div>
+                      <div class="copy-page">
+                        <div class="copy-draft"><span>Мы — динамично развивающаяся компания с многолетним опытом работы. Предлагаем качественные услуги и индивидуальный подход к каждому клиенту.</span></div>
+                        <ul class="copy-facts" role="list" hidden>
+                          <li><b>С 2018 года</b> сдаём проекторы в аренду для лекций и конференций.</li>
+                          <li><b>36 проекторов</b> в нашем парке. Начинали с двух.</li>
+                          <li><b>3 инженера</b> проверяют технику перед каждой выдачей.</li>
+                        </ul>
+                        <span class="copy-cliche" hidden><span>Мы — динамично развивающаяся компания.</span></span>
+                      </div>
+                    </div>
+                    <div class="scene-foot">
+                      <p role="status">
+                        <span>Этот текст подошёл бы почти любой компании.</span>
+                        <span hidden>Теперь видно, как выросла компания и кто в ней работает.</span>
+                        <span hidden>Редактор настаивает на фактах.</span>
+                      </p>
+                      <button class="scene-act" type="button"><span>Добавить конкретики</span><span hidden>Вернуть штамп</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
                   <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Подготовка контента">
-                    <svg class="stage-art" role="img" aria-label="Разметка контента. Заголовки, текст и место для иллюстрации." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=58884e350f#content"/></svg>
+                    <svg class="stage-art" role="img" aria-label="Разметка контента. Заголовки, текст и место для иллюстрации." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=a5190cbabd#content"/></svg>
                     <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                   </button>
                 </div>
@@ -465,9 +551,50 @@
                   <div class="work"><p>Разрабатываем визуальную концепцию с учётом фирменного стиля компании, особенностей продукта и удобства пользователей. Создаём дизайн страниц для компьютеров, планшетов и смартфонов.</p></div>
                   <p class="outcome"><span class="result-label">Результат этапа:</span> Согласованный дизайн будущего сайта.</p>
                 </div>
-                <div class="exhibit">
+                <div class="exhibit scene-host">
+                  <div class="stage-scene phone-test" data-example="phone" role="group" aria-label="Удобно ли оставить заявку?" hidden>
+                    <strong class="scene-question">Удобно ли оставить заявку?</strong>
+                    <div class="phone-layout">
+                      <div class="phone-device">
+                        <div class="phone-display">
+                          <div class="phone-head" aria-hidden="true">
+                            <img src="../../assets/service-development/projector.webp?v=4c216d53c2" width="720" height="360" loading="lazy" decoding="async" alt="">
+                            <svg viewBox="0 0 24 24"><path d="M2 6H22M2 12h20M2 18h20"/></svg>
+                          </div>
+                          <div class="phone-main">
+                            <strong>Аренда проектора</strong>
+                            <button class="phone-field" type="button" aria-label="Телефон, показать экранную клавиатуру">
+                              <span>Телефон</span><span hidden>+7 (•••) •••-••-••</span>
+                            </button>
+                            <a class="phone-submit" href="#service-stage-5" aria-label="Отправить — перейти к проверке заявки">Отправить</a>
+                          </div>
+                          <div class="phone-chat" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2h-9l-6 4v-4q-1 0-1-2ZM8 9h8M8 13h5"/></svg>
+                          </div>
+                          <div class="phone-call" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 3-4 2A20 20 0 0 1 3 7Q2 3 5 3Z"/></svg>Позвонить</div>
+                          <div class="phone-keys" aria-hidden="true">
+                            <span>1</span><span>2</span><span>3</span>
+                            <span>4</span><span>5</span><span>6</span>
+                            <span>7</span><span>8</span><span>9</span>
+                            <span>+</span><span>0</span><span><svg viewBox="0 0 24 24"><path d="M2 12 8 5h14v14H8ZM11 9l6 6m0-6-6 6"/></svg></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="phone-notes">
+                        <div role="status">
+                          <div><strong>Всё на месте?</strong><p>Нажмите на поле «Телефон». Посмотрим, что изменится при вводе номера.</p></div>
+                          <div hidden><strong>Где кнопка?</strong><p>Клавиатура закрыла кнопку, а чат мешает проверить номер.</p></div>
+                          <div hidden><strong>Теперь удобно</strong><p>Чат свернули, форму подняли. «Отправить» ведёт к проверке заявки.</p></div>
+                        </div>
+                        <button class="scene-act" type="button" hidden><span>Адаптировать</span><span hidden>Сначала</span>
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <svg viewBox="0 0 21 33" aria-hidden="true" class="scene-pointer"><use href="../../assets/blog/covers.svg#cursor"/></svg>
+                      </div>
+                    </div>
+                  </div>
                   <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Дизайн сайта">
-                    <svg class="stage-art" role="img" aria-label="Дизайн интерфейса. Типографика Onest, палитра, декоративная графика и кнопка." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=58884e350f#design"/></svg>
+                    <svg class="stage-art" role="img" aria-label="Дизайн интерфейса. Типографика Onest, палитра, декоративная графика и кнопка." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=a5190cbabd#design"/></svg>
                     <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                   </button>
                 </div>
@@ -478,9 +605,57 @@
                   <div class="work"><p>Превращаем дизайн в работающий сайт. Подключаем систему управления, реализуем согласованные функции и при необходимости интегрируем сайт с CRM, 1С, сервисами оплаты и доставки.</p></div>
                   <p class="outcome"><span class="result-label">Результат этапа:</span> Рабочая версия сайта на тестовом адресе.</p>
                 </div>
-                <div class="exhibit">
+                <div class="exhibit scene-host">
+                  <div class="lead-proof" data-example="lead" role="group" aria-label="Заявка есть. А бронь?" hidden>
+                    <strong class="proof-question">Заявка есть. А бронь?</strong>
+                    <div class="proof-flow">
+                      <div class="proof-window">
+                        <div class="proof-bar"><i></i><i></i><i></i>Сайт</div>
+                        <div class="proof-form">
+                          <strong>Аренда проектора</strong>
+                          <div class="proof-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M9 15l2 2 4-4"/></svg>На субботу</div>
+                          <button class="proof-send" type="button">Отправить<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+                        </div>
+                        <div class="proof-thanks" hidden>
+                          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#a5dfca" stroke="none"/><path d="m11 20 6 6 12-12" stroke-width="3"/></svg>
+                          <strong>Спасибо!</strong>
+                          <span>Заявка принята</span>
+                        </div>
+                      </div>
+                      <svg class="proof-paths" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0 150C60 150 24 50 97 50"/>
+                        <path d="M0 150H97"/>
+                        <path d="M0 150C60 150 24 250 97 250"/>
+                      </svg>
+                      <span class="proof-origin" aria-hidden="true"></span>
+                      <div class="proof-services">
+                        <div class="proof-row">
+                          <span class="proof-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 7 9 7 9-7"/></svg></span>
+                          <div><b>Почта</b><span>Письмо пришло</span></div>
+                        </div>
+                        <div class="proof-row">
+                          <span class="proof-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1c0-8 16-8 16 0v1Z"/></svg></span>
+                          <div><b>CRM</b><span>Заявка создана</span></div>
+                        </div>
+                        <div class="proof-row">
+                          <span class="proof-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10m-4-18 9 5v4"/></svg></span>
+                          <div><b>1С</b><span></span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="proof-outcome">
+                      <p role="status" aria-atomic="true">
+                        <span>На субботу остался один проектор. Что произойдёт после отправки заявки?</span>
+                        <span hidden><b>Резерва нет.</b> Менеджер получил заявку, но тот же проектор всё ещё можно сдать другому клиенту.</span>
+                        <span hidden><b>1С подтвердила бронь.</b> Сайт больше не предлагает этот проектор на субботу.</span>
+                        <span hidden>Проверяем, куда попала заявка…</span>
+                        <span hidden>Сайт запрашивает резерв в 1С и ждёт подтверждения…</span>
+                      </p>
+                      <button class="proof-next scene-act" type="button" hidden><span>Подключить 1С</span><span hidden>Сначала</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+                    </div>
+                  </div>
                   <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Разработка и интеграции">
-                    <svg class="stage-art" role="img" aria-label="Из формы заявки данные передаются в CRM, почту и аналитику." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=58884e350f#development"/></svg>
+                    <svg class="stage-art" role="img" aria-label="Из формы бронирования заявка попадает в CRM, письмо уходит на почту, а 1С резервирует проектор." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=a5190cbabd#development"/></svg>
                     <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                   </button>
                 </div>
@@ -491,9 +666,52 @@
                   <div class="work"><p>Проверяем работу сайта на разных устройствах, тестируем формы и интеграции. Настраиваем веб-аналитику, подготавливаем сайт к индексации поисковыми системами и публикуем его на основном домене.</p></div>
                   <p class="outcome"><span class="result-label">Результат этапа:</span> Готовый к работе сайт.</p>
                 </div>
-                <div class="exhibit">
+                <div class="exhibit scene-host">
+                  <div class="stage-scene site-scan" data-example="crawler" role="group" aria-label="Страница открыта для поиска?" hidden>
+                    <strong class="scene-question">Страница открыта для поиска?</strong>
+                    <div class="scan-modes" role="group" aria-label="Режим просмотра">
+                      <button type="button" aria-pressed="true">Глазами клиента</button>
+                      <button type="button" aria-pressed="false">Глазами робота</button>
+                    </div>
+                    <div class="scan-window">
+                      <div class="scene-chrome"><i></i><i></i><i></i><span>Пример страницы</span></div>
+                      <div class="scan-web" aria-hidden="true">
+                        <div><b>Аренда проекторов</b><span>Выбрать дату</span></div>
+                        <img src="../../assets/service-development/projector.webp?v=4c216d53c2" alt="" width="720" height="360" loading="lazy" decoding="async">
+                      </div>
+                      <div class="scan-beam" aria-hidden="true"></div>
+                      <div class="scan-code" aria-hidden="true">
+                        <div class="scan-warning"><code>noindex</code><span>Индексация запрещена</span></div>
+                        <div class="scan-success"><svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></svg>Индексация разрешена</div>
+                      </div>
+                      <svg class="scan-bot" aria-hidden="true" viewBox="0 0 44 42" shape-rendering="crispEdges">
+                        <path fill="#2a1536" d="M21 2h2v7h-2zM19 0h6v5h-6z"/>
+                        <path fill="#ff792c" d="M20 1h4v3h-4z"/>
+                        <path fill="#2a1536" d="M10 8h24v2h4v4h2v4h3v11h-5v3h-4v2H10v-2H6v-3H1V18h3v-4h2v-4h4z"/>
+                        <path fill="#ff7124" d="M10 10h24v2h2v2h2v14h-2v2h-3v2H11v-2H8v-2H6V14h2v-2h2zM3 20h2v7H3zm36 0h2v7h-2z"/>
+                        <path fill="#ffca74" d="M10 10h24v2H10v2H8v10H6V14h2v-2h2z"/>
+                        <path fill="#b53819" d="M36 19h2v9h-2v2h-3v2H11v-2h22v-2h3z"/>
+                        <path fill="#2a1536" d="M11 15h22v2h2v9h-2v2H11v-2H9v-9h2z"/>
+                        <path fill="#a7ffe7" class="scan-eyes" d="M15 18h3v7h-3zm11 0h3v7h-3z"/>
+                        <path fill="#a7ffe7" class="scan-smile" d="M13 21h2v-2h3v2h2v2h-2v-1h-3v1h-2zm11 0h2v-2h3v2h2v2h-2v-1h-3v1h-2zm-5 4h6v1h-6z"/>
+                        <path fill="#2a1536" d="M17 33h10v2h4v2h2v5H11v-5h2v-2h4zM3 34h6v2h2v6H1v-6h2zm32 0h6v2h2v6H33v-6h2z"/>
+                        <path fill="#ff782c" d="M16 37h12v2h3v3H13v-3h3zM3 37h6v5H3zm32 0h6v5h-6z"/>
+                      </svg>
+                    </div>
+                    <div class="scene-foot">
+                      <p role="status">
+                        <span>Сайт открывается по ссылке. Проверьте, что увидит поисковый робот.</span>
+                        <span hidden>С тестовой версии остался запрет на индексацию. Страница закрыта для поиска.</span>
+                        <span hidden>Робот может добавить страницу в индекс. Для появления в поиске нужно время.</span>
+                        <span hidden>Для посетителя всё выглядит так же. Изменились только настройки индексации.</span>
+                      </p>
+                      <button class="scene-act" type="button" hidden><span>Снять запрет</span><span hidden>Сначала</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
                   <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. Тестирование и запуск">
-                    <svg class="stage-art" role="img" aria-label="После запуска проверяются формы, интеграции, сбор данных и доступность для индексации." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=58884e350f#launch"/></svg>
+                    <svg class="stage-art" role="img" aria-label="После запуска проверяются формы, интеграции, сбор данных и доступность для индексации." width="1200" height="820" viewBox="0 0 1200 820"><use href="../../assets/service-development/stages.svg?v=a5190cbabd#launch"/></svg>
                     <span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                   </button>
                 </div>

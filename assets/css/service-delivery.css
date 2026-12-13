@@ -107,8 +107,8 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   column-gap: var(--handover-space);
   row-gap: 32px;
-  margin-top: var(--section-heading-gap);
 }
+.delivery-handover__panel { margin-top: var(--section-heading-gap); }
 .delivery-handover__panel > :only-child,
 .delivery-follow-up > :only-child { grid-column: 1 / -1; }
 .delivery-handover h3 {
@@ -307,8 +307,8 @@
   width: 20px;
   height: 2px;
   background: var(--action);
-  transform: translateY(-50%);
 }
+.delivery-estimate summary::before { transform: translateY(-50%); }
 .delivery-estimate summary::after { transform: translateY(-50%) rotate(90deg); }
 .delivery-estimate details[open] summary::after { transform: translateY(-50%); }
 .delivery-estimate details[open] summary,

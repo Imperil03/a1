@@ -1,0 +1,20 @@
+<div class="stage-scene client-study" data-example="questions" role="group" aria-label="{heading}" hidden>
+  <strong class="scene-question">{heading}</strong>
+  <div class="study-brief">
+    <div><strong>{business}</strong><p>«{brief}».</p></div>
+    <img src="{projector}" width="720" height="360" loading="lazy" decoding="async" alt="">
+  </div>
+  <ul class="study-findings" role="list" hidden>
+    {findings}
+  </ul>
+  <div class="scene-foot">
+    <p role="status">
+      <span>Пример задачи для компании, которая запускает первый сайт.</span>
+      <span hidden>Изучили процесс аренды, вопросы клиентов и сайты конкурентов.</span>
+      <span hidden>Так появились три требования к будущему сайту.</span>
+    </p>
+    <button class="scene-act" type="button"><span>Что выяснили</span><span hidden>К требованиям</span><span hidden>Сначала</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>

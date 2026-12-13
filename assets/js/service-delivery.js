@@ -27,7 +27,7 @@
       active = next;
       steps.forEach((step, i) => {
         step.classList.toggle('is-current', i === active);
-        pictures[i].inert = desktop.matches && active !== i;
+        pictures[i].parentElement.inert = desktop.matches && active !== i;
       });
     };
     const queue = () => {

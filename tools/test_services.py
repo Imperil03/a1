@@ -125,6 +125,74 @@ class ServiceTests(TestCase):
         for stage in self.spec['process']['items']:
             self.assertIn(escape(stage['result']), source)
 
+    def test_interactive_development_stages(self):
+        """У каждой сцены сохраняется статичная схема и её увеличение."""
+        source = read(DEVELOPMENT)
+        story = source.split('data-stage-story', 1)[1].split('<dialog', 1)[0]
+        steps = self.spec['process']['items']
+        self.assertEqual([s['scene']['name'] for s in steps],
+                         ['questions', 'route', 'editor', 'phone', 'lead', 'crawler'])
+        self.assertEqual(story.count('class="exhibit scene-host"'), 6)
+        self.assertEqual(story.count('class="hero-image"'), 6)
+        self.assertEqual(story.count('class="lead-proof"'), 1)
+        self.assertEqual(story.count('class="proof-send"'), 1)
+        self.assertEqual(story.count('data-example="'), 6)
+        projector = self.spec['process']['example_image']
+        self.assertEqual(story.count(f'{projector}?v={version(projector)}'), 3)
+        research, route, editor, phone, lead, scan = story.split('<li class="beat">')[1:]
+        self.assertIn('первый сайт', research)
+        self.assertNotIn('цену крупнее', research)
+        self.assertNotIn('объявлени', route.lower())
+        self.assertIn('Аренда проекторов', route)
+        self.assertIn('Вернуть штамп', editor)
+        copy = steps[2]['scene']
+        self.assertIn(escape(copy['draft']), editor)
+        self.assertIn(escape(copy['result']), editor)
+        for label, detail in copy['facts']:
+            self.assertIn(f'<b>{escape(label)}</b> {escape(detail)}', editor)
+        self.assertNotIn('digital-проектов', editor)
+        self.assertNotIn('a1-test-mark.svg', phone)
+        self.assertIn(projector, phone)
+        for scene in (phone, lead):
+            self.assertIn(escape(self.spec['process']['example_item']), scene)
+        self.assertIn('Телефон', phone)
+        self.assertIn('<b>1С</b>', lead)
+        self.assertNotIn('Аналитика', lead)
+        self.assertIn('Аренда проекторов', scan)
+        self.assertNotIn('a1-test-lockup', scan)
+        self.assertNotIn('hero-development', scan)
+        self.assertEqual(story.count('href="#service-stage-5"'), 1)
+        self.assertNotIn('<form', story)
+        self.assertNotIn('<input', story)
+        self.assertIn('<code>noindex</code>', story)
+        self.assertIn('name="robots" content="noindex, nofollow"', source)
+        for stage in steps:
+            self.assertIn('#' + stage['symbol'] + '"', story)
+            self.assertIn(escape(stage['alt']), story)
+        for ext in ('css', 'js'):
+            self.assertEqual(source.count(f'assets/{ext}/service-scenes.{ext}?'), 1)
+        for path, _ in services():
+            if path != DEVELOPMENT:
+                self.assertNotIn('service-scenes.', read(path))
+
+    def test_stage_examples_support_shorter_process_and_independent_copy(self):
+        steps = self.spec['process']['items']
+        del steps[4:]
+        self.spec['hero']['facts'][0]['value'] = 'A & B'
+        steps[2]['scene']['facts'][0][1] = 'Залы A & B'
+        source = build_service('preview/group/example/index.html', self.spec)
+        self.assertEqual(source.count('>A &amp; B<'), 1)
+        self.assertIn('Залы A &amp; B', source)
+        self.assertIn('src="../../../assets/service-development/projector.webp?v=', source)
+        self.assertNotIn('href="#service-stage-5"', source)
+        self.assertIn('href="../../../assets/blog/covers.svg#cursor"', source)
+        for item in steps:
+            del item['scene']
+        plain = build_service(DEVELOPMENT, self.spec)
+        self.assertNotIn('service-scenes.', plain)
+        self.assertNotIn('scene-host', plain)
+        self.assertEqual(Page(DEVELOPMENT, plain).stage_art, 4)
+
     def test_header_dropdowns(self):
         for path in DESIGNED:
             with self.subTest(path=path):
