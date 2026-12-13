@@ -9,7 +9,7 @@ import re
 from assembly import (ADVERTISING_URL, BLOG, BLOG_URL, DEVELOPMENT_URL, LINK_ARROW,
                       MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, version)
 
-AUTHOR = BLOG_URL + 'authors/anna-ivanova/index.html'
+AUTHORS_URL = BLOG_URL + 'authors/'
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 TOPICS = {
     'seo': (SEO_URL, 'SEO-продвижение сайтов'),
@@ -20,17 +20,44 @@ TOPICS = {
 }
 BOOKMARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg>'
 CHAPTER = re.compile(r'^<h2 id="([a-z0-9-]+)" data-toc="([^"]+)">([^<]+)</h2>$', re.M)
+SHORT_WORD = re.compile(r'\b(а|и|в|во|к|с|у|о|на|по|от|до|из|за|не|без|для|про) (?=\w)', re.I)
+
+
+def keep_together(text):
+    """Не оставляем короткий предлог или союз в конце строки заголовка и лида."""
+    return SHORT_WORD.sub(r'\1' + '\u00a0', text)
+
+
+def entry_path(directory, slug):
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+        raise ValueError(f'Недопустимый адрес в блоге: {slug}')
+    return f'{directory}{slug}/index.html'
 
 
 def article_path(slug):
-    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
-        raise ValueError(f'Недопустимый адрес статьи: {slug}')
-    return f'{BLOG_URL}{slug}/index.html'
+    return entry_path(BLOG_URL, slug)
+
+
+def author_path(slug):
+    return entry_path(AUTHORS_URL, slug)
+
+
+@lru_cache(maxsize=None)
+def authors():
+    """Публичные имена, должности, описания и фотографии из общего справочника."""
+    people = {person['name']: person for person in data('team')['people']}
+    result = {}
+    for slug, name in data('blog')['authors'].items():
+        if name not in people:
+            raise ValueError(f'Нет автора «{name}» в tools/team.json')
+        result[slug] = people[name]
+    return result
 
 
 def pages():
     yield BLOG
-    yield AUTHOR
+    for slug in authors():
+        yield author_path(slug)
     for slug in data('blog')['articles']:
         yield article_path(slug)
 
@@ -54,16 +81,27 @@ def metadata(item, slug):
             f'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{minutes} мин</span>')
 
 
+def portrait(page, person, *, lazy=False):
+    if not person.get('portrait'):
+        initials = ''.join(word[0] for word in person['name'].split()[:2])
+        return f'<span class="author-photo" aria-hidden="true">{escape(initials)}</span>'
+    path = 'assets/onest/' + person['portrait']
+    loading = ' loading="lazy"' if lazy else ''
+    return (f'<span class="author-photo photo-{escape(person["crop"])}">'
+            f'<img src="{prefix(page)}{escape(path)}?v={version(path)}" alt="" '
+            f'width="{person["width"]}" height="{person["height"]}"{loading} decoding="async"></span>')
+
+
 def author_line(page, item, *, compact=False):
-    author = data('blog')['authors'][item['author']]
+    key = item['author']
+    author = authors()[key]
     name = escape(author['name'])
-    if item['author'] == 'team':
-        return f'<span>{name}</span>'
-    if page == AUTHOR:
+    target = author_path(key)
+    if page == target:
         return ''
     if compact:
-        return f'<a href="{url(page, AUTHOR)}">{name}</a>'
-    return (f'<a class="post-author" href="{url(page, AUTHOR)}"><span class="initials" aria-hidden="true">АИ</span>'
+        return f'<a href="{url(page, target)}">{name}</a>'
+    return (f'<a class="post-author" rel="author" href="{url(page, target)}">{portrait(page, author)}'
             f'<span>{name}<small>{escape(author["role"])}</small></span></a>')
 
 
@@ -85,7 +123,6 @@ def cards(page, slugs):
         published, duration = metadata(item, slug)
         result.append(component(
             'blog-card', src=src, art=escape(item['cover']), slug=slug,
-            keywords=escape(item.get('keywords', '')),
             heading='h2' if page == BLOG else 'h3', href=url(page, article_path(slug)),
             title=escape(item['title']), description=escape(item['description']),
             author=author_line(page, item, compact=True), published=published, duration=duration,
@@ -118,7 +155,7 @@ def chapters(slug, page):
         key, label, title, copy = parts[index:index + 4]
         number = index // 4 + 1
         links.append(f'<li><a href="#{key}"><span aria-hidden="true">{number:02}</span>{escape(label)}</a></li>')
-        sections.append(component('blog-chapter', key=key, title=title, copy=copy.strip()))
+        sections.append(component('blog-chapter', key=key, title=keep_together(title), copy=copy.strip()))
     return summary.strip(), '\n'.join(links), '\n'.join(sections)
 
 
@@ -128,15 +165,14 @@ def article(page, slug, item):
     service_url, service_name = TOPICS[item['category']]
     if len(set(item['related'])) != 3 or slug in item['related']:
         raise ValueError(f'{slug}: нужны три другие статьи по теме')
-    if item['author'] == 'team':
-        profile = ''
-    else:
-        person = data('blog')['authors'][item['author']]
-        profile = component('blog-byline', author_name=escape(person['name']), role=escape(person['role']),
-                            specialty=escape(person['specialty']), author=url(page, AUTHOR), arrow=LINK_ARROW)
+    person = authors()[item['author']]
+    profile = component('blog-byline', author_name=escape(person['name']), role=escape(person['role']),
+                        specialty=escape(person['profile']['description']), portrait=portrait(page, person, lazy=True),
+                        author=url(page, author_path(item['author'])), arrow=LINK_ARROW)
     detail = ('<p>Развиваем структуру сайта, расширяем его видимость по целевым запросам '
               'и привлекаем поисковый трафик.</p>' if item['category'] == 'seo' else '')
-    return component('blog-article', slug=slug, title=escape(item['title']), lead=escape(item['lead']),
+    return component('blog-article', slug=slug, title=escape(keep_together(item['title'])),
+                     lead=escape(keep_together(item['lead'])),
                      author=author_line(page, item), published=published, duration=duration,
                      topic=category_link(page, item['category']), bookmark=BOOKMARK,
                      toc=toc, summary=summary, chapters=sections, profile=profile,
@@ -151,14 +187,15 @@ def render(page, **shared):
         title, description = info['title'], info['lead']
         crumbs = breadcrumbs(page, 'Блог')
         content = catalog(info)
-    elif page == AUTHOR:
-        author = info['authors']['anna-ivanova']
-        title, description = author['name'], author['specialty']
+    elif page.startswith(AUTHORS_URL):
+        slug = PurePosixPath(page).parent.name
+        author = authors()[slug]
+        title, description = author['name'], author['profile']['description']
         crumbs = breadcrumbs(page, title, parent=parent)
-        articles = [key for key, item in info['articles'].items() if item['author'] == 'anna-ivanova']
+        articles = [key for key, item in info['articles'].items() if item['author'] == slug]
         content = component('blog-author', author_name=escape(title), role=escape(author['role']),
-                            experience=escape(author['experience']), specialty=escape(description),
-                            catalog=url(page), sprite=sprite_url(page), arrow=LINK_ARROW, cards=cards(page, articles))
+                            portrait=portrait(page, author), specialty=escape(description),
+                            catalog=url(page), arrow=LINK_ARROW, cards=cards(page, articles))
     else:
         slug = PurePosixPath(page).parent.name
         item = info['articles'][slug]
@@ -168,5 +205,5 @@ def render(page, **shared):
     heading = title if page == BLOG else title + ' — ' + info['title']
     html = component('blog', **shared, title=escape(heading), description=escape(description),
                      breadcrumbs=crumbs, content=content)
-    # Пустые подстановки авторского профиля и описания услуги оставляют только отступ.
+    # Пустые подстановки описания услуги оставляют только отступ.
     return '\n'.join(line for line in html.splitlines() if line.strip()) + '\n'

@@ -1,4 +1,4 @@
-<article class="post-card" data-post="{slug}" data-category="{category}" data-keywords="{keywords}">
+<article class="post-card" data-post="{slug}" data-category="{category}">
   <svg class="post-cover cover-{art}" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
     <use href="{src}#{art}"/>
     <use class="post-motion" href="{src}#{art}-motion"/>

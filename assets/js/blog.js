@@ -86,21 +86,16 @@
     const select = tools.querySelector('select');
     const selected = tools.querySelector('.journal-select span');
     const count = tools.querySelector('.journal-count');
-    const input = tools.querySelector('input');
-    const toggleSearch = tools.querySelector('.search-toggle');
     const status = library.querySelector('.journal-status');
     const empty = library.querySelector('.journal-empty');
     const paging = library.querySelector('.journal-pages');
     const random = journal.querySelector('.journal-random');
     const perPage = 6;
-    const normalize = text => text.toLowerCase().replaceAll('ё', 'е').replace(/[^а-яa-z0-9]+/g, ' ').trim();
     const cards = [...library.querySelectorAll('[data-post]')].map(card => ({
       card, slug: card.dataset.post, category: card.dataset.category,
-      href: card.querySelector('.post-title a').href,
-      text: normalize(card.textContent + ' ' + card.dataset.keywords)
+      href: card.querySelector('.post-title a').href
     }));
     let state;
-    let editing = false;
 
     function fromUrl() {
       const params = new URLSearchParams(location.search);
@@ -108,15 +103,15 @@
       return {
         topic: tabs.some(tab => tab.dataset.topic === topic) ? topic : 'all',
         page: Math.max(1, parseInt(params.get('page'), 10) || 1),
-        q: (params.get('q') || '').slice(0, input.maxLength),
         savedOnly: params.get('saved') === '1'
       };
     }
 
-    function address({topic, q, page, savedOnly}, hash = '') {
+    function address({topic, page, savedOnly}, hash = '') {
       const url = new URL(location.href);
+      url.searchParams.delete('q');
       for (const [key, value] of Object.entries({
-        category: topic === 'all' ? '' : topic, q, page: page > 1 ? page : '', saved: savedOnly ? 1 : ''
+        category: topic === 'all' ? '' : topic, page: page > 1 ? page : '', saved: savedOnly ? 1 : ''
       })) {
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
@@ -149,11 +144,8 @@
 
     function render() {
       state = fromUrl();
-      if (input.value !== state.q) input.value = state.q;
-      const words = normalize(state.q).split(' ');
-      const found = cards.filter(({slug, category, text}) =>
-        (!state.savedOnly || saved.has(slug)) && (state.topic === 'all' || category === state.topic)
-        && words.every(word => text.includes(word)));
+      const found = cards.filter(({slug, category}) =>
+        (!state.savedOnly || saved.has(slug)) && (state.topic === 'all' || category === state.topic));
       const total = Math.ceil(found.length / perPage);
       state.page = Math.min(state.page, total || 1);
       const canonical = address(state, location.hash);
@@ -169,28 +161,22 @@
       count.textContent = found.length;
       select.value = state.topic;
       selected.textContent = select.selectedOptions[0].textContent + ' (' + found.length + ')';
-      if (state.q) toggleSearch.setAttribute('aria-expanded', 'true');
       savedToggle.setAttribute('aria-pressed', String(state.savedOnly));
       status.textContent = 'Найдено статей ' + found.length + (total > 1 ? '. Страница ' + state.page + ' из ' + total : '');
       empty.hidden = found.length > 0;
       if (!found.length) {
         const blank = state.savedOnly && !saved.size;
-        empty.querySelector('h2').textContent = blank ? 'В закладках пока пусто' : 'Ничего не найдено';
+        empty.querySelector('h2').textContent = blank ? 'В закладках пока пусто' : 'Нет статей по этой теме';
         empty.querySelector('p').textContent = blank
           ? 'Нажмите на закладку под обложкой, чтобы вернуться к статье позже.'
-          : 'Попробуйте другую тему или измените запрос.';
+          : 'Выберите другую тему или откройте все материалы.';
       }
       showPages(total);
     }
 
     function go(changes, scroll = false) {
       const url = address({...state, page: 1, ...changes}, scroll ? 'materials' : '');
-      const typing = 'q' in changes && !scroll;
-      if (url.href !== location.href) {
-        history[typing && editing ? 'replaceState' : 'pushState'](null, '', url);
-      }
-      editing = typing;
-      if (!typing && !changes.q && !('page' in changes)) toggleSearch.setAttribute('aria-expanded', 'false');
+      if (url.href !== location.href) history.pushState(null, '', url);
       render();
       if (scroll) {
         library.focus({preventScroll: true});
@@ -198,37 +184,18 @@
       }
     }
 
-    toggleSearch.addEventListener('click', () => {
-      const open = toggleSearch.getAttribute('aria-expanded') !== 'true';
-      toggleSearch.setAttribute('aria-expanded', String(open));
-      if (open) input.focus();
-      else if (state.q) go({q: ''});
-    });
-    input.addEventListener('input', () => go({q: input.value}));
-    input.addEventListener('blur', () => { editing = false; });
-    input.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        if (input.value) go({q: ''});
-        else if (toggleSearch.offsetWidth) {
-          toggleSearch.setAttribute('aria-expanded', 'false');
-          toggleSearch.focus();
-        }
-      }
-      if (event.key === 'Enter') go({q: input.value}, true);
-    });
     tabs.forEach(tab => tab.addEventListener('click', () => go({topic: tab.dataset.topic})));
     select.addEventListener('change', () => go({topic: select.value}));
-    savedToggle.addEventListener('click', () => go({savedOnly: !state.savedOnly, q: '', topic: 'all'}));
-    empty.querySelector('button').addEventListener('click', () => go({topic: 'all', q: '', savedOnly: false}, true));
+    savedToggle.addEventListener('click', () => go({savedOnly: !state.savedOnly, topic: 'all'}));
+    empty.querySelector('button').addEventListener('click', () => go({topic: 'all', savedOnly: false}, true));
     library.addEventListener('click', event => {
       const link = event.target.closest('[data-page], .post-topic');
       if (!link || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       if (link.dataset.page) go({page: Number(link.dataset.page)}, true);
-      else go({topic: link.closest('[data-post]').dataset.category, q: '', savedOnly: false}, true);
+      else go({topic: link.closest('[data-post]').dataset.category, savedOnly: false}, true);
     });
-    window.addEventListener('popstate', () => { editing = false; render(); });
+    window.addEventListener('popstate', render);
 
     random.addEventListener('click', () => {
       location.assign(cards[Math.floor(Math.random() * cards.length)].href);
@@ -259,9 +226,6 @@
   if (!post) return;
   const toc = post.querySelector('.post-contents');
   if (matchMedia('(max-width: 900px)').matches && location.hash !== '#contents') toc.open = false;
-  post.addEventListener('click', event => {
-    if (event.target.closest('a[href="#contents"]')) toc.open = true;
-  });
   const progress = post.querySelector('.reading-progress');
   function measure() {
     const {top, height} = post.getBoundingClientRect();

@@ -69,7 +69,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     if page.startswith(BLOG_URL):
         css.append('blog')
         js.append('blog')
-        if page not in (BLOG, blog.AUTHOR):
+        if page != BLOG and not page.startswith(blog.AUTHORS_URL):
             css.append('blog-article')
     elif is_case:
         css.append('cases')
@@ -322,10 +322,14 @@ def build_pages():
     for path in blog.pages():
         result[path] = blog.render(path, assets=styles_and_scripts(path),
                                    **{name: layout(path, name) for name in COMMON})
-    for path, title in ((BLOG, 'Блог'), (blog.AUTHOR, 'Анна Иванова'),
+    for path, title in ((BLOG, 'Блог'),
                         (blog.article_path('neyroseti-v-seo'), 'Нейросети в SEO')):
         old = 'prototype/' + path
         result[old] = redirect(old, path.removesuffix('index.html'), title, title)
+    # Старые закладки на демонстрационный профиль ведут в общий каталог.
+    for root in ('', 'prototype/'):
+        old = root + blog.author_path('anna-ivanova')
+        result[old] = redirect(old, BLOG_URL, 'Блог', 'Все материалы блога')
     for path, spec in services():
         result[path] = build_service(path, spec)
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):

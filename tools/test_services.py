@@ -440,6 +440,9 @@ class ServiceTests(TestCase):
         source = read(BLOG)
         posts = data('blog')['articles']
         self.assertEqual(source.count('data-topic="'), 6)
+        self.assertNotIn('type="search"', source)
+        self.assertNotIn('data-keywords=', source)
+        self.assertNotIn('Поиск по блогу', source)
         self.assertEqual(source.count('class="post-card"'), len(posts))
         self.assertGreaterEqual(len(posts), 10)
         self.assertIn('<h1>Блог <span>A1-Интернет Эксперт</span></h1>', source)
@@ -448,25 +451,55 @@ class ServiceTests(TestCase):
                 self.assertGreaterEqual(Page(page).links.count(BASE + BLOG_URL), 2)
                 self.assertNotIn('prototype/blog/', read(page))
         self.assertEqual(Page('prototype/seo/index.html').links.count(BASE + BLOG_URL), 3)
-        for page in (BLOG, blog.AUTHOR, blog.article_path('neyroseti-v-seo')):
+        for page in (BLOG, blog.article_path('neyroseti-v-seo')):
             legacy = 'prototype/' + page
             self.assertIn(BASE + page.removesuffix('index.html'), Page(legacy).links)
             self.assertIn('assets/js/redirect.js', read(legacy))
+        for root in ('', 'prototype/'):
+            previous = root + blog.author_path('anna-ivanova')
+            self.assertIn(BASE + BLOG_URL, Page(previous).links)
+            self.assertIn('assets/js/redirect.js', read(previous))
+
+    def test_blog_authors(self):
+        people = {person['name']: person for person in data('team')['people']}
+        articles = data('blog')['articles']
+        self.assertEqual(set(blog.authors()), {item['author'] for item in articles.values()})
+        for key, name in data('blog')['authors'].items():
+            with self.subTest(author=key):
+                person = people[name]
+                path = blog.author_path(key)
+                profile = Page(path)
+                html = read(path)
+                self.assertIn('<h1>' + escape(name) + '</h1>', html)
+                self.assertIn(escape(person['role']), html)
+                self.assertIn(escape(person['profile']['description']), html)
+                self.assertNotIn('blog-article.css', html)
+                self.assertIn('assets/onest/' + person['portrait'], html)
+                for slug, item in articles.items():
+                    address = BASE + blog.article_path(slug).removesuffix('index.html')
+                    self.assertEqual(address in profile.links, item['author'] == key)
 
     def test_blog_articles(self):
-        listing, profile = Page(BLOG), Page(blog.AUTHOR)
+        listing = Page(BLOG)
         for slug, item in data('blog')['articles'].items():
             with self.subTest(slug=slug):
                 path = blog.article_path(slug)
                 address = BASE + path.removesuffix('index.html')
                 self.assertIn(address, listing.links)
-                self.assertEqual(address in profile.links, item['author'] == 'anna-ivanova')
+                author = blog.authors()[item['author']]
+                profile = BASE + blog.author_path(item['author']).removesuffix('index.html')
+                self.assertIn(profile, listing.links)
+                self.assertGreaterEqual(Page(path).links.count(profile), 3)
                 html = read(path)
-                self.assertIn('<h1>' + escape(item['title']) + '</h1>', html)
+                self.assertGreaterEqual(html.count(escape(author['name'])), 2)
+                self.assertEqual(html.count('assets/onest/' + author['portrait']), 2)
+                self.assertNotIn('Анна Иванова', html)
+                self.assertIn('<h1>' + escape(item['title']) + '</h1>', html.replace('\u00a0', ' '))
                 self.assertEqual(html.count('class="post-card"'), 3)
                 chapters = html.count('class="chapter"')
                 self.assertGreater(chapters, 0)
-                self.assertEqual(chapters, html.count('href="#contents"'))
+                self.assertNotIn('href="#contents"', html)
+                self.assertNotIn('К содержанию', html)
                 self.assertEqual(chapters, html.split('class="post-contents"')[1].split('</details>')[0].count('<li>'))
                 for ext, asset in (('css', 'heading-reveal'), ('js', 'heading-reveal'),
                                    ('js', 'blog'), ('css', 'blog'), ('css', 'blog-article')):

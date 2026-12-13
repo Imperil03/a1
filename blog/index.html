@@ -11,12 +11,12 @@
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=72b7d82537">
     <link rel="stylesheet" href="../assets/css/contact.css?v=52a68f9bf6">
-    <link rel="stylesheet" href="../assets/css/blog.css?v=43cb5d42f1">
+    <link rel="stylesheet" href="../assets/css/blog.css?v=a9eae4d61f">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=d4d19ec453"></script>
     <script defer src="../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
-    <script defer src="../assets/js/blog.js?v=454a0293ad"></script>
+    <script defer src="../assets/js/blog.js?v=603f32320d"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../assets/footer-critter/load.js?v=4086066624"></script>
@@ -236,23 +236,14 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </label>
             <span class="journal-count" aria-hidden="true">10</span>
-            <div class="journal-actions">
-              <button type="button" class="search-toggle" aria-controls="blog-search" aria-expanded="false" aria-label="Поиск по блогу">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-              </button>
-              <label class="journal-search" id="blog-search">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-                <input type="search" aria-label="Поиск по блогу" placeholder="Поиск по блогу" maxlength="100" aria-controls="post-grid" autocomplete="off">
-              </label>
-              <button type="button" class="saved-toggle" aria-controls="post-grid" aria-pressed="false" title="Закладки" aria-label="Закладки">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg>
-                <span hidden></span>
-              </button>
-            </div>
+            <button type="button" class="saved-toggle" aria-controls="post-grid" aria-pressed="false" title="Закладки" aria-label="Закладки">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg>
+              <span hidden></span>
+            </button>
           </div>
           <p class="journal-status" role="status"></p>
           <div class="post-grid" id="post-grid">
-            <article class="post-card" data-post="neyroseti-v-seo" data-category="seo" data-keywords="ИИ, искусственный интеллект, автоматизация, промпт, текст, чек-лист, сео">
+            <article class="post-card" data-post="neyroseti-v-seo" data-category="seo">
               <svg class="post-cover cover-robot" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#robot"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#robot-motion"/>
@@ -264,9 +255,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/neyroseti-v-seo/">Нейросети в SEO: как ускорить работу и не потерять качество</a></h2>
               <p>Разбираем, какие SEO-задачи можно передать нейросети, где нужен контроль специалиста и как выстроить процесс от исходных данных до публикации.</p>
-              <div class="post-date"><time datetime="2026-08-02">2 августа 2026</time><a href="../blog/authors/anna-ivanova/">Анна Иванова</a></div>
+              <div class="post-date"><time datetime="2026-08-02">2 августа 2026</time><a href="../blog/authors/ilya-kirillov/">Илья Кириллов</a></div>
             </article>
-            <article class="post-card" data-post="struktura-sajta" data-category="web" data-keywords="карта сайта, прототип, меню, навигация, страницы">
+            <article class="post-card" data-post="struktura-sajta" data-category="web">
               <svg class="post-cover cover-windows" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#windows"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#windows-motion"/>
@@ -278,9 +269,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/struktura-sajta/">Как подготовить структуру сайта до начала дизайна</a></h2>
               <p>Показываем, как связать поисковый спрос, услуги компании и путь пользователя, чтобы после дизайна не пришлось заново собирать разделы.</p>
-              <div class="post-date"><time datetime="2026-07-28">28 июля 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-07-28">28 июля 2026</time><a href="../blog/authors/konstantin-ivachev/">Константин Ивачев</a></div>
             </article>
-            <article class="post-card" data-post="materialy-dlya-sajta" data-category="web" data-keywords="бриф, контент, фотографии, подготовка">
+            <article class="post-card" data-post="materialy-dlya-sajta" data-category="web">
               <svg class="post-cover cover-folder" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#folder"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#folder-motion"/>
@@ -292,9 +283,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/materialy-dlya-sajta/">Корпоративный сайт: какие материалы собрать до старта</a></h2>
               <p>Чек-лист для команды клиента: информация об услугах, аудитории, процессах, доказательствах и ограничениях проекта.</p>
-              <div class="post-date"><time datetime="2026-07-16">16 июля 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-07-16">16 июля 2026</time><a href="../blog/authors/viktoriya-kostetskaya/">Виктория Костецкая</a></div>
             </article>
-            <article class="post-card" data-post="stranicy-dlya-seo" data-category="seo" data-keywords="продвижение, спрос, семантика, сео">
+            <article class="post-card" data-post="stranicy-dlya-seo" data-category="seo">
               <svg class="post-cover cover-map" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#map"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#map-motion"/>
@@ -306,9 +297,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/stranicy-dlya-seo/">Как понять, какие страницы нужны сайту для продвижения</a></h2>
               <p>Объясняем, как превратить поисковые запросы в понятную структуру и не создавать несколько страниц с одинаковым смыслом.</p>
-              <div class="post-date"><time datetime="2026-07-09">9 июля 2026</time><a href="../blog/authors/anna-ivanova/">Анна Иванова</a></div>
+              <div class="post-date"><time datetime="2026-07-09">9 июля 2026</time><a href="../blog/authors/ilya-kirillov/">Илья Кириллов</a></div>
             </article>
-            <article class="post-card" data-post="pozicii-i-zayavki" data-category="seo" data-keywords="заявки, конверсия, лиды, трафик, сео">
+            <article class="post-card" data-post="pozicii-i-zayavki" data-category="seo">
               <svg class="post-cover cover-chart" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#chart"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#chart-motion"/>
@@ -320,9 +311,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/pozicii-i-zayavki/">Почему позиции растут, а заявок больше не становится</a></h2>
               <p>Разбираем разрыв между видимостью сайта и обращениями: запросы, посадочные страницы, предложение, формы и аналитика.</p>
-              <div class="post-date"><time datetime="2026-06-30">30 июня 2026</time><a href="../blog/authors/anna-ivanova/">Анна Иванова</a></div>
+              <div class="post-date"><time datetime="2026-06-30">30 июня 2026</time><a href="../blog/authors/ilya-kirillov/">Илья Кириллов</a></div>
             </article>
-            <article class="post-card" data-post="poisk-i-rsya" data-category="ads" data-keywords="Яндекс Директ, рекламная сеть, объявления">
+            <article class="post-card" data-post="poisk-i-rsya" data-category="ads">
               <svg class="post-cover cover-speaker" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#speaker"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#speaker-motion"/>
@@ -334,9 +325,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/poisk-i-rsya/">Поисковая реклама и РСЯ: в чём разница и что выбрать</a></h2>
               <p>Сравниваем работу со сформированным спросом и знакомство новой аудитории с предложением.</p>
-              <div class="post-date"><time datetime="2026-06-19">19 июня 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-06-19">19 июня 2026</time><a href="../blog/authors/anastasiya-plaksina/">Анастасия Плаксина</a></div>
             </article>
-            <article class="post-card" data-post="proverka-pered-direktom" data-category="ads" data-keywords="лендинг, чек-лист, реклама, форма, Яндекс Директ">
+            <article class="post-card" data-post="proverka-pered-direktom" data-category="ads">
               <svg class="post-cover cover-target" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#target"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#target-motion"/>
@@ -348,9 +339,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/proverka-pered-direktom/">Что проверить на посадочной странице до запуска Директа</a></h2>
               <p>Практический список: соответствие объявлению, содержание первого экрана, доказательства, форма обращения и настройка целей.</p>
-              <div class="post-date"><time datetime="2026-06-06">6 июня 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-06-06">6 июня 2026</time><a href="../blog/authors/anatoliy-davydov/">Анатолий Давыдов</a></div>
             </article>
-            <article class="post-card" data-post="celi-v-analitike" data-category="analytics" data-keywords="заявки, лиды, метрика, конверсия, форма, чек-лист">
+            <article class="post-card" data-post="celi-v-analitike" data-category="analytics">
               <svg class="post-cover cover-funnel" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#funnel"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#funnel-motion"/>
@@ -362,9 +353,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/celi-v-analitike/">Как правильно настроить цели в веб-аналитике</a></h2>
               <p>Отделяем реальные обращения от промежуточных действий и определяем, какие события нужны для оценки рекламы и SEO.</p>
-              <div class="post-date"><time datetime="2026-05-27">27 мая 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-05-27">27 мая 2026</time><a href="../blog/authors/anastasiya-plaksina/">Анастасия Плаксина</a></div>
             </article>
-            <article class="post-card" data-post="istochnik-zayavki" data-category="analytics" data-keywords="заявки, CRM, UTM, метки, сквозная аналитика, трафик">
+            <article class="post-card" data-post="istochnik-zayavki" data-category="analytics">
               <svg class="post-cover cover-pipe" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#pipe"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#pipe-motion"/>
@@ -376,9 +367,9 @@
               </div>
               <h2 class="post-title"><a href="../blog/istochnik-zayavki/">Откуда пришла заявка: базовая схема аналитики без лишней сложности</a></h2>
               <p>Показываем, какие данные связать, чтобы видеть источник обращения и не собирать отчётность ради отчётности.</p>
-              <div class="post-date"><time datetime="2026-05-14">14 мая 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-05-14">14 мая 2026</time><a href="../blog/authors/anatoliy-davydov/">Анатолий Давыдов</a></div>
             </article>
-            <article class="post-card" data-post="lichnyj-kabinet-ili-forma" data-category="tech" data-keywords="регистрация, заказ, форма, интеграция">
+            <article class="post-card" data-post="lichnyj-kabinet-ili-forma" data-category="tech">
               <svg class="post-cover cover-lock" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../assets/blog/covers.svg?v=e30a77e304#lock"/>
                 <use class="post-motion" href="../assets/blog/covers.svg?v=e30a77e304#lock-motion"/>
@@ -390,12 +381,12 @@
               </div>
               <h2 class="post-title"><a href="../blog/lichnyj-kabinet-ili-forma/">Когда сайту нужен личный кабинет, а когда достаточно формы</a></h2>
               <p>Сравниваем сценарии, объём данных и поддержку, чтобы не усложнять проект раньше времени.</p>
-              <div class="post-date"><time datetime="2026-04-29">29 апреля 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+              <div class="post-date"><time datetime="2026-04-29">29 апреля 2026</time><a href="../blog/authors/konstantin-ivachev/">Константин Ивачев</a></div>
             </article>
           </div>
           <div class="journal-empty" hidden>
-            <h2>Ничего не найдено</h2>
-            <p>Попробуйте другую тему или измените запрос.</p>
+            <h2>В закладках пока пусто</h2>
+            <p>Нажмите на закладку под обложкой, чтобы вернуться к статье позже.</p>
             <button class="button button-primary" type="button">Все материалы</button>
           </div>
           <nav class="journal-pages" aria-label="Страницы блога" hidden></nav>

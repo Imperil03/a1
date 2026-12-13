@@ -1,5 +1,5 @@
 <section class="author-note" aria-labelledby="author-title">
-  <span class="initials" aria-hidden="true">АИ</span>
+  {portrait}
   <div>
     <h2 id="author-title"><a href="{author}">{author_name}</a></h2>
     <p>{role}</p>
