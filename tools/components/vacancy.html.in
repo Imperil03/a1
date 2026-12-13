@@ -1,0 +1,42 @@
+<details class="vacancy" id="job-{id}">
+  <summary>
+    <h3>{title}</h3>
+    <span class="vacancy-mode"><span>{employment}</span> {format}</span>
+    <span class="vacancy-pay">зарплата <strong>{salary}</strong> на руки</span>
+    <span class="vacancy-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="vacancy-body">
+    <div class="vacancy-intro">{intro}</div>
+    <div class="vacancy-columns">
+      <section>
+        <h4>{tasks_title}</h4>
+        <ul>
+{tasks}
+        </ul>
+      </section>
+      <section>
+        <h4>Что для нас важно</h4>
+        <ul>
+{requirements}
+        </ul>
+      </section>
+      <section>
+        <h4>Условия</h4>
+        <ul>
+          <li>зарплата {salary} на руки;</li>
+{conditions}
+        </ul>
+      </section>
+    </div>
+    <div class="vacancy-actions">
+      <a class="button button-primary cta-motion" href="#application" data-application-role="{title}">
+        <span class="cta-motion__label">откликнуться</span>
+        <span class="cta-motion__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+      <button type="button" class="job-share" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+        <span aria-live="polite">Скопировать ссылку</span>
+      </button>
+    </div>
+  </div>
+</details>

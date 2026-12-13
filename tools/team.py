@@ -19,10 +19,11 @@ def render_person(person, prefix):
     else:
         initials = escape(first[0] + surname[0])
         portrait = f'<div class="person-placeholder" aria-hidden="true"><span>{initials}</span></div>'
+    description = f'<p>{escape(person["description"])}</p>' if person.get("description") else ''
     return f'''        <li>
           <figure>
             {portrait}
-            <figcaption><strong>{escape(first)} <b>{escape(surname)}</b></strong><span>{escape(person["role"])}</span></figcaption>
+            <figcaption><strong>{escape(first)} <b>{escape(surname)}</b></strong><span>{escape(person["role"])}</span>{description}</figcaption>
           </figure>
         </li>'''
 
@@ -31,6 +32,10 @@ def render_team(page, people, *, before_intro=""):
     prefix = page_prefix(page["file"])
     if page.get("layout") == "directory":
         return render_directory(page, people, prefix)
+    if "profiles" in page:
+        # У вакансий собственные описания. Берём фотографию только при совпадении имени.
+        directory = {person["name"]: person for person in people}
+        people = [{**directory.get(profile["name"], {}), **profile} for profile in page["profiles"]]
     heading_id = escape(page["heading_id"])
     cards = "\n".join(render_person(person, prefix) for person in people)
     return f'''{START}

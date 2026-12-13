@@ -5,14 +5,15 @@ from textwrap import indent
 import json
 import zlib
 
+import careers
 import cases
 import prices
 import prototype
 import reviews
 import service
 import team
-from assembly import (ABOUT, ADVERTISING_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
-                      DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
+from assembly import (ABOUT, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
+                      DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
                       ROOT, SEO, SEO_URL, data, prefix, read, replace, run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
@@ -24,7 +25,7 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     root = prefix(page)
     css = ['base']
     js = ['navigation', 'heading-reveal']
-    if page != CONTACTS:
+    if page not in (CONTACTS, CAREERS):
         css.append('contact')
     if page == PRICES:
         css.append('prices')
@@ -48,6 +49,9 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     elif page == CONTACTS:
         css.append('contacts')
         js.append('contacts')
+    elif page == CAREERS:
+        css += ['team', 'careers']
+        js += ['team-entrance', 'galleries', 'careers']
     elif page in PAGES:
         css.append('proof')
         js.append('marquee')
@@ -57,11 +61,11 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if page == CASES:
         css.append('cases')
         js.append('cases')
-    elif page not in (PRICES, CONTACTS):
+    elif page not in (PRICES, CONTACTS, CAREERS):
         css.append('reviews')
         js.append('galleries')
     css += ['cta-motion', 'heading-reveal']
-    if page != CONTACTS:
+    if page not in (CONTACTS, CAREERS):
         js.append('contact-stroke')
     js.append('cta-motion')
     if len(set(css)) != len(css) or len(set(js)) != len(js):
@@ -102,6 +106,8 @@ def layout(page, name, spec=None):
     contacts = '' if page == CONTACTS else root + CONTACTS_URL
     slots = dict(**office_data(), root=root, seo=seo or './', seo_models=seo,
                  current=' aria-current="page"' if page == ABOUT else '',
+                 careers='./' if page == CAREERS else root + CAREERS_URL,
+                 current_careers=' aria-current="page"' if page == CAREERS else '',
                  contacts=contacts or './', channels=contacts + '#channels',
                  map_surgut=contacts + '#map-surgut', map_tyumen=contacts + '#map-tyumen',
                  current_contacts=' aria-current="page"' if page == CONTACTS else '',
@@ -238,7 +244,7 @@ def build_contacts():
         maps.append(widget.format(slug=slug, city=city, address=address,
                                   map_data=map_widget_data(office['point'], city, address)))
     return read('tools/components/contacts.html.in').format(
-        **fields, root=root,
+        **fields, root=root, careers=root + CAREERS_URL,
         header=indent(layout(CONTACTS, 'header'), '    ').lstrip(),
         footer=indent(layout(CONTACTS, 'footer'), '    ').lstrip(),
         portrait=version('assets/contacts/butorin.webp'),
@@ -253,6 +259,9 @@ def build_pages():
     teams = {item['file']: item for item in team_info['pages']}
     ratings = {item['file']: item for item in review_info['pages']}
     result = {CONTACTS: build_contacts()}
+    result[CAREERS] = careers.render(
+        assets=styles_and_scripts(CAREERS), header=layout(CAREERS, 'header'),
+        footer=layout(CAREERS, 'footer'), team_page=teams[CAREERS], people=team_info['people'])
     for path in PAGES:
         source = insert(read(path), 'assets', styles_and_scripts(path))
         if path == HOME:
@@ -278,6 +287,8 @@ def build_pages():
     result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
     old_prices = 'prototype/prices/index.html'
     result[old_prices] = redirect(old_prices, PRICES_URL, 'Цены на услуги', 'Цены')
+    old_careers = 'prototype/company/careers/index.html'
+    result[old_careers] = redirect(old_careers, CAREERS_URL, 'Вакансии — A1-Интернет Эксперт', 'Вакансии')
     result.update(prototype.pages(exclude=result))
     return result
 

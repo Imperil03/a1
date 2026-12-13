@@ -109,7 +109,7 @@
               <a href="{root}prototype/company/reviews/">Отзывы</a>
             </li>
             <li>
-              <a href="{root}prototype/company/careers/">Вакансии</a>
+              <a href="{careers}"{current_careers}>Вакансии</a>
             </li>
             <li>
               <a href="{prices}"{prices_current}>Цены</a>

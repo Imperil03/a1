@@ -6,6 +6,7 @@
 |---|---|
 | [Главная](https://imperil03.github.io/a1/) | [index.html](index.html) вне границ общих блоков и [home.css](assets/css/home.css) |
 | [О компании](https://imperil03.github.io/a1/about_us/) | [about_us/index.html](about_us/index.html) вне границ общих блоков и [about-scenes.css](assets/css/about-scenes.css) |
+| [Вакансии](careers/index.html) | [Открытые позиции](tools/careers.json), [шаблон](tools/components/careers.html.in), [профили команды](tools/team.json) и [особенности отклика](docs/pages/careers.md). HTML собирается через `tools/site.py`. |
 | [Кейсы](cases/index.html) | [Проекты](tools/components/cases.json), [шаблон каталога](tools/components/cases-page.html.in) и [правила](docs/pages/cases.md). Данные общие для каталога, главной и услуг. |
 | [Разработка сайтов](https://imperil03.github.io/a1/preview/razrabotka-sajtov/) | [Данные услуги](tools/services/razrabotka-sajtov.json) и [единый шаблон](docs/pages/service-template.md). HTML страницы целиком генерируется. |
 | [SEO-продвижение](https://imperil03.github.io/a1/preview/seo/) | [Данные услуги](tools/services/seo.json) и [особенности страницы](docs/pages/seo-promotion.md). Описания и прайс используют единый список форматов. |
@@ -62,7 +63,7 @@ python -m http.server 4173 --bind 127.0.0.1
 - [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. Для главной и страницы компании границы общих фрагментов в HTML отмечены комментариями. Ручные правки внутри границ сотрутся при сборке.
 - [tools/team.json](tools/team.json) и [tools/reviews.json](tools/reviews.json) — сотрудники, профили, площадки и отзывы. Вывод формируют `tools/team.py` и `tools/reviews.py`. Пересобирайте всё через `tools/site.py`. Логотипы и сертификаты берутся из `tools/components/proof.json`.
 - В [assets/css/](assets/css/) общие токены находятся в `base.css`. Стили услуг находятся в `service.css`, общие правила первого экрана, кейсов и FAQ — в `showcase.css`. В [assets/js/](assets/js/) логика услуг находится в `service.js`, отдельные модули обслуживают навигацию, галереи, заголовки и другие общие блоки.
-- [tools/prototype.py](tools/prototype.py) обслуживает прежнюю тему и её навигацию. `prototype/index.html` ведёт к главной, `prototype/company/about/` и `preview/company/about/` — к `about_us/`. Старые адреса сохраняются для действующих ссылок.
+- [tools/prototype.py](tools/prototype.py) обслуживает прежнюю тему и её навигацию. `prototype/index.html` ведёт к главной, `prototype/company/about/` и `preview/company/about/` — к `about_us/`, а `prototype/company/careers/` — к [вакансиям](http://127.0.0.1:4173/careers/). Старые адреса сохраняются для действующих ссылок.
 - [docs/](docs/) — актуальные инструкции, брифы для будущих страниц и история проекта. Для городских версий действует [SEO-архитектура](docs/seo-architecture.md).
 
 ## Отдельная сборка сцены футера
