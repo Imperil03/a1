@@ -62,7 +62,7 @@ def formats(section, heading_id, root):
     <summary><h3 id="service-pricing-title">{esc(section["question"])}</h3></summary>
     {answers}
   </details>
-  <a class="sc-button sc-button--primary" href="#contact-title">{esc(section["action"])} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  {component('service-action', action=esc(section["action"]))}
 </div>'''
 
 
@@ -78,7 +78,7 @@ def approach(section, heading_id, root):
   <p>{esc(p["copy"])}</p>
 </div>''' for p in section['points']]
     return component('service-approach', id=heading_id, heading=section['heading_html'],
-                     outcome=section['outcome_html'], points='\n'.join(points),
+                     points='\n'.join(points),
                      label=esc(f'ролик «{title}»'), caption=esc(movie.get('caption', title[:1].lower() + title[1:])),
                      width=int(movie['width']), height=int(movie['height']), summary=summary,
                      mp4=media(root, movie['mp4']), poster=media(root, movie['poster']), sources='\n'.join(sources))
@@ -544,7 +544,8 @@ def render(page, spec, *, plan, assets, shared, video_control):
                      short_name=esc(short_name), heading=esc(hero['heading']),
                      accent=accent, continuation=continuation,
                      facts_variant=' hero-facts--long' if hero.get('long_facts') else '',
-                     price_link=price_link, lead=esc(hero['lead']), action=esc(hero['action']), film_label=esc(movie['label']),
+                     price_link=price_link, lead=esc(hero['lead']),
+                     action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
                      film_width=int(movie['width']), film_height=int(movie['height']), video_control=video_control,

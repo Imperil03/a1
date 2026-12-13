@@ -27,7 +27,7 @@
                 </div>
                 <div class="hero-copy">
                   <p class="hero-description">{lead}</p>
-                  <a class="service-action cta-motion" href="#contact-title"><span class="cta-motion__label">{action}</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>{price_link}
+                  {action}{price_link}
                 </div>
               </div>
               <div class="hero-reel-slot">

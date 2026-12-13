@@ -1,6 +1,7 @@
 /* Первый экран и навигация */
 .service-page {
   --service-anchor-gap: 70px;
+  --service-action-height: 64px;
   color: var(--ink);
   background: var(--paper);
 }
@@ -26,13 +27,14 @@
   min-width: 0;
   container-type: inline-size;
 }
+.service-opening .service-action { margin-top: 23px; }
 .service-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 24px;
-  min-height: 64px;
-  margin-top: 23px;
+  min-height: var(--service-action-height);
+  max-width: 100%;
   padding: 16px clamp(26px, 2 * var(--layout-vw), 34px);
   border-radius: 12px;
   background: var(--action);
@@ -76,10 +78,10 @@
   .service-page .service-opening .hero-facts { grid-row: 3; }
 }
 @media (max-width: 600px) {
+  .service-page { --service-action-height: 56px; }
   .service-page .service-opening .hero-description { font-size: 17px; }
-  .service-opening .service-action {
-    min-height: 56px;
-    margin-top: 19px;
+  .service-opening .service-action { margin-top: 19px; }
+  .service-action {
     padding: 14px 24px;
     font-size: 17px;
     gap: 20px;
@@ -194,18 +196,6 @@
 .sc-intro-copy { max-width: 66ch; }
 .service-content summary { display: block; list-style: none; cursor: pointer; }
 .service-content summary::-webkit-details-marker { display: none; }
-.service-content :where(.sc-service-cost-factors) > summary {
-  position: relative; padding-right: 44px;
-}
-.service-content :where(.sc-service-cost-factors) > summary::before,
-.service-content :where(.sc-service-cost-factors) > summary::after {
-  content: ""; position: absolute; top: 50%; right: 8px; width: 17px; height: 2px;
-  background: currentColor; transform: translateY(-50%); transition: transform .2s ease;
-}
-.service-content :where(.sc-service-cost-factors) > summary::after {
-  transform: translateY(-50%) rotate(90deg);
-}
-.service-content .sc-service-cost-factors[open] > summary::after { transform: translateY(-50%); }
 .sc-button {
   display: inline-flex; justify-content: center; align-items: center; gap: 14px;
   min-height: 54px; padding: 12px 21px; font-weight: 560; line-height: 1.24;

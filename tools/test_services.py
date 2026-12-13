@@ -106,6 +106,19 @@ class ServiceTests(TestCase):
         self.assertEqual(page.menu, page.sections[1:-1])
         self.assertEqual(page.controls - page.ids.keys(), set())
 
+    def test_development_estimate_approach_and_stages(self):
+        source = read(DEVELOPMENT)
+        estimate = source.split('class="delivery-estimate"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('id="service-pricing-title"', estimate)
+        self.assertEqual(estimate.count('<p>'), 2)
+        self.assertIn('href="#contact-title"', estimate)
+        self.assertIn('>Рассчитать проект<', estimate)
+        self.assertEqual(source.count('class="demand-decision"'), 3)
+        self.assertNotIn('demand-outcome', source)
+        self.assertEqual(source.count('class="result-label"'), 6)
+        for stage in self.spec['process']['items']:
+            self.assertIn(escape(stage['result']), source)
+
     def test_development_navigation(self):
         for path in (HOME, ABOUT, *dict(services())):
             with self.subTest(path=path):

@@ -295,24 +295,46 @@
   margin-block-start: clamp(16px, 1.8 * var(--layout-vw), 33px);
 }
 .delivery-estimate .sc-service-cost-factors { max-inline-size: 72ch; }
-.delivery-estimate .sc-service-cost-factors > summary {
+.delivery-estimate summary {
+  position: relative;
   display: flex;
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  min-height: 48px;
-  padding-right: 36px;
+  min-height: var(--service-action-height);
+  padding-right: 40px;
 }
+.delivery-estimate summary::before,
+.delivery-estimate summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 20px;
+  height: 2px;
+  background: var(--action);
+  transform: translateY(-50%);
+}
+.delivery-estimate summary::after { transform: translateY(-50%) rotate(90deg); }
+.delivery-estimate details[open] summary::after { transform: translateY(-50%); }
+.delivery-estimate details[open] summary,
+.delivery-estimate summary:is(:hover, :focus-visible) { color: var(--sc-accent); }
 .delivery-estimate summary h3 {
-  font-size: var(--type-copy);
+  font-size: var(--type-emphasis);
+  line-height: 1.3;
   scroll-margin-top: calc(var(--service-anchor-gap, 64px) + 1rem);
 }
-.delivery-estimate details p { margin-block-start: .8em; }
-.delivery-estimate .sc-button { min-height: 48px; max-width: 100%; }
+.delivery-estimate details p { margin-block-start: .6em; }
 
 @media (max-width: 759px) {
   .delivery-estimate { grid-template-columns: minmax(0, 1fr); }
-  .delivery-estimate .sc-button { justify-self: start; }
+  .delivery-estimate .service-action { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .delivery-estimate .service-action { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .delivery-estimate summary::after { transition: transform .2s ease; }
 }
 
 /* Смена иллюстраций и просмотр крупным планом */
@@ -453,31 +475,17 @@ html:has(.process-dialog[open]){overflow:hidden}
   background: var(--ink);
 }
 
-.demand-copy {
-  grid-area: copy;
-  display: flex;
-  flex-direction: column;
-  min-inline-size: 0;
-}
 .demand-decisions {
+  --decision-gap: clamp(22px, 1.65 * var(--layout-vw), 32px);
+  grid-area: copy;
+  min-inline-size: 0;
   display: grid;
-  flex: 1 0 auto;
   align-content: space-between;
-  gap: clamp(30px, 2.12 * var(--layout-vw), 45px);
+  gap: var(--decision-gap);
 }
 .demand-decision + .demand-decision {
-  position: relative;
   border-block-start: 1px solid var(--surface-line);
-  padding-block-start: clamp(20px, 1.4 * var(--layout-vw), 36px);
-}
-.demand-decision + .demand-decision::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -4px;
-  inset-inline-start: 0;
-  width: 7px;
-  height: 7px;
-  background: #ff7238;
+  padding-block-start: var(--decision-gap);
 }
 .service-content .demand-decision h3 {
   font-size: var(--type-card-title);
@@ -492,34 +500,18 @@ html:has(.process-dialog[open]){overflow:hidden}
   font-size: var(--type-card-copy);
   line-height: 1.45;
 }
-.demand-outcome {
-  display: flex;
-  flex: 2 0 auto;
-  align-items: flex-end;
-  padding-block-start: clamp(36px, 2.05 * var(--layout-vw), 52px);
-  font-size: var(--type-item-title);
-  font-weight: 520;
-  line-height: 1.32;
-  letter-spacing: -.025em;
-}
-
 @media (min-width: 1180px) {
   .demand-layout {
     grid-template-areas: "copy film";
-    grid-template-columns: minmax(0, 1fr) min(clamp(52%, 39% + 265px, 59%), 132svh);
+    grid-template-columns: minmax(0, 1fr) min(52%, 132svh);
   }
   .demand-example { align-self: start; }
   .demand-decision p {
-      margin-block-start: .55em;
+    margin-block-start: .55em;
     color: #e2dbe6;
     font-size: var(--type-copy);
     line-height: 1.52;
   }
-  .demand-outcome {
-    max-inline-size: 47ch;
-    text-wrap: balance;
-  }
-  .demand-outcome em { white-space: nowrap; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -542,4 +534,5 @@ html:has(.process-dialog[open]){overflow:hidden}
 
 @media (max-width: 599px) {
   .service-content > .demand-section { padding-block: 42px; }
+  .service-content .demand-decision h3 { font-size: var(--type-emphasis); }
 }
