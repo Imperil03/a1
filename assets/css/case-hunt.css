@@ -230,7 +230,7 @@
   .hunt-score { font-size: 16px; }
 }
 
-/* Финал. Слева вопрос и действие, справа те же обложки, сначала вразброс. */
+/* Финал игры с прямой ссылкой на аудит в Telegram. */
 .case-hunt:not([data-stage]) :is(.hunt-ending, .hunt-buddy),
 .case-hunt[data-stage] :is(.hunt-title, #hunt-message, .hunt-runner, .hunt-trace) {
   display: none;
@@ -249,18 +249,6 @@
   justify-content: end;
   margin-bottom: 22px;
 }
-
-.hunt-ending { display: grid; }
-
-/* Общая нижняя линия у игровой кнопки и ссылки. Смена текста их не сдвигает. */
-.hunt-ending > div {
-  grid-area: 1 / 1;
-  align-self: end;
-  visibility: hidden;
-}
-
-[data-stage="question"] .hunt-question,
-[data-stage="ready"] .hunt-ready { visibility: visible; }
 
 .hunt-ending h2 {
   max-width: 15em;
@@ -283,7 +271,7 @@
 }
 
 .hunt-ending .button {
-  width: min(100%, 19em);
+  max-width: 100%;
   min-height: 62px;
   font-size: var(--type-card-copy);
   -webkit-tap-highlight-color: transparent;
@@ -366,7 +354,7 @@
     transform-origin: center;
     animation: hunt-blink 220ms 220ms ease-in-out;
   }
-  [data-stage="question"] .hunt-question { animation: hunt-arrive .32s .2s backwards; }
+  .case-hunt[data-stage] .hunt-ending { animation: hunt-arrive .32s .2s backwards; }
 }
 
 @keyframes hunt-arrive {

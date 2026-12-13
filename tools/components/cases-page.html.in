@@ -62,19 +62,12 @@
             <p id="hunt-message" role="status"></p>
           </div>
           <div class="hunt-ending">
-            <div class="hunt-question">
-              <h2 id="hunt-question" tabindex="-1">Кажется, мы потеряли клиента</h2>
-              <p id="hunt-reason">Хорошо, что это всего лишь игра. Проверьте, насколько легко оставить заявку на вашем сайте.</p>
-              <button class="button button-primary hunt-tidy" type="button">
-                Навести порядок на сайте
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-              </button>
-            </div>
-            <div class="hunt-ready">
-              <h2 id="hunt-ready" tabindex="-1">Больше не прячусь!</h2>
-              <p id="hunt-invite">Пришлите ссылку на ваш сайт. Обсудим, как упростить путь до заявки.</p>
-              <a class="button button-primary hunt-contact" href="{telegram}" target="_blank" rel="noopener">Написать в Telegram{link_arrow}</a>
-            </div>
+            <h2 id="hunt-question" tabindex="-1">Кажется, мы потеряли клиента</h2>
+            <p id="hunt-reason">Хорошо, что это всего лишь игра. Проверьте, насколько легко оставить заявку на вашем сайте.</p>
+            <a class="button button-primary hunt-contact" href="{audit_url}" target="_blank" rel="noopener noreferrer" aria-label="Получить бесплатный аудит в Telegram">
+              Получить бесплатный аудит
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
           </div>
           <div class="hunt-board" role="group" aria-label="Обложки кейсов">
             <button class="hunt-runner" type="button" aria-label="Оставить заявку — игровая кнопка">Оставить заявку</button>

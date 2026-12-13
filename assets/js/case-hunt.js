@@ -11,7 +11,6 @@
   const score = game.querySelector('.hunt-score');
   const replay = game.querySelector('.hunt-replay');
   const title = game.querySelector('#hunt-title');
-  const tidy = game.querySelector('.hunt-tidy');
   const contact = game.querySelector('.hunt-contact');
   const face = trigger.querySelector('.hunt-face');
   game.querySelector('.hunt-buddy').prepend(face.cloneNode(true));
@@ -33,7 +32,7 @@
   if (scenes.length < prompts.length) return;
 
   const visited = [];
-  let timer, flight, touchId, pointer, returnY, contactReadyAt;
+  let timer, flight, touchId, pointer, returnY;
 
   // Одна и та же кнопка остаётся в фокусе и при переходе с трёх колонок на две.
   function place(element, index) {
@@ -161,24 +160,20 @@
     if (!event.detail) flee(event); // Enter, пробел или вспомогательные технологии.
   });
 
-  function setStage(stage) {
-    const heading = game.querySelector('#hunt-' + stage);
-    game.dataset.stage = stage;
-    game.setAttribute('aria-labelledby', heading.id);
-    game.setAttribute('aria-describedby', heading.nextElementSibling.id);
-    heading.focus({preventScroll: true});
-    const rect = game.getBoundingClientRect();
-    if (rect.top < 0 || heading.getBoundingClientRect().top > innerHeight) {
-      game.scrollIntoView({block: 'start', behavior: 'instant'});
-    }
-  }
-
   function finish() {
     const animate = !reduced.matches && Element.prototype.animate;
     const before = animate && scenes.map(({scene}) => scene.getBoundingClientRect());
     board.inert = true;
     replay.hidden = false;
-    setStage('question');
+    const heading = game.querySelector('#hunt-question');
+    game.dataset.stage = 'question';
+    game.setAttribute('aria-labelledby', heading.id);
+    game.setAttribute('aria-describedby', 'hunt-reason');
+    heading.focus({preventScroll: true});
+    const rect = game.getBoundingClientRect();
+    if (rect.top < 0 || heading.getBoundingClientRect().top > innerHeight) {
+      game.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
     if (!animate) return;
 
     // У тех же обложек меняются колонки и размер. Начинаем переход с прежних мест.
@@ -193,13 +188,9 @@
     });
   }
 
-  tidy.addEventListener('click', () => {
-    contactReadyAt = performance.now() + 450;
-    setStage('ready');
-  });
-  contact.addEventListener('click', event => {
-    // Не открываем мессенджер вторым случайным касанием. Клавиатура доступна сразу.
-    if (event.detail && performance.now() < contactReadyAt) event.preventDefault();
+  // Обычная ссылка сразу открывает чат. Реакция героя не задерживает переход.
+  contact.addEventListener('click', () => {
+    game.dataset.stage = 'ready';
   });
 
   function start() {

@@ -1,6 +1,7 @@
 """Одна подборка проектов для главной, страниц услуг и каталога."""
 from html import escape
 from textwrap import indent
+from urllib.parse import quote
 import re
 
 from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW,
@@ -132,9 +133,10 @@ def render_catalog(assets, shared):
     filters = '\n'.join(
         f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}" '
         f'aria-controls="cases-list">{escape(label)}</button>' for key, label in categories.items())
+    audit_url = data('components/offices')['telegram'] + '?text=' + quote(collection['audit_draft'], safe='')
     source = component(
         'cases-page', breadcrumbs=breadcrumbs(CASES, 'Кейсы'), assets=assets,
         count=len(collection['projects']), projects=render_projects(CASES),
-        telegram=escape(data('components/offices')['telegram']), link_arrow=LINK_ARROW,
+        audit_url=escape(audit_url),
         filters=filters, header=shared['header'], contact=shared['contact'], footer=shared['footer'])
     return '\n'.join(line for line in source.splitlines() if line.strip()) + '\n'
