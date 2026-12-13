@@ -572,7 +572,7 @@ main>.services-lab {
 .home-hero--flow .hero-inner {
   position: relative;
   justify-content: flex-start;
-  min-height: calc(100svh - 150px);
+  min-height: min(100svh - 150px, var(--content-max) * 9 / 16);
   padding: 32px var(--type-gutter) 0;
 }
 
@@ -791,10 +791,10 @@ main>.services-lab {
   grid-row: 1;
 }
 
-.type-study .hero-title .hero-statement {
+.service-page .hero-title .hero-statement {
   max-width: none;
   font-size: var(--type-display);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: -.04em;
   text-wrap: initial;
@@ -959,7 +959,7 @@ main>.services-lab {
 }
 
 @media (max-width: 700px) {
-  .type-study .hero-title .hero-statement {
+  .service-page .hero-title .hero-statement {
     font-size: clamp(36px, 9.2vw, 58px);
     line-height: 1.06;
   }
@@ -1002,10 +1002,6 @@ main>.services-lab {
   overflow: hidden;
   background: #e8e8e5;
   transform-origin: 0 0;
-}
-
-.type-study .showreel-stage .hero-title .hero-statement {
-  font-weight: 700;
 }
 
 .showreel-player video {
@@ -1104,8 +1100,8 @@ main>.services-lab {
 }
 
 @media (min-width: 1200px) {
-  .type-study .showreel-stage .hero-layout {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  .type-study:not(.service-page) .showreel-stage .hero-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
     column-gap: 5%;
   }
 
@@ -1113,16 +1109,12 @@ main>.services-lab {
     grid-column: 1;
   }
 
-  .type-study .showreel-stage .hero-statement {
-    font-size: clamp(56px, 4.65 * var(--layout-vw), 128px);
-  }
-
   .type-study .showreel-stage .hero-reel-slot {
     grid-column: 2;
     grid-row: 1 / 3;
     align-self: center;
     justify-self: center;
-    width: clamp(480px, 68%, 760px);
+    width: clamp(480px, 86%, 760px);
     max-width: min(100%, calc((100svh - 200px) * 16 / 9));
     margin: 0;
   }

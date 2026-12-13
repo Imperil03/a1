@@ -40,16 +40,14 @@
 .cases-title {
   display: flex;
   gap: .14em;
-  font-size: clamp(66px, 6.5vw, 96px);
+  font-size: var(--page-title-size);
   line-height: 1;
 }
-
-.cases-title h1 { font-size: inherit; font-weight: 550; letter-spacing: -.04em; }
 
 .cases-title span {
   margin-top: .28em;
   color: var(--case-link);
-  font-size: .35em;
+  font-size: max(16px, .35em);
   font-weight: 520;
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
@@ -280,7 +278,6 @@
     --work-gap: clamp(36px, 2.4vw, 48px);
   }
 
-  .cases-title { font-size: clamp(76px, 4.2vw, 80px); }
   .cases-heading button { font-size: clamp(17px, 1.1vw, 20px); }
 
   .works:not([data-view="list"]) {
@@ -419,7 +416,6 @@
 
 @media (max-width: 759px) {
   #cases { padding-top: 0; }
-  .cases-title { font-size: clamp(48px, 13.4vw, 70px); }
   .cases-heading { margin-top: 4px; row-gap: 8px; }
   .cases-filter { gap: 2px 20px; }
   .cases-filter button { font-size: 16px; }

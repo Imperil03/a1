@@ -107,12 +107,10 @@
 .site-breadcrumbs li + li::before { color: #b1aabb; }
 .site-breadcrumbs a { text-decoration: none; }
 .site-breadcrumbs a:hover { text-decoration: underline !important; }
-.about-hero h1 {
+#about-hero-title {
   margin: 0 auto;
-  font: 490 clamp(2.5rem, min(5.72vw, 10.7svh), 6rem)/1.055 var(--font-display);
-  letter-spacing: -.04em;
+  font-size: min(var(--page-title-size), 10.7svh);
   text-align: center;
-  text-wrap: balance;
 }
 .about-hero h1 > span { display: block; }
 .about-hero em { color: var(--ember); font-style: normal; font-variant-numeric: tabular-nums; }
@@ -853,7 +851,6 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (max-width: 767px) {
   :root { --mast: 64px; }
   .about-hero .site-breadcrumbs { top: calc(var(--mast) + 10px); }
-  .about-hero h1 { font-size: clamp(2rem, 7.95vw, 3.4rem); line-height: 1.08; letter-spacing: -.035em; }
   .about-hero h1 span { display: inline; }
   .about-hero h1 em { white-space: nowrap; }
   .opening-copy { max-width: min(94vw, 620px); }
@@ -869,13 +866,13 @@ html:has(.office-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .about-life__gallery { max-width: 380px; margin: 26px auto 0; }
 }
 @media (max-width: 540px) {
-  .about-hero h1 { font-size: clamp(1.9rem, min(9vw, 6.15svh), 3rem); }
+  #about-hero-title { font-size: min(var(--page-title-size), 6.15svh); }
   .about-hero h1 span { display: block; }
 }
 @media (max-height: 530px) {
   .about-hero__content { padding-block: 135px 65px; }
   .about-hero .site-breadcrumbs { top: var(--mast); }
-  .about-hero h1 { font-size: min(5.2vw, 9svh); }
+  #about-hero-title { font-size: min(var(--page-title-size), 9svh); }
   .scene-next { bottom: 8px; width: 46px; }
 }
 @media (prefers-reduced-motion: reduce) {

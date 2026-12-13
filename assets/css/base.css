@@ -518,6 +518,17 @@ svg {
   --type-display: clamp(38px, 7.4 * var(--layout-vw), 160px);
   --type-heading: clamp(38px, 5.5 * var(--layout-vw), 112px);
   --type-copy: clamp(19px, 1.4 * var(--layout-vw), 27px);
+  /* В точке перестроения первого экрана на планшете размер остаётся 46px. */
+  --page-title-size: clamp(clamp(28px, 9.9vw - 5px, 46px), 5.57 * var(--layout-vw), 106px);
+}
+
+/* На главной эту роль выполняет фраза под небольшим H1. */
+.type-study:not(.service-page) main :is(h1:not(.hero-category), h2.hero-statement) {
+  font-size: var(--page-title-size);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-wrap: balance;
 }
 
 .type-study .site-header-inner,

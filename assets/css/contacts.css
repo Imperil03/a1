@@ -35,7 +35,7 @@
   color: var(--contacts-link);
   text-decoration-color: currentColor;
 }
-.contacts-page h1, .contacts-page main h2, .contacts-page h3 {
+.contacts-page main h2, .contacts-page h3 {
   font-weight: 550;
   line-height: 1.12;
   letter-spacing: -.035em;
@@ -67,11 +67,6 @@
 /* Отступы текста совпадают с рамкой фото от H1 до нижнего края кнопок. */
 @media (min-width: 760px) {
   .contacts-hero #channels { margin-block: var(--portrait-inset); }
-}
-.contacts-page h1 {
-  font-size: clamp(48px, 4.2vw, 64px);
-  line-height: 1.05;
-  letter-spacing: -.04em;
 }
 .contacts-lead {
   max-width: 47ch;
@@ -176,7 +171,7 @@
   background: var(--surface-panel);
 }
 .contacts-page main #route-title {
-  font-size: clamp(38px, 3.4vw, 64px);
+  font-size: clamp(min(30px, var(--page-title-size)), 3.4vw, 64px);
   margin-bottom: var(--section-heading-gap);
 }
 .office-layout {
@@ -463,7 +458,6 @@
   .contacts-hero, .office-layout, .contacts-documents { grid-template-columns: 100%; }
   .contacts-intro { padding-top: 0; }
   .contacts-path { margin-bottom: 8px; }
-  .contacts-page h1 { font-size: clamp(38px, 9.8vw, 48px); }
   .contacts-lead { margin-top: 16px; font-size: 17px; }
   .contacts-direct { margin: 18px 0 22px; }
   .contacts-direct .copy-line + .copy-line { margin-top: 4px; }

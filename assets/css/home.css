@@ -6,6 +6,17 @@
   }
 }
 
+.home-hero .hero-description { text-wrap: pretty; }
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .type-study .home-hero--flow .hero-reel-slot { margin-top: -3vw; }
+
+  .type-study .home-hero--flow .hero-facts {
+    grid-column: 1 / -1;
+    max-width: 600px;
+  }
+}
+
 .benefits-section {
   background: #fff;
 }

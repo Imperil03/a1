@@ -118,10 +118,6 @@
 .careers-stage > * { grid-column: 1; }
 #careers-title {
   margin-top: .24em;
-  font-size: min(5.57vw, 106px);
-  letter-spacing: -.04em;
-  font-weight: 600;
-  line-height: 1.04;
   align-self: end;
 }
 .career-company { display: block; color: var(--action); }
@@ -496,7 +492,7 @@ html:has(#career-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 820px) {
   .careers-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; margin-top: 26px; }
-  #careers-title { font-size: min(calc(9.9vw - 5px), 66px); margin: 0; }
+  #careers-title { margin: 0; }
   .careers-stage .career-lead { font-size: clamp(21px, 4vw, 27px); margin-top: 20px; }
   .career-intro { grid-row: 5; margin-top: 36px; }
   .careers-stage .career-actions { grid-row: 3; margin: 24px 0 30px; }

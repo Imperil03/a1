@@ -8,12 +8,6 @@
   background: var(--hero-surface);
 }
 .prices-intro .breadcrumb-list { margin-bottom: clamp(12px, 1vw, 22px); }
-.prices-intro h1 {
-  font-size: clamp(38px, 4.2vw, 80px);
-  font-weight: 550;
-  letter-spacing: -.04em;
-  line-height: 1.05;
-}
 .prices-intro__copy {
   max-width: 72em;
   margin-top: clamp(14px, 1.2vw, 24px);
