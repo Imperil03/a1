@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>А1 · Сравнение анимаций этапов работы</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <style>
+    body {
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: var(--surface-strong);
+    }
+    header, nav, .tools, button, a { display: flex; align-items: center; }
+    header {
+      justify-content: space-between;
+      background: var(--paper);
+      border-bottom: 1px solid var(--surface-line);
+      padding-inline: clamp(10px, 3.4vw, 56px);
+    }
+    nav { gap: clamp(14px, 3vw, 48px); }
+    .tools { gap: 4px; }
+    .logo, .tools { flex: 1; }
+    .tools { justify-content: end; }
+    button, a {
+      position: relative;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      min-height: 44px;
+      justify-content: center;
+    }
+    nav button { min-height: 64px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 530; }
+    button[aria-pressed="true"], button:hover, a:hover { color: var(--action); }
+    nav button[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: var(--orange);
+    }
+    .tools > * { width: 44px; }
+    .tools svg { width: 22px; height: 22px; }
+    :focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+    iframe { width: 100%; height: 100%; border: none; background: var(--paper); justify-self: center; }
+    @media (min-width: 761px) {
+      iframe.phone { width: 390px; }
+    }
+    @media (max-width: 760px) {
+      .logo, #phone { display: none; }
+      nav { gap: clamp(12px, 4vw, 28px); }
+      nav button { min-height: 52px; }
+    }
+    @media (max-width: 420px) {
+      .tools a { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="../../assets/a1-test-mark.svg" width="48" height="30" alt="A1"></div>
+    <nav aria-label="Анимация переходов">
+      <button type="button" value="signal">Импульс</button>
+      <button type="button" value="wave">Волна</button>
+      <button type="button" value="wide">Мозаика</button>
+    </nav>
+    <div class="tools">
+      <button id="again" type="button" aria-label="Показать с начала" title="Показать с начала">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
+      </button>
+      <button id="phone" type="button" aria-label="Мобильный вид" title="Мобильный вид" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/></svg>
+      </button>
+      <a href="../../#process" target="_blank" rel="noopener" aria-label="Открыть на главной" title="Открыть на главной">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L9 15m0-10H4v15h15v-5"/></svg>
+      </a>
+    </div>
+  </header>
+  <iframe data-process-review title="Главная страница А1, этапы работы"></iframe>
+  <script>
+    const frame = document.querySelector('iframe');
+    const buttons = [...document.querySelectorAll('nav button')];
+    const openPage = document.querySelector('.tools a');
+    const phone = document.getElementById('phone');
+    const current = () => buttons.find(b => b.value === location.hash.slice(1))?.value || 'signal';
+
+    function show(mode, restart = false) {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === mode));
+      openPage.href = '../../?preview=' + mode + '#process';
+      const section = frame.contentDocument.getElementById('process');
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      if (restart || rect.bottom <= 0 || rect.top >= frame.clientHeight) {
+        section.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      section.querySelector('.project-process').dispatchEvent(new CustomEvent('process-preview', { detail: mode }));
+    }
+
+    for (const button of buttons) button.addEventListener('click', () => {
+      history.replaceState(null, '', '#' + button.value);
+      show(button.value);
+    });
+    document.getElementById('again').addEventListener('click', () => show(current(), true));
+    phone.addEventListener('click', () => {
+      phone.setAttribute('aria-pressed', String(frame.classList.toggle('phone')));
+      requestAnimationFrame(() => show(current(), true));
+    });
+    window.addEventListener('hashchange', () => show(current()));
+    show(current());
+    frame.addEventListener('load', () => {
+      if (frame.contentDocument.querySelector('.project-process')?.dataset.path !== current()) show(current());
+    });
+    frame.src = openPage.href;
+  </script>
+</body>
+</html>

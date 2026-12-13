@@ -1874,6 +1874,7 @@ main>.system-demo>.system-inner {
 }
 
 .process-step::before {
+  --port-color: var(--orange);
   content: "";
   position: absolute;
   z-index: 1;
@@ -1882,7 +1883,7 @@ main>.system-demo>.system-inner {
   translate: -50% -50%;
   width: .48em;
   aspect-ratio: 1;
-  background: var(--orange);
+  background: var(--port-color);
   outline: 2px solid var(--paper);
   pointer-events: none;
 }
@@ -1921,7 +1922,7 @@ main>.system-demo>.system-inner {
   pointer-events: none;
 }
 
-/* Пока холст не готов, сохраняем весь маршрут в пиксельной сетке. */
+/* До запуска анимации и без JavaScript путь остаётся видимым. */
 .process-path svg,
 .process-path canvas {
   width: 100%;
@@ -1931,6 +1932,19 @@ main>.system-demo>.system-inner {
 
 .process-path svg {
   stroke: var(--orange);
+  stroke-width: clamp(1.6px, .18vw, 4px);
+}
+
+.project-process:not([data-path="wave"], [data-path="wide"]) .process-step::before {
+  width: .82em;
+  border-radius: 50%;
+  border: max(2px, .1em) solid var(--port-color);
+  padding: .1em;
+  background: linear-gradient(var(--port-color) 0 0) content-box, var(--paper);
+  outline: 0;
+}
+
+.project-process:is([data-path="wave"], [data-path="wide"]) .process-path svg {
   stroke-width: clamp(13px, 3.8vw, 21px);
   stroke-linecap: butt;
   stroke-linejoin: round;
@@ -2030,7 +2044,7 @@ main>.system-demo>.system-inner {
     height: 50%;
   }
 
-  .process-path svg {
+  .project-process:is([data-path="wave"], [data-path="wide"]) .process-path svg {
     stroke-width: clamp(26px, 2.7vw, 52px);
     mask-size: 6px 6px;
   }
@@ -2047,7 +2061,11 @@ main>.system-demo>.system-inner {
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .project-process.is-tracing .process-step::before {
-    background: color-mix(in srgb, var(--orange) calc(var(--arrival) * 100%), var(--surface-line));
+    --port-color: color-mix(in srgb, var(--orange) calc(var(--arrival) * 100%), var(--surface-line));
+  }
+
+  .project-process.is-tracing[data-path="signal"] .process-step::before {
+    scale: calc(1 + .24 * sin(var(--arrival) * 180deg));
   }
 
   .project-process.is-tracing .process-number {

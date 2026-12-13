@@ -30,7 +30,7 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
         js += ['home-cases', 'offer-stack', 'team-entrance']
     if page == HOME:
         css += ['home']
-        js += ['home']
+        js += ['home', 'home-process']
     if is_service:
         css.append('service')
         if selection:

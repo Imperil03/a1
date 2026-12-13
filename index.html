@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/css/showcase.css?v=5009f247d0">
     <link rel="stylesheet" href="assets/css/services-list.css?v=99a79a43b7">
     <link rel="stylesheet" href="assets/css/team.css?v=7c1b68bc38">
-    <link rel="stylesheet" href="assets/css/home.css?v=0c82e62501">
+    <link rel="stylesheet" href="assets/css/home.css?v=ba11174386">
     <link rel="stylesheet" href="assets/css/proof.css?v=57d8ee5004">
     <link rel="stylesheet" href="assets/css/reviews.css?v=8738c7a2f6">
     <link rel="stylesheet" href="assets/css/cta-motion.css?v=555e5899a8">
@@ -24,7 +24,8 @@
     <script defer src="assets/js/home-cases.js?v=22712abde6"></script>
     <script defer src="assets/js/offer-stack.js?v=c706008281"></script>
     <script defer src="assets/js/team-entrance.js?v=a5ea565825"></script>
-    <script defer src="assets/js/home.js?v=c852765abb"></script>
+    <script defer src="assets/js/home.js?v=206cf26f50"></script>
+    <script defer src="assets/js/home-process.js?v=909db1e291"></script>
     <script defer src="assets/js/marquee.js?v=b2c537a209"></script>
     <script defer src="assets/js/galleries.js?v=75d4d5055c"></script>
     <script defer src="assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -755,6 +756,16 @@
           <header class="section-heading"><h2 id="process-title">Как проходит работа над проектом</h2></header>
           <svg class="process-symbols" aria-hidden="true" focusable="false" width="0" height="0">
             <defs>
+              <g id="signal-wide">
+                <polyline vector-effect="non-scaling-stroke" points="7.35,0 17,18 49,18 60,38 79,38 92.65,63 92.65,100"/>
+                <polyline vector-effect="non-scaling-stroke" points="7.35,0 7.35,37 21,62 40,62 51,82 83,82 92.65,100"/>
+                <polyline vector-effect="non-scaling-stroke" points="7.35,0 7.35,12 28,50 72,50 92.65,88 92.65,100"/>
+              </g>
+              <g id="signal-narrow">
+                <polyline vector-effect="non-scaling-stroke" points="81.25,0 14,13 14,87 81.25,100"/>
+                <polyline vector-effect="non-scaling-stroke" points="81.25,0 81.25,23 60,27 60,74 81.25,78 81.25,100"/>
+                <polyline vector-effect="non-scaling-stroke" points="81.25,0 81.25,7 37,15 37,85 81.25,93 81.25,100"/>
+              </g>
               <polyline id="process-wide" vector-effect="non-scaling-stroke" points="7.35,0 7.35,10 20,38 36,38 48,62 80,62 92.65,90 92.65,100"/>
               <polyline id="process-narrow" vector-effect="non-scaling-stroke" points="81.25,0 81.25,7 18.75,19 18.75,81 81.25,93 81.25,100"/>
             </defs>
@@ -765,8 +776,8 @@
               <p id="process-copy-1">Обсуждаем продукт, бизнес-модель, целевую аудиторию и цели компании. Определяем, какую задачу нужно решить и какие результаты важны для вас.</p>
               <div class="process-path" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                  <use class="process-path-wide" href="#process-wide"/>
-                  <use class="process-path-narrow" href="#process-narrow"/>
+                  <use class="process-path-wide" href="#signal-wide"/>
+                  <use class="process-path-narrow" href="#signal-narrow"/>
                 </svg>
               </div>
             </li>
@@ -775,8 +786,8 @@
               <p id="process-copy-2">Изучаем спрос, конкурентов, существующий сайт и рекламные кампании. Определяем исходные показатели проекта и возможности для роста.</p>
               <div class="process-path" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                  <use class="process-path-wide" href="#process-wide"/>
-                  <use class="process-path-narrow" href="#process-narrow"/>
+                  <use class="process-path-wide" href="#signal-wide"/>
+                  <use class="process-path-narrow" href="#signal-narrow"/>
                 </svg>
               </div>
             </li>
@@ -785,8 +796,8 @@
               <p id="process-copy-3">Определяем приоритеты, выбираем инструменты, формируем перечень работ. Согласовываем сроки, бюджет и критерии оценки результата.</p>
               <div class="process-path" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                  <use class="process-path-wide" href="#process-wide"/>
-                  <use class="process-path-narrow" href="#process-narrow"/>
+                  <use class="process-path-wide" href="#signal-wide"/>
+                  <use class="process-path-narrow" href="#signal-narrow"/>
                 </svg>
               </div>
             </li>
@@ -795,8 +806,8 @@
               <p id="process-copy-4">Подключаем профильных специалистов и назначаем руководителя проекта. Он координирует работу команды, контролирует сроки и поддерживает связь с вами.</p>
               <div class="process-path" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                  <use class="process-path-wide" href="#process-wide"/>
-                  <use class="process-path-narrow" href="#process-narrow"/>
+                  <use class="process-path-wide" href="#signal-wide"/>
+                  <use class="process-path-narrow" href="#signal-narrow"/>
                 </svg>
               </div>
             </li>
@@ -805,8 +816,8 @@
               <p id="process-copy-5">Показываем выполненные работы, динамику ключевых показателей и результаты продвижения. Объясняем, какие изменения произошли и с чем они связаны.</p>
               <div class="process-path" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                  <use class="process-path-wide" href="#process-wide"/>
-                  <use class="process-path-narrow" href="#process-narrow"/>
+                  <use class="process-path-wide" href="#signal-wide"/>
+                  <use class="process-path-narrow" href="#signal-narrow"/>
                 </svg>
               </div>
             </li>
