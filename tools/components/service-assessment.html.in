@@ -1,29 +1,28 @@
 {intro}
-<div class="sc-analysis" data-analysis-map>
-  <div class="sc-analysis__column sc-analysis__inputs">
-    <h3>{list_heading}</h3>
-    <ul>
-      {inputs}
-    </ul>
-  </div>
-  <svg class="sc-analysis__lines" aria-hidden="true" focusable="false"></svg>
-  <div class="sc-analysis__column sc-analysis__outputs">
-    <h3>{outcome}</h3>
-    <ul>
+<div class="sc-forecast">
+  <div class="sc-forecast__folder" data-seo-reveal>
+    <div class="sc-forecast__back" aria-hidden="true"></div>
+    <div class="sc-forecast__sheet">
+      <h3>{outcome}</h3>
       {outputs}
-    </ul>
+    </div>
+    <div class="sc-forecast__pocket">
+      <a class="sc-button sc-button--primary" href="#contact-title">{action} {arrow}</a>
+    </div>
   </div>
-</div>
-<div class="sc-analysis__actions">
-  <details class="sc-analysis__situations">
-    <summary>{scenarios_heading}{plus}</summary>
-    <ul>
-      {scenarios}
-    </ul>
-  </details>
-  <a class="sc-button sc-button--primary" href="#contact-title">{action} {arrow}</a>
-</div>
-<div class="sc-analysis__note">
-  {routes}
-  <p>{note}</p>
+  <div class="sc-forecast__brief">
+    <details class="sc-analysis__criteria">
+      <summary>{list_heading}{plus}</summary>
+      <ul>
+        {inputs}
+      </ul>
+    </details>
+    <details class="sc-analysis__situations">
+      <summary>{scenarios_heading}{plus}</summary>
+      <ul>
+        {scenarios}
+      </ul>
+    </details>
+    <p class="sc-forecast__note">{note}</p>
+  </div>
 </div>

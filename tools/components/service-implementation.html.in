@@ -1,0 +1,53 @@
+{intro}
+<figure class="sc-studio" data-seo-reveal>
+  <figcaption>{note}</figcaption>
+  <div class="sc-studio__pair">
+    <div class="sc-studio__before">
+      <h3>{before}</h3>
+      <div class="sc-window" role="img" aria-label="{before_alt}">
+        <div class="sc-window__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sc-old-site">
+          <div class="sc-old-header"><b>{brand}</b><span>{contacts}</span></div>
+          <strong>{old_title}</strong>
+          <p>{old_copy}</p>
+          <div class="sc-old-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p>{before_copy}</p>
+    </div>
+    <div class="sc-studio__after">
+      <h3>{after}</h3>
+      <div class="sc-window" role="img" aria-label="{after_alt}">
+        <div class="sc-window__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sc-new-site">
+          <div class="sc-new-menu">
+            <svg viewBox="0 0 36 30" aria-hidden="true"><path d="M2 12v6m6-11v16m6-20v24m6-18v12m6-16v20m6-13v6"/></svg>
+            {nav}
+          </div>
+          <div class="sc-new-hero">
+            <div>
+              <strong>{new_title}</strong>
+              <span>{action} {arrow}</span>
+            </div>
+            <img src="{image}" width="1122" height="1402" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="sc-new-sections">
+            <div><b>{demo}</b>
+              <div class="sc-audio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+                <svg viewBox="0 0 186 36" aria-hidden="true" preserveAspectRatio="none"><path d="M2 16v4m7-10v16m7-20v24m7-15v6m7-17v28m7-19v10m7-7v4m7-12v20m7-24v28m7-18v8m7-12v16m7-9v2m7-5v8m7-16v24m7-15v6m7-17v28m7-20v12m7-15v18m7-14v10m7-16v22m7-25v28m7-18v8m7-16v24m7-14v4m7-8v12m7-15v18m7-10v2"/></svg>
+              </div>
+            </div>
+            <div><b>{form}</b><div class="sc-booking">{phone}{arrow}</div></div>
+          </div>
+        </div>
+      </div>
+      <p>{after_copy}</p>
+    </div>
+  </div>
+</figure>
+<div class="sc-implementation__value">
+  <h3>{list_heading}</h3>
+  {benefits}
+</div>
+<div class="sc-implementation__note sc-pair">{conditions}</div>

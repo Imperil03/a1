@@ -445,7 +445,9 @@ class ServiceTests(TestCase):
         self.assertNotIn('seo-pricing-title', page.menu)
         self.assertNotIn('seo-reading-title', page.ids)
         self.assertNotIn('Полезные материалы по SEO-продвижению', source)
-        self.assertEqual(source.count('data-search-example'), 1)
+        self.assertNotIn('data-search-example', source)
+        self.assertIn('class="sc-search-story"', source)
+        self.assertIn('замена колодок в Сургуте', source)
         self.assertEqual(page.menu, [
             'seo-growth-title', 'seo-formats-title', 'seo-assessment-title', 'service-cases-title',
             'service-process-title', 'seo-delivery-title', 'seo-reporting-title',
@@ -457,16 +459,18 @@ class ServiceTests(TestCase):
         self.assertIn('class="sc-analysis__situations"', source)
         self.assertIn('id="additional-geo"', source)
         self.assertIn('Обсудим продвижение вашего сайта?', source)
-        self.assertEqual(source.count('data-enlarge'), 4)
-        self.assertEqual(source.count('name="report-view"'), 4)
+        self.assertEqual(source.count('data-enlarge'), 2)
+        self.assertNotIn('name="report-view"', source)
         self.assertIn('data-service-sheets', source)
         self.assertNotIn('class="benefit-proof-year"', source)
-        self.assertIn('type="radio" name="example" value="after" checked', source)
+        self.assertIn('class="sc-studio__before"', source)
+        self.assertIn('class="sc-studio__after"', source)
+        self.assertNotIn('service-before-morpheus', source)
         self.assertEqual(source.count('assets/js/service-selection.js?v='), 1)
         process = dict(services())[SEO]['process']
         intro = source.split('id="service-process-title"', 1)[1].split('</header>', 1)[0]
-        self.assertIn('<div class="sc-intro-copy">' + ''.join(f'<p>{escape(p)}</p>' for p in process['intro']) +
-                      '</div>', intro)
+        self.assertIsInstance(process['intro'], str)
+        self.assertIn(f'<p class="sc-intro-copy">{escape(process["intro"])}</p>', intro)
         self.assertIn('<h3>Для каждого сайта — свой план продвижения</h3>', intro)
         self.assertIn(f'<p>{escape(process["plan_note"]["copy"])}</p>', intro)
         self.assertLess(intro.index('sc-intro-copy'), intro.index('sc-plan-note'))
@@ -498,33 +502,36 @@ class ServiceTests(TestCase):
         for name in ('cases', 'team', 'reviews'):
             self.assertEqual(block(source, name), block(read(DEVELOPMENT), name))
 
-    def test_seo_assessment_links(self):
+    def test_seo_assessment(self):
         spec = dict(services())[SEO]['potential']
-        source = read(SEO)
-        block = source.split('data-source-section="seo-assessment-title"', 1)[1].split('</section>', 1)[0]
-        forward = [[1, 2], [1, 2, 3, 5], [1, 2, 4], [3, 4, 5], [1, 4, 5]]
-        reverse = [[1, 2, 3, 5], [1, 2, 3], [2, 4], [3, 4, 5], [2, 4, 5]]
-        self.assertEqual(spec['connections'], forward)
-        buttons = block.split('class="sc-signal"')[1:]
-        self.assertEqual(len(buttons), 10)
-        for i, (button, related) in enumerate(zip(buttons, forward + reverse, strict=True)):
-            target = 'output' if i < 5 else 'input'
-            refs = ' '.join(f'seo-assessment-title-{target}-{n}' for n in related)
-            self.assertIn(f'aria-describedby="{refs}"', button.split('>', 1)[0])
-        self.assertIn('<h3>Что изучаем</h3>', block)
+        block = read(SEO).split('data-source-section="seo-assessment-title"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('data-analysis-map', block)
         self.assertIn('<h3>Что вы узнаете</h3>', block)
-        self.assertIn('<details class="sc-analysis__situations">', block)
-        scenarios = block.split('<details class="sc-analysis__situations">', 1)[1].split('</details>', 1)[0]
-        self.assertEqual(scenarios.count('<li>'), 6)
-        self.assertIn('Вы хотите понять, насколько оправданны текущие расходы на SEO.', scenarios)
-        self.assertIn('href="#contact-title"', block)
+        plan, details = block.split('class="sc-forecast__brief"')
+        self.assertIn('href="#contact-title"', plan)
+        for result in spec['results']:
+            self.assertIn(escape(result), plan)
+        for name, items in [('criteria', spec['items']), ('situations', spec['scenarios'])]:
+            fold = details.split(f'<details class="sc-analysis__{name}">', 1)[1].split('</details>', 1)[0]
+            self.assertEqual(fold.count('<li>'), len(items))
+            for item in items:
+                self.assertIn(escape(item), fold)
+        self.assertIn('Вы хотите понять, насколько оправданны текущие расходы на SEO.', details)
 
-    def test_seo_assessment_invalid_links(self):
+    def test_seo_report(self):
         spec = deepcopy(dict(services())[SEO])
-        for targets in ([0], [6], [1, 1], []):
-            spec['potential']['connections'][0] = targets
-            with self.subTest(targets=targets), self.assertRaisesRegex(ValueError, 'связи'):
-                build_service(SEO, spec)
+        example = spec['results']['example']
+        source = read(SEO)
+        for key in ('traffic', 'leads'):
+            self.assertIn(example[key]['image'], source)
+            self.assertIn(f'<strong>{example[key]["value"]}</strong>', source)
+            self.assertIn(example[key]['period'], source)
+        for _, top3, top10 in example['positions']['rows']:
+            for count in (top3, top10):
+                self.assertIn(f'<b>{count}</b>', source)
+        example['positions']['rows'][0][2] = 0
+        with self.assertRaisesRegex(ValueError, 'количество запросов'):
+            build_service(SEO, spec)
 
     def test_models_include_their_prices(self):
         spec = deepcopy(dict(services())[SEO])

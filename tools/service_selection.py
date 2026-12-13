@@ -51,30 +51,31 @@ def heading(section, heading_id):
     return f'<header class="sc-service-section-intro">\n{lines(parts)}\n</header>'
 
 
-def search_example(example):
-    first = example["items"][0]
-    options = [f'<option value="{esc(item["layout"])}" data-page="{esc(item["page"])}">{esc(item["query"])}</option>'
-               for item in example["items"]]
-    return component('service-search', label=esc(example["label"]), static_label=esc(example["static_label"]),
-                     caption=esc(example["caption"]),
-                     layout=esc(first["layout"]), page=esc(first["page"]), options='\n'.join(options))
+def image_url(path, root):
+    return f'{root}{esc(path)}?v={version(path)}'
 
 
 def journey(section, heading_id, root):
+    example = section['example']
+    illustration = component('service-search', caption=esc(example['caption']),
+                             query=esc(example['query']), page=esc(example['page']),
+                             detail=esc(example['detail']), tick=TICK,
+                             image=image_url(example['image'], root),
+                             outcome=esc(example['outcome']), explanation=esc(example['explanation']))
     steps = [f'''<li>
-  <h3><span>{n:02}.</span> {esc(item["title"])}</h3>
+  <h4><span>{n:02}.</span> {esc(item["title"])}</h4>
   <p>{esc(item["copy"])}</p>
 </li>''' for n, item in enumerate(section['items'], 1)]
     return f'''{heading(section, heading_id)}
-<div class="sc-pair">
-  <div class="sc-journey__copy">
+<div class="sc-route">
+  <div class="sc-route__guide">
     <h3>{esc(section["subheading"])}</h3>
     {paragraphs(section["copy"])}
-{indent(search_example(section["example"]), '    ') if section.get('example') else ''}
+    <ol class="sc-route__steps">
+{lines(steps, 6)}
+    </ol>
   </div>
-  <ol class="sc-journey__steps">
-{lines(steps, 4)}
-  </ol>
+{indent(illustration, '  ')}
 </div>
 <p class="sc-journey__closing">{esc(section["closing"])}</p>'''
 
@@ -120,37 +121,13 @@ def models(section, heading_id, root):
 
 
 def assessment(section, heading_id, root):
-    # В данных номера выводов начинаются с единицы, как в брифе.
-    links = section['connections']
-    reverse = [[] for _ in section['results']]
-    for i, targets in enumerate(links, 1):
-        if (not targets or any(type(n) is not int or not 1 <= n <= len(reverse) for n in targets)
-                or len(set(targets)) != len(targets)):
-            raise ValueError(f'Некорректные связи для пункта {i} в {heading_id}')
-        for n in targets:
-            reverse[n - 1].append(i)
-    if not all(reverse) or len(links) != len(section['items']):
-        raise ValueError(f'Проверьте связи обеих колонок в {heading_id}')
-
-    def column(side, labels, targets, other, icons):
-        rows = []
-        for n, (label, related, icon) in enumerate(zip(labels, targets, icons, strict=True), 1):
-            refs = ' '.join(f'{heading_id}-{other}-{i}' for i in related)
-            rows.append(f'''<li>
-  <button type="button" class="sc-signal" aria-describedby="{refs}" disabled>
-    {symbol(icon) if icon else ''}<span id="{heading_id}-{side}-{n}">{esc(label)}</span>
-    <i aria-hidden="true"></i>
-  </button>
-</li>''')
-        return '\n'.join(rows)
-
     return component('service-assessment', intro=heading(section, heading_id),
                      list_heading=esc(section['list_heading']), outcome=esc(section['outcome']),
-                     inputs=column('input', section['items'], links, 'output', section['icons']),
-                     outputs=column('output', section['results'], reverse, 'input', [None] * len(reverse)),
+                     inputs=lines([f'<li>{esc(text)}</li>' for text in section['items']], 0),
+                     outputs=checklist(section['results']),
                      scenarios_heading=esc(section['scenarios_heading']), plus=PLUS,
-                     scenarios='\n'.join(f'<li>{esc(text)}</li>' for text in section['scenarios']),
-                     action=esc(section['action']), arrow=ARROW, routes=symbol('routes'), note=esc(section['note']))
+                     scenarios=lines([f'<li>{esc(text)}</li>' for text in section['scenarios']], 0),
+                     action=esc(section['action']), arrow=ARROW, note=esc(section['note']))
 
 
 def scenarios(section, heading_id, root):
@@ -227,104 +204,59 @@ def scope(section, heading_id, root):
     return f'{heading(section, heading_id)}\n<ol class="sc-work" role="list">\n{lines(items)}\n</ol>'
 
 
-def capture(item, root, action):
-    path = item['image']
-    return component('service-evidence', url=f'{root}{esc(path)}?v={version(path)}',
-                     alt=esc(item['alt']), action=esc(action),
-                     width=int(item['width']), height=int(item['height']))
-
-
-def switch(example, name, keys, selected):
-    options = []
-    for key in keys:
-        checked = ' checked' if key == selected else ''
-        options.append(f'<label><input type="radio" name="{name}" value="{key}"{checked}>'
-                       f'<span>{esc(example[key]["label"])}</span></label>')
-    return f'<div class="sc-switch">\n{lines(options)}\n</div>'
-
-
-def comparison(example, root):
-    versions = ('before', 'after')
-    states = []
-    for key in versions:
-        item = example[key]
-        states.append(f'''<div class="sc-example-state sc-example-{key}">
-{indent(capture(item, root, example["expand"]), '  ')}
-  <p>{esc(item["caption"])}</p>
-</div>''')
-    return f'''<fieldset class="sc-example">
-  <legend>{esc(example["title"])}</legend>
-  <p class="sc-example__note">{esc(example["note"])}</p>
-{indent(switch(example, "example", versions, "after"), '  ')}
-  <div class="sc-comparison" aria-live="polite">
-{lines(states, 4)}
-  </div>
-</fieldset>'''
-
-
 def implementation(section, heading_id, root):
-    return f'''{heading(section, heading_id)}
-<div class="sc-pair">
-  <div class="sc-implementation__copy">
-    <p>{esc(section["description"])}</p>
-    <h3>{esc(section["list_heading"])}</h3>
-    {checklist(section["items"])}
-  </div>
-{indent(comparison(section["example"], root), '  ')}
-</div>
-<div class="sc-implementation__note sc-pair">{paragraphs(section["note"])}</div>'''
+    example = section['example']
+    before, after = example['before'], example['after']
+    intro = heading(dict(section, intro=[section['intro'], section['description']]), heading_id)
+    return component('service-implementation', intro=intro, note=esc(example['note']),
+                     before=esc(before['label']), after=esc(after['label']),
+                     before_alt=esc(before['alt']), after_alt=esc(after['alt']),
+                     brand=esc(example['brand']), contacts=esc(before['bottom']),
+                     old_title=esc(before['title']), old_copy=esc(before['copy']),
+                     nav=''.join(f'<span>{esc(label)}</span>' for label in after['nav']),
+                     new_title=esc(after['title']), image=image_url(after['image'], root),
+                     action=esc(after['action']), demo=esc(after['demo']), form=esc(after['form']),
+                     phone=esc(after['phone']), arrow=ARROW,
+                     before_copy=esc(before['caption']), after_copy=esc(after['caption']),
+                     list_heading=esc(section['list_heading']), benefits=checklist(section['items']),
+                     conditions=paragraphs(section['note']))
 
 
-def report_chart(item, root):
-    return f'''<p class="sc-report__measure"><strong>{esc(item["value"])}</strong> {esc(item["unit"])}</p>
-<p class="sc-report__period">{esc(item["period"])}</p>
-{capture(item, root, item["expand"])}'''
+def report_metric(item, root):
+    return component('service-evidence', url=image_url(item['image'], root),
+                     value=esc(item['value']), unit=esc(item['unit']), period=esc(item['period']),
+                     alt=esc(item['alt']), action=esc(item['expand']))
 
 
-def report_table(item):
-    columns = ''.join(f'<th scope="col">{esc(c)}</th>' for c in item['columns'])
-    rows = [f'<tr><th scope="row">{esc(date)}</th><td>{int(top3)}</td><td>{int(top10)}</td></tr>'
-            for date, top3, top10 in item['rows']]
-    return f'''<table>
-  <caption>{esc(item["title"])}</caption>
-  <thead><tr>{columns}</tr></thead>
-  <tbody>
-{lines(rows, 4)}
-  </tbody>
-</table>
-<p class="sc-report__explanation">{esc(item["note"])}</p>'''
-
-
-def report_example(example, root):
-    keys = ('traffic', 'positions', 'leads', 'work')
-    work = example['work']
-    changes = [f'<div><dt>{esc(name)}</dt><dd>{esc(text)}</dd></div>' for name, text in work['items']]
-    panels = {
-        'traffic': report_chart(example['traffic'], root),
-        'positions': report_table(example['positions']),
-        'leads': report_chart(example['leads'], root),
-        'work': f'<h4>{esc(work["title"])}</h4>\n<dl>\n{lines(changes)}\n</dl>'
-    }
-    views = [f'''<div class="sc-report__view sc-report__{key}">
-{indent(panels[key], '  ')}
-</div>''' for key in keys]
-    return f'''<fieldset class="sc-report-example">
-  <legend>{esc(example["title"])}</legend>
-{indent(switch(example, "report-view", keys, "traffic"), '  ')}
-  <div class="sc-report__panels" aria-live="polite">
-{lines(views, 4)}
-  </div>
-  <a class="sc-report__case" href="{esc(example["source"])}" target="_blank" rel="noopener">{esc(example["source_label"])}{ARROW}</a>
-</fieldset>'''
+def rank_columns(chart):
+    # Одна шкала для всех дат. Сохраняем в HTML подписи и значения при отключённой анимации.
+    columns = []
+    total = chart['total']
+    months = ('янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек')
+    for date, top3, top10 in chart['rows']:
+        if not 0 <= top3 <= top10 <= total or total <= 0:
+            raise ValueError(f'Проверьте количество запросов на {date}')
+        bars = [f'<span class="sc-rank__bar" style="--height:{100 * count / total:.3f}%">'
+                f'<span class="sc-rank__label">{esc(label)} </span><b>{count}</b></span>'
+                for label, count in zip(chart['columns'][1:], (top3, top10), strict=True)]
+        day, month, year = date.split('.')
+        columns.append(f'''<li>
+  <div class="sc-rank__bars">{''.join(bars)}</div>
+  <time class="sc-rank__date" datetime="{esc(year)}-{esc(month)}-{esc(day)}">{esc(day)} {months[int(month) - 1]} <span>{esc(year)}</span></time>
+</li>''')
+    return '\n'.join(columns)
 
 
 def report(section, heading_id, root):
-    return f'''{heading(section, heading_id)}
-<div class="sc-pair">
-  <div class="sc-report-list">
-    <h3>{esc(section["list_heading"])}</h3>
-    {checklist(section["items"])}
-    <p>{esc(section["note"])}</p>
-  </div>
-{indent(report_example(section["example"], root), '  ')}
-</div>'''
+    example = section['example']
+    work, chart = example['work'], example['positions']
+    changes = [f'<div><dt>{esc(name)}</dt><dd>{esc(text)}</dd></div>' for name, text in work['items']]
+    return component('service-seo-report', intro=heading(section, heading_id),
+                     title=esc(example['title']), source=esc(example['source']),
+                     source_label=esc(example['source_label']), arrow=ARROW,
+                     metrics='\n'.join(report_metric(example[key], root) for key in ('traffic', 'leads')),
+                     chart_title=esc(chart['title']), chart_note=esc(chart['note']),
+                     top_three=esc(chart['columns'][1]), top_ten=esc(chart['columns'][2]),
+                     columns=rank_columns(chart), work_title=esc(work['title']),
+                     changes='\n'.join(changes), list_heading=esc(section['list_heading']),
+                     plus=PLUS, items=checklist(section['items']), note=esc(section['note']))

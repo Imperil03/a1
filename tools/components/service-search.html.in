@@ -1,39 +1,15 @@
-<div class="sc-intent" data-search-example data-layout="{layout}">
-  <label class="sc-intent__label" for="sample-search" data-prompt="{label}">{static_label}</label>
-  <div class="sc-intent__field">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <select id="sample-search" aria-controls="sample-landing" disabled>
-      {options}
-    </select>
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
-  </div>
-  <div class="sc-intent__page">
-    <div>
-      <span>{caption}</span>
-      <output id="sample-landing" for="sample-search">{page}</output>
+<figure class="sc-search-story" data-seo-reveal>
+  <figcaption>{caption}</figcaption>
+  <div class="sc-search-path">
+    <div class="sc-search-phrase">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      {query}
     </div>
-    <svg class="sc-intent__plan" aria-hidden="true" viewBox="0 0 252 148">
-      <g class="plan-dimensions">
-        <path d="M16 12H236M16 6v12m220-12v12M6 25v110M1 25h10M1 135h10"/>
-        <path d="M16 130h220M230 26v104" stroke-dasharray="3 5"/>
-      </g>
-      <g>
-        <rect class="plan-counter" x="16" y="25" width="144" height="36" rx="2"/>
-        <path d="M54 25v36m70-36v36"/>
-        <rect x="21" y="30" width="28" height="26" rx="3"/>
-        <circle cx="29" cy="37" r="3.5"/><circle cx="41" cy="37" r="4.5"/>
-        <circle cx="29" cy="49" r="4.5"/><circle cx="41" cy="49" r="3.5"/>
-        <rect x="69" y="32" width="38" height="23" rx="4"/>
-        <path d="M88 29v10m24-6v20m5-20v20"/>
-        <circle cx="88" cy="47" r="2"/>
-      </g>
-      <g class="plan-extension">
-        <rect class="plan-counter" x="0" y="0" width="74" height="36" rx="2"/>
-        <path d="M37 0v36M3 32h68"/>
-      </g>
-      <g class="plan-seats">
-        <circle cx="80" cy="132" r="9"/><circle cx="115" cy="132" r="9"/>
-      </g>
-    </svg>
+    <div class="sc-search-destination">
+      <div><strong>{page}</strong><span>{detail}</span></div>
+      <img src="{image}" alt="" width="1080" height="720" loading="lazy" decoding="async">
+    </div>
+    <div class="sc-search-booking">{tick}<strong>{outcome}</strong></div>
   </div>
-</div>
+  <p>{explanation}</p>
+</figure>

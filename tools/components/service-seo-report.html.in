@@ -1,0 +1,33 @@
+{intro}
+<div class="sc-review-report">
+  <div class="sc-review-report__heading">
+    <h3>{title}</h3>
+    <a class="sc-report__case" href="{source}" target="_blank" rel="noopener">{source_label} {arrow}</a>
+  </div>
+  <div class="sc-review-report__figures">
+    <div class="sc-review-report__metrics">
+      {metrics}
+    </div>
+    <figure class="sc-rank" data-seo-reveal>
+      <figcaption>{chart_title}</figcaption>
+      <p>{chart_note}</p>
+      <div class="sc-rank__key" aria-hidden="true">
+        <span>{top_three}</span><span>{top_ten}</span>
+      </div>
+      <ol class="sc-rank__plot">
+        {columns}
+      </ol>
+    </figure>
+  </div>
+  <div class="sc-report-work">
+    <h4>{work_title}</h4>
+    <dl>
+      {changes}
+    </dl>
+  </div>
+</div>
+<details class="sc-report-contents">
+  <summary>{list_heading}{plus}</summary>
+  {items}
+  <p>{note}</p>
+</details>
