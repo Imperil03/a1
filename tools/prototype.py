@@ -4,7 +4,7 @@ from textwrap import indent
 import re
 
 from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
-                      PRICES_URL, ROOT, SEO_URL, data, read, replace, services, stamp)
+                      PRICES_URL, REVIEWS_URL, ROOT, SEO_URL, data, read, replace, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -16,7 +16,8 @@ SCRIPTS = {
 
 @lru_cache(maxsize=None)
 def available(target):
-    if target in ('../' + PRICES_URL, '../' + CAREERS_URL, '../' + CASES_URL, '../' + CONTACTS_URL, '../' + BLOG_URL):
+    if target in ('../' + PRICES_URL, '../' + CAREERS_URL, '../' + CASES_URL,
+                  '../' + CONTACTS_URL, '../' + BLOG_URL, '../' + REVIEWS_URL):
         return True
     # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
     if target.startswith('../preview/'):
@@ -42,6 +43,7 @@ def navigation(page, name):
     template = read(f'tools/components/prototype-{name}.html.in').rstrip()
     html = template.format(
         **slots, contacts='../' + CONTACTS_URL, careers='../' + CAREERS_URL,
+        reviews='../' + REVIEWS_URL,
         marketing='../' + MARKETING_URL,
         seo='../' + SEO_URL,
         development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,

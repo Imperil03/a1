@@ -106,7 +106,7 @@
               <a href="{blog_url}"{blog_current}>Блог</a>
             </li>
             <li>
-              <a href="{root}prototype/company/reviews/">Отзывы</a>
+              <a href="{reviews}"{current_reviews}>Отзывы</a>
             </li>
             <li>
               <a href="{careers}"{current_careers}>Вакансии</a>

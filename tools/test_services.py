@@ -12,10 +12,11 @@ import zlib
 import blog
 import cases
 import prototype
+import reviews
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
-                      PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
-from check_site import BASE, CASE_DETAILS, DESIGNED, Page
+                      PRICES_URL, REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
+from check_site import BASE, CASE_DETAILS, DESIGNED, SERVICES, Page
 from service import sections_for
 
 # site — также имя встроенного модуля Python.
@@ -126,7 +127,7 @@ class ServiceTests(TestCase):
                 source = site_builder['layout'](path, 'header')
                 company = source.split('id="company-menu">', 1)[1].split('</details>', 1)[0]
                 self.assertEqual(Page(path, company).links, [
-                    BASE + 'about_us/', BASE + 'prototype/company/reviews/', BASE + CAREERS_URL])
+                    BASE + 'about_us/', BASE + REVIEWS_URL, BASE + CAREERS_URL])
                 self.assertIn('>Компания</summary>', source)
                 catalog = source.split('id="services-catalog">', 1)[1].split('</details>', 1)[0]
                 self.assertEqual(catalog.count('catalog-destination'), 48)
@@ -193,7 +194,7 @@ class ServiceTests(TestCase):
         self.assertCountEqual(page.resources.elements(), [root + asset for asset in resources])
 
     def test_shared_breadcrumbs(self):
-        for path in (PRICES, CONTACTS, CASES, *CASE_DETAILS, *dict(services())):
+        for path in (PRICES, CONTACTS, CASES, REVIEWS, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('aria-label="Хлебные крошки"'), 1)
@@ -205,7 +206,7 @@ class ServiceTests(TestCase):
         header = (ROOT / poster).read_bytes()[:30]
         self.assertEqual(header[8:16], b'WEBPVP8X')
         self.assertTrue(header[20] & 0x10, 'У резервного кадра должна быть прозрачность')
-        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, *CASE_DETAILS, *dict(services())):
+        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, REVIEWS, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('data-critter-host='), 1)
@@ -375,9 +376,65 @@ class ServiceTests(TestCase):
             self.assertGreaterEqual(page.links.count(url), 3 if path == HOME else 2)
             for model in ('positions', 'traffic', 'leads', 'geo'):
                 self.assertIn((BASE + SEO if path == SEO else url) + '#model-' + model, page.links)
-        old = 'prototype/company/reviews/index.html'
+        old = 'prototype/kontakty/index.html'
         self.assertEqual(prototype.navigation(old, 'header').count(f'href="../{SEO_URL}"'), 2)
         self.assertIn(f'href="../{SEO_URL}"', prototype.navigation(old, 'footer'))
+
+    def test_reviews_page(self):
+        source = read(REVIEWS)
+        page = Page(REVIEWS, source)
+        info, letters = data('reviews'), data('review-letters')
+        self.assertIn('<h1>Отзывы</h1>', source)
+        self.assertLess(source.index('id="letters-title"'), source.index('id="client-reviews-title"'))
+        self.assertEqual(source.split('<main ', 1)[1].split('</main>')[0].count('<h2 '), 2)
+        self.assertEqual(source.count('class="letter-open"'), len(letters))
+        self.assertEqual(len({item['file'] for item in letters}), 8)
+        for letter in letters:
+            path = 'prototype/assets/reviews/letters/' + letter['file']
+            self.assertEqual(page.links.count(BASE + path), 2)  # ссылка и скан
+            for text in [*letter['text'], letter['author'], letter['role']]:
+                self.assertIn(escape(text), source)
+        self.assertEqual(source.count('data-review-card="'), len(info['reviews']))
+        for item in info['reviews']:
+            self.assertIn(escape(item.get('full_quote', item['quote'])), source)
+            self.assertIn(escape(item['display_date']), source)
+            self.assertIn(escape(item['author']), source)
+        for key, platform in info['platforms'].items():
+            present = any(item['platform'] == key for item in info['reviews'])
+            self.assertEqual(f'data-review-filter="{key}"' in source, present)
+            if platform['url']:
+                self.assertIn(platform['url'], page.links)
+        self.assertNotIn('assets/js/galleries.js', source)
+        for ext in ('css', 'js'):
+            self.assertEqual(source.count(f'assets/{ext}/heading-reveal.{ext}'), 1)
+
+    def test_google_maps_without_score(self):
+        info = deepcopy(data('reviews'))
+        google = info['platforms']['google']
+        google.update(url=None, score=None)
+        search = reviews.platform_html(google, '../', search=True)
+        link = Page(REVIEWS, search).links[0]
+        self.assertEqual(urlsplit(link).path, '/maps/search/')
+        address = data('components/offices')['offices']['surgut']['address']
+        self.assertIn(address, parse_qs(urlsplit(link).query)['query'][0])
+        self.assertNotIn('review-platform-rating', search)
+        google['url'] = 'https://example.org/maps/a1/'
+        direct = reviews.platform_html(google, '../', search=True)
+        self.assertIn(google['url'], direct)
+        self.assertNotIn('/maps/search/', direct)
+        self.assertNotIn('review-platform-rating', direct)
+
+    def test_reviews_navigation(self):
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                show_more = SERVICES.get(path, {}).get('reviews', {}).get('all_reviews')
+                expected = 3 if path in (HOME, ABOUT) or show_more else 2
+                self.assertGreaterEqual(Page(path).links.count(BASE + REVIEWS_URL), expected)
+        self.assertEqual(read(REVIEWS).count('aria-current="page">Отзывы</a>'), 2)
+        self.assertEqual(Page('prototype/seo/index.html').links.count(BASE + REVIEWS_URL), 3)
+        old = 'prototype/company/reviews/index.html'
+        self.assertIn(BASE + REVIEWS_URL, Page(old).links)
+        self.assertIn('assets/js/redirect.js', read(old))
 
     def test_blog_catalog_and_navigation(self):
         source = read(BLOG)

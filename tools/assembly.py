@@ -11,6 +11,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 ABOUT = 'about_us/index.html'
 HOME = 'index.html'
+REVIEWS_URL = 'reviews/'
+REVIEWS = REVIEWS_URL + 'index.html'
 CAREERS_URL = 'careers/'
 CAREERS = CAREERS_URL + 'index.html'
 CASES_URL = 'cases/'

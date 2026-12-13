@@ -1,0 +1,353 @@
+/* Отзывы. Поля, заголовки и карточки площадок общие с остальными страницами. */
+.reviews-page {
+  --reviews-link: #b83c09;
+  --sheet-shadow: 0 2px 3px rgb(41 21 55 / 8%), 0 10px 18px -7px rgb(67 52 37 / 22%);
+}
+.reviews-page .company-drop a[aria-current] { color: var(--reviews-link); }
+.reviews-page #footer.a1-footer a[aria-current] { color: var(--footer-accent); }
+.reviews-page main ::selection { background: var(--ink); color: var(--paper); }
+.reviews-page main :focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
+.reviews-intro {
+  padding-block: clamp(4px, .7 * var(--layout-vw), 20px) clamp(24px, 2 * var(--layout-vw), 40px);
+  background: var(--hero-surface);
+}
+.reviews-intro .breadcrumb-list { align-items: center; }
+.reviews-intro .breadcrumb-list a, .reviews-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.reviews-intro .reviews-heading { margin-top: clamp(12px, 1 * var(--layout-vw), 22px); }
+.reviews-heading, .review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--section-lead-gap) 32px;
+}
+.reviews-jump {
+  gap: 12px;
+  line-height: 1.3;
+  font-size: var(--type-copy);
+  font-weight: 530;
+}
+.reviews-icons { display: inline-flex; margin-right: 2px; gap: 6px; }
+.reviews-icons img { object-fit: contain; }
+.reviews-jump svg, .letter-caption svg { color: var(--action); }
+.reviews-jump:is(:hover, :focus-visible), .letter-open:is(:hover, :focus-visible) {
+  color: var(--reviews-link);
+}
+
+/* Переключатель меняет раскладку одних и тех же писем без сценария. */
+.letters { background: var(--surface-panel); }
+.letter-view {
+  display: none;
+  gap: 2px;
+  background: var(--surface-strong);
+  border-radius: 14px;
+  padding: 4px;
+}
+@supports selector(:has(input:checked)) {
+  .letter-view { display: flex; }
+}
+.letter-view label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px clamp(14px, 1.22 * var(--layout-vw), 22px);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: var(--type-card-copy);
+  font-weight: 500;
+}
+.letter-view input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.letter-view svg { width: 1.18em; height: 1.18em; }
+.letter-view label:hover { color: var(--reviews-link); }
+.letter-view label:has(:checked) { background: var(--ink); color: var(--paper); }
+.letter-view label:has(:focus-visible) { outline: 3px solid var(--action); outline-offset: 2px; }
+
+.letters-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--section-heading-gap) clamp(24px, 3.4 * var(--layout-vw), 74px);
+  margin-top: var(--section-heading-gap);
+}
+.letter-open {
+  display: grid;
+  gap: var(--section-lead-gap);
+  cursor: zoom-in;
+}
+.letter-sheet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88%;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.414;
+  transform: rotate(var(--tilt, -3deg));
+  background: white;
+  box-shadow: var(--sheet-shadow);
+}
+@media (min-width: 1081px) {
+  /* На широком невысоком экране оставляем место под названия компаний. */
+  .letters:has([value="sheets"]:checked) .letter-sheet { width: clamp(71%, 25svh, 88%); }
+}
+.letter-sheet img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.letter:nth-child(4n+2) { --tilt: 1.8deg; }
+.letter:nth-child(4n+3) { --tilt: -1.6deg; }
+.letter:nth-child(4n) { --tilt: 3deg; }
+.letter:nth-child(5) { --tilt: 2.4deg; }
+.letter:nth-child(6) { --tilt: -2.6deg; }
+.letter:nth-child(7) { --tilt: 3deg; }
+.letter:nth-child(8) { --tilt: -1.8deg; }
+
+/* Скрепки лежат только на свободных полях миниатюр. */
+.letter:is(:nth-child(1), :nth-child(4), :nth-child(6)) .letter-sheet::after {
+  content: "";
+  position: absolute;
+  top: -3.1%;
+  left: var(--clip-left, 55%);
+  width: 7.2%;
+  aspect-ratio: 20 / 46;
+  background: url("../reviews/paperclip.svg") center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgb(41 21 55 / 24%));
+  transform: rotate(var(--clip-angle, 9deg));
+}
+.letter:nth-child(4) { --clip-left: 85%; --clip-angle: -12deg; }
+.letter:nth-child(6) { --clip-left: 15%; --clip-angle: -7deg; }
+.letter-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-inline: 6%;
+  font-size: var(--type-card-name);
+  line-height: 1.24;
+  font-weight: 540;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.letter-caption svg { flex: none; width: 1.16em; height: 1.16em; }
+@media (prefers-reduced-motion: no-preference) {
+  .letter-sheet { transition: transform .42s cubic-bezier(.16, 1, .3, 1), box-shadow .32s ease-out; }
+  .letter-open:focus-visible .letter-sheet { transform: translateY(-6px) scale(1.025); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .letter-open:hover .letter-sheet {
+    transform: translateY(-6px) scale(1.025);
+    box-shadow: 0 3px 4px rgb(41 21 55 / 5%), 0 16px 26px -8px rgb(67 52 37 / 26%);
+  }
+}
+
+.letter-copy {
+  max-width: 68ch;
+  font-size: var(--type-copy);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.letter-copy p + p { margin-top: .8em; }
+.letter-copy footer { display: grid; gap: .2em; margin-top: 1.25em; }
+.letter-copy strong { font-weight: 550; }
+.letter-copy footer span { font-size: var(--type-card-copy); color: var(--muted); }
+.letters-list .letter-copy { display: none; }
+.letters:has([value="text"]:checked) .letters-list { display: block; }
+.letters:has([value="text"]:checked) .letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--section-lead-gap) var(--section-heading-gap);
+}
+.letters:has([value="text"]:checked) .letter + .letter {
+  margin-top: var(--section-heading-gap);
+  padding-top: var(--section-heading-gap);
+  border-top: 1px solid var(--surface-line);
+}
+.letters:has([value="text"]:checked) .letter-copy { display: block; }
+.letters:has([value="text"]:checked) .letter-open { max-width: 360px; }
+
+/* Площадки и полные цитаты используют общие стили отзывов. */
+#reviews .container { padding-block: var(--section-pad); }
+#reviews .reviews-heading { margin-bottom: var(--section-heading-gap); }
+#reviews .reviews-platforms { margin-top: 0; }
+#reviews .review-track { margin-top: var(--section-lead-gap); }
+#reviews .review-source { min-height: 44px; }
+.review-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 2.05 * var(--layout-vw), 44px);
+}
+.review-filters button {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text-body);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: var(--type-copy);
+  font-weight: 500;
+  padding: 0;
+}
+.review-filters button:is(:hover, [aria-pressed="true"]) { color: var(--reviews-link); }
+.review-filters button[aria-pressed="true"] { border-color: currentColor; }
+.review-write { margin-left: auto; }
+.reviews-page #footer { border-top: 1px solid var(--surface-line); }
+
+/* Просмотр письма. Прокручивается только сам документ. */
+html:has(.letter-dialog[open]) { overflow: hidden; }
+.letter-dialog {
+  width: min(840px, 94vw);
+  height: 94vh;
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.letter-dialog:not([open]) { display: none; }
+.letter-dialog::backdrop { background: rgb(29 14 38 / 76%); }
+.letter-reader {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+.letter-reader header, .letter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+}
+#letter-title {
+  padding-inline-start: 4px;
+  font-size: var(--type-emphasis);
+  font-weight: 540;
+  line-height: 1.16;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.letter-reader header button, .letter-controls button {
+  border: 0;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--ink);
+}
+.letter-reader header button { background: var(--surface-panel); color: var(--ink); }
+.letter-controls { justify-content: center; gap: var(--section-lead-gap); }
+.letter-prev svg { transform: rotate(225deg); }
+.letter-next svg { transform: rotate(45deg); }
+.letter-controls .letter-toggle {
+  min-width: min(10em, 44vw);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+  font-size: var(--type-card-copy);
+  font-weight: 520;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  text-decoration-color: var(--surface-control);
+}
+.letter-reader :is(.letter-next, .letter-prev, .letter-close):is(:hover, :focus-visible) {
+  background: var(--action);
+  color: white;
+}
+.letter-toggle:hover { color: var(--reviews-link); text-decoration-color: currentColor; }
+.letter-document {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--surface-control) var(--surface-panel);
+  background: var(--surface-panel);
+}
+.letter-reader .letter-document:focus-visible,
+.letter-reader .letter-zoom:focus-visible { outline-offset: -4px; }
+.letter-document .letter-copy { padding: 1.6em 1.25em; margin-inline: auto; }
+.letter-zoom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 16px;
+  background: none;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+.letter-zoom img { width: auto; height: auto; max-height: 100%; box-shadow: var(--sheet-shadow); }
+.letter-zoom[aria-pressed="true"] {
+  width: max(150%, 720px);
+  height: auto;
+  cursor: zoom-out;
+  touch-action: auto;
+}
+.letter-zoom[aria-pressed="true"] img { width: 100%; max-height: none; }
+
+@media (max-width: 1080px) {
+  .letters-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5vw; }
+  .letter-sheet { max-width: 320px; }
+  .letter-caption { width: min(88%, 320px); margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .reviews-intro .reviews-heading { row-gap: 8px; }
+  .reviews-jump { font-size: var(--type-card-copy); gap: 8px; }
+  .reviews-icons { gap: 4px; }
+  .reviews-icons img { width: 22px; height: 22px; }
+  .reviews-jump svg { width: 20px; }
+  .letters-list { column-gap: 18px; }
+  .letter-open { gap: 16px; }
+  .letter-caption { width: 100%; font-size: clamp(15px, 3.5vw, 18px); gap: 4px; }
+  .letter-caption svg { width: 18px; height: 18px; }
+  .letters:has([value="text"]:checked) .letter { grid-template-columns: 1fr; }
+  .letters:has([value="text"]:checked) .letter-open {
+    max-width: none;
+    align-items: center;
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+  .letters:has([value="text"]:checked) .letter-caption { font-size: var(--type-card-name); }
+  .review-tools { flex-direction: column-reverse; align-items: flex-start; }
+  .review-write { margin-left: 0; min-height: 56px; padding: 14px 20px; font-size: 17px; }
+  .review-filters { column-gap: clamp(12px, 4vw, 24px); }
+  .review-filters button { font-size: 16px; }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .letter-dialog { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; }
+  .letter-reader header, .letter-controls { padding: 8px 14px; }
+  .letter-reader header { padding-top: max(8px, env(safe-area-inset-top)); }
+  .letter-controls { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  #letter-title { font-size: 18px; }
+  .letter-zoom { padding: 8px; }
+}
+@media (max-width: 480px) {
+  .letter-view { width: 100%; }
+  .letter-view label { flex: 1; }
+  .letter-caption svg { display: none; }
+  .review-write { width: 100%; }
+}

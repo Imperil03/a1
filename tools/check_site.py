@@ -10,13 +10,14 @@ import re
 import blog
 import cases
 from assembly import (ABOUT, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
-                      HOME, PRICES, ROOT, read, services)
+                      HOME, PRICES, REVIEWS, REVIEWS_URL, ROOT, read, services)
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
 CASE_DETAILS = {page for page, _, _ in cases.detail_pages()}
-DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, *SERVICES, *CASE_DETAILS, *blog.pages()}
-FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL, CAREERS_URL, BLOG_URL)
+DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, REVIEWS, *SERVICES, *CASE_DETAILS, *blog.pages()}
+FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL,
+           CAREERS_URL, BLOG_URL, REVIEWS_URL)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
@@ -185,6 +186,8 @@ def inspect(pages):
             yield f'{name} — ссылка на прежнюю версию контактов'
         elif path == 'prototype/company/careers/index.html':
             yield f'{name} — ссылка на прежнюю версию вакансий'
+        elif path == 'prototype/company/reviews/index.html':
+            yield f'{name} — ссылка на прежнюю версию отзывов'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
             yield f'{name} — ссылка на прежний адрес компании'
 

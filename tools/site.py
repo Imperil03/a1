@@ -15,7 +15,7 @@ import service
 import team
 from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
-                      ROOT, SEO, SEO_URL, breadcrumbs, component, data, prefix, read, replace,
+                      REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, breadcrumbs, component, data, prefix, read, replace,
                       run, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
@@ -30,7 +30,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     showcase = page == HOME or is_service
     css = ['base']
     js = ['navigation', 'heading-reveal']
-    if page not in (CONTACTS, CAREERS):
+    with_contact = page not in (CONTACTS, CAREERS, REVIEWS)
+    if with_contact:
         css.append('contact')
     if page == PRICES:
         css.append('prices')
@@ -75,11 +76,14 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
         if page == CASES:
             css.append('case-catalog')
             js.append('cases')
+    elif page == REVIEWS:
+        css += ['reviews', 'reviews-page']
+        js.append('reviews-page')
     elif page not in (PRICES, CONTACTS, CAREERS):
         css.append('reviews')
         js.append('galleries')
     css += ['cta-motion', 'heading-reveal']
-    if page not in (CONTACTS, CAREERS):
+    if with_contact:
         js.append('contact-stroke')
     js.append('cta-motion')
     if len(set(css)) != len(css) or len(set(js)) != len(js):
@@ -126,6 +130,8 @@ def layout(page, name, spec=None):
         cases_current = ' aria-current="page"' if page == CASES else ' aria-current="location"'
     slots = dict(**office_data(), root=root, seo=seo or './', seo_models=seo,
                  current=' aria-current="page"' if page == ABOUT else '',
+                 reviews='./' if page == REVIEWS else root + REVIEWS_URL,
+                 current_reviews=' aria-current="page"' if page == REVIEWS else '',
                  careers='./' if page == CAREERS else root + CAREERS_URL,
                  current_careers=' aria-current="page"' if page == CAREERS else '',
                  contacts=contacts or './', channels=contacts + '#channels',
@@ -286,6 +292,9 @@ def build_pages():
     teams = {item['file']: item for item in team_info['pages']}
     ratings = {item['file']: item for item in review_info['pages']}
     result = {CONTACTS: build_contacts()}
+    result[REVIEWS] = reviews.render_page(
+        review_info, assets=styles_and_scripts(REVIEWS),
+        header=layout(REVIEWS, 'header'), footer=layout(REVIEWS, 'footer'))
     result[CAREERS] = careers.render(
         assets=styles_and_scripts(CAREERS), header=layout(CAREERS, 'header'),
         footer=layout(CAREERS, 'footer'), team_page=teams[CAREERS], people=team_info['people'])
@@ -329,6 +338,8 @@ def build_pages():
     result[old_prices] = redirect(old_prices, PRICES_URL, 'Цены на услуги', 'Цены')
     old_careers = 'prototype/company/careers/index.html'
     result[old_careers] = redirect(old_careers, CAREERS_URL, 'Вакансии — A1-Интернет Эксперт', 'Вакансии')
+    old_reviews = 'prototype/company/reviews/index.html'
+    result[old_reviews] = redirect(old_reviews, REVIEWS_URL, 'Отзывы клиентов — A1-Интернет Эксперт', 'Отзывы')
     result.update(prototype.pages(exclude=result))
     return result
 

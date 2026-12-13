@@ -1,0 +1,13 @@
+<li class="letter">
+  <a class="letter-open" href="{url}" aria-label="Открыть письмо — {company}">
+    <span class="letter-sheet"><img src="{url}" alt="Письмо — {company}" width="{width}" height="{height}" decoding="async"{loading}></span>
+    <span class="letter-caption">
+      <span class="letter-company">{caption}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+    </span>
+  </a>
+  <blockquote class="letter-copy" cite="{url}">
+    {paragraphs}
+    <footer><strong>{author}</strong><span>{role}</span></footer>
+  </blockquote>
+</li>

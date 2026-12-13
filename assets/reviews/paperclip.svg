@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 46" fill="none" stroke-linecap="round">
+  <defs>
+    <path id="clip" d="M2 12V10a8 8 0 0 1 16 0v28a6 6 0 0 1-12 0V14"/>
+  </defs>
+  <use href="#clip" stroke="#a53105" stroke-width="3.3"/>
+  <use href="#clip" stroke="#f45b16" stroke-width="2.7" y="-.32"/>
+  <use href="#clip" stroke="#ffc59e" stroke-width=".65" x="-.48" y="-.68"/>
+</svg>

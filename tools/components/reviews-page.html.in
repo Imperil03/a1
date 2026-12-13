@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru" data-surface="warm">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fcfbf9">
+    <title>Отзывы клиентов — A1-Интернет Эксперт</title>
+    <meta name="description" content="Отзывы клиентов A1-Интернет Эксперт и благодарственные письма компаний, с которыми работала команда.">
+    {assets}
+  </head>
+  <body class="type-study reviews-page" data-heading-entrance="chapter">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    {header}
+    <main id="main-content" tabindex="-1">
+      <header class="reviews-intro">
+        <div class="container">
+          {breadcrumbs}
+          <div class="reviews-heading">
+            <h1>Отзывы</h1>
+            <a class="reviews-jump" href="#client-reviews-title">
+              <span class="reviews-icons" aria-hidden="true">{logos}</span>
+              Отзывы на картах
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <section class="home-section letters" aria-labelledby="letters-title">
+        <div class="section-inner">
+          <div class="reviews-heading">
+            <h2 id="letters-title">Благодарственные письма</h2>
+            <div class="letter-view" role="group" aria-label="Вид писем">
+              <label>
+                <input type="radio" name="letter-view" value="sheets" aria-controls="letters-list" checked>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+                Бланки
+              </label>
+              <label>
+                <input type="radio" name="letter-view" value="text" aria-controls="letters-list">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 10h14M3 15h18M3 20h11"/></svg>
+                Текст
+              </label>
+            </div>
+          </div>
+          <ul id="letters-list" class="letters-list" role="list">
+            {letters}
+          </ul>
+        </div>
+      </section>
+
+      <section id="reviews" class="home-section reviews-section" aria-labelledby="client-reviews-title">
+        <div class="container">
+          <div class="reviews-heading">
+            <h2 id="client-reviews-title">Отзывы клиентов</h2>
+            <ul class="reviews-platforms" aria-label="Площадки отзывов" role="list">
+              {sources}
+            </ul>
+          </div>
+          <div class="review-tools">
+            <div class="review-filters" role="group" aria-label="Источник отзывов" hidden>
+              <button type="button" data-review-filter="all" aria-pressed="true" aria-controls="review-track">Все отзывы</button>
+              {filters}
+            </div>
+            <span class="review-announcement" role="status" aria-atomic="true"></span>
+            <a class="review-write button button-primary cta-motion" data-cta-arrow="diagonal" href="{write_url}" target="_blank" rel="noopener noreferrer" aria-label="Оставить отзыв в 2ГИС">
+              <span class="cta-motion__label">Оставить отзыв</span>
+              <span class="cta-motion__arrow">{arrow}</span>
+            </a>
+          </div>
+          <ul class="review-track" id="review-track" role="list" aria-label="Отзывы клиентов">
+            {cards}
+          </ul>
+        </div>
+      </section>
+
+      <dialog class="letter-dialog" aria-labelledby="letter-title">
+        <div class="letter-reader">
+          <header>
+            <strong id="letter-title" aria-live="polite" aria-atomic="true"></strong>
+            <button type="button" class="letter-close" aria-label="Закрыть письмо" autofocus>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button>
+          </header>
+          <div class="letter-document" tabindex="0" role="region" aria-labelledby="letter-title"></div>
+          <div class="letter-controls" role="group" aria-label="Просмотр писем">
+            <button type="button" class="letter-prev" aria-label="Предыдущее письмо">{arrow}</button>
+            <button type="button" class="letter-toggle">Читать текст</button>
+            <button type="button" class="letter-next" aria-label="Следующее письмо">{arrow}</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    {footer}
+  </body>
+</html>

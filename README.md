@@ -6,6 +6,7 @@
 |---|---|
 | [Главная](https://imperil03.github.io/a1/) | [index.html](index.html) вне границ общих блоков и [home.css](assets/css/home.css) |
 | [О компании](https://imperil03.github.io/a1/about_us/) | [about_us/index.html](about_us/index.html) вне границ общих блоков и [about-scenes.css](assets/css/about-scenes.css) |
+| [Отзывы](reviews/index.html) | [Письма](tools/review-letters.json), [площадки и отзывы](tools/reviews.json), [шаблон](tools/components/reviews-page.html.in) и [правила раздела](docs/pages/reviews.md). HTML собирается через `tools/site.py`. |
 | [Вакансии](careers/index.html) | [Открытые позиции](tools/careers.json), [шаблон](tools/components/careers.html.in), [профили команды](tools/team.json) и [особенности отклика](docs/pages/careers.md). HTML собирается через `tools/site.py`. |
 | [Кейсы](cases/index.html) | [Проекты](tools/components/cases.json), [каталог](tools/components/cases-page.html.in), [страница проекта](tools/components/case-detail.html.in) и [правила](docs/pages/cases.md). Данные общие для каталога, главной и услуг. |
 | [Блог](blog/index.html) | [Рубрики, авторы и карточки](tools/blog.json), [тексты статей](tools/blog/), [шаблоны](tools/components/blog.html.in) и [правила раздела](docs/pages/blog.md). Каталог, статьи и профиль автора собирает `tools/site.py`. |

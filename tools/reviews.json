@@ -2,7 +2,8 @@
   "pages": [
     {
       "file": "index.html",
-      "title": "Отзывы"
+      "title": "Отзывы",
+      "all_reviews": true
     },
     {
       "file": "about_us/index.html",
@@ -21,7 +22,8 @@
       "name": "Google Maps",
       "icon": "google-maps.webp",
       "url": null,
-      "score": null
+      "score": null,
+      "source_label": "Отзывы в Google Картах"
     },
     "2gis": {
       "name": "2ГИС",
