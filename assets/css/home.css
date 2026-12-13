@@ -88,9 +88,10 @@
 }
 
 /* Настройки общих компонентов только на главной. */
-/* Уменьшенные обложки сохраняют масштаб текста и порядок всех шести проектов. */
+/* На главной подборка выходит за пределы 1800 px, сохраняя боковые поля страницы. */
+.type-study.project-led #cases > .section-inner { max-width: none; }
 .type-study.project-led #cases .case-grid {
-  gap: clamp(40px, 3.7 * var(--layout-vw), 68px) clamp(24px, 2.5 * var(--layout-vw), 48px);
+  gap: clamp(40px, 3.7 * var(--layout-vw), 68px) clamp(22px, 1.65 * var(--layout-vw), 32px);
 }
 @media (min-width: 1260px) {
   .type-study.project-led #cases .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1341,10 +1342,13 @@ body.type-study #credentials > .section-inner {
   max-width: none;
   margin-block: clamp(72px, 6.3 * var(--layout-vw), 120px) 0;
   margin-inline: 0;
-  padding: clamp(28px, 3.3vw, 56px);
+  padding: clamp(48px, 4.9 * var(--layout-vw), 92px) 0 0;
+  border-radius: 0;
+  border-top: 1px solid #d8d2ce;
+  background: transparent;
   display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 64px);
+  grid-template-columns: minmax(250px, .82fr) minmax(0, 2.25fr);
+  gap: clamp(60px, 5.6 * var(--layout-vw), 106px);
   align-items: center;
 }
 
@@ -1364,18 +1368,14 @@ body.type-study #credentials > .section-inner {
 .type-study #director .director-copy {
   display: block;
   width: 100%;
-  max-width: 900px;
+  max-width: none;
   min-width: 0;
-}
-
-.type-study #director .director-art {
-  display: none;
 }
 
 .type-study #director .director-label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
   margin: 0 0 20px;
   font-size: 18px;
   font-weight: 500;
@@ -1383,16 +1383,16 @@ body.type-study #credentials > .section-inner {
 }
 
 .type-study #director .director-quote-mark {
-  flex: 0 0 24px;
-  width: 24px;
-  height: 22px;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 36px;
 }
 
 .type-study #director blockquote {
   min-width: 0;
   max-width: none;
   margin: 0;
-  font-size: max(25px, var(--home-item-title));
+  font-size: clamp(25px, 1.95 * var(--layout-vw), 37px);
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -.01em;
@@ -1404,6 +1404,7 @@ body.type-study #credentials > .section-inner {
 }
 
 .type-study #director blockquote p:first-child {
+  max-width: 75ch;
   font-size: var(--type-copy);
   line-height: 1.5;
 }
@@ -1438,33 +1439,16 @@ body.type-study #credentials > .section-inner {
   line-height: 1.45;
 }
 
-@media (min-width: 1800px) {
-  .type-study #director.director-quote {
-    grid-template-columns: 320px minmax(0, 900px) minmax(280px, 1fr);
-  }
-
-  .type-study #director .director-art {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    align-self: center;
-    min-width: 0;
-    pointer-events: none;
-  }
-
-  .type-study #director .director-art img {
-    display: block;
-    width: 100%;
-    max-width: 310px;
-    height: auto;
-  }
+@media (max-width: 1099px) {
+  .type-study #director .director-label { gap: 10px; }
+  .type-study #director .director-quote-mark { flex-basis: 24px; width: 24px; height: 22px; }
 }
 
 @media (min-width: 900px) and (max-width: 1099px) {
   .type-study #director.director-quote {
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 32px;
-    padding: 28px;
+    padding: 28px 0;
   }
 }
 
@@ -1473,7 +1457,7 @@ body.type-study #credentials > .section-inner {
     grid-template-columns: clamp(80px, 24vw, 112px) minmax(0, 1fr);
     column-gap: 16px;
     row-gap: 24px;
-    padding: 22px;
+    padding: 22px 0;
     align-items: center;
   }
 
@@ -1794,23 +1778,6 @@ body.type-study #credentials > .section-inner {
 
   .type-study #director blockquote strong {
     text-wrap: wrap;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .type-study #director .director-art.is-director-entering {
-    animation: director-art-in 540ms cubic-bezier(.16, 1, .3, 1) backwards;
-  }
-}
-
-@keyframes director-art-in {
-  from {
-  opacity: .58;
-  transform: translateY(11px);
-  }
-  to {
-  opacity: 1;
-  transform: translateY(0) rotate(0);
   }
 }
 
