@@ -193,9 +193,11 @@ def handover(section, heading_id, root):
 def faq(section, heading_id, root):
     questions = []
     for item in section['items']:
+        # Старый якорь объединённого вопроса также открывает этот ответ.
+        alias = f' id="{esc(item["summary_id"])}"' if item.get('summary_id') else ''
         paragraphs = ''.join(f'<p>{p.replace("{root}", root)}</p>' for p in item['answer_html'])
         questions.append(f'''  <details id="{esc(item["id"])}">
-    <summary>{esc(item["question"])}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
+    <summary{alias}>{esc(item["question"])}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
     <div class="faq-answer">{paragraphs}</div>
   </details>''')
     return (f'<header class="faq-intro"><h2 id="{heading_id}">{esc(section["heading"])}</h2></header>\n'

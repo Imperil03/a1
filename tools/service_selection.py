@@ -46,9 +46,6 @@ def heading(section, heading_id):
             parts.append(f'<div class="sc-intro-copy">{paragraphs(intro)}</div>')
         else:
             parts.append(f'<p class="sc-intro-copy">{esc(intro)}</p>')
-    if note := section.get('plan_note'):
-        parts.append(f'<div class="sc-plan-note"><h3>{esc(note["heading"])}</h3>'
-                     f'<p>{esc(note["copy"])}</p></div>')
     return f'<header class="sc-service-section-intro">\n{lines(parts)}\n</header>'
 
 
@@ -115,7 +112,9 @@ def models(section, heading_id, root):
 
 
 def assessment(section, heading_id, root):
+    promise = section['promise']
     return component('service-assessment', intro=heading(section, heading_id),
+                     promise=esc(promise['text']), accent=esc(promise['accent']),
                      list_heading=esc(section['list_heading']), outcome=esc(section['outcome']),
                      inputs=lines([f'<li>{esc(text)}</li>' for text in section['items']], 0),
                      outputs=checklist(section['results']),
@@ -178,13 +177,12 @@ def work_body(blocks):
 def scope(section, heading_id, root):
     items = []
     for n, item in enumerate(section['items'], 1):
-        opened = ' open' if n == 1 else ''
         body = work_body(item['work'])
         if item.get('result'):
             body += (f'\n<p class="sc-work-result">{TICK}<span><strong>{esc(section["result_label"])}</strong> '
                      f'{esc(item["result"])}</span></p>')
         items.append(f'''<li class="beat">
-  <details id="service-stage-{n}"{opened}>
+  <details id="service-stage-{n}">
     <summary>
       <span class="sc-work-number" aria-hidden="true">{n:02}.</span>
       <span class="sc-work-title">{esc(item["heading"])}</span>
@@ -230,7 +228,7 @@ def rank_columns(chart):
 
 def report(section, heading_id, root):
     example = section['example']
-    work, chart = example['work'], example['positions']
+    work, chart, plan = example['work'], example['positions'], example['plan']
     metrics = [f'''<div class="sc-report-stat">
   <strong>{esc(item["value"])}</strong>
   <span class="sc-report-stat__unit">{esc(item["unit"])}</span>
@@ -242,5 +240,6 @@ def report(section, heading_id, root):
                      chart_title=esc(chart['title']), chart_note=esc(chart['note']),
                      top_three=esc(chart['columns'][0]), top_ten=esc(chart['columns'][1]),
                      columns=rank_columns(chart), work_title=esc(work['title']),
+                     plan_title=esc(plan['title']), plan_copy=esc(plan['copy']),
                      changes='\n'.join(changes), list_heading=esc(section['list_heading']),
                      plus=PLUS, items=checklist(section['items']), note=esc(section['note']))

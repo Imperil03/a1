@@ -260,7 +260,7 @@
 }
 
 /* Учитываем закреплённую навигацию при переходе к вопросу. */
-.service-page #faq details {
+.service-page #faq details, .service-page #faq summary[id] {
   scroll-margin-top: calc(var(--service-anchor-gap) + 28px);
 }
 .service-page #faq .faq-answer a {

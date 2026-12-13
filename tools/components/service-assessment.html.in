@@ -1,5 +1,11 @@
 {intro}
 <div class="sc-forecast">
+  <div class="sc-forecast__message">
+    <p class="sc-forecast__promise" data-seo-reveal>
+      <strong>{promise} <span>{accent}<svg aria-hidden="true" viewBox="0 0 320 12" preserveAspectRatio="none"><path d="M2 9Q131 -2 318 6Q215 4 4 12Z"/></svg></span></strong>
+    </p>
+    <p>{note}</p>
+  </div>
   <div class="sc-forecast__folder" data-seo-reveal>
     <div class="sc-forecast__back" aria-hidden="true"></div>
     <div class="sc-forecast__sheet">
@@ -23,6 +29,5 @@
         {scenarios}
       </ul>
     </details>
-    <p class="sc-forecast__note">{note}</p>
   </div>
 </div>

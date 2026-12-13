@@ -591,10 +591,10 @@ class ServiceTests(TestCase):
         intro = source.split('id="service-process-title"', 1)[1].split('</header>', 1)[0]
         self.assertIsInstance(process['intro'], str)
         self.assertIn(f'<p class="sc-intro-copy">{escape(process["intro"])}</p>', intro)
-        self.assertIn('<h3>Для каждого сайта — свой план продвижения</h3>', intro)
-        self.assertIn(f'<p>{escape(process["plan_note"]["copy"])}</p>', intro)
-        self.assertLess(intro.index('sc-intro-copy'), intro.index('sc-plan-note'))
+        self.assertEqual(intro.count('<p'), 1)
+        self.assertNotIn('sc-plan-note', intro)
         for n, item in enumerate(process['items'], 1):
+            self.assertIn(f'<details id="service-stage-{n}">', source)
             fold = source.split(f'id="service-stage-{n}"', 1)[1].split('</details>', 1)[0]
             self.assertIn(f'>{n:02}.</span>', fold)
             self.assertIn(f'<span class="sc-work-title">{escape(item["heading"])}</span>', fold)
@@ -605,8 +605,11 @@ class ServiceTests(TestCase):
             self.assertIn(f'<strong>{item["price"]}</strong>', card)
             self.assertIn(f'<p>{escape(item["copy"])}</p>', card)
             self.assertIn('href="#contact-title"', card)
-        self.assertEqual(source.count('<details id="faq-'), 12)
+        self.assertEqual(source.count('<details id="faq-'), 11)
         self.assertIn('faq-monthly', page.ids)
+        self.assertIn('faq-ongoing', page.ids)
+        combined = source.split('<details id="faq-monthly">', 1)[1].split('</details>', 1)[0]
+        self.assertIn('<summary id="faq-ongoing">', combined)
         self.assertIn('faq-leads-forecast', page.ids)
         self.assertEqual(source.count('<li id="model-'), 5)
         self.assertEqual(source.count('₽/мес.'), 5)
@@ -619,8 +622,25 @@ class ServiceTests(TestCase):
             start = html.index(f'id="{name}"')
             return html[start:html.index('</section>', start)]
 
-        for name in ('cases', 'team', 'reviews'):
+        for name in ('cases', 'reviews'):
             self.assertEqual(block(source, name), block(read(DEVELOPMENT), name))
+
+    def test_seo_team_and_contact(self):
+        spec = dict(services())[SEO]['team']
+        source = read(SEO)
+        team = source.split('id="team"', 1)[1].split('</section>', 1)[0]
+        self.assertIn(escape(spec['intro']), team)
+        self.assertNotIn('Специалист по Яндекс Директу', team)
+        people = {person['name']: person for person in data('team')['people']}
+        cards = team.split('<figure>')[1:]
+        for name, card in zip(spec['members'], cards, strict=True):
+            first, surname = name.split(' ', 1)
+            self.assertIn(f'<strong>{escape(first)} <b>{escape(surname)}</b></strong>', card)
+            self.assertIn(f'<span>{escape(people[name]["role"])}</span>', card)
+        contact = source.split('id="contact-title"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('в каких регионах', contact)
+        self.assertIn('пришлите ссылку', contact)
+        self.assertIn('Первичная консультация бесплатна.', contact)
 
     def test_seo_assessment(self):
         spec = dict(services())[SEO]['potential']
@@ -629,8 +649,15 @@ class ServiceTests(TestCase):
         self.assertIn('<h3>Что вы узнаете</h3>', block)
         plan, details = block.split('class="sc-forecast__brief"')
         self.assertIn('href="#contact-title"', plan)
+        self.assertIn('Оценить потенциал SEO', plan)
+        message, folder = plan.split('class="sc-forecast__folder"', 1)
+        self.assertIn(escape(spec['intro']), message)
+        self.assertIn(escape(spec['promise']['text']), message)
+        self.assertIn('<span>до начала продвижения.', message)
+        self.assertIn(escape(spec['note']), message)
+        self.assertEqual(folder.count('<li>'), 3)
         for result in spec['results']:
-            self.assertIn(escape(result), plan)
+            self.assertIn(escape(result), folder)
         for name, items in [('criteria', spec['items']), ('situations', spec['scenarios'])]:
             fold = details.split(f'<details class="sc-analysis__{name}">', 1)[1].split('</details>', 1)[0]
             self.assertEqual(fold.count('<li>'), len(items))
@@ -673,6 +700,10 @@ class ServiceTests(TestCase):
                 self.assertIn(f'--height:{100 * count / chart["total"]:.3f}%', block)
         for name, purpose in example['work']['items']:
             self.assertIn(f'<dt>{escape(name)}</dt><dd>{escape(purpose)}</dd>', block)
+        self.assertIn('План на август', block)
+        self.assertIn(escape(example['plan']['copy']), block)
+        self.assertLess(block.index('sc-report-work'), block.index('sc-report-plan'))
+        self.assertIsInstance(spec['results']['intro'], str)
         chart['rows'][0][2] = 0
         with self.assertRaisesRegex(ValueError, 'количество запросов'):
             build_service(SEO, spec)
@@ -683,8 +714,6 @@ class ServiceTests(TestCase):
         source = build_service(SEO, spec)
         self.assertEqual(source.count('>Марка &amp; проект</h3>'), 1)
         self.assertEqual(source.count('A &lt; B'), 1)
-        self.assertIn('id="service-stage-1" open', source)
-        self.assertNotIn('id="service-stage-2" open', source)
         spec['models']['items'] = []
         with self.assertRaisesRegex(ValueError, 'models.items'):
             build_service(SEO, spec)

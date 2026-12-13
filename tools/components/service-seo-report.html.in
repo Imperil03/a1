@@ -22,6 +22,10 @@
       {changes}
     </dl>
   </div>
+  <div class="sc-report-plan">
+    <h4>{plan_title}</h4>
+    <p>{plan_copy}</p>
+  </div>
 </div>
 <details class="sc-report-contents">
   <summary>{list_heading}{plus}</summary>
