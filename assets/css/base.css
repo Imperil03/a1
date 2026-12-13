@@ -313,7 +313,7 @@ svg {
   .city-drop button:is(:hover, :focus-visible) img { transform: scale(1.07); }
 }
 
-.menu-toggle {
+.menu-toggle, .mobile-branch, .menu-wave, .mobile-actions {
   display: none;
 }
 
@@ -357,9 +357,7 @@ svg {
     padding: 24px;
   }
 
-  #site-nav.is-open {
-    display: block;
-  }
+  #site-nav.is-open { display: block; }
 
   .site-navigation {
     flex-direction: column;
@@ -766,13 +764,8 @@ svg {
   background: var(--paper);
 }
 
-:root[data-surface] .type-study .menu-toggle {
-  border-color: var(--surface-line);
-  background: var(--paper);
-}
-
 /* Навигация «Импульс A1». */
-.site-navigation, .city-choice {
+.site-header {
   --menu-accent: #bf3c08;
   --menu-item-size: clamp(16px, 1.03vw, 19px);
   --menu-detail-size: clamp(15px, .93vw, 17px);

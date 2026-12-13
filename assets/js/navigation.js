@@ -7,17 +7,89 @@
   const header = menu.closest('header');
   const catalog = header.querySelector('.catalog-menu');
   const chooser = header.querySelector('.city-choice');
-  function setMenu(open, keep) {
-    menu.classList.toggle('is-open', open);
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    header.querySelectorAll('details[open]').forEach(item => {
-      if (item !== keep) item.open = false;
-    });
+  const shell = header.querySelector('.site-header-inner');
+  const branchBack = menu.querySelector('.mobile-branch button');
+  const branchName = menu.querySelector('.mobile-branch strong');
+  const waveHost = menu.querySelector('.menu-wave');
+  let wave, waveLoading, team = -1;
+  let background = [];
+  const mobileOpen = () => menu.classList.contains('is-open');
+
+  function syncWave() {
+    const visible = mobileOpen() && ['main', 'company'].includes(menu.dataset.level);
+    if (!visible) {
+      wave?.hide();
+    } else if (wave) {
+      wave.show(team);
+    } else if (!waveLoading) {
+      // Список ссылок доступен сразу, даже если сцена не загрузится.
+      waveLoading = import(new URL(waveHost.dataset.waveSrc, document.baseURI).href)
+        .then(({ mountWave }) => {
+          wave = mountWave(waveHost);
+          syncWave();
+        })
+        .catch(() => { waveLoading = null; });
+    }
   }
-  menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+
+  function level(name, backwards = false) {
+    menu.dataset.level = name;
+    menu.scrollTop = 0;
+    syncWave();
+    if (!reduced.matches && menu.animate) {
+      const nav = menu.querySelector('.site-navigation');
+      nav.getAnimations().forEach(animation => animation.cancel());
+      nav.animate([
+        { opacity: .58, transform: 'translateX(' + (backwards ? -24 : 24) + 'px)' },
+        { opacity: 1, transform: 'translateX(0)' }
+      ], { duration: 190, easing: 'cubic-bezier(.16,.8,.2,1)' });
+    }
+  }
+
+  function setMenu(show) {
+    header.querySelectorAll('details[open]').forEach(item => { item.open = false; });
+    if (show === mobileOpen()) return;
+    menu.classList.toggle('is-open', show);
+    document.documentElement.classList.toggle('mobile-menu-open', show);
+    menuButton.setAttribute('aria-expanded', String(show));
+    menuButton.setAttribute('aria-label', show ? 'Закрыть меню' : 'Открыть меню');
+    menu.inert = false;
+    if (show) {
+      shell.setAttribute('role', 'dialog');
+      shell.setAttribute('aria-modal', 'true');
+      shell.setAttribute('aria-label', 'Меню');
+      background = [...document.body.children].filter(item => item !== header && !item.inert);
+      background.forEach(item => { item.inert = true; });
+      team = (team + 1) % 2;
+      menu.dataset.level = 'main';
+      menu.scrollTop = 0;
+    } else {
+      background.forEach(item => { item.inert = false; });
+      background = [];
+      shell.removeAttribute('role');
+      shell.removeAttribute('aria-modal');
+      shell.removeAttribute('aria-label');
+      delete menu.dataset.level;
+      if (catalog.hasAttribute('data-deep')) goBack(false);
+    }
+    syncWave();
+  }
+  function mainLevel() {
+    const pop = menu.querySelector('.nav-pop[open]');
+    if (!pop) return;
+    pop.open = false;
+    level('main', true);
+    pop.querySelector('summary').focus({ preventScroll: true });
+  }
+  branchBack.addEventListener('click', mainLevel);
+  menuButton.addEventListener('click', () => setMenu(!mobileOpen()));
+  window.addEventListener('pagehide', () => setMenu(false));
   document.addEventListener('click', event => {
-    if (!menu.classList.contains('is-open') && !header.querySelector('details[open]')) return;
+    if (mobileOpen() && chooser.open && !chooser.contains(event.target)) {
+      chooser.open = false;
+      if (!event.target.closest('a')) return;
+    }
+    if (!mobileOpen() && !header.querySelector('details[open]')) return;
     if (!header.contains(event.target) || event.target.closest('.site-header a[href]')) setMenu(false);
   });
   const citySummary = chooser.querySelector('summary');
@@ -115,9 +187,10 @@
 
   function open(pop) {
     clearTimeout(states.get(pop).timer);
-    if (pop === chooser && menu.classList.contains('is-open')) setMenu(false, chooser);
-    for (const other of pops) {
-      if (other !== pop) other.open = false;
+    if (!(pop === chooser && mobileOpen())) {
+      for (const other of pops) {
+        if (other !== pop) other.open = false;
+      }
     }
     pop.open = true;
     fitMenu();
@@ -126,6 +199,7 @@
   for (const [pop, state] of states) {
     const { summary } = state;
     function scheduleClose() {
+      if (!desktop.matches && pop !== chooser) return;
       clearTimeout(state.timer);
       state.timer = setTimeout(() => {
         if (canHover(pop) && pop.matches(':hover')) return;
@@ -145,9 +219,15 @@
     pop.addEventListener('focusin', () => clearTimeout(state.timer));
     pop.addEventListener('focusout', scheduleClose);
     pop.addEventListener('toggle', () => {
+      if (pop === chooser && mobileOpen()) menu.inert = chooser.open;
       if (pop.open) {
         open(pop);
         if (pop === services && desktop.matches) paint(selected, true);
+        if (mobileOpen() && pop !== chooser) {
+          branchName.textContent = summary.textContent;
+          level(pop === services ? 'services' : 'company');
+          if (!state.panel.contains(document.activeElement)) branchBack.focus({ preventScroll: true });
+        }
       } else {
         state.byHover = false;
         if (pop === services) {
@@ -179,10 +259,21 @@
   }
 
   document.addEventListener('keydown', event => {
+    if (event.key === 'Tab' && mobileOpen()) {
+      const items = [...shell.querySelectorAll('a, button, summary')].filter(item =>
+        item.getClientRects().length && !item.closest('[inert]') && !item.disabled);
+      const first = items[0], last = items.at(-1);
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
     if (event.key !== 'Escape') return;
-    const pop = pops.find(item => item.open);
+    const pop = chooser.open ? chooser : pops.find(item => item.open);
     if (pop === services && catalog.hasAttribute('data-deep')) {
       goBack();
+    } else if (pop && pop !== chooser && mobileOpen()) {
+      mainLevel();
     } else if (pop) {
       const state = states.get(pop);
       clearTimeout(state.timer);
@@ -190,7 +281,7 @@
       const restore = pop.contains(document.activeElement);
       pop.open = false;
       if (restore) state.summary.focus();
-    } else if (menu.classList.contains('is-open')) {
+    } else if (mobileOpen()) {
       setMenu(false);
       menuButton.focus();
     } else return;
@@ -232,7 +323,7 @@
     if (!desktop.matches) {
       savedScroll = menu.scrollTop;
       catalog.setAttribute('data-deep', '');
-      menu.scrollTop = 0;
+      level('group');
       back.focus({ preventScroll: true });
     }
     showPanel(index);
@@ -244,6 +335,7 @@
     showPanel(-1);
     cancelAnimationFrame(frame);
     if (restore) {
+      level('services', true);
       menu.scrollTop = savedScroll;
       tabs[selected].focus({ preventScroll: true });
     }

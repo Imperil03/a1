@@ -9,13 +9,14 @@
     <meta name="description" content="Руководит рекламными проектами, помогает команде решать сложные задачи, контролирует эффективность кампаний и расходование бюджета.">
     <link rel="icon" href="../../../assets/favicon.svg">
     <link rel="preload" href="../../../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../../assets/css/base.css?v=821dae6051">
+    <link rel="stylesheet" href="../../../assets/css/base.css?v=2cc840a1ef">
     <link rel="stylesheet" href="../../../assets/css/contact.css?v=52a68f9bf6">
     <link rel="stylesheet" href="../../../assets/css/blog.css?v=49cdfe29c0">
     <link rel="stylesheet" href="../../../assets/css/blog-author.css?v=43625cff5c">
     <link rel="stylesheet" href="../../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../../assets/css/heading-reveal.css?v=7f6dc65512">
-    <script defer src="../../../assets/js/navigation.js?v=b7e3422f33"></script>
+    <link rel="stylesheet" href="../../../assets/css/mobile-menu.css?v=3d15c7d257" media="(max-width: 759px)">
+    <script defer src="../../../assets/js/navigation.js?v=8fc376aefd"></script>
     <script defer src="../../../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
     <script defer src="../../../assets/js/blog.js?v=603f32320d"></script>
     <script defer src="../../../assets/js/blog-author.js?v=f75e89956d"></script>
@@ -31,8 +32,14 @@
           <picture aria-hidden="true" class="brand-art">
             <source height="430" media="(max-width: 759px)" srcset="../../../assets/a1-test-mark.svg" width="696"/><img alt="" decoding="async" height="430" src="../../../assets/a1-test-lockup.svg" width="1823"/>
           </picture><span class="brand-wordmark-text"><strong>A1</strong><span>Интернет<br/>Эксперт</span></span></a>
-        <button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+        <button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        </button>
         <div id="site-nav">
+          <div class="mobile-branch">
+            <button type="button" aria-label="Вернуться в меню">Меню</button>
+            <strong></strong>
+          </div>
           <nav aria-label="Основная навигация" class="site-navigation">
             <details class="nav-pop company-nav">
               <summary aria-controls="company-menu">Компания</summary>
@@ -155,6 +162,15 @@
             <a href="../../../prices/">Цены</a>
             <a href="../../../kontakty/">Контакты</a>
           </nav>
+          <div class="menu-wave" data-wave-src="../../../assets/menu-wave/scene.js?v=68ec3fdda8" data-cube="../../../assets/menu-wave/cube.webp?v=3cf1816900" data-triangle="../../../assets/menu-wave/triangle.webp?v=4ab6978e50">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="mobile-actions">
+            <a class="mobile-project" href="../../../kontakty/#channels">Обсудить проект</a>
+            <a class="mobile-call" href="tel:+79222534516" aria-label="Позвонить +7 (922) 253-45-16">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            </a>
+          </div>
         </div>
         <div class="header-extras">
           <details class="city-choice">

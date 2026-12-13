@@ -147,6 +147,24 @@ class ServiceTests(TestCase):
                                      for href in Page(path, company + catalog).links))
                 self.assertEqual(Page(path, source).links.count(BASE + PRICES_URL), 1)
 
+    def test_wave_navigation(self):
+        phone = data('components/offices')['phone']
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                source = site_builder['layout'](path, 'header')
+                actions = source.split('class="mobile-actions">', 1)[1].split('</div>', 1)[0]
+                contacts = CONTACTS if path == CONTACTS else CONTACTS_URL
+                self.assertEqual(Page(path, actions).links, [BASE + contacts + '#channels', 'tel:' + phone])
+                self.assertIn('class="mobile-branch"', source)
+                self.assertEqual(source.count('class="menu-wave"'), 1)
+                header = Page(path, source)
+                self.assertNotRegex(source, r'\s(?:src|href)="[^"]*assets/menu-wave/')
+                for filename in ('scene.js', 'cube.webp', 'triangle.webp'):
+                    asset = 'assets/menu-wave/' + filename
+                    self.assertIn(BASE + asset + '?v=' + version(asset), header.links)
+                css = 'assets/css/mobile-menu.css'
+                self.assertIn(f'{css}?v={version(css)}" media="(max-width: 759px)"', read(path))
+
     def test_city_choices(self):
         offices = data('components/offices')['offices']
         for path in DESIGNED:
@@ -222,7 +240,7 @@ class ServiceTests(TestCase):
         self.assertNotIn('data-motion-tempo', source)
         self.assertNotIn('data-price-section', source)
         resources = (
-            'css/base.css', 'css/contact.css', 'css/prices.css', 'css/cta-motion.css',
+            'css/base.css', 'css/mobile-menu.css', 'css/contact.css', 'css/prices.css', 'css/cta-motion.css',
             'css/heading-reveal.css', 'js/navigation.js', 'js/heading-reveal.js',
             'js/prices.js', 'js/contact-stroke.js', 'js/cta-motion.js', 'footer-critter/load.js',
         )

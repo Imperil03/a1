@@ -97,6 +97,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     for name in css:
         path = f'assets/css/{name}.css'
         result.append(f'<link rel="stylesheet" href="{root}{path}?v={version(path)}">')
+    mobile_menu = 'assets/css/mobile-menu.css'
+    result.append(f'<link rel="stylesheet" href="{root}{mobile_menu}?v={version(mobile_menu)}" media="(max-width: 759px)">')
     for name in js:
         path = f'assets/js/{name}.js'
         result.append(f'<script defer src="{root}{path}?v={version(path)}"></script>')
@@ -152,6 +154,9 @@ def layout(page, name, spec=None):
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'header':
+        for key, filename in (('scene', 'scene.js'), ('cube', 'cube.webp'), ('triangle', 'triangle.webp')):
+            path = 'assets/menu-wave/' + filename
+            slots['wave_' + key] = f'{root}{path}?v={version(path)}'
         options = [
             component('city-option', slug=escape(slug), city=escape(office['city']),
                       illustration=city_illustration(root, slug))
