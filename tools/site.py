@@ -169,7 +169,6 @@ def layout(page, name, spec=None):
     if name == 'contact':
         variant = 'blog' if page.startswith(BLOG_URL) else (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]
-        response = content['response']
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
         if len(content['copy']) > 1:
             # В сетке под заголовком для текста выделена одна строка.
@@ -178,7 +177,6 @@ def layout(page, name, spec=None):
             source=' data-source-section="contact-title"' if spec is not None else '',
             contact_heading=escape(content.get('heading', 'Обсудим ваш проект?')),
             copy=copy,
-            response=f'<p class="response-time">{escape(response)}</p>' if response else '',
             messenger=escape(content['messenger']))
     if name == 'cases':
         anchor = service.CASES_HEADING if spec is not None else ''

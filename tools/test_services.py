@@ -199,9 +199,10 @@ class ServiceTests(TestCase):
         source = read(HOME)
         self.assertIn('class="client-grid clients-marquee__list" aria-label="Клиенты"', source)
         self.assertNotIn('<h3 id="clients-title">', source)
-        for page in (HOME, ABOUT, PRICES, CASES, *CASE_DETAILS, *dict(services())):
+        for page in DESIGNED - {CONTACTS, CAREERS, REVIEWS}:
             with self.subTest(page=page):
                 contact = read(page).partition('id="contact"')[2].partition('</section>')[0]
+                self.assertEqual(contact.count('<p class="response-time">Обычно отвечаем за 15 минут</p>'), 1)
                 self.assertIn('class="contact-portrait"', contact)
                 self.assertIn('class="contact-actions"', contact)
                 self.assertNotIn('contact-dialogue-01.webp', contact)
