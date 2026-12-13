@@ -7,6 +7,7 @@
   // При прокрутке главной обложка уже видна, хотя шоурил ещё не ушёл целиком.
   const home = Boolean(document.querySelector('.showreel-runway'));
   const reel = home ? null : document.querySelector('.showreel-player video');
+  const quiz = document.getElementById('case-quiz');
   const threshold = home ? .52 : .65;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
@@ -22,7 +23,7 @@
         video.src = video.dataset.caseVideoSrc;
       }
       clearTimeout(state.timer);
-      if (still || !visible || document.hidden || reelInView) {
+      if (still || !visible || document.hidden || reelInView || quiz?.open) {
         video.pause();
         if (still) video.classList.remove('is-ready');
       } else if (!finished && video.paused && !video.error) {
@@ -67,6 +68,7 @@
     observer.observe(video.parentElement);
   }
   if (reel) observer.observe(reel);
+  quiz?.addEventListener('toggle', sync);
   reduced.addEventListener('change', sync);
   connection?.addEventListener?.('change', sync);
   document.addEventListener('visibilitychange', sync);

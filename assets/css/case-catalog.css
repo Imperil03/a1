@@ -13,7 +13,9 @@
   line-height: 1;
 }
 
-.cases-title span {
+.cases-count {
+  position: relative;
+  align-self: flex-start;
   margin-top: .28em;
   color: var(--case-link);
   font-size: max(16px, .35em);
@@ -92,69 +94,50 @@
   clip-path: inset(50%);
 }
 
-/* У каждой работы единственная обложка и один текст в обоих видах. */
+/* Одна ссылка и одна подпись для галереи и списка. */
 .works {
+  --row-gap: clamp(60px, 6.4 * var(--layout-vw), 120px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(56px, 5.8 * var(--layout-vw), 128px) var(--work-gap);
+  gap: var(--row-gap) var(--work-gap);
 }
 
 .work {
-  --work-title: var(--type-item-title);
-  --work-body: var(--type-card-copy);
-  --work-number: var(--type-metric-large);
-  --result-gap: clamp(20px, 1.8 * var(--layout-vw), 40px);
+  --work-outset: min(20px, var(--work-gap) * .4);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr;
   min-width: 0;
   scroll-margin-top: 24px;
-  gap: clamp(24px, 2 * var(--layout-vw), 44px);
+  gap: clamp(18px, 1.35 * var(--layout-vw), 26px);
   overflow-wrap: anywhere;
 }
 
 .work:focus-visible { border-radius: 12px; }
-.work:target .work-copy h2 { color: var(--case-link); }
-#cases .work-media { position: relative; min-width: 0; align-self: center; }
-.work .work-media:hover .project-cover img { transform: none; }
+.work:target .work-title { color: var(--case-link); }
+.work-media { min-width: 0; align-self: center; }
 
 .work-details {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto;
-  grid-template-areas: "copy" "result" "link";
+  align-content: start;
   align-items: center;
-  column-gap: 12px;
   min-width: 0;
 }
 
-.work-copy { grid-area: copy; align-self: start; }
-.work-copy h2 {
-  font-size: var(--work-title);
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -.025em;
-  text-wrap: balance;
-}
-
-.work-copy p {
-  max-width: 62ch;
-  margin-top: clamp(14px, 1.25 * var(--layout-vw), 26px);
-  color: var(--text-body);
-  font-size: var(--work-body);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
+.work .case-result { align-items: center; }
+.work .case-result span { line-height: 1.45; }
 
 .work-link {
-  grid-area: link;
   justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: .75em;
   min-height: 44px;
-  margin-top: var(--result-gap);
+  margin-top: var(--result-gap, 10px);
   color: var(--ink);
-  font-size: var(--work-body);
+  font-size: var(--work-caption, var(--type-project-copy));
   font-weight: 550;
 }
 
@@ -164,7 +147,7 @@
 @media (960px <= width < 1600px) {
   .works:not([data-view="list"]) > .work:nth-child(3n+1 of :not([hidden])):not(:nth-last-child(2 of :not([hidden]))) {
     --work-title: var(--type-subheading);
-    --work-body: var(--type-copy);
+    --work-caption: var(--type-copy);
     --work-number: var(--type-metric-large);
     --result-gap: clamp(24px, 2.2 * var(--layout-vw), 52px);
     grid-column: 1 / -1;
@@ -193,38 +176,11 @@
 
   /* В общей подборке первый проект крупный, остальные идут тройками. */
   .works:not([data-view="list"]) {
-    --row-gap: clamp(72px, 4.8 * var(--layout-vw), 96px);
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    row-gap: var(--row-gap);
   }
 
   .works:not([data-view="list"]) > .work {
-    --work-title: var(--type-project-title);
-    --work-body: var(--type-project-copy);
-    --work-number: var(--type-project-result);
-    --result-gap: 14px;
-    position: relative;
     grid-column: span 2;
-    gap: clamp(22px, 1.4 * var(--layout-vw), 28px);
-  }
-
-  /* Название и показатель читаются вместе, описание завершает карточку. */
-  .works:not([data-view="list"]) .work:not([data-lead]) .work-details {
-    grid-template-areas: "name name" "result link" "description description";
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto 1fr;
-    column-gap: 10px;
-    align-items: start;
-  }
-
-  .works:not([data-view="list"]) .work:not([data-lead]) .work-copy { display: contents; }
-  .works:not([data-view="list"]) .work-copy h2 { grid-area: name; }
-  .works:not([data-view="list"]) .work-copy p { grid-area: description; margin-top: 14px; }
-  .works:not([data-view="list"]) .work-result { gap: 6px 14px; }
-  .works:not([data-view="list"]) .work-result span { max-width: 18ch; }
-  .works:not([data-view="list"]) .work-link { gap: 8px; }
-  .works:not([data-view="list"]) :is(.work-link, .work-result) {
-    font-size: clamp(16px, .9 * var(--layout-vw), 17px);
   }
 
   /* Разделяем ряды и в выборках без крупного проекта. Для четырёх работ
@@ -243,7 +199,7 @@
 
   .works:not([data-view="list"]) > .work[data-lead] {
     --work-title: var(--type-subheading);
-    --work-body: var(--type-copy);
+    --work-caption: var(--type-copy);
     --work-number: var(--type-metric-large);
     --result-gap: clamp(26px, 1.65 * var(--layout-vw), 34px);
     grid-column: 1 / -1;
@@ -258,17 +214,7 @@
   }
 
   .works:not([data-view="list"]) [data-lead] h2 { max-width: 15em; }
-  .works:not([data-view="list"]) [data-lead] .work-copy p {
-    max-width: 54ch;
-    margin-top: 22px;
-  }
-
-  .works:not([data-view="list"]) [data-lead] :is(.work-link, .work-result) {
-    font-size: clamp(17px, 1 * var(--layout-vw), 20px);
-    column-gap: 20px;
-  }
-
-  .works:not([data-view="list"]) [data-lead] .work-result span { max-width: 26ch; }
+  .works:not([data-view="list"]) [data-lead] .case-result { column-gap: 20px; }
 
   /* Если к началу очередной тройки осталось 2 или 4 работы, собираем их парами.
      Считаем только видимые карточки после фильтрации, без первого разворота. */
@@ -283,11 +229,7 @@
     }
 
     & h2, & ~ .work h2 { max-width: 13.5em; }
-    & .work-details, & ~ .work .work-details {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "name" "result" "description" "link";
-      grid-template-rows: auto auto 1fr auto;
-    }
+    & .work-details, & ~ .work .work-details { align-self: center; }
   }
 
   /* Единственный результат фильтра. */
@@ -338,31 +280,25 @@
   .cases-pages a span { display: none; }
 }
 
-/* Список сохраняет всё описание и управление видео. */
-.works[data-view="list"] { grid-template-columns: 1fr; gap: 0; }
+/* В списке результаты разных проектов стоят друг под другом. */
+.works[data-view="list"] { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .works[data-view="list"] .work {
-  --work-title: var(--type-card-title);
-  --work-body: var(--type-card-copy);
-  --work-number: var(--type-result);
   --result-gap: 0px;
-  grid-template-columns: minmax(130px, 15%) 1fr;
+  grid-template-columns: clamp(120px, 11 * var(--layout-vw), 180px) minmax(0, 1fr);
   grid-template-rows: auto;
-  gap: clamp(22px, 2.65 * var(--layout-vw), 72px);
+  gap: clamp(20px, 2.5 * var(--layout-vw), 48px);
   align-items: center;
-  padding-block: clamp(26px, 2.45 * var(--layout-vw), 50px);
+  padding-block: clamp(20px, 1.8 * var(--layout-vw), 32px);
   border-top: 1px solid var(--surface-line);
 }
 
 .works[data-view="list"] .work-details {
-  grid-template-columns: minmax(0, 1fr) 25%;
-  grid-template-rows: auto;
-  grid-template-areas: "copy result" "link result";
+  grid-template-columns: minmax(0, 1fr) 38%;
   column-gap: var(--work-gap);
 }
 
-.works[data-view="list"] .work-copy p { margin-top: 10px; }
-.works[data-view="list"] .work-result { display: grid; }
-.works[data-view="list"] .work-link { margin: 6px 0 -8px; }
+.works[data-view="list"] .case-result { grid-area: 1 / 2 / 3; }
+.works[data-view="list"] .work-link { margin: 4px 0 -8px; }
 
 @media (max-width: 1100px) {
   .cases-heading { grid-template-columns: 1fr auto; gap: 14px; }
@@ -371,18 +307,12 @@
 }
 
 @media (max-width: 959px) {
-  .work { --work-title: 26px; --work-number: 44px; }
   .works:not([data-view="list"]) > .work:nth-child(1 of :not([hidden])):nth-last-child(odd of :not([hidden])) {
     grid-column: 1 / -1;
   }
-  .works[data-view="list"] .work { grid-template-columns: 124px 1fr; --result-gap: 14px; }
-  .works[data-view="list"] .work-details {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "result" "link";
-    gap: 0 10px;
-  }
-  .works[data-view="list"] .work-result { display: flex; }
-  .works[data-view="list"] .work-result span { max-width: none; }
+  .works[data-view="list"] .work { --result-gap: 10px; }
+  .works[data-view="list"] .work-details { grid-template-columns: minmax(0, 1fr); }
+  .works[data-view="list"] .case-result { grid-area: auto; }
 }
 
 @media (max-width: 759px) {
@@ -391,27 +321,16 @@
   .cases-filter button { font-size: 16px; }
   .cases-view button { width: 44px; }
   .works { grid-template-columns: minmax(0, 1fr); }
-  .work {
-    --work-title: clamp(26px, 6.5 * var(--layout-vw), 36px);
-    --work-number: clamp(44px, 11.8 * var(--layout-vw), 64px);
-    gap: 20px;
-    scroll-margin-top: 0;
-  }
-  .work-details { column-gap: 6px; }
-  .work-link { margin-top: 8px; }
+  .work { --work-title: clamp(21px, 5.6vw, 25px); scroll-margin-top: 0; }
   .works[data-view="list"] .work {
-    --work-title: clamp(18px, 5.2 * var(--layout-vw), 26px);
-    --work-number: 36px;
-    --work-body: 15px;
+    --work-title: clamp(18px, 5vw, 21px);
     --result-gap: 0px;
-    grid-template-columns: min(26 * var(--layout-vw), 96px) minmax(0, 1fr);
-    gap: 14px 12px;
+    grid-template-columns: min(25vw, 96px) minmax(0, 1fr);
+    gap: 14px;
   }
-  .works[data-view="list"] :is(.work-details, .work-copy) { display: contents; }
-  .works[data-view="list"] .work-copy h2 { grid-area: 1 / 2 / auto / -1; }
-  .works[data-view="list"] .work-copy p { grid-area: 2 / 1 / auto / -1; margin: 0; }
-  .works[data-view="list"] .work-result { grid-area: 3 / 1 / auto / -1; }
-  .works[data-view="list"] .work-link { grid-area: 4 / 1 / auto / -1; margin: -8px 0; }
+  .works[data-view="list"] .work-details { display: contents; }
+  .works[data-view="list"] :is(.case-result, .work-link) { grid-column: 1 / -1; }
+  .works[data-view="list"] .work-link { margin: -8px 0; }
 }
 
 @media (max-width: 600px) {
@@ -461,19 +380,47 @@
 
 @media (hover: hover) {
   .cases-filter button:hover,
-  .cases-view button[aria-pressed="false"]:hover,
+  .cases-view button[aria-pressed="false"]:hover { color: var(--case-link); }
+}
+
+/* Подложка раскрывается за пределы ссылки, не меняя её размер и зону клика. */
+.work::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--work-outset));
+  z-index: -1;
+  border-radius: calc(16px + var(--work-outset));
+  background: var(--surface-panel);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.works[data-view="list"] .work::after {
+  inset-block: 6px;
+  border-radius: 16px;
+}
+
+.work:focus-visible::after { opacity: 1; }
+.work:focus-visible .work-link { color: var(--case-link); }
+
+@media (hover: hover) and (pointer: fine) {
+  .work:hover::after { opacity: 1; }
   .work:hover .work-link { color: var(--case-link); }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .work:hover .work-copy h2 {
-    text-decoration: underline var(--case-link) .055em;
-    text-underline-offset: .14em;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work::after {
+    clip-path: inset(var(--work-outset) round 16px);
+    transition: opacity 140ms ease-out, clip-path 220ms var(--case-motion-ease);
+  }
+  .work:is(:hover, :focus-visible)::after {
+    clip-path: inset(0 round 16px);
+    transition-duration: 200ms, 420ms;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cases-filter button::after { transition: transform .32s var(--work-ease); }
+  .cases-filter button::after { transition: transform .32s var(--case-motion-ease); }
   .cases-heading button, .work-link { transition: color .2s, background-color .2s; }
   ::view-transition-group(*) {
     animation-duration: .46s;

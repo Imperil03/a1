@@ -72,7 +72,7 @@ def render_projects(page):
         fields['href'], fields['target'] = destination(project, page)
         if catalog:
             action = f'<span class="work-link">Смотреть проект{LINK_ARROW}</span>' if project.get('url') else ''
-            card = template.format(**fields, id=slug, description=escape(project['description']),
+            card = template.format(**fields, id=slug,
                                    categories=' '.join(project['categories']),
                                    action=action, cover=nested(cover, 4),
                                    lead=' data-lead' if index == 0 and len(projects) >= 3 else '')

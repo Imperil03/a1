@@ -18,7 +18,15 @@
         <header class="cases-heading">
           <div class="cases-title">
             <h1 id="cases-title" tabindex="-1">Кейсы</h1>
-            <span data-case-count aria-hidden="true">{count}</span>
+            <span class="cases-count">
+              <span data-case-count aria-hidden="true">{count}</span>
+              <button class="quiz-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-quiz" aria-label="Сыграть в «Чей результат?»" title="Сыграть в «Чей результат?»">
+                <svg aria-hidden="true" viewBox="0 0 32 24">
+                  <g fill="white"><ellipse cx="9" cy="12" rx="7" ry="10"/><ellipse cx="23" cy="12" rx="7" ry="10"/></g>
+                  <g fill="currentColor"><circle cx="11" cy="13" r="3.5"/><circle cx="25" cy="13" r="3.5"/></g>
+                </svg>
+              </button>
+            </span>
           </div>
           <div class="cases-filter" role="group" aria-label="Направление работы" hidden>
             {filters}
@@ -42,6 +50,39 @@
         </div>
         <nav class="cases-pages" aria-label="Страницы кейсов" hidden></nav>
       </section>
+      <dialog class="case-quiz" id="case-quiz" aria-labelledby="quiz-title" closedby="any">
+        <div class="quiz-inner">
+          <header>
+            <h2 id="quiz-title">Чей результат?</h2>
+            <button class="quiz-close" type="button" aria-label="Закрыть игру">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+          </header>
+          <div class="quiz-round">
+            <p class="quiz-question" tabindex="-1" autofocus aria-describedby="quiz-status">
+              <strong></strong>
+              <span class="quiz-caption"></span>
+            </p>
+            <div class="quiz-options" role="group" aria-label="Выберите проект"></div>
+            <template>
+              <button type="button" class="quiz-option">
+                <span class="quiz-name"></span>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="m5 12 5 5 9-10"/>
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </template>
+          </div>
+          <div class="quiz-finish" hidden>
+            <p tabindex="-1"></p>
+          </div>
+          <div class="quiz-controls">
+            <p role="status" id="quiz-status"></p>
+            <button class="button button-primary" type="button" disabled>Дальше</button>
+          </div>
+        </div>
+      </dialog>
       {contact}
     </main>
     {footer}

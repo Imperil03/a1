@@ -3,11 +3,8 @@
     {cover}
   </div>
   <div class="work-details">
-    <div class="work-copy">
-      <h2 id="{id}-title">{title}</h2>
-      <p>{description}</p>
-    </div>
-    <p class="work-result"><strong>{result}</strong><span>{caption}</span></p>
+    <h2 class="work-title" id="{id}-title">{title}</h2>
+    <p class="case-result"><strong>{result}</strong><span>{caption}</span></p>
     {action}
   </div>
 </a>

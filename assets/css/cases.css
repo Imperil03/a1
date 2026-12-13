@@ -1,7 +1,6 @@
 /* Каталог A1. Шапка и первая работа на одной тёплой поверхности. */
 .cases-page {
   --work-gap: clamp(28px, 3.4 * var(--layout-vw), 80px);
-  --work-ease: cubic-bezier(.16, 1, .3, 1);
   --case-link: #bf3c08;
 }
 
@@ -30,12 +29,10 @@
 }
 
 .work-result {
-  grid-area: result;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px clamp(14px, 1.4 * var(--layout-vw), 32px);
-  margin-top: var(--result-gap);
   color: var(--muted);
   font-size: clamp(15px, 1.12 * var(--layout-vw), 21px);
   line-height: 1.35;

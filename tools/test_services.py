@@ -635,6 +635,9 @@ class ServiceTests(TestCase):
         self.assertEqual(catalog.count('data-filter="'), len(collection['categories']) + 1)
         self.assertEqual(catalog.count('href="../cases/" aria-current="page"'), 2)
         self.assertIn('class="cases-pages" aria-label="Страницы кейсов" hidden', catalog)
+        self.assertIn('class="quiz-trigger" type="button" hidden', catalog)
+        self.assertIn('aria-controls="case-quiz"', catalog)
+        self.assertEqual(catalog.count('id="case-quiz"'), 1)
         for path in (HOME, CASES, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
@@ -642,6 +645,8 @@ class ServiceTests(TestCase):
                 self.assertIn('assets/css/project-cover.css?', source)
                 self.assertIn('assets/js/home-cases.js?', source)
                 self.assertEqual('assets/css/case-catalog.css?' in source, path == CASES)
+                self.assertEqual('assets/js/case-quiz.js?' in source, path == CASES)
+                self.assertEqual('assets/css/case-quiz.css?' in source, path == CASES)
                 self.assertEqual('assets/css/showcase.css?' in source, path != CASES)
                 if path != CASES:
                     self.assertIn('>Наши кейсы</h2>', block)
@@ -649,11 +654,12 @@ class ServiceTests(TestCase):
                 page = Page(path)
                 order = []
                 selected = projects if path == CASES else projects[:6]
+                self.assertEqual(block.count('class="case-result"'), len(selected))
                 for project in selected:
                     target = project.get('url') or BASE + CASES_URL + project['id'] + '/'
                     for field in ('title', 'result', 'caption'):
                         self.assertIn(escape(project[field]), block)
-                    self.assertEqual(escape(project['description']) in block, path == CASES)
+                    self.assertNotIn(escape(project['description']), block)
                     if 'video' in project:
                         video = f"assets/project-led/case-{project['video']}.mp4"
                         self.assertIn(f'{video}?v={version(video)}"', block)
@@ -711,6 +717,8 @@ class ServiceTests(TestCase):
                 self.assertIn('assets/css/project-cover.css?', source)
                 self.assertNotIn('assets/css/showcase.css?', source)
                 self.assertNotIn('assets/css/case-catalog.css?', source)
+                self.assertNotIn('assets/js/case-quiz.js?', source)
+                self.assertNotIn('assets/css/case-quiz.css?', source)
                 self.assertEqual('assets/js/home-cases.js?' in source, 'video' in project)
 
     def test_cases_catalog_growth(self):

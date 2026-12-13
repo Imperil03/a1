@@ -342,42 +342,7 @@
   padding-top: var(--case-caption-top);
 }
 
-.cases-section .project-case h3 {
-  margin: 0;
-  padding-inline-end: 36px;
-  font-size: var(--type-project-title);
-  font-weight: 530;
-  text-wrap: pretty;
-  line-height: 1.2;
-  letter-spacing: -.024em;
-  overflow-wrap: anywhere;
-}
-
-.cases-section .case-result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin-top: clamp(12px, .85 * var(--layout-vw), 16px);
-  color: #b73c09;
-}
-
-.cases-section .case-result strong {
-  font-size: clamp(30px, 2.08 * var(--layout-vw), 40px);
-  font-weight: 530;
-  line-height: 1;
-  letter-spacing: -.035em;
-  white-space: nowrap;
-}
-
-.cases-section .case-result > span {
-  flex: 1 1 13ch;
-  min-width: 0;
-  font-size: var(--type-project-copy);
-  line-height: 1.35;
-  color: var(--text-body);
-  text-wrap: pretty;
-}
+.cases-section .project-case h3 { padding-inline-end: 36px; }
 
 .cases-section .project-case-body > svg {
   position: absolute;

@@ -11,15 +11,17 @@
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=821dae6051">
     <link rel="stylesheet" href="../assets/css/contact.css?v=52a68f9bf6">
-    <link rel="stylesheet" href="../assets/css/project-cover.css?v=e825d7afc6">
-    <link rel="stylesheet" href="../assets/css/cases.css?v=07916ab835">
-    <link rel="stylesheet" href="../assets/css/case-catalog.css?v=2acfb802f4">
+    <link rel="stylesheet" href="../assets/css/project-cover.css?v=af249d769f">
+    <link rel="stylesheet" href="../assets/css/cases.css?v=b190d9c04a">
+    <link rel="stylesheet" href="../assets/css/case-catalog.css?v=75a17884b9">
+    <link rel="stylesheet" href="../assets/css/case-quiz.css?v=89df2420d8">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=b7e3422f33"></script>
     <script defer src="../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
-    <script defer src="../assets/js/home-cases.js?v=de9327cb02"></script>
+    <script defer src="../assets/js/home-cases.js?v=8a09e18bc1"></script>
     <script defer src="../assets/js/cases.js?v=fee372cc0e"></script>
+    <script defer src="../assets/js/case-quiz.js?v=7cb8e508ca"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../assets/footer-critter/load.js?v=4086066624"></script>
@@ -184,7 +186,15 @@
         <header class="cases-heading">
           <div class="cases-title">
             <h1 id="cases-title" tabindex="-1">Кейсы</h1>
-            <span data-case-count aria-hidden="true">6</span>
+            <span class="cases-count">
+              <span data-case-count aria-hidden="true">6</span>
+              <button class="quiz-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-quiz" aria-label="Сыграть в «Чей результат?»" title="Сыграть в «Чей результат?»">
+                <svg aria-hidden="true" viewBox="0 0 32 24">
+                  <g fill="white"><ellipse cx="9" cy="12" rx="7" ry="10"/><ellipse cx="23" cy="12" rx="7" ry="10"/></g>
+                  <g fill="currentColor"><circle cx="11" cy="13" r="3.5"/><circle cx="25" cy="13" r="3.5"/></g>
+                </svg>
+              </button>
+            </span>
           </div>
           <div class="cases-filter" role="group" aria-label="Направление работы" hidden>
             <button type="button" data-filter="all" aria-pressed="true" aria-controls="cases-list">Все</button>
@@ -216,11 +226,8 @@
               <span id="kozha-film-description" hidden>На сайте клиники посетитель выбирает услугу и отправляет заявку. Поисковый трафик вырос в 2,8 раза, с 420 до 1 161 визита в месяц. За май–июль 2026 года клиника получила 142 обращения из поиска.</span>
             </div>
             <div class="work-details">
-              <div class="work-copy">
-                <h2 id="kozha-title">Клиника косметологии «Кожа»</h2>
-                <p>Комплексное SEO-продвижение клиники эстетической медицины: развитие структуры сайта, расширение поискового охвата и привлечение новых пациентов.</p>
-              </div>
-              <p class="work-result"><strong>2,8×</strong><span>рост поискового трафика</span></p>
+              <h2 class="work-title" id="kozha-title">Клиника косметологии «Кожа»</h2>
+              <p class="case-result"><strong>2,8×</strong><span>рост поискового трафика</span></p>
               <span class="work-link">Смотреть проект<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
             </div>
           </a>
@@ -230,11 +237,8 @@
               </div>
             </div>
             <div class="work-details">
-              <div class="work-copy">
-                <h2 id="svarsib-title">Завод металлоконструкций «Сварсиб»</h2>
-                <p>SEO-продвижение промышленного предприятия, развитие каталога продукции и услуг металлообработки для привлечения B2B-заказчиков.</p>
-              </div>
-              <p class="work-result"><strong>11×</strong><span>рост поискового трафика за 6 месяцев</span></p>
+              <h2 class="work-title" id="svarsib-title">Завод металлоконструкций «Сварсиб»</h2>
+              <p class="case-result"><strong>11×</strong><span>рост поискового трафика за 6 месяцев</span></p>
             </div>
           </a>
           <a class="work" id="apparelboats" href="../cases/apparelboats/" aria-labelledby="apparelboats-title" data-categories="development">
@@ -243,11 +247,8 @@
               </div>
             </div>
             <div class="work-details">
-              <div class="work-copy">
-                <h2 id="apparelboats-title">ApparelBoats — производитель катеров</h2>
-                <p>Разработка сайта судостроительной компании с каталогом моделей и интерактивным конфигуратором катеров под задачи заказчика.</p>
-              </div>
-              <p class="work-result"><strong>+62%</strong><span>рост количества обращений</span></p>
+              <h2 class="work-title" id="apparelboats-title">ApparelBoats — производитель катеров</h2>
+              <p class="case-result"><strong>+62%</strong><span>рост количества обращений</span></p>
             </div>
           </a>
           <a class="work" id="nadja" href="../cases/nadja/" aria-labelledby="nadja-title" data-categories="complex">
@@ -256,11 +257,8 @@
               </div>
             </div>
             <div class="work-details">
-              <div class="work-copy">
-                <h2 id="nadja-title">Медицинский центр «Наджа»</h2>
-                <p>Комплексный интернет-маркетинг многопрофильного медицинского центра: развитие сайта, продвижение медицинских услуг и привлечение пациентов.</p>
-              </div>
-              <p class="work-result"><strong>120+</strong><span>обращений в месяц</span></p>
+              <h2 class="work-title" id="nadja-title">Медицинский центр «Наджа»</h2>
+              <p class="case-result"><strong>120+</strong><span>обращений в месяц</span></p>
             </div>
           </a>
           <a class="work" id="algoritmika" href="../cases/algoritmika/" aria-labelledby="algoritmika-title" data-categories="ads">
@@ -269,11 +267,8 @@
               </div>
             </div>
             <div class="work-details">
-              <div class="work-copy">
-                <h2 id="algoritmika-title">Школа программирования «Алгоритмика»</h2>
-                <p>Настройка и ведение рекламных кампаний для международной школы программирования с целью набора учеников на детские образовательные программы.</p>
-              </div>
-              <p class="work-result"><strong>−35%</strong><span>стоимость заявки</span></p>
+              <h2 class="work-title" id="algoritmika-title">Школа программирования «Алгоритмика»</h2>
+              <p class="case-result"><strong>−35%</strong><span>стоимость заявки</span></p>
             </div>
           </a>
           <a class="work" id="koreamarket" href="../cases/koreamarket/" aria-labelledby="koreamarket-title" data-categories="seo ads">
@@ -282,16 +277,46 @@
               </div>
             </div>
             <div class="work-details">
-              <div class="work-copy">
-                <h2 id="koreamarket-title">Автосервис «Корея Маркет»</h2>
-                <p>Поисковое продвижение и контекстная реклама магазина автозапчастей и специализированного сервиса корейских автомобилей.</p>
-              </div>
-              <p class="work-result"><strong>200+</strong><span>обращений в месяц</span></p>
+              <h2 class="work-title" id="koreamarket-title">Автосервис «Корея Маркет»</h2>
+              <p class="case-result"><strong>200+</strong><span>обращений в месяц</span></p>
             </div>
           </a>
         </div>
         <nav class="cases-pages" aria-label="Страницы кейсов" hidden></nav>
       </section>
+      <dialog class="case-quiz" id="case-quiz" aria-labelledby="quiz-title" closedby="any">
+        <div class="quiz-inner">
+          <header>
+            <h2 id="quiz-title">Чей результат?</h2>
+            <button class="quiz-close" type="button" aria-label="Закрыть игру">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+          </header>
+          <div class="quiz-round">
+            <p class="quiz-question" tabindex="-1" autofocus aria-describedby="quiz-status">
+              <strong></strong>
+              <span class="quiz-caption"></span>
+            </p>
+            <div class="quiz-options" role="group" aria-label="Выберите проект"></div>
+            <template>
+              <button type="button" class="quiz-option">
+                <span class="quiz-name"></span>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="m5 12 5 5 9-10"/>
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </template>
+          </div>
+          <div class="quiz-finish" hidden>
+            <p tabindex="-1"></p>
+          </div>
+          <div class="quiz-controls">
+            <p role="status" id="quiz-status"></p>
+            <button class="button button-primary" type="button" disabled>Дальше</button>
+          </div>
+        </div>
+      </dialog>
       <section aria-labelledby="contact-title" class="home-section contact-section" data-contact-layout="dialogue" id="contact">
         <div class="section-inner">
           <div class="contact-panel contact-panel--personal">
