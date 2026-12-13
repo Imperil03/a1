@@ -35,11 +35,15 @@ class ServiceTests(TestCase):
                 self.assertTrue(source == read(path), 'Пересоберите страницу через tools/site.py')
                 page = Page(path, source)
                 self.assertEqual(page.headings, 1)
-                self.assertEqual(page.hero['hero-category'], ('h1', None))
-                self.assertEqual(page.hero['hero-statement'], ('p', None))
                 hero = spec['hero']
                 name = escape(hero.get('short_name', hero['heading']))
-                self.assertIn(f'id="service-hero-title">{escape(hero["heading"])}</h1>', source)
+                if hero.get('statement_as_h1'):
+                    self.assertEqual(page.hero, {'hero-statement': ('h1', None)})
+                    self.assertIn('<h1 class="hero-statement" id="service-hero-title">', source)
+                else:
+                    self.assertEqual(page.hero['hero-category'], ('h1', None))
+                    self.assertEqual(page.hero['hero-statement'], ('p', None))
+                    self.assertIn(f'id="service-hero-title">{escape(hero["heading"])}</h1>', source)
                 self.assertIn(f'aria-current="page">{name}</li>', source)
                 menu_button = source.partition('aria-controls="service-index-links"')[2].partition('</button>')[0]
                 self.assertIn(f'<span>{name}</span>', menu_button)
@@ -341,10 +345,23 @@ class ServiceTests(TestCase):
     def test_seo_structure_and_copy(self):
         page = Page(SEO)
         source = read(SEO)
-        self.assertIn('id="service-hero-title">SEO-продвижение</h1>', source)
+        self.assertNotIn('hero-category', page.hero)
+        self.assertEqual(page.hero['hero-statement'], ('h1', None))
+        self.assertIn('<h1 class="hero-statement" id="service-hero-title">'
+                      '<span class="type-line type-line--accent">SEO-продвижение сайта</span> '
+                      '<span class="type-line">для привлечения клиентов</span></h1>', source)
+        opening = source.split('<section class="service-opening', 1)[1].split('</section>', 1)[0]
+        self.assertIn('muted loop playsinline', opening)
+        self.assertNotIn(' controls', opening)
+        self.assertNotIn('showreel-control', opening)
+        self.assertIn('href="#seo-formats-title"', opening)
         self.assertEqual(page.stage_details, 9)
-        self.assertEqual(page.menu[:4], ['seo-growth-title', 'seo-formats-title',
-                                         'seo-pricing-title', 'seo-assessment-title'])
+        self.assertEqual(page.menu[:3], ['seo-growth-title', 'seo-formats-title', 'seo-assessment-title'])
+        self.assertEqual(page.menu[-1], 'service-faq-title')
+        self.assertNotIn('seo-pricing-title', page.menu)
+        self.assertNotIn('seo-reading-title', page.ids)
+        self.assertNotIn('Полезные материалы по SEO-продвижению', source)
+        self.assertEqual(source.count('data-search-example'), 1)
         self.assertEqual(source.count('class="sc-diagram"'), 5)
         self.assertIn('data-service-sheets', source)
         self.assertIn('class="benefit-proof-year">2013</span>', source)
@@ -355,13 +372,16 @@ class ServiceTests(TestCase):
             self.assertNotIn('Результат:', fold.split('</summary>', 1)[0])
             self.assertLess(fold.index('sc-work-body'), fold.index('sc-work-result'))
         for item in dict(services())[SEO]['models']['items']:
-            self.assertIn(BASE + SEO + '#rate-' + item['id'], page.links)
+            card = source.split(f'<li id="model-{item["id"]}"', 1)[1].split('</li>', 1)[0]
+            self.assertIn(f'<strong>{item["price"]}</strong>', card)
+            self.assertIn(f'<p>{escape(item["copy"])}</p>', card)
+            self.assertIn('href="#contact-title"', card)
         self.assertEqual(source.count('<strong>Результат:</strong>'), 9)
         self.assertEqual(source.count('<details id="faq-'), 10)
         self.assertEqual(source.count('<li id="model-'), 5)
         self.assertEqual(source.count('₽/мес.'), 5)
-        self.assertIn('href="#seo-pricing-title"', source)
-        self.assertIn('href="../../blog/neyroseti-v-seo/"', source)
+        self.assertNotIn('Сколько стоит продвижение сайта', source)
+        self.assertEqual(source.count('Что влияет на стоимость'), 1)
         self.assertNotIn('hero-development.mp4', source)
         self.assertNotIn('от 3 месяцев', source)
 
@@ -372,16 +392,16 @@ class ServiceTests(TestCase):
         for name in ('cases', 'team', 'reviews'):
             self.assertEqual(block(source, name), block(read(DEVELOPMENT), name))
 
-    def test_models_and_rates_share_data(self):
+    def test_models_include_their_prices(self):
         spec = deepcopy(dict(services())[SEO])
         spec['models']['items'][0].update(title='Марка & проект', price='A < B')
         source = build_service(SEO, spec)
-        self.assertEqual(source.count('Марка &amp; проект'), 2)
+        self.assertEqual(source.count('>Марка &amp; проект</h3>'), 1)
         self.assertEqual(source.count('A &lt; B'), 1)
         self.assertIn('id="service-stage-1" open', source)
         self.assertNotIn('id="service-stage-2" open', source)
-        del spec['rates']
-        with self.assertRaisesRegex(ValueError, 'форматы'):
+        spec['models']['items'] = []
+        with self.assertRaisesRegex(ValueError, 'models.items'):
             build_service(SEO, spec)
 
     def test_seo_navigation(self):
@@ -682,8 +702,8 @@ class ServiceTests(TestCase):
                 self.assertNotIn('case-film-controls', block)
                 self.assertIn('aria-describedby="kozha-film-description"', block)
                 self.assertIn('muted playsinline preload="none"', block)
-                if path not in (CASES, HOME):
-                    self.assertIn('showreel-control', source)
+                if path in SERVICES:
+                    self.assertEqual('showreel-control' in source, SERVICES[path]['hero']['video'].get('controls', True))
                 self.assertEqual(block.count('class="case-more"'), int(path != CASES))
         for path in DESIGNED:
             for component in ('header', 'footer'):

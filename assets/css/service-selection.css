@@ -1,4 +1,9 @@
-/* Вариант услуги с отдельным сравнением форматов и прайсом. */
+/* В двух колонках нижние края подписей и ролика лежат на одной линии. */
+@media (min-width: 1000px) {
+  .service-page #hero .hero-facts, .service-page #hero .hero-reel-slot { align-self: end; }
+  .service-page #hero .hero-facts > div { display: flex; flex-direction: column; justify-content: space-between; }
+}
+
 .service-page #hero .hero-facts dt {
   font-size: var(--type-card-title);
   white-space: normal;
@@ -16,32 +21,31 @@
 }
 
 /* Первый экран и быстрый переход от предложения к ценам. */
-.sc-price-jump, .sc-choice-link {
+.sc-price-jump {
   display: inline-flex;
   align-items: center;
   gap: .55em;
-  color: var(--action);
+  color: var(--ink);
   font-size: var(--type-card-copy);
   line-height: 1.3;
   font-weight: 550;
   min-height: 46px;
+  margin: 23px 0 0 clamp(16px, 2 * var(--layout-vw), 44px);
+  vertical-align: middle;
 }
-.sc-price-jump { margin: 23px 0 0 clamp(16px, 2 * var(--layout-vw), 44px); vertical-align: middle; color: var(--ink); }
 .service-opening .service-action { vertical-align: middle; }
-.sc-price-jump svg, .sc-choice-link svg {
+.sc-price-jump svg {
   flex: none;
   width: 1.2em;
   height: 1.2em;
   transform: rotate(90deg);
 }
 .sc-price-jump svg { color: var(--action); }
-.sc-price-jump:is(:hover,:focus-visible), .sc-choice-link:is(:hover,:focus-visible),
-.sc-reading__link:is(:hover,:focus-visible) .sc-choice-link {
+.sc-price-jump:is(:hover,:focus-visible) {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
 .sc-price-jump:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
-.service-reel .sc-replay { right: 64px; }
 @media (max-width: 599px) {
   .service-page .service-opening .hero-copy { display: grid; justify-items: start; }
   .service-opening .sc-price-jump { margin: 6px 0 0; }
@@ -140,90 +144,158 @@
 .sc-journey__steps p { margin-top: .2em; }
 .sc-journey__steps li:last-child h3 { color: var(--choice-accent); }
 
-/* Те же листы и движение, что у услуг на главной. Каждая строка ведёт к своей цене. */
+/* Запрос и найденная страница. Один модуль кухни меняет положение на плане. */
+.sc-intent {
+  --plan-ink: var(--ink);
+  display: grid;
+  margin-top: clamp(26px, 2.6 * var(--layout-vw), 54px);
+  max-width: 32em;
+  container-type: inline-size;
+}
+.sc-intent__label {
+  margin-bottom: .7em;
+  font-weight: 520;
+  color: var(--paper);
+}
+.sc-intent__field {
+  position: relative;
+  color: var(--plan-ink);
+  background: var(--paper);
+  border-radius: 16px 16px 0 0;
+}
+.sc-intent__field select {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: .8em 2.65em;
+  border: none;
+  appearance: none;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(16px, 3.55cqi, 23px);
+  font-weight: 550;
+  cursor: pointer;
+}
+.sc-intent__field select:disabled { opacity: 1; cursor: default; }
+.sc-intent__field select:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: -4px;
+}
+.sc-intent__field svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(18px, 4.6cqi, 27px);
+  height: auto;
+  pointer-events: none;
+}
+.sc-intent__field svg:first-child { left: 1em; color: var(--action); }
+.sc-intent__field svg:last-child { right: 1em; }
+.sc-intent__field:has(select:disabled) svg:last-child { display: none; }
+.sc-intent__field:hover svg:last-child { color: var(--action); }
+.sc-intent__page {
+  display: grid;
+  grid-template-columns: 1fr 43%;
+  align-items: center;
+  gap: 4%;
+  padding: 3.7cqi 4.6cqi;
+  color: var(--plan-ink);
+  background: var(--surface-panel);
+  border-radius: 0 0 16px 16px;
+  border-top: 1px solid var(--surface-line);
+}
+.sc-intent__page span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(14px, 2.8cqi, 17px);
+}
+.sc-intent__page output {
+  display: block;
+  margin-top: .22em;
+  font-size: clamp(20px, 4.75cqi, 34px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  font-weight: 580;
+  text-wrap: balance;
+}
+.sc-intent__plan { width: 100%; height: auto; stroke-width: 1.8; }
+.plan-counter { fill: white; }
+.plan-dimensions { stroke: var(--surface-control); stroke-width: 1; }
+.plan-extension { transform: translate(160px, 61px) rotate(90deg); stroke: var(--action); }
+.plan-extension .plan-counter { fill: #ffdcc7; }
+.plan-seats { stroke: var(--action); opacity: 0; }
+.sc-intent[data-layout="straight"] .plan-extension { transform: translate(160px, 25px); }
+.sc-intent[data-layout="island"] .plan-extension { transform: translate(60px, 83px); }
+.sc-intent[data-layout="island"] .plan-seats { opacity: 1; }
+@container (max-width: 385px) {
+  .sc-intent__field select { padding-inline: 2.2em; }
+  .sc-intent__field svg:first-child { left: .6em; }
+  .sc-intent__field svg:last-child { right: .6em; }
+  .sc-intent__page { grid-template-columns: 1fr 44%; gap: .6em; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan-extension { transition: transform .54s cubic-bezier(.16, 1, .3, 1); }
+  .plan-seats { transition: opacity .22s ease; }
+  .sc-intent[data-layout="island"] .plan-seats { transition-delay: .17s; }
+  .sc-intent__page output { transition: color .15s ease; }
+  .sc-intent:focus-within output { color: var(--sc-accent); }
+}
+
+/* Общая строка услуги с ценой, без срока и повторного прайса. */
 .sc-models .service-content__title, .sc-benefits .service-content__title,
 .sc-choice-scenarios .service-content__title { max-width: none; }
 .sc-models .services-list {
-  --offer-stack-rest: calc(var(--service-anchor-gap) + 4px);
+  --offer-stack-rest: calc(var(--service-anchor-gap) + 8px);
   --service-icon-size: var(--choice-icon);
   --svc-accent: var(--choice-accent);
-  --service-column-gap: clamp(16px, 2 * var(--layout-vw), 52px);
   --line: var(--choice-line);
 }
-.sc-models .offer-arrow svg { transform: rotate(90deg); }
-.sc-models .offer:target .offer-title { color: var(--choice-accent); }
-.sc-models .sc-choice-link { margin-top: var(--choice-space); color: var(--choice-accent); }
-@media (min-width: 760px) {
-  .sc-models .services-list .offer-link {
-    grid-template-columns: var(--choice-icon) minmax(0, .77fr) minmax(0, 1.45fr) 36px;
-    grid-template-areas: "symbol title copy arrow";
-    padding: clamp(25px, 2.5 * var(--layout-vw), 50px) clamp(18px, 2.1 * var(--layout-vw), 48px);
-    min-height: clamp(156px, 10.5 * var(--layout-vw), 192px);
-  }
-}
+.sc-models .offer-title { font-size: var(--type-item-title); }
+.sc-models .offer-price { min-inline-size: 0; }
+.sc-models .offer:is(:target, :has(.offer-price:target)) .offer-title { color: var(--choice-accent); }
+.sc-models #seo-pricing-title, .sc-models .offer-price { scroll-margin-top: var(--service-anchor-gap); }
 @media (min-width: 1100px) {
-  .sc-models .services-list .offer { scroll-margin-top: calc(var(--offer-stack-rest) + var(--offer-stack-step) * var(--offer-stack-order)); }
-  /* Прямой якорь должен вести к исходному месту листа, даже если его уже накрыли. */
-  .service-page .sc-models .services-list > .offer:target {
+  /* Учитываем прямые ссылки из меню и старого прайса при наложении листов. */
+  .sc-models .services-list .offer,
+  .sc-models .offer-price {
+    scroll-margin-top: calc(var(--offer-stack-rest) + var(--offer-stack-step) * var(--offer-stack-order));
+  }
+  .service-page .sc-models .services-list > .offer:is(:target, :has(.offer-price:target)) {
     position: relative;
     top: auto;
     transform: none;
   }
 }
-@media (prefers-reduced-motion: reduce), print {
-  .sc-models .services-list .offer { scroll-margin-top: var(--service-anchor-gap); }
-}
-
-/* Прайс — цель перехода из первого экрана и каждого формата. */
-.sc-choice-pricing { background: var(--surface-panel); }
-.sc-choice-pricing .sc-container, .sc-choice-scope .sc-container {
+.sc-models__estimate {
   display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px var(--sc-gap);
+  margin-top: var(--choice-space);
+}
+.sc-factors { max-width: 68ch; }
+.sc-factors summary {
+  width: fit-content;
+  min-height: var(--service-action-height);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.sc-factors summary h3 { font-size: var(--type-emphasis); line-height: 1.3; }
+.sc-factors summary + p { margin-top: .8em; }
+.sc-factors summary:is(:hover, :focus-visible), .sc-factors[open] summary { color: var(--choice-accent); }
+.sc-factors .sc-checklist { margin-block: 1em; }
+.sc-factors li { border-top: 0; padding: .3em 0; }
+.sc-choice-scope .sc-container {
+  display: grid;
   gap: 0 var(--sc-gap);
   align-items: start;
 }
-.sc-choice-pricing .sc-service-section-intro {
-  grid-row: 1 / 4;
-  margin-bottom: 0;
-}
-.sc-choice-pricing .service-content__title, .sc-choice-scope .service-content__title {
-  text-wrap: pretty;
-}
-.sc-choice-pricing .sc-intro-copy, .sc-choice-scope .sc-intro-copy {
-  font-size: var(--choice-size);
-}
-.sc-prices li, .sc-factors summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--choice-space);
-  padding-block: clamp(20px, 1.8 * var(--layout-vw), 42px);
-  border-top: 1px solid var(--choice-line);
-}
-.sc-prices li { scroll-margin-top: calc(var(--service-anchor-gap) + 6px); }
-.sc-prices h3, .sc-factors h3 {
-  font-size: var(--type-card-title);
-  line-height: 1.23;
-  font-weight: 540;
-  letter-spacing: -.018em;
-}
-.sc-prices a { text-decoration: underline; text-decoration-color: var(--surface-control); text-underline-offset: .21em; }
-.sc-prices a:is(:hover,:focus-visible) { color: var(--choice-accent); text-decoration-color: currentColor; }
-.sc-prices strong {
-  flex: none;
-  font-size: var(--type-rate);
-  font-weight: 570;
-  color: var(--choice-accent);
-  letter-spacing: -.025em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-.sc-prices li:target { background-color: var(--paper); outline: 8px solid var(--paper); }
-.sc-factors { border-bottom: 1px solid var(--choice-line); }
-.sc-factors summary > svg { flex: none; }
-.sc-factors .sc-checklist { display: grid; gap: .65em; margin: 0 0 var(--choice-space); }
-.sc-factors li { border-top: 0; padding: 0; }
-.sc-choice-pricing__note { max-width: 67ch; margin-top: var(--choice-space); color: var(--text-body); }
+.sc-choice-scope .service-content__title { text-wrap: pretty; }
+.sc-choice-scope .sc-intro-copy { font-size: var(--choice-size); }
 
 /* Диагностика. Анализ слева приводит к конкретному плану справа. */
 .sc-assessment .sc-service-section-intro {
@@ -658,28 +730,9 @@
   .sc-benefits .benefit-reason:hover::before { transform: scaleX(1); }
 }
 
-.sc-reading { background: var(--surface-canvas); }
-.sc-reading .sc-container {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: var(--sc-gap);
-  align-items: center;
-}
-.sc-reading .sc-service-section-intro { margin-bottom: 0; }
-.sc-reading__link {
-  display: grid;
-  grid-template-columns: 28% minmax(0, 1fr);
-  gap: var(--choice-space);
-  align-items: center;
-}
-.sc-reading__link img { height: auto; width: 100%; border-radius: 14px; }
-.sc-reading__link h3 { font-size: var(--type-item-title); }
-.sc-reading__link .sc-choice-link { margin-top: .7em; color: var(--choice-accent); }
-.sc-reading__link .sc-choice-link svg { transform: none; }
-
 @media (max-width: 1099px) {
-  .sc-choice-pricing .sc-container, .sc-choice-scope .sc-container { display: block; }
-  .sc-choice-pricing .sc-service-section-intro, .sc-choice-scope .sc-service-section-intro {
+  .sc-choice-scope .sc-container { display: block; }
+  .sc-choice-scope .sc-service-section-intro {
     margin-bottom: var(--section-heading-gap);
   }
   .sc-choice .service-content__title { max-width: none; }
@@ -688,8 +741,6 @@
 @media (max-width: 960px) {
   .sc-assessment .sc-service-section-intro, .sc-analysis__note > div { grid-template-columns: 1fr; gap: var(--section-lead-gap); }
   .sc-benefits .benefit-layout { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
-  .sc-reading .sc-container { display: block; }
-  .sc-reading .sc-service-section-intro { margin-bottom: var(--section-heading-gap); }
   .sc-analysis { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; }
   .sc-analysis > svg { display: none; }
   .sc-analysis__plan { margin: 0 4px 0 0; padding: 26px; }
@@ -704,10 +755,9 @@
   .sc-choice .services-list .offer-link { gap: 16px; padding-block: var(--choice-space); }
   .sc-choice .services-list .offer-title { text-wrap: pretty; }
   .sc-choice .services-list .offer-arrow { align-self: center; }
-  .sc-models .services-list .offer-link {
-    grid-template-areas: "symbol title arrow" "copy copy copy";
-    grid-template-columns: var(--choice-icon) minmax(0, 1fr) 36px;
-  }
+  .sc-models__estimate { grid-template-columns: minmax(0, 1fr); }
+  .sc-models__estimate .service-action { justify-self: start; }
+  .sc-models .offer-price strong { white-space: normal; }
   .sc-analysis { padding: 0; }
   .sc-analysis__plan { margin-inline: 4px; padding: clamp(20px, 5.8 * var(--layout-vw), 36px); }
   .sc-analysis__plan::before { inset: -4px 12px -3px 0; transform: rotate(-1.35deg); }
@@ -731,8 +781,6 @@
   .sc-choice h3 { text-wrap: pretty; }
   .sc-models .services-list .offer-link { column-gap: 11px; }
   .sc-models .services-list .offer-title { font-size: clamp(19px, 5.1 * var(--layout-vw), 24px); }
-  .sc-prices li { flex-direction: column; gap: 10px; align-items: start; }
-  .sc-prices strong { font-size: 24px; }
   .sc-needs summary { gap: 14px; font-size: 20px; }
   .sc-needs .sc-solution p { font-size: 18px; }
   .sc-work summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
@@ -745,9 +793,6 @@
   .sc-example-page { grid-template-columns: 1.25fr 1fr; }
   .sc-example-page span { font-size: 3.8cqi; }
   .sc-query { font-size: clamp(15px, 4.4 * var(--layout-vw), 19px); }
-  .sc-reading__link { grid-template-columns: 24% minmax(0, 1fr); gap: 16px; align-items: start; }
-  .sc-reading__link h3 { font-size: clamp(20px, 5.4 * var(--layout-vw), 26px); }
-  .sc-reading__link .sc-choice-link { margin-top: 4px; }
 }
 @media print {
   .sc-work details::details-content, .sc-needs details::details-content { height: auto; content-visibility: visible; }

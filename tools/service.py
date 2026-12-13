@@ -23,6 +23,16 @@ def fact(item):
     return f'<div><dt>{value}</dt><dd>{esc(item["description"])}</dd></div>'
 
 
+def hero_title(hero):
+    accent, continuation = map(esc, hero['slogan'])
+    statement = (f'<span class="type-line type-line--accent">{accent}</span> '
+                 f'<span class="type-line">{continuation}</span>')
+    if hero.get('statement_as_h1'):
+        return f'<h1 class="hero-statement" id="service-hero-title">{statement}</h1>'
+    return (f'<h1 class="hero-category" id="service-hero-title">{esc(hero["heading"])}</h1>\n'
+            f'<p class="hero-statement">{statement}</p>')
+
+
 def intro(section, heading_id):
     return f'''<div class="sc-service-section-intro delivery-intro">
   <h2 class="service-content__title" id="{heading_id}">{esc(section["heading"])}</h2>
@@ -40,15 +50,11 @@ def formats(section, heading_id, root):
         action = item.get('action', section['action'])
         title = esc(item['title'])
         label = f'{title} — {esc(action)}'
-        rows.append(f'''<li class="offer" style="--offer-stack-order: {order}">
-  <a class="offer-link" href="{esc(target)}" aria-label="{label}" aria-describedby="{terms}" title="{label}">
-    <svg class="offer-symbol" viewBox="0 0 60 60" aria-hidden="true" focusable="false">{icons[icon]}</svg>
-    <h3 class="offer-title">{title}</h3>
-    <div class="offer-copy"><p>{esc(item["audience"])}</p><p><strong>{esc(section["includes"])}</strong> {esc(item["features"])}</p></div>
-    <div class="offer-price" id="{terms}"><strong>{esc(item["price"])}</strong><span class="format-timing">{esc(item["timing"])}</span></div>
-    <span class="offer-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-  </a>
-</li>''')
+        copy = (f'<p>{esc(item["audience"])}</p>'
+                f'<p><strong>{esc(section["includes"])}</strong> {esc(item["features"])}</p>')
+        rows.append(component('service-offer', anchor='', order=order, target=esc(target), label=label,
+                              terms=terms, icon=icons[icon], title=title, copy=copy, price=esc(item['price']),
+                              timing=f'<span class="format-timing">{esc(item["timing"])}</span>'))
     answers = ''.join(f'<p>{esc(p)}</p>' for p in section['answer'])
     offers = indent('\n'.join(rows), '    ')
     return f'''{intro(section, heading_id)}
@@ -417,7 +423,6 @@ SECTIONS = (
     ('process', 'service-process-title', 'sc-service-process delivery-process', process),
     ('implementation', 'seo-delivery-title', 'sc-choice sc-implementation', selection.implementation),
     ('results', 'seo-reporting-title', 'sc-choice sc-choice-report', selection.report),
-    ('rates', 'seo-pricing-title', 'sc-choice sc-choice-pricing', selection.pricing),
     ('handover', 'service-after-launch-title', 'delivery-handover', handover),
     ('report', 'service-report-title', 'sc-block sc-report', report),
     ('retainer', 'service-pricing-title', 'sc-block sc-pricing', retainer),
@@ -427,13 +432,10 @@ SECTIONS = (
     ('benefits', 'seo-reasons-title', 'sc-choice sc-benefits', selection.benefits),
     ('reviews', 'reviews-title', 'home-section reviews-section', None),
     ('faq', 'service-faq-title', 'home-section faq-section', faq),
-    ('reading', 'seo-reading-title', 'sc-choice sc-reading', selection.reading),
 )
 
 
 def sections_for(spec):
-    if ('models' in spec) != ('rates' in spec):
-        raise ValueError('Для сравнения нужны форматы и отдельный прайс')
     by_key = {row[0]: row for row in SECTIONS if row[0] in spec}
     steps = spec.get('process', {})
     if 'process' in by_key:
@@ -473,7 +475,7 @@ def render(page, spec, *, plan, assets, shared, video_control):
     for section in ('hero', 'cases', 'process', 'team', 'reviews', 'faq'):
         if section not in spec:
             raise ValueError(f'{page} — отсутствует раздел {section}')
-    for section in ('journey', 'models', 'potential', 'needs', 'implementation', 'results', 'rates', 'benefits',
+    for section in ('journey', 'models', 'potential', 'needs', 'implementation', 'results', 'benefits',
                     'formats', 'approach', 'tasks', 'quality', 'landing', 'assessment',
                     'channels', 'process', 'reporting', 'pricing', 'faq',
                     'scenarios', 'diagnostics', 'directions'):
@@ -485,8 +487,6 @@ def render(page, spec, *, plan, assets, shared, video_control):
     links, sections = [], []
     for key, heading_id, classes, renderer in plan:
         section = spec[key]
-        if key == 'rates':
-            section = dict(section, models=spec['models']['items'])
         links.append(f'<a href="#{heading_id}">{esc(section["nav"])}</a>')
         if key == 'cases':
             sections.append((False, shared['cases']))
@@ -528,26 +528,30 @@ def render(page, spec, *, plan, assets, shared, video_control):
 
     hero = spec['hero']
     short_name = hero.get('short_name', hero['heading'])
-    accent, continuation = map(esc, hero['slogan'])
     movie = hero['video']
-    if duration := movie.get('duration'):
+    controls = movie.get('controls', True)
+    if not controls:
+        video_control = ''
+    elif duration := movie.get('duration'):
         video_control = component('service-seek', button=video_control, duration=int(duration),
                                   time=f'{duration // 60}:{duration % 60:02}')
     price_link = ''
-    if 'rates' in spec and hero.get('price_link'):
-        price_link = (f' <a class="sc-price-jump" href="#seo-pricing-title">'
+    if hero.get('price_link'):
+        price_anchor = next(anchor for key, anchor, *_ in plan if key in ('models', 'formats', 'pricing', 'retainer'))
+        price_link = (f' <a class="sc-price-jump" href="#{price_anchor}">'
                       f'{esc(hero["price_link"])} {selection.ARROW}</a>')
     return component('service', assets=assets, header=shared['header'], footer=shared['footer'],
                      breadcrumbs=breadcrumbs(page, short_name),
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
                      hero_variant=' service-opening--compact' if hero.get('compact') else '',
-                     short_name=esc(short_name), heading=esc(hero['heading']),
-                     accent=accent, continuation=continuation,
+                     short_name=esc(short_name), hero_title=hero_title(hero),
+                     controls=' controls' if controls else '',
                      facts_variant=' hero-facts--long' if hero.get('long_facts') else '',
                      price_link=price_link, lead=esc(hero['lead']),
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
-                     film_width=int(movie['width']), film_height=int(movie['height']), video_control=video_control,
+                     film_width=int(movie['width']), film_height=int(movie['height']),
+                     video_control='\n' + indent(video_control, '                  ') if controls else '',
                      facts='\n'.join(fact(item) for item in hero['facts']),
                      links=''.join(links), sections='\n'.join(groups)) + '\n'

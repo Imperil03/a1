@@ -2,24 +2,6 @@
 (() => {
   'use strict';
 
-  function replay() {
-    const film = document.querySelector('.service-reel video');
-    const play = document.querySelector('.service-reel .showreel-control');
-    if (!film || !play || play.hidden || film.error) return;
-    const reset = document.createElement('button');
-    reset.type = 'button';
-    reset.className = 'showreel-control sc-replay';
-    reset.title = 'Смотреть с начала';
-    reset.setAttribute('aria-label', reset.title);
-    reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 .4 7M4 3v6h6"/></svg>';
-    reset.addEventListener('click', () => {
-      film.currentTime = 0;
-      if (film.paused) play.click();
-    });
-    film.addEventListener('error', () => reset.remove(), {once: true});
-    play.before(reset);
-  }
-
   function solutions(container) {
     const wide = matchMedia('screen and (min-width: 961px)');
     const folds = [...container.querySelectorAll('details')];
@@ -93,6 +75,21 @@
     layout();
   }
 
-  replay();
+  function searchExample(example) {
+    const field = example.querySelector('select');
+    const label = example.querySelector('[data-prompt]');
+    const landing = example.querySelector('output');
+    function update() {
+      example.dataset.layout = field.value;
+      landing.value = field.selectedOptions[0].dataset.page;
+    }
+    label.textContent = label.dataset.prompt;
+    field.disabled = false;
+    field.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+  }
+
+  document.querySelectorAll('[data-search-example]').forEach(searchExample);
   document.querySelectorAll('[data-needs]').forEach(solutions);
 })();

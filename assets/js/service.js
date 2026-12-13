@@ -22,7 +22,7 @@
       if (!container) return;
       const film = container.querySelector('video');
       const control = example ? container : container.querySelector('.showreel-control');
-      const title = control.dataset.filmLabel || 'видео';
+      const title = control?.dataset.filmLabel || 'видео';
       const summaryStart = Number(film.dataset.summaryStart);
       const threshold = example || container.querySelector('.sc-playback') ? exampleThreshold : heroThreshold;
       const state = { visible: !canObserve, ready: false, threshold, sync };
@@ -30,6 +30,7 @@
       let manualPause = false;
 
       function update() {
+        if (!control) return;
         const action = film.ended ? 'Повторить' : film.paused ? 'Воспроизвести' : 'Приостановить';
         const label = action + ' ' + title;
         control.setAttribute('aria-label', label);
@@ -48,6 +49,10 @@
         }
       }
 
+      // Зацикленные примеры без кнопок тоже ставим на паузу за пределами экрана.
+      players.set(container, state);
+      if (canObserve) observer.observe(container);
+      if (!control) return;
       if (example) {
         control.setAttribute('role', 'button');
         control.addEventListener('keydown', event => {
@@ -74,8 +79,6 @@
       });
       for (const event of ['play', 'pause', 'ended']) film.addEventListener(event, update);
       update();
-      players.set(container, state);
-      if (canObserve) observer.observe(container);
     }
 
     register(document.querySelector('.service-reel'), false);

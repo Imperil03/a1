@@ -1,9 +1,9 @@
-"""Разделы услуг с выбором формата, предварительной оценкой и отдельным прайсом."""
+"""Разделы услуг с выбором формата и предварительной оценкой."""
 import re
 from html import escape as esc
 from textwrap import indent
 
-from assembly import data, version
+from assembly import component, data, version
 
 ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
 PLUS = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>'
@@ -44,9 +44,13 @@ def heading(section, heading_id):
     return f'<header class="sc-service-section-intro">\n{lines(parts)}\n</header>'
 
 
-def image(path, root):
-    return (f'<img src="{root}{esc(path)}?v={version(path)}" width="720" height="900" '
-            'alt="" loading="lazy" decoding="async">')
+def search_example(example):
+    first = example["items"][0]
+    options = [f'<option value="{esc(item["layout"])}" data-page="{esc(item["page"])}">{esc(item["query"])}</option>'
+               for item in example["items"]]
+    return component('service-search', label=esc(example["label"]), static_label=esc(example["static_label"]),
+                     caption=esc(example["caption"]),
+                     layout=esc(first["layout"]), page=esc(first["page"]), options='\n'.join(options))
 
 
 def journey(section, heading_id, root):
@@ -60,6 +64,7 @@ def journey(section, heading_id, root):
   <div class="sc-journey__copy">
     <h3>{subheading}</h3>
     {paragraphs(section["copy"])}
+{indent(search_example(section["example"]), '    ') if section.get('example') else ''}
   </div>
   <ol class="sc-journey__steps">
 {lines(steps, 4)}
@@ -68,24 +73,33 @@ def journey(section, heading_id, root):
 
 
 def models(section, heading_id, root):
+    icons = data('components/service-icons')
     items = []
     for order, item in enumerate(section['items']):
         key = esc(item['id'])
-        items.append(f'''<li id="model-{key}" class="offer" style="--offer-stack-order: {order}">
-  <a class="offer-link" href="#rate-{key}" aria-labelledby="model-name-{key} model-price-link">
-    {symbol(item["icon"])}
-    <h3 class="offer-title" id="model-name-{key}">{title_html(item["title"])}</h3>
-    <div class="offer-copy"><p>{esc(item["copy"])}</p></div>
-    <span class="offer-arrow">{ARROW}</span>
-  </a>
-</li>''')
-    return f'''{heading(section, heading_id)}
+        label = esc(f'{item["title"]} — {section["action"]}')
+        items.append(component('service-offer', anchor=f' id="model-{key}"', order=order,
+                               target='#contact-title', label=label, terms=f'rate-{key}',
+                               icon=icons[item['icon']], title=title_html(item['title']),
+                               copy=paragraphs([item['copy']]), price=esc(item['price']), timing=''))
+    cost = section['cost']
+    return f'''<div id="seo-pricing-title">
+{indent(heading(section, heading_id), '  ')}
+</div>
 <div data-service-sheets>
   <ul class="sc-models__list offers-grid services-list">
 {lines(items, 4)}
   </ul>
 </div>
-<a class="sc-choice-link" id="model-price-link" href="#seo-pricing-title">{esc(section["link"])} {ARROW}</a>'''
+<div class="sc-models__estimate">
+  <details class="sc-factors">
+    <summary><h3>{esc(cost["factors"])}</h3>{PLUS}</summary>
+    <p>{esc(cost["intro"])}</p>
+    {checklist(cost["items"])}
+    <p>{esc(cost["note"])}</p>
+  </details>
+  {component('service-action', action=esc(section["action"]))}
+</div>'''
 
 
 def assessment(section, heading_id, root):
@@ -246,30 +260,3 @@ def report(section, heading_id, root):
   </div>
 </div>
 <p class="sc-report-outcome">{esc(section["note"][1])}</p>'''
-
-
-def pricing(section, heading_id, root):
-    rows = [f'''<li id="rate-{esc(item["id"])}">
-  <h3><a href="#model-{esc(item["id"])}">{title_html(item["title"])}</a></h3>
-  <strong>{esc(item["price"])}</strong>
-</li>''' for item in section['models']]
-    return f'''{heading(section, heading_id)}
-<ul class="sc-prices">
-{lines(rows)}
-</ul>
-<details class="sc-factors">
-  <summary><h3>{esc(section["factors"])}</h3>{PLUS}</summary>
-  {checklist(section["items"])}
-</details>
-<p class="sc-choice-pricing__note">{esc(section["note"])}</p>'''
-
-
-def reading(section, heading_id, root):
-    return f'''{heading(section, heading_id)}
-<a class="sc-reading__link" href="{root}{esc(section["path"])}">
-  {image(section["image"], root)}
-  <div>
-    <h3>{esc(section["article"])}</h3>
-    <span class="sc-choice-link">{esc(section["action"])} {ARROW}</span>
-  </div>
-</a>'''

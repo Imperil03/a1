@@ -1,0 +1,9 @@
+<li{anchor} class="offer" style="--offer-stack-order: {order}">
+  <a class="offer-link" href="{target}" aria-label="{label}" aria-describedby="{terms}" title="{label}">
+    <svg class="offer-symbol" viewBox="0 0 60 60" aria-hidden="true" focusable="false">{icon}</svg>
+    <h3 class="offer-title">{title}</h3>
+    <div class="offer-copy">{copy}</div>
+    <div class="offer-price" id="{terms}"><strong>{price}</strong>{timing}</div>
+    <span class="offer-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a>
+</li>
