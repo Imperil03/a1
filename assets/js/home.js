@@ -314,23 +314,55 @@
   if (!route) return;
   const steps = [...route.querySelectorAll('.route-stage')];
   if (!steps.length) return;
+  const revealOnce = section.classList.contains('system-route-reveal');
+  const softReveal = revealOnce && document.body.dataset.motionTempo === 'soft';
+  const readingFirst = softReveal && section.hasAttribute('data-route-reading-first');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const horizontal = matchMedia('(min-width: 1100px)');
   const clamp = value => Math.max(0, Math.min(1, value));
+  const progressBetween = (position, start, end) => clamp((start - position) / (start - end));
+  const easeReveal = progress => (progress * (2 - progress)).toFixed(4);
+  const readingGoal = (position, desktop) => desktop
+    ? Math.max(.44, Math.min(1, position))
+    : Math.min(1, position);
   const lines = [...route.querySelectorAll('.route-connector')].map(track => {
     const draw = track.cloneNode(true);
-    // Маркер берём из исходной дорожки, чтобы не дублировать id в SVG.
+    // Each pair uses the original marker definition, so SVG IDs remain unique.
     draw.querySelector('defs')?.remove();
     draw.classList.add('route-connector--draw');
     track.after(draw);
     return { track, draw, progress: 0 };
   });
 
+  let visible = false;
   let frame = 0;
   let finished = false;
   let settled = false;
-  let rowStartedAt = null;
-  const lineDuration = 160;
+  let readingPosition = 1;
+  let readingFrameTime = null;
+  let readingEdge = null;
+
+  function advanceReadingPosition(position, desktop, skipped, now) {
+    const target = readingGoal(position, desktop);
+    if (skipped) {
+      readingPosition = target;
+      readingFrameTime = null;
+      return false;
+    }
+
+    const elapsed = readingFrameTime === null ? 0 : Math.min(32, now - readingFrameTime);
+    const maxLag = desktop ? .55 : .24;
+    const rate = desktop ? .00046 : .00105;
+    const ease = 1 - Math.exp(-elapsed / (desktop ? 110 : 85));
+    // One shared position keeps arrows and stages in sequence in either direction.
+    const distance = target - readingPosition;
+    const travel = Math.min(Math.abs(distance), maxLag);
+    const remaining = travel - Math.min(elapsed * rate, travel * ease);
+    const catchingUp = remaining > .001;
+    readingPosition = catchingUp ? target - Math.sign(distance) * remaining : target;
+    readingFrameTime = catchingUp ? now : null;
+    return catchingUp;
+  }
 
   function paint(now = performance.now()) {
     frame = 0;
@@ -339,43 +371,90 @@
     const desktop = horizontal.matches;
     const viewport = window.innerHeight;
     const { top: routeTop, bottom: routeBottom } = route.getBoundingClientRect();
-    const passedRoute = routeBottom <= 0;
-    if (finished && !passedRoute) return;
-    if (routeTop >= viewport && section.hasAttribute('data-route-reveal-ready')) return;
+    const routePosition = routeTop / viewport;
+    const passedRoute = softReveal && routeBottom <= 0;
+    const beforeRoute = routeTop >= viewport;
+    if (readingFirst) {
+      const edge = passedRoute ? 'past' : beforeRoute ? 'before' : null;
+      if (edge && edge === readingEdge) return;
+      readingEdge = edge;
+    } else if (softReveal) {
+      if (finished && !passedRoute) return;
+      if (beforeRoute && section.hasAttribute('data-route-reveal-ready')) return;
+    }
 
-    // Вся строка входит в экран сразу. Стрелки доходят до результата и без новой прокрутки.
-    const rowVisible = desktop && routeTop < viewport && !passedRoute;
-    if (rowVisible) rowStartedAt ??= now;
-    const drawn = rowStartedAt === null ? 0 : (now - rowStartedAt) / lineDuration;
+    let start = viewport * .88;
+    let travel = viewport * .69;
+    const sectionTop = revealOnce ? section.getBoundingClientRect().top : 0;
+    if (desktop && revealOnce && !readingFirst) {
+      start = Math.min(start, routeTop - sectionTop + 24);
+      const end = softReveal
+        ? Math.min(viewport * .105, start * .43)
+        : Math.min(viewport * .13, start * .45);
+      travel = Math.max(softReveal ? 1 : 120, start - end);
+    }
+    const total = (start - routeTop) / travel;
+    const readingLine = softReveal
+      ? Math.min(viewport * .76, routeTop - sectionTop + 32 + Math.max(0, -sectionTop) * .35)
+      : viewport * .76;
+    const skippedReading = passedRoute || beforeRoute;
+    const catchingUp = readingFirst && advanceReadingPosition(routePosition, desktop, skippedReading, now);
+    const revealOffset = readingPosition - routePosition;
+    const stagePositions = readingFirst
+      ? steps.map(step => desktop ? readingPosition : step.getBoundingClientRect().top / viewport + revealOffset)
+      : [];
     const values = lines.map(({ track }, index) => {
       if (passedRoute) return 1;
-      if (desktop) return clamp(drawn - index);
-      // В колонке линия заполняется по мере входа в экран, до появления следующего пункта.
+      if (readingFirst) {
+        if (!desktop) return progressBetween(stagePositions[index + 1] ?? readingPosition, .90, .53);
+        const arrowStart = .91 - .12 * index;
+        return progressBetween(readingPosition, arrowStart, arrowStart - .21);
+      }
+      if (desktop) return clamp(total * lines.length - index);
       const { top, height } = track.getBoundingClientRect();
-      return clamp((viewport - top) / Math.max(1, height));
+      return clamp((readingLine - top) / Math.max(1, height));
     });
 
-    steps[0].setAttribute('data-reached', '');
-    if (passedRoute) {
+    if (readingFirst) {
+      steps.forEach((step, index) => {
+        const markerStart = desktop ? (index === 0 ? .99 : .96 - .12 * index) : .86;
+        const copyEnd = desktop ? markerStart - .15 : .47;
+        const position = stagePositions[index];
+        const markerValue = passedRoute ? 1 : progressBetween(position, markerStart, markerStart - .08);
+        const copyValue = passedRoute ? 1 : progressBetween(position, markerStart - .04, copyEnd);
+        step.style.setProperty('--route-marker-reveal', easeReveal(markerValue));
+        step.style.setProperty('--route-copy-reveal', easeReveal(copyValue));
+        step.toggleAttribute('data-reached', markerValue > 0);
+      });
+    } else {
+      steps[0].setAttribute('data-reached', '');
+    }
+    if (passedRoute && !readingFirst) {
       settled = true;
       section.setAttribute('data-route-settled', '');
     }
+    const revealAt = softReveal ? .88 : 1;
     lines.forEach((line, index) => {
       const { draw } = line;
-      const value = Math.max(line.progress, values[index]);
+      const value = revealOnce && !readingFirst ? Math.max(line.progress, values[index]) : values[index];
       line.progress = value;
       draw.style.setProperty('--route-drawn', value.toFixed(4));
       draw.toggleAttribute('data-drawn', value >= 1);
-      if (value >= .88) steps[index + 1]?.setAttribute('data-reached', '');
+      const step = steps[index + 1];
+      if (!readingFirst && step && (!revealOnce || value >= revealAt)) {
+        step.toggleAttribute('data-reached', value >= revealAt);
+      }
     });
     section.setAttribute('data-route-motion', '');
-    section.setAttribute('data-route-reveal-ready', '');
-    finished = lines.every(line => line.progress >= 1);
-    if (rowVisible && !finished) schedule();
+    if (revealOnce) section.setAttribute('data-route-reveal-ready', '');
+    if (softReveal && !readingFirst) finished = lines.every(line => line.progress >= 1);
+    if (catchingUp) schedule();
   }
 
   function schedule() {
-    if (!settled && !reduced.matches && !document.hidden && !frame) {
+    // A fast scroll may leave the viewport before the last intersection sample.
+    const needsPaint = softReveal ? !settled : visible;
+    if (needsPaint && !reduced.matches && !document.hidden && !frame) {
       frame = requestAnimationFrame(paint);
     }
   }
@@ -383,20 +462,37 @@
   function syncMotionPreference() {
     if (reduced.matches) {
       section.removeAttribute('data-route-motion');
-      section.removeAttribute('data-route-reveal-ready');
-      steps.forEach(step => step.setAttribute('data-reached', ''));
-      lines.forEach(line => { line.progress = 1; });
-    } else paint();
+      readingFrameTime = null;
+      readingEdge = null;
+      if (revealOnce) {
+        section.removeAttribute('data-route-reveal-ready');
+        // Static mode exposes every stage. One-shot routes retain their completion.
+        steps.forEach(step => step.setAttribute('data-reached', ''));
+        lines.forEach(line => { line.progress = 1; });
+      }
+    } else if (revealOnce) paint();
+    else schedule();
   }
 
   reduced.addEventListener('change', syncMotionPreference);
+  horizontal.addEventListener('change', () => {
+    const position = route.getBoundingClientRect().top / window.innerHeight;
+    readingPosition = readingGoal(position, horizontal.matches);
+    readingFrameTime = null;
+    readingEdge = null;
+    schedule();
+  });
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('pageshow', schedule);
-  const observer = new IntersectionObserver(schedule);
-  steps.forEach(step => observer.observe(step));
-  syncMotionPreference();
+  if (softReveal) window.addEventListener('pageshow', schedule);
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible || softReveal) schedule();
+  }).observe(route);
+
+  if (revealOnce) syncMotionPreference();
 })();
 
 /* system-assembly */

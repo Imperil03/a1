@@ -940,6 +940,22 @@
   .type-study[data-motion-tempo="soft"] #system.system-route-reveal[data-route-settled] .route-stage > :is(.route-marker, .route-copy) {
     transition: none;
   }
+
+  .type-study[data-motion-tempo="soft"] #system[data-route-reading-first] .route-marker {
+    --route-reveal: var(--route-marker-reveal, 1);
+  }
+
+  .type-study[data-motion-tempo="soft"] #system[data-route-reading-first] .route-copy {
+    --route-reveal: var(--route-copy-reveal, 1);
+  }
+
+  .type-study[data-motion-tempo="soft"] #system.system-route-reveal[data-route-reading-first][data-route-reveal-ready] .route-stage > :is(.route-marker, .route-copy) {
+    opacity: var(--route-reveal);
+    visibility: visible;
+    transform: translateY(calc((1 - var(--route-reveal)) * 8px));
+    filter: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 1099px) {
