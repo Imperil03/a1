@@ -397,22 +397,35 @@ class ServiceTests(TestCase):
         self.assertNotIn('seo-reading-title', page.ids)
         self.assertNotIn('Полезные материалы по SEO-продвижению', source)
         self.assertEqual(source.count('data-search-example'), 1)
-        self.assertEqual(source.count('class="sc-diagram"'), 5)
+        self.assertEqual(page.menu, [
+            'seo-growth-title', 'seo-formats-title', 'seo-assessment-title', 'service-cases-title',
+            'service-process-title', 'seo-delivery-title', 'seo-reporting-title',
+            'service-project-team-title', 'reviews-title', 'service-faq-title',
+        ])
+        self.assertIn('>Как работает SEO</a>', source)
+        self.assertNotIn('seo-reasons-title', source)
+        self.assertNotIn('seo-scenarios-title', source)
+        self.assertIn('class="sc-analysis__situations"', source)
+        self.assertIn('id="additional-geo"', source)
+        self.assertIn('Обсудим продвижение вашего сайта?', source)
+        self.assertEqual(source.count('data-enlarge'), 4)
+        self.assertEqual(source.count('name="report-view"'), 4)
         self.assertIn('data-service-sheets', source)
-        self.assertIn('class="benefit-proof-year">2013</span>', source)
+        self.assertNotIn('class="benefit-proof-year"', source)
         self.assertIn('type="radio" name="example" value="after" checked', source)
         self.assertEqual(source.count('assets/js/service-selection.js?v='), 1)
         for n in range(1, 10):
             fold = source.split(f'id="service-stage-{n}"', 1)[1].split('</details>', 1)[0]
-            self.assertNotIn('Результат:', fold.split('</summary>', 1)[0])
-            self.assertLess(fold.index('sc-work-body'), fold.index('sc-work-result'))
+            self.assertNotIn('Результат:', fold)
+            self.assertEqual(fold.split('sc-work-body', 1)[1].count('<p>'), 2)
         for item in dict(services())[SEO]['models']['items']:
             card = source.split(f'<li id="model-{item["id"]}"', 1)[1].split('</li>', 1)[0]
             self.assertIn(f'<strong>{item["price"]}</strong>', card)
             self.assertIn(f'<p>{escape(item["copy"])}</p>', card)
             self.assertIn('href="#contact-title"', card)
-        self.assertEqual(source.count('<strong>Результат:</strong>'), 9)
-        self.assertEqual(source.count('<details id="faq-'), 10)
+        self.assertEqual(source.count('<details id="faq-'), 12)
+        self.assertIn('faq-monthly', page.ids)
+        self.assertIn('faq-leads-forecast', page.ids)
         self.assertEqual(source.count('<li id="model-'), 5)
         self.assertEqual(source.count('₽/мес.'), 5)
         self.assertNotIn('Сколько стоит продвижение сайта', source)

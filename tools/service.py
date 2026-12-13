@@ -444,7 +444,8 @@ def sections_for(spec):
             by_key[key] = (key, anchor, 'sc-block sc-workflow', timeline)
         elif steps.get('variant') == 'accordion':
             by_key[key] = ((key, anchor, 'sc-choice sc-choice-scope', selection.scope)
-                           if 'result_label' in steps else (key, anchor, classes, folded_steps))
+                           if steps.get('layout') == 'scope' or 'result_label' in steps
+                           else (key, anchor, classes, folded_steps))
     order = spec.get('order', list(by_key))
     if len(set(order)) != len(order) or set(order) != by_key.keys():
         raise ValueError('Проверьте состав и порядок разделов услуги в order')
