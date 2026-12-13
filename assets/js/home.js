@@ -201,79 +201,97 @@
     number.append(svg);
   }
 
-  // Размер пикселя задаёт ширина пути, число рядов зависит от высоты текста.
-  function prepare(path, rect, points) {
+  // Фиксируем разлёт при расчёте сетки, чтобы те же пиксели двигались и на обратном пути.
+  function random(seed) {
+    const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
+  // У номеров волна сужается. Её контур, плотность и цвет задаются на сетке
+  // до начала анимации. На телефоне длинная ось идёт вдоль текста.
+  function artwork(columns, rows, index, add) {
+    const desktop = wide.matches;
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < columns; col++) {
+        const x = (col + .5) / columns;
+        const y = (row + .5) / rows;
+        if (desktop && (x < .04 || x > .96)) continue;
+        const t = desktop ? (x - .04) / .92 : y;
+        const arc = Math.sin(Math.PI * t);
+        const twist = Math.sin(t * Math.PI * 2.6 + index * 1.4);
+        const center = desktop
+          ? .008 + .984 * t + .074 * Math.sin(2 * Math.PI * t)
+          : .8 - .37 * Math.pow(arc, .7);
+        const radius = desktop ? .075 + .22 * arc : .16 + .27 * arc;
+        const offset = ((desktop ? y : x) - center) / radius - .28 * twist * arc;
+        if (Math.abs(offset) >= 1) continue;
+
+        const crest = Math.cos(Math.PI * (t * 3 + offset * 1.32) + index);
+        const density = (1 - offset * offset) * (.78 + .22 * crest);
+        const tone = clamp(.49 + .32 * crest + .19 * offset);
+        add(col, row, t, .18 + .68 * density, tone);
+      }
+    }
+  }
+
+  const shades = ['#b73212', '#dc3e0d', '#ed4e0b', '#f45b16', '#ff6317', '#ff7e31', '#ffa35d'];
+
+  function prepare(path, rect, index) {
     const { canvas } = path;
-    const scale = Math.min(2, window.devicePixelRatio || 1);
+    const scale = 2;
     const width = Math.round(rect.width * scale);
     const height = Math.round(rect.height * scale);
     if (path.cells && canvas.width === width && canvas.height === height) return;
     canvas.width = width;
     canvas.height = height;
-    const columns = wide.matches ? 34 : 8;
-    const pitch = canvas.width / columns;
-    const rows = Math.max(2, Math.round(canvas.height / pitch));
-    const stops = points.map(({ x, y }) => [
-      Math.round((columns - 1) * x / 100), Math.round((rows - 1) * y / 100)
-    ]);
+    // Целый шаг сохраняет зазоры между соседними квадратами.
+    const pitch = scale * Math.max(3, Math.round(rect.width / (wide.matches ? 50 : 12)));
+    const columns = Math.floor(width / pitch);
+    const rows = Math.floor(height / pitch);
     const cells = [];
-    for (let i = 1; i < stops.length; i++) {
-      const [x, y] = stops[i - 1];
-      const dx = stops[i][0] - x;
-      const dy = stops[i][1] - y;
-      const count = Math.max(Math.abs(dx), Math.abs(dy));
-      if (!count) continue;
-      for (let j = cells.length ? 1 : 0; j <= count; j++) {
-        cells.push({
-          x: (Math.round(x + dx * j / count) + .5) * pitch,
-          y: (Math.round(y + dy * j / count) + .5) * canvas.height / rows,
-          vertical: Math.abs(dx) < Math.abs(dy)
-        });
-      }
-    }
+    artwork(columns, rows, index, (i, j, t, size, tone) => {
+      const seed = i + j * columns + 723 * index;
+      const x = (i + .5) * pitch + (width % pitch) / 2;
+      const y = (j + .5) * pitch + (height % pitch) / 2;
+      cells.push({
+        x, y,
+        dx: (width * random(seed) - x) * .86,
+        dy: (height * random(seed + 143) - y) * .91,
+        delay: t * .31 + random(seed + 290) * .13,
+        size: Math.max(1, Math.round(size * pitch)),
+        color: shades[Math.round(tone * (shades.length - 1))]
+      });
+    });
     path.cells = cells;
-    path.pitch = pitch;
     path.progress = -1;
   }
 
-  const shades = ['#f45b16', '#ff7022', '#ed4e0b', '#ff8235', '#f45b16'];
   function draw(path, progress) {
     if (path.progress === progress) return;
     path.progress = progress;
-    const { canvas, pen, cells, pitch } = path;
+    const { canvas, pen, cells } = path;
     pen.clearRect(0, 0, canvas.width, canvas.height);
-    function square(x, y, size, color) {
-      const side = Math.max(1, Math.round(pitch * size));
-      pen.fillStyle = color;
-      pen.fillRect(Math.round(x - side / 2), Math.round(y - side / 2), side, side);
+    for (const cell of cells) {
+      const t = clamp((progress - cell.delay) / .56);
+      if (t === 0) {
+        const dot = Math.max(1, Math.round(cell.size * .42));
+        pen.globalAlpha = 1;
+        pen.fillStyle = '#e8e5e0';
+        pen.fillRect(Math.round(cell.x - dot / 2), Math.round(cell.y - dot / 2), dot, dot);
+        continue;
+      }
+      const flight = (1 - t) ** 2;
+      const side = Math.max(1, Math.round(cell.size * (1 - .56 * flight)));
+      pen.globalAlpha = Math.min(1, t * 3);
+      pen.fillStyle = cell.color;
+      pen.fillRect(Math.round(cell.x + cell.dx * flight - side / 2),
+        Math.round(cell.y + cell.dy * flight - side / 2), side, side);
     }
-    const head = progress * (cells.length + 7);
-    cells.forEach(({ x, y, vertical }, i) => {
-      const distance = head - i;
-      if (distance <= 0) {
-        square(x, y, .46, '#d8d2cd');
-        return;
-      }
-      // У каждого квадрата свой вылет. На обратном ходе он возвращается по тем же координатам.
-      const flight = (1 - clamp(distance / 8)) ** 2;
-      const dx = ((i * 11 % 9) - 4) * pitch * flight;
-      const dy = ((i * 5 % 7) - 3) * pitch * flight;
-      if (wide.matches && i > 0 && i < cells.length - 1) {
-        const inset = x < canvas.width / 2 ? pitch : -pitch;
-        square(x + (vertical ? inset : 0) - dx, y + (vertical ? 0 : pitch) - dy,
-          .79 - .43 * flight, flight > .12 ? '#ffb578' : '#d34309');
-      }
-      square(x + dx, y + dy, .86 - .36 * flight, flight > .26 ? '#ff9b4c' : shades[i % shades.length]);
-      if (flight > 0) {
-        square(x - dx * .7, y + dy * 1.5, .7 * Math.sin(flight * Math.PI), '#ff812d');
-      }
-    });
     if (!canvas.isConnected) path.box.prepend(canvas);
   }
 
   let visible = false;
   let frame = 0;
-  let position;
   let previousTime;
   let resize = true;
 
@@ -282,34 +300,35 @@
     if (!visible || document.hidden) return;
     const rects = paths.map(path => path.box.getBoundingClientRect());
     if (resize) {
-      const points = [...document.getElementById(wide.matches ? 'process-wide' : 'process-narrow').points];
-      paths.forEach((path, i) => prepare(path, rects[i], points));
+      paths.forEach((path, i) => prepare(path, rects[i], i));
       resize = false;
     }
-
-    if (reduced.matches) {
-      paths.forEach(path => draw(path, 1));
-      return;
-    }
-    const line = innerHeight * .73;
-    const target = rects.reduce((sum, rect) => sum + clamp((line - rect.top) / rect.height), 0);
-    // При входе в середину раздела пройденная часть уже видна.
-    position ??= list.getBoundingClientRect().top < 0 ? target : 0;
     const dt = Math.min(40, now - previousTime || 16);
     previousTime = now;
-    // Сохраняем последовательность на резком взмахе, не задерживая прокрутку.
-    const lag = target - position;
-    const distance = Math.min(Math.abs(lag), wide.matches ? 3 : 1.8);
-    const advance = Math.min(dt / 205, distance * (1 - Math.exp(-dt / 78)));
-    position = distance < .002 ? target : target - Math.sign(lag) * (distance - advance);
+    let moving = false;
+    paths.forEach((path, i) => {
+      const { top, height, bottom } = rects[i];
+      // На границе экрана небольшой запас защищает от дрожания при смене направления.
+      path.reached = reduced.matches || top + height * .6 < innerHeight * (path.reached ? .86 : .80);
+      const goal = path.reached ? 1 : 0;
+      if (reduced.matches || bottom <= 0 || top >= innerHeight) path.phase = goal;
+      path.phase ??= 0;
+      if (path.phase !== goal) {
+        // Соседний участок стартует с небольшим сдвигом. Начатая сборка доходит до конца
+        // самостоятельно, даже когда прокрутка остановилась.
+        const ready = goal ? !i || paths[i - 1].phase >= .27 : (paths[i + 1]?.phase ?? 0) <= .73;
+        if (ready) path.phase = clamp(path.phase + (goal ? 1 : -1) * dt / 640);
+        if (path.phase !== goal) moving = true;
+      }
+      draw(path, path.phase);
+    });
 
     steps.forEach((step, index) => {
-      const arrival = clamp((position - index + .16) / .16);
-      step.style.setProperty('--arrival', (arrival * (2 - arrival)).toFixed(3));
+      const arrival = index ? clamp((paths[index - 1].phase - .65) / .35) : 1;
+      step.style.setProperty('--arrival', arrival.toFixed(3));
     });
-    paths.forEach((path, index) => draw(path, clamp(position - index)));
-    list.classList.add('is-tracing');
-    if (position !== target) schedule();
+    list.classList.toggle('is-tracing', !reduced.matches);
+    if (moving) schedule();
   }
 
   function schedule() {
@@ -329,8 +348,7 @@
   }, { rootMargin: '120px 0px' }).observe(list);
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(list);
   reduced.addEventListener('change', () => {
-    position = undefined;
-    list.classList.remove('is-tracing');
+    previousTime = undefined;
     schedule();
   });
   document.addEventListener('visibilitychange', schedule);
