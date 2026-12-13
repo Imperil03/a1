@@ -66,13 +66,14 @@ def render_projects(page):
         projects = projects[:FEATURED_LIMIT]
     for index, project in enumerate(projects):
         slug = project['id']
-        fields = {name: escape(project[name]) for name in ('title', 'description', 'result', 'caption')}
+        fields = {name: escape(project[name]) for name in ('title', 'result', 'caption')}
         cover = media(project, page)
         fields['film'] = f' aria-describedby="{slug}-film-description"' if 'video' in project else ''
         fields['href'], fields['target'] = destination(project, page)
         if catalog:
             action = f'<span class="work-link">Смотреть проект{LINK_ARROW}</span>' if project.get('url') else ''
-            card = template.format(**fields, id=slug, categories=' '.join(project['categories']),
+            card = template.format(**fields, id=slug, description=escape(project['description']),
+                                   categories=' '.join(project['categories']),
                                    action=action, cover=nested(cover, 4),
                                    lead=' data-lead' if index == 0 and len(projects) >= 3 else '')
         else:

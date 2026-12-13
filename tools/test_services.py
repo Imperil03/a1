@@ -455,13 +455,19 @@ class ServiceTests(TestCase):
                 self.assertEqual('assets/css/showcase.css?' in source, path != CASES)
                 if path != CASES:
                     self.assertIn('>Наши кейсы</h2>', block)
+                    self.assertNotIn('class="case-description"', block)
                 page = Page(path)
                 order = []
                 selected = projects if path == CASES else projects[:6]
                 for project in selected:
                     target = project.get('url') or BASE + CASES_URL + project['id'] + '/'
-                    for field in ('title', 'description', 'result', 'caption'):
+                    for field in ('title', 'result', 'caption'):
                         self.assertIn(escape(project[field]), block)
+                    self.assertEqual(escape(project['description']) in block, path == CASES)
+                    if 'video' in project:
+                        video = f"assets/project-led/case-{project['video']}.mp4"
+                        self.assertIn(f'{video}?v={version(video)}"', block)
+                        self.assertIn(escape(project['transcript']), block)
                     order.append(block.index(escape(project['title'])))
                     self.assertIn(target, page.links)
                     if path == CASES:

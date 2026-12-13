@@ -3,9 +3,9 @@
     <header class="section-heading">
       <h2{case_heading}>Наши кейсы</h2>
     </header>
+    <a class="case-more" href="{cases_url}">Смотреть все кейсы<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
     <div class="case-grid">
       {cards}
-      <a class="case-more" href="{cases_url}">Смотреть все кейсы<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
     </div>
   </div>
 </section>

@@ -2,7 +2,6 @@
   {cover}
   <div class="project-case-body">
     <h3{heading_id}>{title}</h3>
-    <p class="case-description"> {description} </p>
     <div class="case-result"><strong>{result}</strong><span>{caption}</span>
     </div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg>
   </div></a>
