@@ -7,6 +7,7 @@
   const wide = matchMedia('(min-width: 960px)');
   const clamp = value => Math.max(0, Math.min(1, value));
   const steps = [...list.children];
+  const textProgress = steps.map(() => 0);
   const paths = [...list.querySelectorAll('.process-path')].map(box => {
     const canvas = document.createElement('canvas');
     return { box, canvas, pen: canvas.getContext('2d') };
@@ -258,7 +259,8 @@
     }
   }
 
-  let visible = false;
+  // При прямой ссылке готовим маршрут к первому кадру, до ответа наблюдателя.
+  let visible = location.hash.startsWith('#process');
   let frame = 0;
   let previousTime;
   let resize = true;
@@ -280,7 +282,7 @@
       // На границе экрана небольшой запас защищает от дрожания при смене направления.
       path.reached = reduced.matches || top + height * .6 < innerHeight * (path.reached ? .86 : .80);
       const goal = path.reached ? 1 : 0;
-      if (reduced.matches || bottom <= 0 || top >= innerHeight) path.phase = goal;
+      if (reduced.matches || bottom <= innerHeight * .25 || top >= innerHeight) path.phase = goal;
       path.phase ??= 0;
       if (path.phase !== goal) {
         // Соседний участок стартует с небольшим сдвигом. Начатая сборка доходит до конца
@@ -298,6 +300,16 @@
     steps.forEach((step, index) => {
       const arrival = index ? clamp((paths[index - 1].phase - .65) / .35) : first;
       step.style.setProperty('--arrival', arrival.toFixed(3));
+
+      // Даём тексту проявиться до конца даже после остановки прокрутки.
+      // При переходе по якорю и быстрой прокрутке верхние этапы уже прочитываются.
+      const top = index ? rects[index - 1].bottom : rects[0].top;
+      const target = arrival > 0 ? 1 : 0;
+      const instant = reduced.matches || top <= innerHeight * .25 || top >= innerHeight;
+      const progress = instant ? target : clamp(textProgress[index] + (target ? dt / 390 : -dt / 180));
+      textProgress[index] = progress;
+      step.style.setProperty('--text-progress', progress.toFixed(3));
+      if (progress !== target) moving = true;
     });
     list.classList.toggle('is-tracing', !reduced.matches);
     if (moving) schedule();
@@ -315,6 +327,7 @@
   function select(mode) {
     variant = ['wave', 'wide'].includes(mode) ? mode : 'signal';
     list.dataset.path = variant;
+    textProgress.fill(0);
     for (const path of paths) {
       path.phase = 0;
       path.progress = -1;
@@ -324,7 +337,8 @@
       path.box.querySelector('.process-path-wide').setAttribute('href', id + 'wide');
       path.box.querySelector('.process-path-narrow').setAttribute('href', id + 'narrow');
     }
-    measure();
+    resize = true;
+    if (visible && !frame) paint(performance.now());
   }
 
   select(new URLSearchParams(location.search).get('preview'));

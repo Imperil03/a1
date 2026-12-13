@@ -2060,17 +2060,15 @@ main>.system-demo>.system-inner {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* Импульс сначала проявляет заголовок, затем описание. Текст остаётся на месте. */
-  .project-process.is-tracing {
-    --process-waiting: #757275;
-  }
-
-  .project-process.is-tracing .process-step h3 {
-    color: color-mix(in srgb, var(--ink) min(100%, var(--arrival) * 150%), var(--process-waiting));
+  /* Номер и контур видны до прихода сигнала. Место под текст не меняется. */
+  .project-process.is-tracing .process-label {
+    opacity: clamp(0, var(--text-progress) * 1.55, 1);
   }
 
   .project-process.is-tracing .process-step p {
-    color: color-mix(in srgb, var(--text-body) max(0%, var(--arrival) * 140% - 40%), var(--process-waiting));
+    --copy-progress: clamp(0, var(--text-progress) * 1.3 - .3, 1);
+    opacity: var(--copy-progress);
+    translate: 0 calc((1 - var(--copy-progress)) * .42em);
   }
 
   .project-process.is-tracing .process-step::before {
