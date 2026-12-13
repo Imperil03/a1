@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../../assets/css/team.css?v=04b3b63de3">
     <link rel="stylesheet" href="../../assets/css/service.css?v=17effc655c">
-    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=2a2be024ba">
+    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=2a92a40d0d">
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -27,7 +27,7 @@
     <script defer src="../../assets/js/offer-stack.js?v=c706008281"></script>
     <script defer src="../../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../../assets/js/service.js?v=4c2d847cac"></script>
-    <script defer src="../../assets/js/service-selection.js?v=eb20b00e35"></script>
+    <script defer src="../../assets/js/service-selection.js?v=156bcf69c0"></script>
     <script defer src="../../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -321,37 +321,78 @@
               <div class="sc-intro-copy"><p>Каждый день люди ищут в Яндексе и Google товары, услуги и компании, готовые решить их задачу. Чем заметнее ваш сайт в результатах поиска по таким запросам, тем больше потенциальных клиентов могут узнать о вашем предложении.</p><p>SEO помогает привлекать эту аудиторию без оплаты за каждый переход из обычных результатов поиска.</p></div>
             </header>
             <div class="sc-search-story">
-              <div>
-                <h3>Одну и ту же кухню ищут по-разному</h3>
-                <p>Изучаем запросы покупателей и дополняем сайт мастерской. Так её могут найти и те, кто выбирает планировку, и те, кто уже сравнивает цены.</p>
-                <dl class="sc-search-queries">
-                  <div>
-                    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>угловая кухня на 6 м²</dt>
-                    <dd>Показываем планировки маленьких кухонь и указываем размеры мебели.</dd>
-                  </div>
-                  <div>
-                    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>белая кухня с фасадами под дерево</dt>
-                    <dd>Добавляем фотографии готовых кухонь, чтобы покупатель мог сравнить оттенки и материалы.</dd>
-                  </div>
-                  <div>
-                    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>сколько стоит кухня с установкой</dt>
-                    <dd>На примерах объясняем, сколько стоят мебель, доставка и установка.</dd>
-                  </div>
-                </dl>
+              <div class="sc-search-explanation">
+                <h3 id="seo-search-heading">Один и тот же товар или услугу ищут по-разному</h3>
+                <p>Например, потенциальные покупатели кухни могут искать конкретную планировку, выбирать материалы или сравнивать стоимость.</p><p>Мы изучаем эти запросы, объединяем их по смыслу и создаём на сайте отдельные страницы под разные потребности покупателей. Оптимизируем каждую страницу, чтобы она занимала высокие позиции в результатах поиска.</p>
               </div>
-              <figure class="sc-search-preview" data-seo-reveal>
-                <img src="../../assets/service-seo/kitchen.webp?v=6a2d0835c3" alt="Угловая кухня с белыми нижними шкафами и верхними фасадами под дерево" width="860" height="646" loading="lazy" decoding="async">
-                <div class="sc-search-result">
-                  <span>
-                    <svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M-15 -2L0 -15 15 -2V13H-15ZM-4 13V2H4V13"/></svg>
-                    Мастерская кухонь
-                  </span>
-                  <strong>Угловые кухни на заказ</strong>
-                  <p>Посмотрите проекты для помещений от 6 м², выберите отделку фасадов и узнайте цену с установкой.</p>
+              <div class="sc-search-queries" role="group" aria-labelledby="seo-search-heading">
+                <div class="sc-search-labels"><span>Как ищут покупатели</span><span>Какую страницу создаём</span></div>
+                <div class="sc-search-options">
+                  <button type="button" disabled aria-pressed="true" aria-controls="seo-search-preview">
+                    <span>угловая кухня на 6 м²</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Угловые кухни для маленьких помещений</span>
+                  </button>
+                  <button type="button" disabled aria-pressed="false" aria-controls="seo-search-preview">
+                    <span>белая кухня с фасадами под дерево</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Белые кухни с отделкой под дерево</span>
+                  </button>
+                  <button type="button" disabled aria-pressed="false" aria-controls="seo-search-preview">
+                    <span>сколько стоит кухня с установкой</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Цены на кухни с установкой</span>
+                  </button>
                 </div>
-                <figcaption>Так может выглядеть сайт мастерской в поиске</figcaption>
+              </div>
+              <figure class="sc-search-preview" id="seo-search-preview">
+                <figcaption>
+                  Пример поисковой выдачи
+                  <button type="button" class="sc-search-play" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8Z"/></svg>
+                    <span>Пауза</span>
+                  </button>
+                </figcaption>
+                <div class="sc-search-window">
+                  <div class="sc-search-field" aria-hidden="true">
+                    <span>угловая кухня на 6 м²</span>
+                    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                  </div>
+                  <div class="sc-search-match">
+                    <span class="sc-search-badge">Ваш сайт</span>
+                    <div class="sc-search-brand">
+                      <svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M-15 -2L0 -15 15 -2V13H-15ZM-4 13V2H4V13"/></svg>
+                      Мастерская кухонь
+                    </div>
+                    <div class="sc-search-pages">
+                      <div aria-hidden="false" data-view="interior">
+                        <strong>Угловые кухни для маленьких помещений</strong>
+                        <p>Проекты для кухонь площадью 6 м². Фото интерьеров, схемы планировок и размеры мебели.</p>
+                      </div>
+                      <div aria-hidden="true" data-view="finishes">
+                        <strong>Белые кухни с отделкой под дерево</strong>
+                        <p>Как сочетать белые фасады с дубом, ясенем и орехом. Фото готовых кухонь и образцы отделки.</p>
+                      </div>
+                      <div aria-hidden="true" data-view="estimate">
+                        <strong>Цены на кухни с установкой</strong>
+                        <p>Примеры расчётов для разных планировок. Стоимость мебели, доставки, сборки и установки.</p>
+                      </div>
+                    </div>
+                    <div class="sc-search-thumb" aria-hidden="true">
+                      <img src="../../assets/service-seo/kitchen.webp?v=6a2d0835c3" alt="" width="860" height="646" loading="lazy" decoding="async">
+                      <svg viewBox="0 0 104 104">
+                        <g transform="rotate(-9 52 52)">
+                          <rect x="23" y="10" width="58" height="84" rx="8" fill="currentColor"/>
+                          <rect x="31" y="18" width="42" height="23" rx="3" fill="white"/>
+                          <path d="M35 51h1m14 0h1m14 0h1M35 64h1m14 0h1M35 77h1m14 0h1" stroke="white" stroke-width="7"/>
+                          <path d="M66 64v13" stroke="var(--choice-accent)" stroke-width="8"/>
+                          <path d="M55 36V23h5a4 4 0 0 1 0 8h-7m0 3h7" stroke-width="2"/>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <ul class="sc-search-others" aria-hidden="true">
+                    <li><strong>Кухни от производителя</strong><span>Каталог кухонь по форме, стилю и цвету.</span></li>
+                    <li><strong>Дизайн кухни</strong><span>Идеи для интерьера и советы по выбору мебели.</span></li>
+                  </ul>
+                </div>
               </figure>
             </div>
+            <p class="sc-search-conclusion">Чем больше потребностей потенциальных клиентов охватывает ваш сайт, тем больше возможностей привлечь их из поиска. При этом каждый посетитель сразу видит предложение, которое соответствует его запросу.</p>
           </div>
         </section>
         <section class="sc-choice sc-assessment" data-source-section="seo-assessment-title" aria-labelledby="seo-assessment-title">

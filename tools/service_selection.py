@@ -57,15 +57,25 @@ def image_url(path, root):
 
 def journey(section, heading_id, root):
     example = section['example']
-    queries = [f'''<div>
-  <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{esc(item["query"])}</dt>
-  <dd>{esc(item["copy"])}</dd>
-</div>''' for item in section['items']]
+    queries, results = [], []
+    for i, item in enumerate(section['items']):
+        title = esc(item['title'])
+        queries.append(f'''<button type="button" disabled aria-pressed="{str(i == 0).lower()}" aria-controls="seo-search-preview">
+  <span>{esc(item['query'])}</span>{ARROW}<span>{title}</span>
+</button>''')
+        results.append(f'''<div aria-hidden="{str(i != 0).lower()}" data-view="{esc(item['view'])}">
+  <strong>{title}</strong>
+  <p>{esc(item['snippet'])}</p>
+</div>''')
+    others = [f'<li><strong>{esc(row["title"])}</strong><span>{esc(row["snippet"])}</span></li>'
+              for row in example['others']]
     story = component('service-search', subheading=esc(section['subheading']),
-                      copy=esc(section['copy']), queries=lines(queries, 6),
-                      image=image_url(example['image'], root), alt=esc(example['alt']),
-                      brand=esc(example['brand']), title=esc(example['title']),
-                      snippet=esc(example['snippet']), caption=esc(example['caption']))
+                      copy=paragraphs(section['copy']), queries=lines(queries, 6),
+                      query_label=esc(example['queries']), page_label=esc(example['pages']),
+                      caption=esc(example['caption']), query=esc(section['items'][0]['query']),
+                      brand=esc(example['brand']), badge=esc(example['badge']),
+                      image=image_url(example['image'], root), results=lines(results, 10),
+                      others=lines(others, 8), closing=esc(section['closing']))
     return f'{heading(section, heading_id)}\n{story}'
 
 

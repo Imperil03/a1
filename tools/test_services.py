@@ -447,10 +447,19 @@ class ServiceTests(TestCase):
         self.assertNotIn('Полезные материалы по SEO-продвижению', source)
         self.assertNotIn('data-search-example', source)
         story = source.split('class="sc-search-story"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(story.count('<dt>'), 3)
-        self.assertEqual(story.count('<dd>'), 3)
+        journey = dict(services())[SEO]['journey']
+        self.assertEqual(len(journey['items']), 3)
+        self.assertEqual(story.count('aria-controls="seo-search-preview"'), 3)
+        self.assertEqual(story.count('aria-pressed="true"'), 1)
+        self.assertEqual(story.count('aria-hidden="false" data-view='), 1)
+        self.assertEqual(len({row['title'] for row in journey['items']}), 3)
+        for item in journey['items']:
+            self.assertIn(escape(item['query']), story)
+            self.assertEqual(story.count(escape(item['title'])), 2)
+            self.assertIn(escape(item['snippet']), story)
         self.assertIn('assets/service-seo/kitchen.webp', story)
-        self.assertIn('Угловые кухни на заказ', story)
+        self.assertIn('Пример поисковой выдачи', story)
+        self.assertIn(escape(journey['closing']), story)
         self.assertEqual(page.menu, [
             'seo-formats-title', 'seo-growth-title', 'seo-assessment-title', 'service-cases-title',
             'service-process-title', 'seo-delivery-title', 'seo-reporting-title',
