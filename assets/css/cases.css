@@ -13,6 +13,8 @@
 
 #cases {
   padding: clamp(4px, .7vw, 20px) var(--type-gutter) var(--type-section-gap);
+  max-width: var(--frame-max);
+  margin-inline: auto;
 }
 
 #cases :focus-visible {
@@ -276,8 +278,6 @@
 @media (min-width: 1600px) {
   #cases {
     --work-gap: clamp(36px, 2.4vw, 48px);
-    max-width: calc(1800px + 2 * var(--type-gutter));
-    margin-inline: auto;
   }
 
   .cases-title { font-size: clamp(76px, 4.2vw, 80px); }

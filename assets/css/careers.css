@@ -33,10 +33,6 @@
 .careers-page :where(p + p, h3 + p, dt + dd, .career-lead + p) { margin-top: .72em; }
 .careers-page :where(h2 + p) { margin-top: 1.35em; }
 .career-inner, .careers-page #team > .section-inner {
-  width: 100%;
-  max-width: calc(1800px + 2 * var(--type-gutter));
-  margin-inline: auto;
-  padding-inline: var(--type-gutter);
   padding-block: var(--career-edge);
 }
 .career-band { background: var(--surface-panel); }

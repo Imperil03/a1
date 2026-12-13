@@ -56,8 +56,8 @@
 }
 .sc-price-jump:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
 .service-reel .sc-replay { right: 64px; }
-.service-index > div { gap: clamp(16px, 1.35vw, 32px); justify-content: safe space-between; }
-.service-index:not([data-compact]) a { font-size: clamp(13px, .94vw, 20px); }
+.service-index > div { gap: clamp(16px, 1.35 * var(--layout-vw), 32px); justify-content: safe space-between; }
+.service-index:not([data-compact]) a { font-size: clamp(13px, .94 * var(--layout-vw), 20px); }
 .service-index[data-compact] > div { gap: 0; justify-content: stretch; }
 @media (max-width: 599px) {
   .service-page .service-opening .hero-copy { display: grid; justify-items: start; }

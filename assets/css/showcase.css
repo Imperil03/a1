@@ -573,7 +573,7 @@ main>.services-lab {
   position: relative;
   justify-content: flex-start;
   min-height: calc(100svh - 150px);
-  padding: 32px 22px 0;
+  padding: 32px var(--type-gutter) 0;
 }
 
 .home-hero--flow .hero-layout {
@@ -662,7 +662,7 @@ main>.services-lab {
 
 @media (min-width: 600px) {
   .home-hero--flow .hero-inner {
-    padding: 40px clamp(24px, 4vw, 64px) 0;
+    padding-block: 40px 0;
   }
 
   .hero-title h1 {
@@ -1114,7 +1114,7 @@ main>.services-lab {
   }
 
   .type-study .showreel-stage .hero-statement {
-    font-size: clamp(56px, 4.65vw, 128px);
+    font-size: clamp(56px, 4.65 * var(--layout-vw), 128px);
   }
 
   .type-study .showreel-stage .hero-reel-slot {

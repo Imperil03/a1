@@ -170,6 +170,13 @@
 
 .type-study #credentials > .section-inner {
   padding-block-start: 0;
+  padding-inline: 0;
+  max-width: none;
+}
+
+/* Только движущийся ряд логотипов выходит за поля раздела. */
+.type-study #credentials > .section-inner > :not(.clients-marquee[data-clients-enhanced]) {
+  margin-inline: var(--content-inset);
 }
 
 .type-study #credentials .credential-grid img {

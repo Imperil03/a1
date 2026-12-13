@@ -30,7 +30,15 @@
   --surface-icon: #756b5f;
   --surface-control: #91897f;
   --hero-surface: linear-gradient(90deg, #fff 0%, #fff 40%, #f8f8f8 70%, #f0f0f0 100%);
-  --section-heading-gap: clamp(40px, 3.8vw, 84px);
+  /* Лимит относится к содержимому. Два поля лежат за его пределами. */
+  --content-max: 1800px;
+  --gutter-rate: 3.4;
+  --type-gutter: clamp(22px, var(--gutter-rate) * 1vw, 96px);
+  --frame-max: calc(var(--content-max) + 2 * var(--type-gutter));
+  --content-inset: max(var(--type-gutter), (100% - var(--content-max)) / 2);
+  /* Аналог 1vw для набора и интервалов, которые растут вместе с колонками. */
+  --layout-vw: min(1vw, var(--content-max) / (100 - 2 * var(--gutter-rate)));
+  --section-heading-gap: clamp(40px, 3.8 * var(--layout-vw), 84px);
 }
 
 *, *::before, *::after {
@@ -506,18 +514,23 @@ svg {
 }
 
 .type-study {
-  --type-gutter: clamp(22px, 3.4vw, 96px);
-  --type-section-gap: clamp(80px, 8.5vw, 192px);
-  --type-display: clamp(38px, 7.4vw, 160px);
-  --type-heading: clamp(38px, 5.5vw, 112px);
-  --type-copy: clamp(19px, 1.4vw, 27px);
+  --type-section-gap: clamp(80px, 8.5 * var(--layout-vw), 192px);
+  --type-display: clamp(38px, 7.4 * var(--layout-vw), 160px);
+  --type-heading: clamp(38px, 5.5 * var(--layout-vw), 112px);
+  --type-copy: clamp(19px, 1.4 * var(--layout-vw), 27px);
 }
 
 .type-study .site-header-inner,
-.type-study .home-section > .section-inner {
+.type-study .home-section > .section-inner,
+.type-study .hero-inner,
+.type-study main > .services-lab > .svc-root,
+.type-study main > .system-demo > .system-inner,
+.type-study .career-inner,
+.type-study .container,
+.type-study .sc-container {
   width: 100%;
-  max-width: none;
-  margin-inline: 0;
+  max-width: var(--frame-max);
+  margin-inline: auto;
   padding-inline: var(--type-gutter);
 }
 
@@ -1308,8 +1321,13 @@ svg {
 
 #footer.a1-footer .footer-inner {
   max-width: none;
-  padding: clamp(52px, 5.8vw, 100px) var(--type-gutter, clamp(22px, 4vw, 72px)) 24px;
+  padding: clamp(52px, 5.8vw, 100px) 0 24px;
   background: transparent;
+}
+
+/* Холст персонажей занимает всю ширину, поля нужны только тексту и ссылкам. */
+#footer.a1-footer :is(.footer-overview, .footer-directory, .site-footer__bottom) {
+  margin-inline: var(--content-inset);
 }
 
 #footer .footer-overview {
@@ -1618,20 +1636,6 @@ button:disabled {
     margin-top: 40px;
     font-size: 12px;
   }
-}
-
-.type-study .hero-inner,
-.type-study main > .services-lab > .svc-root,
-.type-study main > .system-demo > .system-inner,
-.type-study .footer-inner {
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-  padding-inline: var(--type-gutter);
-}
-
-.type-study .footer-inner {
-  padding-top: clamp(64px, 6vw, 128px);
 }
 
 @media (min-width: 760px) {

@@ -1,7 +1,7 @@
 /* Shared team section. Rendered on each page by tools/team.py. */
 .type-study #team {
   --people-visible: 6;
-  --people-gap: clamp(16px, 1.5vw, 36px);
+  --people-gap: clamp(16px, 1.5 * var(--layout-vw), 36px);
   --people-accent: #b83c09;
   background: var(--surface-canvas);
 }
@@ -173,12 +173,6 @@
   max-width:30ch;
   text-wrap:pretty;
   color:var(--muted);
-}
-@media (min-width: 2800px) {
-  .type-study #team > .section-inner {max-width:2800px;margin-inline:auto}
-}
-@media (min-width: 2260px) {
-  .type-study #team { --people-gap: clamp(34px,1.6vw,56px); }
 }
 @media (max-width: 1399px) {
   .type-study #team { --people-visible: 5; }

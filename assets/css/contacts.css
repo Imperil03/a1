@@ -1,7 +1,7 @@
 /* Контакты. Используем размеры компактных внутренних страниц A1. */
 .contacts-page {
   --contacts-link: #b83c09;
-  --contacts-pad: var(--type-gutter);
+  --contacts-pad: var(--content-inset);
   --contacts-gap: clamp(48px, 4.5vw, 72px);
   --contacts-edge: calc(var(--contacts-gap) / 2);
   --contacts-columns: clamp(20px, 2vw, 40px);

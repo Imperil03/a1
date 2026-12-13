@@ -620,7 +620,7 @@
   }
 
   .type-study #contact[data-contact-layout="dialogue"] .contact-panel h2 {
-    font-size: clamp(64px, 4.2vw, 104px);
+    font-size: clamp(64px, 4.2 * var(--layout-vw), 104px);
   }
 
   .type-study #contact[data-contact-layout="dialogue"] .contact-actions .button {

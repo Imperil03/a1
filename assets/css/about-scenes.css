@@ -11,7 +11,6 @@
 }
 
 .about-page {
-  --page-gutter: var(--type-gutter);
   --section-space: var(--type-section-gap);
   --font-body: Onest, sans-serif;
   --font-display: var(--font-body);
@@ -29,10 +28,6 @@
     animation-duration: 0s !important;
     scroll-behavior: auto !important;
   }
-}
-.about-page .container {
-  width: 100%;
-  padding-inline: var(--type-gutter);
 }
 .about-page .visually-hidden {
   position: absolute;
@@ -101,7 +96,7 @@
 .opening-copy { z-index: 1; }
 .about-hero .site-breadcrumbs {
   position: absolute;
-  left: var(--page-gutter);
+  left: var(--content-inset);
   top: calc(var(--mast) + 1.35vw);
   margin: 0;
   color: #dbd8e0;
@@ -174,7 +169,7 @@
 #studio-title {
   position: relative;
   z-index: 1;
-  font: 520 clamp(2rem, 4.43vw, 7.3rem)/1.065 var(--font-display);
+  font: 520 clamp(2rem, 4.43 * var(--layout-vw), 7.3rem)/1.065 var(--font-display);
   letter-spacing: -.04em;
   text-align: center;
   text-wrap: balance;

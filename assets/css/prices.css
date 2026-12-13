@@ -3,13 +3,6 @@
 .prices-page #footer.a1-footer a[aria-current] { color: var(--footer-accent); }
 .prices-page main ::selection { background: #763c54; color: white; }
 .prices-page main :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
-.prices-page .container { padding-inline: var(--type-gutter); }
-/* Введение выровнено по общей ширине меню и таблицы с учётом внешних полей. */
-.prices-intro > .container,
-.price-directory__layout {
-  max-width: calc(1800px + 2 * var(--type-gutter));
-  margin-inline: auto;
-}
 .prices-intro {
   padding-block: clamp(8px, 1vw, 22px) clamp(24px, 2vw, 40px);
   background: var(--hero-surface);
