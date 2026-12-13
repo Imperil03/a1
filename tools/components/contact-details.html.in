@@ -1,5 +1,0 @@
-<address class="contact-details">
-  <a href="tel:{phone}">{phone_label}</a>
-  <span>Пн–пт, 9:00–18:00</span>
-  <a href="mailto:{email}">{email}</a>
-</address>

@@ -1,0 +1,12 @@
+{
+  "source": "https://tiles.openfreemap.org/planet",
+  "credit": "OpenFreeMap © OpenMapTiles © OpenStreetMap contributors",
+  "center": [
+    65.565598,
+    57.125591
+  ],
+  "zoom": 15.1,
+  "prompt": "Схема по геоданным OpenFreeMap © OpenMapTiles © OpenStreetMap contributors (https://tiles.openfreemap.org/planet). Подготовлена через MapLibre GL JS.",
+  "license": "https://www.openstreetmap.org/copyright",
+  "generator": "tools/office-maps.cjs"
+}

@@ -18,8 +18,10 @@ COMMON = ('header', 'contact', 'footer')
 
 def styles_and_scripts(page, *, is_service=False, selection=False):
     root = prefix(page)
-    css = ['base', 'contact']
+    css = ['base']
     js = ['navigation', 'heading-reveal']
+    if page != CONTACTS:
+        css.append('contact')
     if page == PRICES:
         css.append('prices')
         js.append('prices')
@@ -49,7 +51,9 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
         css.append('reviews')
         js.append('galleries')
     css += ['cta-motion', 'heading-reveal']
-    js += ['contact-stroke', 'cta-motion']
+    if page != CONTACTS:
+        js.append('contact-stroke')
+    js.append('cta-motion')
     if len(set(css)) != len(css) or len(set(js)) != len(js):
         raise ValueError(f'Повторный ресурс на странице {page}')
 
@@ -77,9 +81,6 @@ def office_data():
     slots = {key: escape(value) for key, value in info.items() if key != 'offices'}
     for slug, office in info['offices'].items():
         address = office['address']
-        # Метка ставится в точке выбранного здания, поиск может вернуть несколько мест.
-        slots[slug + '_point'] = escape(office['point'])
-        slots[slug + '_map'] = escape(office['map'])
         slots[slug + '_office'] = escape(', '.join(filter(None, (address, office.get('details')))))
     return slots
 
@@ -99,14 +100,11 @@ def layout(page, name, spec=None):
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'contact':
-        variant = 'contacts' if page == CONTACTS else (spec or {}).get('contact', 'default')
+        variant = (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]
         response = content['response']
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
-        if page == CONTACTS:
-            copy += '\n' + read('tools/components/contact-details.html.in').strip().format(**slots)
-            copy = '<div class="contact-paragraphs">\n' + indent(copy, '          ') + '\n        </div>'
-        elif len(content['copy']) > 1:
+        if len(content['copy']) > 1:
             # В сетке под заголовком для текста выделена одна строка.
             copy = f'<div class="contact-paragraphs">{copy}</div>'
         slots.update(
@@ -194,14 +192,32 @@ def build_service(path, spec):
 
 
 def build_contacts():
-    shared = {name: indent(layout(CONTACTS, name), '      ' if name == 'contact' else '    ').lstrip()
-              for name in COMMON}
+    root = prefix(CONTACTS)
+    info = data('components/offices')
+    fields = office_data()
+    cards, maps = [], []
+    card = read('tools/components/contacts-office.html.in').strip()
+    preview = read('tools/components/contacts-map.html.in').strip()
+    for slug, office in info['offices'].items():
+        city = escape(office['city'])
+        address = fields[slug + '_office'].replace('улица ', 'ул. ', 1)
+        cards.append(card.format(
+            slug=slug, city=city, address=address,
+            phone=escape(office.get('phone', info['phone'])),
+            phone_label=escape(office.get('phone_label', info['phone_label']))))
+        image = f'assets/contacts/office-{slug}'
+        maps.append(preview.format(
+            slug=slug, city=city, address=address, url=escape(office['map']),
+            caption=escape(office['caption']) if 'caption' in office else address,
+            image=f'{root}{image}.webp?v={version(image + ".webp")}',
+            mobile=f'{root}{image}-mobile.webp?v={version(image + "-mobile.webp")}'))
     return read('tools/components/contacts.html.in').format(
-        **shared, **office_data(), root=prefix(CONTACTS),
-        film=version('assets/contacts/two-cities.mp4'),
-        mobile_film=version('assets/contacts/two-cities-mobile.mp4'),
-        film_poster=version('assets/contacts/two-cities.webp'),
-        film_control=indent(video_control('Воспроизвести панораму городов'), '            ').lstrip(),
+        **fields, root=root,
+        header=indent(layout(CONTACTS, 'header'), '    ').lstrip(),
+        footer=indent(layout(CONTACTS, 'footer'), '    ').lstrip(),
+        portrait=version('assets/contacts/butorin.webp'),
+        office_cards=indent('\n'.join(cards), '            ').lstrip(),
+        office_maps=indent('\n'.join(maps), '            ').lstrip(),
         assets=indent(styles_and_scripts(CONTACTS), '    ').lstrip())
 
 
