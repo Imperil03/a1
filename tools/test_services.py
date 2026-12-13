@@ -14,7 +14,7 @@ import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys)
-from check_site import BASE, Page
+from check_site import BASE, CASE_DETAILS, Page
 from service import sections_for
 
 # site — также имя встроенного модуля Python.
@@ -126,14 +126,14 @@ class ServiceTests(TestCase):
         self.assertCountEqual(page.resources.elements(), [root + asset for asset in resources])
 
     def test_shared_breadcrumbs(self):
-        for path in (PRICES, CONTACTS, CASES, *dict(services())):
+        for path in (PRICES, CONTACTS, CASES, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('aria-label="Хлебные крошки"'), 1)
                 self.assertEqual(source.count('class="breadcrumb-list"'), 1)
 
     def test_shared_footer_scene(self):
-        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, *dict(services())):
+        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('data-critter-host='), 1)
@@ -378,6 +378,9 @@ class ServiceTests(TestCase):
         projects = collection['projects']
         catalog = read(CASES)
         self.assertEqual(catalog.count('class="work"'), len(projects))
+        self.assertEqual(catalog.count('<a class="work"'), len(projects))
+        self.assertNotIn('work-permalink', catalog)
+        self.assertNotIn('clipboard', read('assets/js/cases.js'))
         self.assertEqual(catalog.count('data-filter="'), len(collection['categories']) + 1)
         self.assertEqual(catalog.count('href="../cases/" aria-current="page"'), 2)
         self.assertIn('class="cases-pages" aria-label="Страницы кейсов" hidden', catalog)
@@ -389,14 +392,21 @@ class ServiceTests(TestCase):
                 order = []
                 selected = projects if path == CASES else projects[:6]
                 for project in selected:
-                    anchor = '#' + project['id']
+                    target = project.get('url') or BASE + CASES_URL + project['id'] + '/'
                     for field in ('title', 'description', 'result', 'caption'):
                         self.assertIn(escape(project[field]), block)
                     order.append(block.index(escape(project['title'])))
+                    self.assertIn(target, page.links)
                     if path == CASES:
-                        self.assertIn(BASE + CASES + anchor, page.links)
-                    if path != CASES or 'url' in project:
-                        self.assertIn(project.get('url', BASE + CASES_URL + anchor), page.links)
+                        self.assertIn(project['id'], page.ids)
+                        card = block.split(f'<a class="work" id="{project["id"]}"', 1)[1].split('</a>', 1)[0]
+                        self.assertNotIn('<a ', card)
+                        self.assertNotIn('<button', card)
+                        self.assertNotIn('tabindex="-1"', card)
+                        self.assertIn('class="project-case work-media"', card)
+                        self.assertIn(f'href="{escape(project.get("url") or "../cases/" + project["id"] + "/")}"', card)
+                        self.assertIn(escape(project['title']), card)
+                        self.assertIn(escape(project['result']), card)
                 self.assertEqual(order, sorted(order))
                 self.assertEqual(block.count('data-case-video-src='), sum('video' in p for p in selected))
                 self.assertNotIn('showreel-control', block)
@@ -412,6 +422,27 @@ class ServiceTests(TestCase):
         for component, count in (('header', 2), ('footer', 1)):
             self.assertEqual(prototype.navigation('prototype/seo/index.html', component).count(href), count)
 
+    def test_case_details(self):
+        projects = data('components/cases')['projects']
+        self.assertEqual(CASE_DETAILS, {
+            f'cases/{item["id"]}/index.html' for item in projects if not item.get('url')
+        })
+        for index, project in enumerate(projects):
+            if project.get('url'):
+                continue
+            path = f'cases/{project["id"]}/index.html'
+            following = projects[(index + 1) % len(projects)]
+            with self.subTest(path=path):
+                source = read(path)
+                page = Page(path, source)
+                self.assertIn(f'<h1 id="project-title">{escape(project["title"])}</h1>', source)
+                for key in ('description', 'result', 'caption'):
+                    self.assertIn(escape(project[key]), source)
+                self.assertIn(BASE + CASES_URL + '#' + project['id'], page.links)
+                if len(projects) > 1:
+                    self.assertIn(following.get('url') or BASE + CASES_URL + following['id'] + '/', page.links)
+                self.assertNotIn('assets/js/cases.js?', source)
+
     def test_cases_catalog_growth(self):
         collection = deepcopy(data('components/cases'))
         projects = collection['projects'][:6]
@@ -424,10 +455,10 @@ class ServiceTests(TestCase):
                         projects.append(dict(projects[1], id=f'test-{len(projects) + 1}',
                                              cover='assets/project-led/case-estee-poster.webp'))
                     cards = cases.render_projects(CASES)
-                    self.assertEqual(cards.count('<article '), count)
+                    self.assertEqual(cards.count('<a class="work"'), count)
                     self.assertEqual(cards.count(' data-lead '), 1)
-                    self.assertIn(f'href="#test-{count}"', cards)
-                    self.assertNotRegex(cards, r'<article\b[^>]*\bhidden\b')
+                    self.assertIn(f'href="../cases/test-{count}/"', cards)
+                    self.assertNotRegex(cards, r'<a class="work"[^>]*\bhidden\b')
                     self.assertEqual(cards.count('src="../assets/project-led/case-estee-poster.webp"'), count - 6)
                     self.assertEqual(cases.render_projects(HOME), featured)
                     self.assertNotIn('test-7', cases.render_projects(DEVELOPMENT))

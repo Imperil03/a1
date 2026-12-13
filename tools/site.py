@@ -24,6 +24,7 @@ COMMON = ('header', 'contact', 'footer')
 
 def styles_and_scripts(page, *, is_service=False, selection=False):
     root = prefix(page)
+    is_case = page.startswith(CASES_URL)
     css = ['base']
     js = ['navigation', 'heading-reveal']
     if page not in (CONTACTS, CAREERS):
@@ -31,7 +32,7 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if page == PRICES:
         css.append('prices')
         js.append('prices')
-    if page in (HOME, CASES) or is_service:
+    if page == HOME or is_case or is_service:
         css.append('showcase')
         js.append('home-cases')
     if page == HOME or is_service:
@@ -59,9 +60,10 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if page == ABOUT:
         css += ['about-scenes']
         js += ['about-scenes']
-    if page == CASES:
+    if is_case:
         css.append('cases')
-        js.append('cases')
+        if page == CASES:
+            js.append('cases')
     elif page not in (PRICES, CONTACTS, CAREERS):
         css.append('reviews')
         js.append('galleries')
@@ -105,6 +107,9 @@ def layout(page, name, spec=None):
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     seo = '' if page == SEO else root + SEO_URL
     contacts = '' if page == CONTACTS else root + CONTACTS_URL
+    cases_current = ''
+    if page.startswith(CASES_URL):
+        cases_current = ' aria-current="page"' if page == CASES else ' aria-current="location"'
     slots = dict(**office_data(), root=root, seo=seo or './', seo_models=seo,
                  current=' aria-current="page"' if page == ABOUT else '',
                  careers='./' if page == CAREERS else root + CAREERS_URL,
@@ -112,7 +117,7 @@ def layout(page, name, spec=None):
                  contacts=contacts or './', channels=contacts + '#channels',
                  map_surgut=contacts + '#map-surgut', map_tyumen=contacts + '#map-tyumen',
                  current_contacts=' aria-current="page"' if page == CONTACTS else '',
-                 cases_url=root + CASES_URL, cases_current=' aria-current="page"' if page == CASES else '',
+                 cases_url=root + CASES_URL, cases_current=cases_current,
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
@@ -277,6 +282,9 @@ def build_pages():
         result[path] = reviews.assemble(source, ratings[path], review_info)
     result[CASES] = cases.render_catalog(styles_and_scripts(CASES),
                                          {name: layout(CASES, name) for name in COMMON})
+    for path, project, following in cases.detail_pages():
+        result[path] = cases.render_detail(path, project, following, styles_and_scripts(path),
+                                           {name: layout(path, name) for name in COMMON})
     result[PRICES] = prices.render(assets=styles_and_scripts(PRICES),
                                    **{name: layout(PRICES, name) for name in COMMON})
     for path, spec in services():

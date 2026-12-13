@@ -3,10 +3,28 @@ from html import escape
 from textwrap import indent
 import re
 
-from assembly import CASES, CASES_URL, breadcrumbs, component, data, prefix, read, version
+from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW,
+                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, version)
 
 # «Избранные кейсы» на главной и в услугах сохраняют согласованный объём.
 FEATURED_LIMIT = 6
+TOPICS = {
+    'seo': (SEO_URL, 'SEO-продвижение'),
+    'development': (DEVELOPMENT_URL, 'Разработка сайтов'),
+    'ads': (ADVERTISING_URL, 'Контекстная реклама'),
+    'complex': (MARKETING_URL, 'Комплексный интернет-маркетинг'),
+}
+
+
+def detail_url(project):
+    return CASES_URL + project['id'] + '/'
+
+
+def destination(project, page):
+    """Одинаковое назначение у карточки в подборке, каталоге и ссылки на следующий кейс."""
+    if project.get('url'):
+        return escape(project['url']), ' rel="noopener" target="_blank"'
+    return prefix(page) + detail_url(project), ''
 
 
 def nested(fragment, spaces):
@@ -17,19 +35,21 @@ def media(project, page):
     """Статичная обложка доступна до загрузки видео и при ограничении движения."""
     root = prefix(page)
     path = 'assets/project-led/case-'
+    loading = 'fetchpriority="high"' if page == detail_url(project) + 'index.html' else 'loading="lazy"'
     if 'cover' in project:
         return (f'<div aria-hidden="true" class="project-cover">'
-                f'<img alt="" decoding="async" loading="lazy" src="{root}{escape(project["cover"])}" '
+                f'<img alt="" decoding="async" {loading} src="{root}{escape(project["cover"])}" '
                 'width="1080" height="720"/></div>')
     if 'video' not in project:
         slug = project['id']
         return (f'<div aria-hidden="true" class="project-cover project-cover--inset project-cover--{slug}">'
-                f'<img alt="" decoding="async" height="1024" loading="lazy" '
+                f'<img alt="" decoding="async" height="1024" {loading} '
                 f'src="{root}{path}{slug}-inset.webp" width="1536"/>\n</div>')
 
     path += project['video']
     poster, film = path + '-poster.webp', path + '.mp4'
-    loading = 'fetchpriority="high"' if page == CASES else 'loading="lazy"'
+    if page == CASES:
+        loading = 'fetchpriority="high"'
     return f'''<div aria-hidden="true" class="project-cover"><img alt="" decoding="async" height="720" {loading} src="{root}{poster}?v={version(poster)}" width="1080"/>
   <video class="project-cover-video" data-case-video-src="{root}{film}?v={version(film)}" height="720" muted playsinline preload="none" width="1080"></video>
 </div>
@@ -40,7 +60,6 @@ def render_projects(page):
     catalog = page == CASES
     template = read('tools/components/case-project.html.in' if catalog else
                     'tools/components/case-card.html.in').strip()
-    root = prefix(page)
     items = []
     projects = data('components/cases')['projects']
     if not catalog:
@@ -50,20 +69,50 @@ def render_projects(page):
         fields = {name: escape(project[name]) for name in ('title', 'description', 'result', 'caption')}
         cover = media(project, page)
         fields['film'] = f' aria-describedby="{slug}-film-description"' if 'video' in project else ''
-        url = escape(project.get('url', ''))
-        target = ' rel="noopener" target="_blank"' if url else ''
+        fields['href'], fields['target'] = destination(project, page)
         if catalog:
-            link = (f'<a class="work-link" href="{url}"{target}>Смотреть проект'
-                    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>') if url else ''
+            action = f'<span class="work-link">Смотреть проект{LINK_ARROW}</span>' if project.get('url') else ''
             card = template.format(**fields, id=slug, categories=' '.join(project['categories']),
-                                   link=link, cover=nested(cover, 4),
+                                   action=action, cover=nested(cover, 4),
                                    lead=' data-lead' if index == 0 and len(projects) >= 3 else '')
         else:
-            card = template.format(**fields, cover=nested(cover, 2), target=target,
-                                   href=url or f'{root}{CASES_URL}#{slug}',
+            card = template.format(**fields, cover=nested(cover, 2),
                                    heading_id=' id="case-growth-title"' if slug == 'svarsib' else '')
         items.append(card)
     return '\n'.join(items)
+
+
+def detail_pages():
+    """Готовые внешние кейсы открываем по исходной ссылке, остальные собираем из коллекции."""
+    projects = data('components/cases')['projects']
+    for index, project in enumerate(projects):
+        if not project.get('url'):
+            following = projects[(index + 1) % len(projects)] if len(projects) > 1 else None
+            yield detail_url(project) + 'index.html', project, following
+
+
+def render_detail(page, project, following, assets, shared):
+    root = prefix(page)
+    catalog = root + CASES_URL
+    title = escape(project['title'])
+    topics = []
+    for key in project['categories']:
+        if key in TOPICS:
+            url, label = TOPICS[key]
+            topics.append(f'<a href="{root}{url}">{escape(label)}{LINK_ARROW}</a>')
+    related = ('<div class="case-topics"><span>Услуги по теме</span>' + ''.join(topics) + '</div>'
+               if topics else '')
+    next_link = ''
+    if following:
+        href, target = destination(following, page)
+        next_link = (f'<a class="case-next" href="{href}"{target}>'
+                     f'<span>Следующий кейс</span>{escape(following["title"])}{LINK_ARROW}</a>')
+    return component(
+        'case-detail', assets=assets, **shared, title=title,
+        breadcrumbs=breadcrumbs(page, project['title'], parent=(CASES_URL, 'Кейсы')),
+        description=escape(project['description']), result=escape(project['result']),
+        caption=escape(project['caption']), cover=media(project, page), related=related,
+        back=catalog + '#' + project['id'], next_link=next_link) + '\n'
 
 
 def render_catalog(assets, shared):

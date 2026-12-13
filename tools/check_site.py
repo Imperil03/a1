@@ -7,12 +7,14 @@ from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
+import cases
 from assembly import (ABOUT, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       HOME, PRICES, ROOT, read, services)
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
-DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, *SERVICES}
+CASE_DETAILS = {page for page, _, _ in cases.detail_pages()}
+DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, *SERVICES, *CASE_DETAILS}
 FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL, CAREERS_URL)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}

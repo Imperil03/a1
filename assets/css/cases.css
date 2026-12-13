@@ -143,15 +143,16 @@
   overflow-wrap: anywhere;
 }
 
-.work:focus { outline: none; }
+.work:focus-visible { border-radius: 12px; }
 .work:target .work-copy h2 { color: var(--case-link); }
 #cases .work-media { position: relative; min-width: 0; align-self: center; }
+.type-study.project-led #cases .work .work-media:hover .project-cover img { transform: none; }
 
 .work-details {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto auto;
-  grid-template-areas: "copy copy" "result share" "link link";
+  grid-template-areas: "copy" "result" "link";
   align-items: center;
   column-gap: 12px;
   min-width: 0;
@@ -216,38 +217,6 @@
 
 .work-link svg { width: 1.25em; height: 1.25em; color: var(--action); }
 
-.work-permalink {
-  grid-area: share;
-  display: grid;
-  place-items: center;
-  justify-self: end;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  margin-top: var(--result-gap);
-  color: var(--muted);
-}
-
-.work-permalink svg { width: 25px; height: 25px; }
-.work-permalink:is(:hover, :focus-visible, [data-copied]) {
-  background: var(--surface-panel);
-  color: var(--action);
-}
-
-.work-permalink[data-copied] { position: relative; }
-.work-permalink[data-copied]::before {
-  content: "Ссылка скопирована";
-  position: absolute;
-  bottom: calc(100% + 8px);
-  right: 0;
-  padding: 10px 14px;
-  border-radius: 10px;
-  color: var(--paper);
-  background: var(--ink);
-  white-space: nowrap;
-  font-size: 14px;
-}
-
 /* На средних экранах крупные работы чередуются с парами. */
 @media (960px <= width < 1600px) {
   .works:not([data-view="list"]) > .work:nth-child(3n+1 of :not([hidden])):not(:nth-last-child(2 of :not([hidden]))) {
@@ -298,8 +267,8 @@
 
   /* Название и показатель читаются вместе, описание завершает карточку. */
   .works:not([data-view="list"]) .work:not([data-lead]) .work-details {
-    grid-template-areas: "name name name" "result link share" "description description description";
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "name name" "result link" "description description";
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto 1fr;
     column-gap: 10px;
     align-items: start;
@@ -372,8 +341,8 @@
 
     & h2, & ~ .work h2 { max-width: 13.5em; }
     & .work-details, & ~ .work .work-details {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "name name" "result share" "description description" "link link";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "name" "result" "description" "link";
       grid-template-rows: auto auto 1fr auto;
     }
   }
@@ -442,9 +411,9 @@
 }
 
 .works[data-view="list"] .work-details {
-  grid-template-columns: minmax(0, 1fr) 25% auto;
+  grid-template-columns: minmax(0, 1fr) 25%;
   grid-template-rows: auto;
-  grid-template-areas: "copy result share" "link result share";
+  grid-template-areas: "copy result" "link result";
   column-gap: var(--work-gap);
 }
 
@@ -465,8 +434,8 @@
   }
   .works[data-view="list"] .work { grid-template-columns: 124px 1fr; }
   .works[data-view="list"] .work-details {
-    grid-template-columns: minmax(0, 1fr) 44px;
-    grid-template-areas: "copy copy" "result share" "link link";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "result" "link";
     gap: 0 10px;
   }
   .works[data-view="list"] .work-result { display: flex; }
@@ -495,14 +464,13 @@
     --work-number: 36px;
     --work-body: 15px;
     --result-gap: 0px;
-    grid-template-columns: min(26vw, 96px) minmax(0, 1fr) auto;
+    grid-template-columns: min(26vw, 96px) minmax(0, 1fr);
     gap: 14px 12px;
   }
   .works[data-view="list"] :is(.work-details, .work-copy) { display: contents; }
   .works[data-view="list"] .work-copy h2 { grid-area: 1 / 2 / auto / -1; }
   .works[data-view="list"] .work-copy p { grid-area: 2 / 1 / auto / -1; margin: 0; }
-  .works[data-view="list"] .work-result { grid-area: 3 / 1 / auto / 3; }
-  .works[data-view="list"] .work-permalink { grid-area: 3 / 3; }
+  .works[data-view="list"] .work-result { grid-area: 3 / 1 / auto / -1; }
   .works[data-view="list"] .work-link { grid-area: 4 / 1 / auto / -1; margin: -8px 0; }
 }
 
@@ -552,16 +520,118 @@
 @media (hover: hover) {
   .cases-filter button:hover,
   .cases-view button[aria-pressed="false"]:hover,
-  .work-link:hover { color: var(--case-link); }
+  .work:hover .work-link { color: var(--case-link); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work:hover .work-copy h2 {
+    text-decoration: underline var(--case-link) .055em;
+    text-underline-offset: .14em;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cases-filter button::after, .work-link svg { transition: transform .32s var(--work-ease); }
-  .cases-heading button, .work-permalink { transition: color .2s, background-color .2s; }
-  .work-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  .cases-filter button::after { transition: transform .32s var(--work-ease); }
+  .cases-heading button, .work-link { transition: color .2s, background-color .2s; }
   ::view-transition-group(*) {
     animation-duration: .46s;
     animation-timing-function: cubic-bezier(.22, .7, .18, 1);
   }
   ::view-transition-group(root) { animation-duration: .2s; }
+}
+
+/* Отдельная страница проекта с обложкой из каталога. */
+.case-story h1 {
+  margin: clamp(18px, 1.6 * var(--layout-vw), 32px) 0 var(--section-heading-gap);
+  overflow-wrap: anywhere;
+}
+
+#cases.case-story .breadcrumb-list { align-items: baseline; row-gap: 0; overflow-wrap: anywhere; }
+
+.case-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(36px, 5 * var(--layout-vw), 96px);
+  align-items: center;
+}
+
+.case-overview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 1.8 * var(--layout-vw), 36px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.case-overview .work-result {
+  --work-number: clamp(64px, 6 * var(--layout-vw), 116px);
+  margin: 0;
+  font-size: clamp(17px, 1.25 * var(--layout-vw), 24px);
+}
+
+.case-brief {
+  max-width: min(100%, 50ch);
+  font-size: var(--type-copy);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.case-topics {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  color: var(--muted);
+  font-size: clamp(16px, var(--layout-vw), 20px);
+}
+
+.case-topics a, .case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  min-height: 44px;
+  font-weight: 520;
+}
+
+.case-story :is(.case-topics, .case-navigation) svg { flex: none; color: var(--case-link); }
+.case-topics svg { width: 1.1em; height: 1.1em; }
+.case-story :is(.case-navigation, .case-topics) a:hover { color: var(--case-link); }
+
+.case-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  margin-top: var(--section-heading-gap);
+  padding-top: clamp(24px, 2 * var(--layout-vw), 40px);
+  border-top: 1px solid var(--surface-line);
+  font-size: var(--type-copy);
+}
+
+.case-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 6px 16px;
+  font-weight: 540;
+  overflow-wrap: anywhere;
+}
+
+.case-next span {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: max(15px, .78em);
+  font-weight: 400;
+}
+
+@media (max-width: 899px) {
+  .case-summary { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .case-overview .work-result { --work-number: clamp(48px, 12vw, 72px); }
+  .case-overview .button { max-width: 100%; padding-inline: 16px; font-size: 16px; }
+  .case-navigation { align-items: start; flex-direction: column; }
+  .case-next { width: 100%; }
 }

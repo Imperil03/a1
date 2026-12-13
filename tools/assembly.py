@@ -42,8 +42,10 @@ def component(name, **slots):
     return template.format(**slots)
 
 
-def breadcrumbs(page, label):
-    return component('breadcrumbs', root=prefix(page), label=escape(label))
+def breadcrumbs(page, label, *, parent=None):
+    root = prefix(page)
+    item = f'<li><a href="{root}{escape(parent[0])}">{escape(parent[1])}</a></li>' if parent else ''
+    return component('breadcrumbs', root=root, parent=item, label=escape(label))
 
 
 def unique_keys(pairs):

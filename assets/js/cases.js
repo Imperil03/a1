@@ -150,31 +150,6 @@
     });
   }
 
-  // Нативное открытие ссылки в новой вкладке и контекстное меню сохраняются.
-  if (navigator.clipboard?.writeText) {
-    for (const link of list.querySelectorAll('.work-permalink')) {
-      let timer;
-      link.title = 'Скопировать ссылку на кейс';
-      link.setAttribute('aria-label', link.title + '. ' + link.closest('.work').querySelector('h2').textContent);
-      link.addEventListener('click', async event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const url = new URL(link.href);
-        url.search = '';
-        try {
-          await navigator.clipboard.writeText(url.href);
-          link.setAttribute('data-copied', '');
-          status.textContent = 'Ссылка на кейс скопирована';
-          clearTimeout(timer);
-          timer = setTimeout(() => link.removeAttribute('data-copied'), 1800);
-        } catch {
-          location.hash = url.hash;
-          status.textContent = 'Скопируйте ссылку из адресной строки';
-        }
-      });
-    }
-  }
-
   picker.addEventListener('change', () => select('category', picker.value, 'all'));
   window.addEventListener('popstate', render);
   render();
