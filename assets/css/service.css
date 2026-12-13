@@ -663,7 +663,7 @@ html:has(.process-dialog[open]){overflow:hidden}
   font-size: clamp(15px, 1.1 * var(--layout-vw), 21px);
   line-height: 1.4;
   color: var(--muted);
-  text-align: center;
+  text-align: left;
   text-wrap: balance;
 }
 .demand-example figcaption span { color: var(--demand-accent); font-weight: 550; }
