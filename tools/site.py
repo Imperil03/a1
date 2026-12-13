@@ -49,7 +49,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
         js.append('team-entrance')
     if page == HOME:
         css += ['home']
-        js += ['home', 'home-process']
+        js += ['home', 'home-journey', 'home-process']
     if is_service:
         modules = ['service', *sorted(service_groups - {'offers'})]
         css.extend(modules)

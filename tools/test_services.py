@@ -209,16 +209,33 @@ class ServiceTests(TestCase):
                 self.assertEqual(contact.count('<a '), 3)
 
     def test_home_system_and_process(self):
-        """Каналы и оглавление этапов доступны до запуска сценариев."""
+        """Кадры пути покупателя и оглавление этапов доступны до запуска сценариев."""
         source = read(HOME)
         page = Page(HOME, source)
         for name in ('monitor', 'notebook'):
             path = f'assets/home/{name}.webp'
             self.assertIn(f'{path}?v={version(path)}', source)
-        for channel in ('seo', 'ads', 'maps'):
-            self.assertIn(f'name="channel" id="channel-{channel}"', source)
-            self.assertIn(f'<label for="channel-{channel}">', source)
-            self.assertIn(f'class="signal-route route-{channel}"', source)
+        block = source.split('id="system"', 1)[1].split('</section', 1)[0]
+        self.assertEqual(source.count('assets/js/home-journey.js?v='), 1)
+        self.assertEqual(block.count('name="journey"'), 3)
+        self.assertNotIn('карты', block.lower())
+        for stage in ('promotion', 'site', 'analytics'):
+            self.assertIn(f'id="journey-{stage}"', block)
+            self.assertIn(f'<label for="journey-{stage}">', block)
+            self.assertIn(f'id="{stage}-caption"', block)
+        for text in ('консультация онлайн', 'Реклама', 'Получить консультацию', 'Отправить заявку',
+                     'Заявка отправлена', 'Яндекс Директ', 'Отправка формы', 'Пример расчёта',
+                     'Расходы на рекламу', 'Получено заявок', 'Стоимость заявки'):
+            self.assertIn(text, block)
+        self.assertEqual(block.count('class="journey-organic"'), 2)
+        self.assertIn('Путь заявки</strong>', block)
+        self.assertNotIn('Путь заявки', block.split('<figcaption>', 1)[1].split('</figcaption>', 1)[0])
+        self.assertNotIn('<form', block)
+        amounts = [int(block.split(f'data-{key}>', 1)[1].split('</b>', 1)[0]
+                       .replace('&nbsp;', '').replace(' ₽', '')) for key in ('spend', 'leads', 'price')]
+        spend, leads, price = amounts
+        self.assertEqual((spend, leads), (12000, 8))
+        self.assertEqual(price * leads, spend)
         for number in range(1, 7):
             anchor = f'process-board-step-{number}'
             self.assertEqual(page.ids[anchor], 1)
