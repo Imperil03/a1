@@ -329,8 +329,10 @@
   let frame = 0;
   let finished = false;
   let settled = false;
+  let rowStartedAt = null;
+  const lineDuration = 160;
 
-  function paint() {
+  function paint(now = performance.now()) {
     frame = 0;
     if (reduced.matches || document.hidden) return;
 
@@ -341,21 +343,16 @@
     if (finished && !passedRoute) return;
     if (routeTop >= viewport && section.hasAttribute('data-route-reveal-ready')) return;
 
-    let start = viewport * .88;
-    let travel = viewport * .69;
-    const sectionTop = section.getBoundingClientRect().top;
-    if (desktop) {
-      start = Math.min(start, routeTop - sectionTop + 24);
-      const end = Math.min(viewport * .105, start * .43);
-      travel = Math.max(1, start - end);
-    }
-    const total = (start - routeTop) / travel;
-    const readingLine = Math.min(viewport * .76, routeTop - sectionTop + 32 + Math.max(0, -sectionTop) * .35);
+    // Вся строка входит в экран сразу. Стрелки доходят до результата и без новой прокрутки.
+    const rowVisible = desktop && routeTop < viewport && !passedRoute;
+    if (rowVisible) rowStartedAt ??= now;
+    const drawn = rowStartedAt === null ? 0 : (now - rowStartedAt) / lineDuration;
     const values = lines.map(({ track }, index) => {
       if (passedRoute) return 1;
-      if (desktop) return clamp(total * lines.length - index);
+      if (desktop) return clamp(drawn - index);
+      // В колонке линия заполняется по мере входа в экран, до появления следующего пункта.
       const { top, height } = track.getBoundingClientRect();
-      return clamp((readingLine - top) / Math.max(1, height));
+      return clamp((viewport - top) / Math.max(1, height));
     });
 
     steps[0].setAttribute('data-reached', '');
@@ -374,6 +371,7 @@
     section.setAttribute('data-route-motion', '');
     section.setAttribute('data-route-reveal-ready', '');
     finished = lines.every(line => line.progress >= 1);
+    if (rowVisible && !finished) schedule();
   }
 
   function schedule() {
@@ -396,7 +394,8 @@
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('pageshow', schedule);
-  new IntersectionObserver(schedule).observe(route);
+  const observer = new IntersectionObserver(schedule);
+  steps.forEach(step => observer.observe(step));
   syncMotionPreference();
 })();
 
