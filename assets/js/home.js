@@ -161,76 +161,114 @@
   syncPlaybackState();
 })();
 
-/* home-narrative-motion */
+/* Путь проекта. У каждого изгиба свой контур и ось, по которой он открывается. */
 (() => {
   'use strict';
+  const list = document.querySelector('#process .project-process');
+  if (!list || !('IntersectionObserver' in window)) return;
 
-  const page = document.querySelector('body.type-study');
-  if (!page || page.dataset.homeNarrativeMotion === 'ready') return;
-  page.dataset.homeNarrativeMotion = 'ready';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = matchMedia('(min-width: 960px)');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  const steps = [...list.children];
+  const numbers = steps.map(step => step.querySelector('.process-number'));
+  let turns = [];
+  let visible = false;
+  let frame = 0;
+  let position;
+  let previousTime;
 
-  // The selected system diagram is static.
-  const system = page.querySelector('#system');
-  if (system) system.dataset.homeSystemMotion = 'static';
+  function prepare(step, index) {
+    const ribbon = step.querySelector(wide.matches ? '.process-ribbon--wide' : '.process-ribbon--narrow');
+    let total = 0;
+    const paths = [...ribbon.querySelectorAll('[data-trace]')].map((piece, part) => {
+      const mask = svg('mask');
+      mask.id = 'ribbon-' + index + '-' + part;
+      const stroke = svg('path');
+      stroke.setAttribute('d', piece.dataset.trace);
+      stroke.setAttribute('fill', 'none');
+      stroke.setAttribute('stroke', 'white');
+      stroke.setAttribute('stroke-width', wide.matches ? 54 : 26);
+      stroke.setAttribute('pathLength', 1);
+      stroke.setAttribute('stroke-dasharray', '1 2');
+      mask.append(stroke);
+      ribbon.append(mask);
+      const start = total;
+      const length = stroke.getTotalLength();
+      total += length;
+      return { piece, mask, stroke, start, length };
+    });
+    return { ribbon, paths, total };
+  }
 
-  const process = page.querySelector('#process .project-process');
-  if (!process) return;
-
-  // Без скрипта каждый этап сразу содержит описание и свою команду.
-  const steps = [...process.children].map(item => {
-    const heading = item.querySelector('h3');
-    const copy = item.querySelector('.process-description p');
-    const board = item.querySelector('.process-workboard');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-controls', copy.id + ' ' + board.id);
-    button.append(...heading.childNodes);
-    heading.append(button);
-    return { button, copy, board };
-  });
-
-  const columns = matchMedia('(min-width: 901px)');
-  let selected = steps[0];
-
-  function selectStep(next, expand = true) {
-    selected = next;
-    for (const step of steps) {
-      const expanded = step === selected && expand;
-      // В двух колонках карточка остаётся у последнего выбранного этапа.
-      const showBoard = step === selected && (columns.matches || expanded);
-      step.button.setAttribute('aria-expanded', String(expanded));
-      step.button.setAttribute('aria-current', showBoard ? 'step' : 'false');
-      step.copy.hidden = !expanded;
-      step.board.toggleAttribute('inert', !showBoard);
+  function draw(turn, progress) {
+    if (turn.progress === progress) return;
+    turn.progress = progress;
+    for (const { piece, mask, stroke, start, length } of turn.paths) {
+      const part = clamp((turn.total * progress - start) / length);
+      piece.style.setProperty('--trace', part === 1 ? 'none' : 'url(#' + mask.id + ')');
+      stroke.setAttribute('stroke-dashoffset', (1 - part).toFixed(4));
+      stroke.setAttribute('opacity', Math.min(1, part * 9));
     }
   }
 
-  for (const step of steps) {
-    step.button.addEventListener('click', () => {
-      const expand = step.copy.hidden;
-      selectStep(step, expand);
-      if (!expand) return;
-      // При смене этапа на телефоне предыдущая карточка может уйти из-под пальца.
-      const heading = step.button.getBoundingClientRect();
-      const board = step.board.getBoundingClientRect();
-      if (heading.top < 0 || board.bottom > innerHeight || board.top < 0) {
-        const target = columns.matches ? process : step.button;
-        target.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
+  function paint(now) {
+    frame = 0;
+    if (!visible || reduced.matches || document.hidden) return;
+    const line = innerHeight * .73;
+    const target = turns.reduce((sum, { ribbon }) => {
+      const rect = ribbon.getBoundingClientRect();
+      return sum + clamp((line - rect.top) / rect.height);
+    }, 0);
+
+    // При входе в середину раздела пройденная часть уже видна.
+    position ??= list.getBoundingClientRect().top < 0 ? target : 0;
+    const dt = Math.min(40, now - previousTime || 16);
+    previousTime = now;
+    // Сохраняем последовательность на резком взмахе, не задерживая прокрутку.
+    const lag = target - position;
+    const distance = Math.min(Math.abs(lag), wide.matches ? 3 : 1.8);
+    const advance = Math.min(dt / 205, distance * (1 - Math.exp(-dt / 78)));
+    position = distance < .002 ? target : target - Math.sign(lag) * (distance - advance);
+
+    numbers.forEach((number, index) => {
+      const arrival = clamp((position - index + .27) / .27);
+      number.style.setProperty('--arrival', (arrival * (2 - arrival)).toFixed(3));
+      if (turns[index]) draw(turns[index], clamp(position - index));
     });
+    list.classList.add('is-tracing');
+    if (position !== target) schedule();
   }
 
-  function openLinkedStep() {
-    const step = steps.find(({ board, copy }) => location.hash === '#' + board.id || location.hash === '#' + copy.id);
-    if (step) selectStep(step);
+  function schedule() {
+    if (visible && !frame && !document.hidden && !reduced.matches) frame = requestAnimationFrame(paint);
   }
 
-  process.style.setProperty('--process-count', steps.length);
-  selectStep(selected);
-  process.classList.add('is-ready');
-  openLinkedStep();
-  columns.addEventListener('change', () => selectStep(selected, !selected.copy.hidden));
-  window.addEventListener('hashchange', openLinkedStep);
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    position = undefined;
+    previousTime = undefined;
+    list.classList.remove('is-tracing');
+    for (const turn of turns) turn.paths.forEach(({ mask }) => mask.remove());
+    turns = reduced.matches ? [] : steps.slice(0, -1).map(prepare);
+    schedule();
+  }
+
+  new IntersectionObserver(entries => {
+    // При загрузке по якорю в одной пачке бывают положения до и после перехода.
+    visible = entries.at(-1).isIntersecting;
+    schedule();
+  }, { rootMargin: '120px 0px' }).observe(list);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(list);
+  reduced.addEventListener('change', reset);
+  wide.addEventListener('change', reset);
+  document.addEventListener('visibilitychange', schedule);
+  window.addEventListener('pageshow', schedule);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', schedule, { passive: true });
+  reset();
 })();
 
 /* link-effects */
