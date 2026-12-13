@@ -2,16 +2,15 @@
 .contacts-page {
   --contacts-link: #b83c09;
   --contacts-pad: var(--content-inset);
-  --contacts-gap: clamp(48px, 4.5vw, 72px);
+  --contacts-gap: clamp(48px, 4.5 * var(--layout-vw), 72px);
   --contacts-edge: calc(var(--contacts-gap) / 2);
-  --contacts-columns: clamp(20px, 2vw, 40px);
-  --contacts-inset: clamp(22px, 2.2vw, 46px);
+  --contacts-columns: clamp(20px, 2 * var(--layout-vw), 40px);
+  --contacts-inset: clamp(22px, 2.2 * var(--layout-vw), 46px);
   --contacts-radius: 16px;
-  --contacts-copy: clamp(17px, 1.32vw, 24px);
 }
 .contacts-page main {
-  --section-heading-gap: clamp(18px, 1.6vw, 30px);
-  font-size: var(--contacts-copy);
+  --contacts-summary-gap: clamp(18px, 1.6 * var(--layout-vw), 30px);
+  font-size: var(--type-copy);
   line-height: 1.45;
 }
 .contacts-page main ::selection { color: #fff; background: var(--ink); }
@@ -35,22 +34,22 @@
   color: var(--contacts-link);
   text-decoration-color: currentColor;
 }
-.contacts-page main h2, .contacts-page h3 {
+.contacts-documents h2, .contacts-careers h2, .contacts-page h3 {
   font-weight: 550;
   line-height: 1.12;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.contacts-page main h2 { font-size: clamp(30px, 2.5vw, 48px); }
-.contacts-page main :is(h3, .contacts-careers h2) { font-size: clamp(24px, 2vw, 38px); }
+.contacts-documents h2 { font-size: var(--type-subheading); }
+.contacts-page h3, .contacts-careers h2 { font-size: var(--type-item-title); }
 .copy-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
 
 /* Первый экран */
 .contacts-intro {
-  padding: clamp(8px, .65vw, 14px) var(--contacts-pad) var(--contacts-edge);
+  padding: clamp(8px, .65 * var(--layout-vw), 14px) var(--contacts-pad) var(--contacts-edge);
   background: var(--hero-surface);
 }
-.contacts-path { margin-bottom: clamp(10px, 1vw, 24px); }
+.contacts-path { margin-bottom: clamp(10px, 1 * var(--layout-vw), 24px); }
 .contacts-path .breadcrumb-list { align-items: center; line-height: inherit; }
 .contacts-path a {
   display: flex;
@@ -59,7 +58,7 @@
   text-decoration-color: currentColor;
 }
 .contacts-hero {
-  --portrait-inset: clamp(14px, 1.2vw, 26px);
+  --portrait-inset: clamp(14px, 1.2 * var(--layout-vw), 26px);
   display: grid;
   grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
   gap: var(--contacts-columns);
@@ -71,20 +70,20 @@
 .contacts-lead {
   max-width: 47ch;
   margin-top: 22px;
-  font-size: clamp(18px, 1.42vw, 26px);
+  font-size: var(--type-copy);
   text-wrap: balance;
 }
 .contacts-direct { margin: 26px 0; }
 .contacts-direct .copy-line + .copy-line { margin-top: 8px; }
 .contacts-direct a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.24; }
 .contacts-phone {
-  font-size: clamp(30px, 2.5vw, 44px);
+  font-size: var(--type-metric);
   letter-spacing: -.03em;
   font-weight: 580;
 }
 .contacts-email {
   color: var(--contacts-link);
-  font-size: clamp(22px, 1.75vw, 32px);
+  font-size: var(--type-item-title);
   letter-spacing: -.02em;
   text-decoration-color: transparent;
 }
@@ -94,19 +93,19 @@
   align-items: center;
   gap: 9px;
   color: var(--muted);
-  font-size: clamp(16px, 1.22vw, 22px);
+  font-size: var(--type-card-copy);
 }
 .contacts-hours svg { width: 1.2em; height: 1.2em; color: var(--action); }
 .channel-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(10px, .85vw, 18px);
+  gap: clamp(10px, .85 * var(--layout-vw), 18px);
 }
 .channel-actions .button {
-  min-height: clamp(54px, 4.05vw, 68px);
+  min-height: 58px;
   gap: .6em;
-  padding: 14px clamp(16px, 1.55vw, 28px);
-  font-size: clamp(16px, 1.26vw, 22px);
+  padding: 14px clamp(16px, 1.55 * var(--layout-vw), 28px);
+  font-size: clamp(17px, .98 * var(--layout-vw), 19px);
 }
 .channel-actions .button:not(.button-primary) { border: 1px solid var(--surface-line); background: #fff; }
 .channel-actions .button:not(.button-primary):hover { background: var(--surface-panel); border-color: var(--surface-control); }
@@ -138,7 +137,7 @@
   transform-origin: 51% 30%;
 }
 .contacts-person strong {
-  font-size: clamp(30px, 2.7vw, 52px);
+  font-size: clamp(26px, 1.85 * var(--layout-vw), 36px);
   font-weight: 550;
   line-height: 1.08;
   letter-spacing: -.035em;
@@ -156,7 +155,7 @@
 @media (min-width: 1800px) {
   .contacts-person {
     grid-template-columns: minmax(0, 355px) minmax(0, 1fr);
-    gap: clamp(46px, 3.6vw, 90px);
+    gap: clamp(46px, 3.6 * var(--layout-vw), 90px);
     width: 100%;
     max-width: 1060px;
     justify-self: center;
@@ -167,11 +166,10 @@
 
 /* Вся карточка выбирает карту. Телефон и копирование работают независимо. */
 .contacts-route {
-  padding: var(--contacts-edge) var(--contacts-pad);
+  padding: var(--section-pad) var(--contacts-pad);
   background: var(--surface-panel);
 }
 .contacts-page main #route-title {
-  font-size: clamp(min(30px, var(--page-title-size)), 3.4vw, 64px);
   margin-bottom: var(--section-heading-gap);
 }
 .office-layout {
@@ -189,7 +187,7 @@
   align-items: center;
   gap: 2px 12px;
   min-width: 0;
-  padding: 16px clamp(20px, 1.8vw, 40px);
+  padding: 16px clamp(20px, 1.8 * var(--layout-vw), 40px);
   background: var(--paper);
   border: 1px solid var(--surface-line);
   border-radius: var(--contacts-radius);
@@ -205,7 +203,7 @@
 }
 .office-select {
   color: var(--contacts-link);
-  font-size: clamp(15px, 1.09vw, 20px);
+  font-size: clamp(15px, 1.09 * var(--layout-vw), 20px);
 }
 .office-select svg, .careers-link svg { width: 1.16em; height: 1.16em; flex: none; }
 .office-select::after {
@@ -225,7 +223,7 @@
 .office address {
   grid-column: 1/-1;
   color: var(--text-body);
-  font-size: clamp(16px, 1.23vw, 22px);
+  font-size: var(--type-card-copy);
   text-wrap: balance;
   line-height: 1.4;
   min-height: 44px;
@@ -256,7 +254,7 @@
 }
 .office-map figcaption {
   padding: 16px 22px;
-  font-size: clamp(17px, 1.25vw, 22px);
+  font-size: var(--type-card-copy);
   font-weight: 550;
 }
 .map-hint { display: none; }
@@ -291,7 +289,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: clamp(20px, 1.62vw, 30px);
+  font-size: var(--type-card-title);
   font-weight: 500;
   letter-spacing: -.02em;
 }
@@ -302,16 +300,16 @@
   flex-wrap: wrap;
   gap: 0 22px;
   margin: 12px 0 18px;
-  font-size: clamp(16px, 1.2vw, 22px);
+  font-size: var(--type-card-copy);
 }
 .company-numbers > div { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .company-numbers dt { color: var(--muted); }
 .company-numbers dd { font-variant-numeric: tabular-nums; font-weight: 550; gap: 0; }
 .company-download {
-  padding: 14px clamp(16px, 1.35vw, 26px);
+  padding: 14px clamp(16px, 1.35 * var(--layout-vw), 26px);
   gap: 12px;
   max-width: 100%;
-  font-size: clamp(16px, 1.12vw, 21px);
+  font-size: var(--type-card-copy);
 }
 .company-download svg { flex: none; width: 1.25em; height: 1.25em; }
 #all-requisites {
@@ -319,7 +317,7 @@
   padding: var(--contacts-inset);
   border: 1px solid var(--surface-line);
   border-radius: var(--contacts-radius);
-  font-size: clamp(16px, 1.15vw, 22px);
+  font-size: var(--type-card-copy);
 }
 .requisites-heading {
   display: flex;
@@ -327,7 +325,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 24px;
-  margin-bottom: var(--section-heading-gap);
+  margin-bottom: var(--contacts-summary-gap);
 }
 
 .requisites-heading button {
@@ -409,7 +407,7 @@
   gap: 10px var(--contacts-columns);
   flex-wrap: wrap;
   margin-bottom: var(--contacts-gap);
-  padding-block: clamp(22px, 1.75vw, 38px);
+  padding-block: clamp(22px, 1.75 * var(--layout-vw), 38px);
 }
 .contacts-careers p { margin-top: 6px; }
 .contacts-careers p a { display: inline-block; padding-block: 10px; margin-block: -10px; min-height: 44px; }
@@ -452,7 +450,6 @@
     --contacts-edge: 22px;
     --contacts-columns: 16px;
     --contacts-inset: 20px;
-    --contacts-copy: 16px;
   }
   .contacts-page main { --section-heading-gap: 18px; }
   .contacts-hero, .office-layout, .contacts-documents { grid-template-columns: 100%; }
@@ -461,7 +458,7 @@
   .contacts-lead { margin-top: 16px; font-size: 17px; }
   .contacts-direct { margin: 18px 0 22px; }
   .contacts-direct .copy-line + .copy-line { margin-top: 4px; }
-  .contacts-phone { font-size: clamp(25px, 7.15vw, 32px); }
+  .contacts-phone { font-size: clamp(25px, 7.15 * var(--layout-vw), 32px); }
   .contacts-email { font-size: 21px; }
   .contacts-hours { margin-top: 8px; font-size: 16px; }
   .channel-actions { gap: 10px; }
@@ -475,14 +472,12 @@
   .contacts-person img { object-position: 50% 17%; transform: scale(1.32); }
   .contacts-person strong { font-size: 22px; max-width: none; letter-spacing: -.025em; }
   .contacts-person figcaption span { font-size: 15px; line-height: 1.35; margin-top: 6px; }
-  .contacts-page main #route-title { font-size: clamp(32px, 7vw, 40px); }
   .office { padding: 11px 18px; gap: 0 8px; }
   .office-select { font-size: 14px; gap: 4px; }
   .office address { justify-content: space-between; }
   .office-phone { font-size: 18px; }
   .office-map { grid-template-rows: clamp(300px, 44svh, 360px) auto; scroll-margin-top: 24px; }
   .office-map figcaption { padding: 14px 16px; }
-  .contacts-page main :is(.billing h2, .company-summary h2, .contacts-careers h2) { font-size: clamp(24px, 6vw, 30px); }
   .billing h2, .company-summary h2 { margin-bottom: 10px; }
   .billing-channels { margin-block: 10px; }
   .billing-channels a { font-size: 18px; }
@@ -509,7 +504,7 @@
     flex: 1 1 auto;
     min-height: 48px;
     padding: 10px 8px;
-    font-size: clamp(14px, 4vw, 17px);
+    font-size: clamp(14px, 4 * var(--layout-vw), 17px);
   }
   .contacts-quick a:first-child { background: var(--surface-panel); }
   .copy-feedback:not(:empty) { bottom: calc(84px + env(safe-area-inset-bottom)); }
@@ -528,7 +523,7 @@
   .company-details .copy-line { justify-content: space-between; }
   #all-requisites { border: 0; padding-inline: 0; }
   .billing-channels .copy-line { gap: 0; }
-  .billing-channels [href^="mailto:"] { font-size: clamp(16px, 4.35vw, 18px); }
+  .billing-channels [href^="mailto:"] { font-size: clamp(16px, 4.35 * var(--layout-vw), 18px); }
 }
 @media (max-width: 389px) {
   .contacts-page { --contacts-inset: 16px; }
@@ -541,6 +536,8 @@
 }
 @media (max-width: 359px) {
   .contacts-page { --contacts-pad: 16px; }
+  .company-numbers { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .company-numbers > div { flex-direction: column; align-items: flex-start; gap: 0; }
   .channel-actions .button { padding-inline: 8px; }
   .office-select { font-size: 13px; }
   .contacts-person strong { font-size: 19px; }

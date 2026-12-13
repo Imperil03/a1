@@ -1,4 +1,4 @@
-/* Full-width service list on the homepage. */
+/* Единое оформление предложений на главной и в услугах. */
 #services[data-services-layout="list"] > .svc-root {
   padding-block: clamp(56px, 5vw, 100px);
 }
@@ -6,7 +6,7 @@
 .services-list {
   --service-icon-size: clamp(34px, 4vw, 60px);
   --service-column-gap: clamp(12px, 1.5vw, 28px);
-  --service-price-size: clamp(22px, 1.63vw, 36px);
+  --service-price-size: var(--type-rate);
   border-block-end: 1px solid var(--line);
 }
 
@@ -53,7 +53,7 @@
 
 .services-list .offer-title {
   grid-area: title;
-  font-size: clamp(21px, 1.85vw, 38px);
+  font-size: var(--type-item-title);
   font-weight: 550;
   line-height: 1.14;
   letter-spacing: -.028em;
@@ -62,14 +62,15 @@
 
 .services-list .offer-copy {
   grid-area: copy;
-  max-inline-size: 68ch;
-  color: var(--text-body);
-  font-size: clamp(16px, 1.03vw, 21px);
-  line-height: 1.48;
+  max-inline-size: 62ch;
+  color: #403545;
+  font-size: clamp(18px, 1.23 * var(--layout-vw), 21px);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .services-list .offer-copy p + p {
-  margin-block-start: .4em;
+  margin-block-start: .55em;
 }
 
 .services-list .offer-price {
@@ -83,7 +84,8 @@
 
 .services-list .offer-price-caption {
   color: var(--muted);
-  font-size: clamp(13px, .82vw, 16px);
+  font-size: clamp(14px, .92 * var(--layout-vw), 17px);
+  line-height: 1.45;
 }
 
 .services-list .offer-price strong {
@@ -201,7 +203,8 @@
 
 @media (min-width: 1280px) {
   .services-list .offer-link {
-    grid-template-columns: var(--service-icon-size) minmax(0, 1fr) minmax(0, 1.65fr) auto 36px;
+    grid-template-columns: var(--service-icon-size) minmax(0, 1fr) minmax(0, 1.62fr) auto 36px;
+    padding-block: clamp(26px, 1.75 * var(--layout-vw), 34px);
     grid-template-areas: "symbol title copy price arrow";
   }
 
@@ -210,12 +213,7 @@
   }
 }
 
-@media (min-width: 1800px) {
-  .services-list {
-    --service-price-size: clamp(32px, 1.65vw, 36px);
-  }
-
-  .services-list .offer-price-caption {
-    font-size: 16px;
-  }
+@media (max-width: 759px) {
+  .services-list .offer-copy { font-size: 17px; }
+  .services-list .offer-link { row-gap: 16px; }
 }

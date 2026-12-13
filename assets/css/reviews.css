@@ -1,91 +1,61 @@
 /* Оценки площадок и отзывы. Без JS все карточки видны в порядке источника. */
 #reviews {
-  --review-score: #bb3c09;
-  --review-rule: var(--surface-line);
+  --review-score: #b63d0c;
   --review-control: var(--ink);
   --review-icon: var(--paper);
-  --review-small: clamp(14px, .99vw, 17px);
-  --review-gap: clamp(11px, .9vw, 18px);
+  --review-small: clamp(14px, .87 * var(--layout-vw), 16px);
+  --review-gap: clamp(14px, 1.12 * var(--layout-vw), 22px);
 }
 
 #reviews > .section-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--section-heading-gap) 24px;
   align-items: center;
-  padding-block: clamp(70px, 6.1vw, 136px);
+  padding-block: clamp(60px, 5 * var(--layout-vw), 96px);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(32px, 3 * var(--layout-vw), 56px) clamp(24px, 4.3 * var(--layout-vw), 80px);
 }
-
-#reviews .reviews-layout {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 2fr);
-  column-gap: clamp(28px, 3.5vw, 88px);
-  align-items: start;
-}
-
-#reviews .reviews-sidebar {
-  align-self: stretch;
+#reviews h2 { grid-area: 1 / 1; margin: 0; font-size: var(--type-heading); }
+#reviews .reviews-layout,
+#reviews .reviews-sidebar { display: contents; }
+#reviews .review-navigation { grid-area: 1 / 3; justify-self: end; align-self: center; margin: 0; }
+#reviews .reviews-platforms {
   display: flex;
-  flex-direction: column;
-  gap: clamp(22px, 2.2vw, 50px);
-}
-
-#reviews h2 {
-  grid-area: 1 / 1;
+  grid-area: 1 / 2;
+  align-items: center;
+  justify-self: start;
   margin: 0;
-  font-size: var(--type-heading);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -.035em;
-  text-wrap: balance;
+  gap: clamp(16px, 2.2 * var(--layout-vw), 42px);
 }
-
+#reviews .reviews-platforms li { min-width: 0; border: 0; }
+#reviews .reviews-platform {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  font-weight: 530;
+  line-height: 1.2;
+  text-decoration: none;
+  height: auto;
+  min-height: 44px;
+  padding: 6px 0;
+  gap: 9px;
+  font-size: clamp(16px, 1.05 * var(--layout-vw), 20px);
+  white-space: nowrap;
+}
+#reviews .reviews-platform img { height: auto; aspect-ratio: 1; object-fit: contain; width: clamp(23px, 1.75 * var(--layout-vw), 32px); }
+#reviews .review-platform-rating {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.035em;
+  margin-left: 3px;
+  font-size: clamp(21px, 1.43 * var(--layout-vw), 27px);
+  font-weight: 600;
+  color: var(--review-score);
+}
 #reviews .reviews-platforms,
 #reviews .review-track {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-#reviews .reviews-platforms {
-  display: grid;
-  grid-auto-rows: 1fr;
-  flex: 1;
-}
-
-#reviews .reviews-platforms li + li { border-top: 1px solid var(--review-rule); }
-
-#reviews .reviews-platform {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 100%;
-  min-height: clamp(62px, 4.7vw, 99px);
-  padding-block: clamp(13px, 1.2vw, 22px);
-  color: inherit;
-  font-weight: 530;
-  font-size: clamp(17px, 1.4vw, 27px);
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-#reviews .reviews-platform img {
-  width: clamp(26px, 2.2vw, 41px);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-
-#reviews .review-platform-rating {
-  margin-left: auto;
-  font-size: clamp(30px, 2.5vw, 52px);
-  font-weight: 540;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -.035em;
-  color: var(--review-score);
 }
 
 #reviews .track-controls { display: flex; gap: 9px; }
@@ -122,9 +92,10 @@
 
 /* Контроллер листания читает число видимых отзывов из текущей сетки. */
 #reviews .review-track {
-  --reviews-visible: 4;
+  --reviews-visible: 3;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-area: 2 / 1 / 3 / -1;
+  grid-template-columns: repeat(var(--reviews-visible), minmax(0, 1fr));
   gap: clamp(16px, 1.18vw, 26px);
   min-width: 0;
   outline-offset: 5px;
@@ -145,11 +116,11 @@
   min-width: 0;
   min-height: 0;
   height: auto;
-  padding: clamp(18px, 1.55vw, 32px);
+  padding: clamp(22px, 1.8 * var(--layout-vw), 34px);
   background: #fff;
   color: var(--ink);
   border: 1px solid var(--surface-line);
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow: none;
 }
 
@@ -163,7 +134,7 @@
 }
 
 #reviews .review-meta strong {
-  font-size: clamp(16px, 1.18vw, 21px);
+  font-size: clamp(17px, 1.05 * var(--layout-vw), 20px);
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: -.016em;
@@ -176,7 +147,7 @@
   grid-row: 1 / 3;
   align-self: start;
   margin-top: 1px;
-  font-size: var(--review-small);
+  font-size: clamp(13px, .85 * var(--layout-vw), 16px);
   font-weight: 400;
   white-space: nowrap;
   line-height: 1.45;
@@ -186,15 +157,16 @@
 #reviews .review-card blockquote {
   flex: none;
   margin: 0;
-  font-size: clamp(18px, 1.27vw, 22px);
+  font-size: clamp(18px, 1.15 * var(--layout-vw), 22px);
   font-weight: 415;
-  line-height: 1.43;
-  letter-spacing: -.007em;
+  line-height: 1.5;
+  letter-spacing: -.012em;
   color: var(--text-body);
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
+#reviews .review-actions:not(:has([open])) { padding-top: 8px; }
 #reviews .review-actions {
   display: flex;
   flex-wrap: wrap;
@@ -242,8 +214,8 @@
 #reviews .review-actions:has([open]) .review-source { max-width: calc(100% - 6.25em); }
 
 #reviews :is(.service-all-reviews, .about-more) {
-  grid-area: 1 / 2;
-  justify-self: end;
+  grid-area: auto / 1 / auto / -1;
+  justify-self: start;
   margin: 0;
 }
 
@@ -254,52 +226,51 @@
   text-decoration: underline;
   text-underline-offset: .2em;
   color: #b23d09;
-  font-size: clamp(17px, 1.22vw, 22px);
+  font-size: var(--type-card-copy);
   font-weight: 530;
 }
 
-@media (max-width: 1150px) {
-  #reviews .reviews-layout { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
-  #reviews .review-track { --reviews-visible: 2; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1250px) {
+  #reviews .review-track { --reviews-visible: 2; }
 }
-
-@media (max-width: 880px) {
-  #reviews > .section-inner {
-    padding-block: clamp(34px, 6.4vw, 66px);
-    gap: 0 16px;
-  }
-  #reviews .reviews-layout, #reviews .reviews-sidebar { display: contents; }
+@media (max-width: 1150px) {
+  #reviews > .section-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 22px 18px; }
+  #reviews .reviews-platforms { grid-area: 2 / 1 / 3 / -1; gap: clamp(18px, 4vw, 48px); }
   #reviews .review-navigation { grid-area: 1 / 2; }
+  #reviews .review-track { grid-area: 3 / 1 / 4 / -1; }
+}
+@media (max-width: 760px) {
+  #reviews > .section-inner { padding-block: 54px; gap: 20px 12px; }
+  #reviews .review-track { --reviews-visible: 1; }
+  #reviews .review-card { padding: 20px; }
+  #reviews .review-card blockquote { font-size: 17px; }
   #reviews .reviews-platforms {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    gap: 4px;
-    margin-block: 16px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    align-items: start;
+    gap: 8px;
   }
-  #reviews .reviews-platforms li + li { border: none; }
-  #reviews .reviews-platform { height: auto; min-height: 44px; gap: 7px; padding: 6px 0; font-size: 15px; }
-  #reviews .review-platform-rating { font-size: 16px; font-weight: 650; margin-left: 0; }
-  #reviews .review-track { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #reviews :is(.service-all-reviews, .about-more) { grid-area: auto / 1 / auto / -1; justify-self: start; }
-  #reviews .service-all-reviews { margin-top: clamp(12px, 1.8vw, 24px); }
-  #reviews .about-more { margin-top: clamp(22px, 2.35vw, 44px); }
+  #reviews .reviews-platform {
+    font-size: clamp(12px, 3.4vw, 16px);
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0;
+    text-align: center;
+  }
+  #reviews .review-platform-rating { font-size: 16px; margin: 0; }
+  #reviews .reviews-platform img { width: 24px; }
+  #reviews .review-meta { gap: 6px; }
+}
+@media (max-width: 665px) {
+  #reviews .reviews-platform { line-height: 1.3; }
 }
 
 @media (max-width: 700px) {
-  #reviews .review-track { --reviews-visible: 1; grid-template-columns: minmax(0, 1fr); }
   #reviews .review-actions { margin-bottom: -3px; }
   #reviews .review-source, #reviews .review-disclosure summary { min-height: 40px; }
-}
-
-@media (max-width: 665px) {
-  #reviews h2 { font-size: clamp(29px, 8vw, 40px); }
   #reviews .track-controls { gap: 6px; }
   #reviews .track-controls button { width: 44px; }
-  #reviews .reviews-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #reviews .reviews-platform { flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.3; text-align: center; }
-  #reviews .reviews-platform img { width: 24px; height: 24px; }
-  #reviews .review-platform-rating { font-size: 14px; }
 }
 
 /* Переносим дату к звёздам, когда имя и дата перестают помещаться рядом. */

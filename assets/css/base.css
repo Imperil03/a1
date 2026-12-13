@@ -515,8 +515,23 @@ svg {
 
 .type-study {
   --type-section-gap: clamp(80px, 8.5 * var(--layout-vw), 192px);
-  --type-heading: clamp(38px, 5.5 * var(--layout-vw), 112px);
-  --type-copy: clamp(19px, 1.4 * var(--layout-vw), 27px);
+  --type-heading: clamp(clamp(28px, 6vw + 9px, 40px), 4.2 * var(--layout-vw), 80px);
+  --type-copy: clamp(18px, 1.16 * var(--layout-vw), 21px);
+  --type-item-title: clamp(22px, 1.72 * var(--layout-vw), 32px);
+  --type-card-title: clamp(22px, 1.6 * var(--layout-vw), 30px);
+  --type-card-copy: clamp(16px, 1.04 * var(--layout-vw), 19px);
+  --type-result: clamp(36px, 2.45 * var(--layout-vw), 46px);
+  --type-subheading: clamp(26px, 2.22 * var(--layout-vw), 42px);
+  --type-rate: clamp(24px, 1.88 * var(--layout-vw), 34px);
+  --type-emphasis: clamp(22px, 1.47 * var(--layout-vw), 28px);
+  --type-caption: clamp(15px, 1.03 * var(--layout-vw), 18px);
+  --type-card-name: clamp(19px, 1.35 * var(--layout-vw), 26px);
+  --type-metric: clamp(30px, 2.24 * var(--layout-vw), 42px);
+  --type-project-title: clamp(21px, 1.42 * var(--layout-vw), 27px);
+  --type-project-copy: clamp(16px, .97 * var(--layout-vw), 18px);
+  --type-project-result: clamp(30px, 1.9 * var(--layout-vw), 36px);
+  --type-metric-large: clamp(46px, 4.2 * var(--layout-vw), 80px);
+  --section-pad: clamp(60px, 5.6 * var(--layout-vw), 108px);
   /* В точке перестроения первого экрана на планшете размер остаётся 46px. */
   --page-title-size: clamp(clamp(28px, 9.9vw - 5px, 46px), 5.57 * var(--layout-vw), 106px);
 }
@@ -685,7 +700,14 @@ svg {
   align-items: start;
 }
 
-.type-study .home-section h2 {
+/* Крупные заголовки разделов. Строки каталога и прайса используют размеры для своей роли. */
+.type-study .home-section h2,
+.type-study .svc-heading h2,
+.type-study .service-content__title,
+.type-study .career-inner h2,
+.type-study .price-factors h2,
+.type-study .contacts-route h2,
+.about-page main > .section h2 {
   font-size: var(--type-heading);
   font-weight: 500;
   line-height: 1.05;
@@ -872,8 +894,11 @@ svg {
 
 @media (max-width: 700px) {
   .type-study {
-    --type-heading: clamp(38px, 8vw, 52px);
-    --type-copy: 19px;
+    --type-copy: 17px;
+    --type-item-title: 21px;
+    --type-emphasis: 20px;
+    --type-subheading: clamp(24px, 6vw, 30px);
+    --section-pad: 56px;
   }
 }
 
@@ -1365,7 +1390,7 @@ svg {
 
 #footer .footer-contact h2 {
   margin: 0 0 12px;
-  font-size: clamp(35px, 4.6vw, 78px);
+  font-size: clamp(35px, 3.68 * var(--layout-vw), 68px);
   font-weight: 560;
   letter-spacing: -.037em;
   line-height: 1.03;

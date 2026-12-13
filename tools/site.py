@@ -132,7 +132,6 @@ def layout(page, name, spec=None):
             copy = f'<div class="contact-paragraphs">{copy}</div>'
         slots.update(
             source=' data-source-section="contact-title"' if spec is not None else '',
-            conversation='' if page == HOME else read('tools/components/contact-art.html.in').format(root=root),
             contact_heading=escape(content.get('heading', 'Обсудим ваш проект?')),
             copy=copy,
             response=f'<p class="response-time">{escape(response)}</p>' if response else '',

@@ -522,13 +522,6 @@ main>.services-lab {
   color: #382317;
 }
 
-.svc-root .svc-heading h2 {
-  font-size: clamp(32px,3.6cqw,52px);
-  line-height: 1.15;
-  letter-spacing: -.03em;
-  font-weight: 500;
-}
-
 .svc-root svg {
   display: block;
   width: 24px;
@@ -546,9 +539,6 @@ main>.services-lab {
     padding: 40px 22px;
   }
 
-  .svc-root .svc-heading h2 {
-    font-size: 32px;
-  }
 }
 
 @media (max-width:600px) {
@@ -819,9 +809,10 @@ main>.services-lab {
 }
 
 .type-study .home-hero--flow .hero-description {
-  font-size: clamp(19px, 1.35vw, 24px);
-  max-width: 60ch;
+  max-width: 65ch;
+  font-size: var(--type-copy);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .type-study .home-hero--flow .hero-facts {
@@ -831,76 +822,97 @@ main>.services-lab {
 }
 
 .type-study .home-hero--flow .hero-facts dt {
-  font-size: clamp(30px, 2.2vw, 44px);
+  font-size: var(--type-metric);
   font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -.032em;
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .type-study .home-hero--flow .hero-facts { column-gap: clamp(12px, 2.2 * var(--layout-vw), 42px); }
+  .type-study .home-hero--flow .hero-facts > div {
+    padding-inline: 0;
+    padding-top: clamp(16px, 1.3 * var(--layout-vw), 24px);
+    border-left: 0;
+    border-top: 1px solid #d8d1cd;
+  }
+  .type-study .home-hero--flow .hero-facts dd { margin-top: 12px; }
+}
+
+@media (max-width: 599px) {
+  .type-study .home-hero--flow .hero-facts > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .type-study .home-hero--flow .hero-facts dt { font-size: clamp(22px, 6.65vw, 30px); }
+  .type-study .home-hero--flow .hero-facts dd { margin: 0; }
 }
 
 .type-study .home-hero--flow .hero-facts dd {
   font-size: clamp(15px, .95vw, 18px);
 }
 
-.type-study .svc-root .svc-heading h2 {
-  font-size: var(--type-heading);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-
-.type-study .section-heading p,
-
-.type-study .case-grid {
-  gap: clamp(20px, 1.7vw, 44px);
-}
-
-.type-study .case-tile {
-  min-height: clamp(420px, 32vw, 700px);
-  padding: clamp(28px, 2.8vw, 60px);
-}
-
-.type-study .case-tile h3 {
-  font-size: clamp(27px, 2.05vw, 44px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -.025em;
-}
-
-.type-study .case-result {
-  margin-top: clamp(40px, 4vw, 88px);
-}
-
-.type-study .case-result strong {
-  font-size: clamp(54px, 4.8vw, 106px);
-  font-weight: 550;
-}
-
-.type-study .case-result > span {
-  font-size: clamp(17px, 1.25vw, 26px);
-}
-
-.type-study .case-more {
-  font-size: clamp(28px, 2.7vw, 60px);
-}
-
 .type-study .svc-heading {
   display: block;
 }
 
-.type-study .faq-section > .section-inner {
-  grid-template-columns: .75fr 1.25fr;
-  gap: clamp(44px, 7vw, 144px);
+/* На широком экране заголовок и список читаются как две отдельные колонки. */
+@media (min-width: 1000px) {
+  .type-study #faq > .section-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: clamp(64px, 6 * var(--layout-vw), 116px);
+  }
+  #faq .faq-intro h2 { max-width: 5em; }
 }
-
-.type-study .faq-list summary {
-  font-size: clamp(24px, 2vw, 42px);
-  line-height: 1.3;
-  padding-block: 30px;
-  font-weight: 500;
+.type-study #faq .faq-list summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  min-height: 80px;
+  padding-block: clamp(22px, 1.45 * var(--layout-vw), 28px);
+  font-size: var(--type-emphasis);
+  letter-spacing: -.015em;
+  line-height: 1.33;
+  text-wrap: pretty;
 }
-
-.type-study .faq-answer {
+#faq .faq-list summary svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.75;
+}
+#faq .faq-list details[open] summary { color: #b73c09; }
+#faq .faq-list summary:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+.type-study #faq .faq-answer {
   font-size: var(--type-copy);
-  max-width: 60ch;
+  max-width: 66ch;
+  padding-bottom: clamp(25px, 1.75 * var(--layout-vw), 34px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (max-width: 999px) {
+  .type-study #faq > .section-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .type-study .faq-intro { position: static; }
+}
+@media (max-width: 700px) {
+  .type-study #faq > .section-inner { gap: 28px; }
+  .type-study #faq .faq-list summary {
+    min-height: 68px;
+    padding-block: 22px;
+    gap: 16px;
+  }
+  .type-study #faq .faq-answer {
+    padding-inline-end: 0;
+    padding-bottom: 24px;
+  }
 }
 
 @media (min-width: 1000px) {
@@ -938,29 +950,6 @@ main>.services-lab {
     max-width: 62ch;
   }
 
-  .type-study .faq-section > .section-inner {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .type-study:not(.service-page) .faq-intro { position: static; }
-
-  .type-study .case-tile {
-    min-height: 400px;
-  }
-}
-
-@media (max-width: 700px) {
-  .type-study .case-tile h3 {
-    font-size: 27px;
-  }
-
-  .type-study .case-result strong {
-    font-size: 56px;
-  }
-
-  .type-study .faq-list summary {
-    font-size: 24px;
-  }
 }
 
 .showreel-stage {
@@ -1136,13 +1125,6 @@ main>.services-lab {
   background: #f3c9d8;
 }
 
-@media (max-width: 360px) {
-  .type-study #faq .faq-list summary {
-    font-size: 22px;
-    padding-block: 24px;
-  }
-}
-
 .type-study :is(.button, .track-controls button, .menu-toggle, .showreel-control) {
   transition: color 120ms ease-out, background-color 120ms ease-out,
   border-color 120ms ease-out;
@@ -1226,7 +1208,7 @@ body.type-study #hero .hero-statement .type-line--accent {
 .type-study.project-led #cases .case-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 4.5vw, 104px) clamp(20px, 2vw, 40px);
+  gap: clamp(40px, 3.7 * var(--layout-vw), 68px) clamp(22px, 1.65 * var(--layout-vw), 32px);
 }
 
 .type-study.project-led #cases .project-case {
@@ -1255,6 +1237,9 @@ body.type-study #hero .hero-statement .type-line--accent {
   border-radius: 16px;
   background: #e8e2db;
 }
+
+/* В каталоге сохраняется исходный формат обложек 3:2. */
+.type-study.project-led #cases.cases-section .project-cover { aspect-ratio: 16 / 9; }
 
 .type-study.project-led #cases .project-cover img {
   display: block;
@@ -1321,7 +1306,7 @@ body.type-study #hero .hero-statement .type-line--accent {
 .type-study.project-led #cases .project-cover-video.is-ready { opacity: 1; }
 
 .type-study.project-led #cases .project-case-body {
-  --case-caption-top: clamp(20px, 1.8vw, 32px);
+  --case-caption-top: clamp(18px, 1.32 * var(--layout-vw), 25px);
   position: relative;
   flex: 1;
   display: grid;
@@ -1334,7 +1319,9 @@ body.type-study #hero .hero-statement .type-line--accent {
   margin: 0;
   max-width: none;
   padding-inline-end: 36px;
-  font-size: clamp(22px, 1.65vw, 34px);
+  font-size: var(--type-project-title);
+  font-weight: 500;
+  text-wrap: pretty;
   line-height: 1.22;
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
@@ -1343,8 +1330,9 @@ body.type-study #hero .hero-statement .type-line--accent {
 .type-study.project-led #cases .case-description {
   margin: 10px 0 0;
   color: var(--text-body);
-  font-size: clamp(15px, 1.05vw, 18px);
-  line-height: 1.55;
+  font-size: var(--type-project-copy);
+  line-height: 1.5;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
@@ -1365,16 +1353,16 @@ body.type-study #hero .hero-statement .type-line--accent {
 }
 
 .type-study.project-led #cases .case-result strong {
-  font-size: clamp(36px, 2.6vw, 52px);
+  font-size: var(--type-project-result);
   font-weight: 550;
   line-height: 1;
-  letter-spacing: -.035em;
+  letter-spacing: -.03em;
 }
 
 .type-study.project-led #cases .case-result > span {
   flex: 1 1 13ch;
   min-width: 0;
-  font-size: clamp(15px, 1vw, 19px);
+  font-size: clamp(15px, .91 * var(--layout-vw), 17px);
   line-height: 1.4;
   color: var(--muted);
 }
@@ -1389,8 +1377,35 @@ body.type-study #hero .hero-statement .type-line--accent {
 
 .type-study.project-led #cases .case-more {
   grid-column: 1 / -1;
-  min-height: 80px;
   margin: 0;
+  justify-self: center;
+  width: max-content;
+  max-width: 100%;
+  min-height: 58px;
+  gap: 20px;
+  padding: 16px 28px;
+  border: 1px solid #b8aebe;
+  border-radius: 12px;
+  font-size: clamp(19px, 1.19 * var(--layout-vw), 23px);
+  line-height: 1.26;
+  color: var(--ink);
+}
+#cases .case-more svg { width: 22px; height: 22px; flex: none; }
+#cases .case-more:focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
+@media (hover: hover) {
+  .type-study.project-led #cases .case-more:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+  }
+}
+@media (max-width: 600px) {
+  .type-study.project-led #cases .case-more {
+    min-height: 54px;
+    padding: 14px 20px;
+    font-size: 18px;
+    gap: 14px;
+  }
 }
 
 .type-study.project-led #cases > .section-inner {
@@ -1412,7 +1427,6 @@ body.type-study #hero .hero-statement .type-line--accent {
 @media (max-width: 760px) {
   .type-study.project-led #cases .case-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
   }
 
   .type-study.project-led #cases .project-cover {
@@ -1426,11 +1440,10 @@ body.type-study #hero .hero-statement .type-line--accent {
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1260px) {
   .type-study.project-led #cases .case-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    row-gap: clamp(44px, 4vw, 76px);
   }
 }
 
