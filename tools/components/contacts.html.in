@@ -93,16 +93,10 @@
             <div><dt>ИНН</dt><dd class="copy-line"><span data-copy="ИНН">860230186705</span></dd></div>
             <div><dt>ОГРНИП</dt><dd class="copy-line"><span data-copy="ОГРНИП">313860211400052</span></dd></div>
           </dl>
-          <div class="company-actions">
-            <a class="button button-primary cta-motion company-download" href="https://drive.google.com/uc?export=download&amp;id=1kfC2S8IuoIvQdGswN6dsljYJsGh-28TW" target="_blank" rel="noopener noreferrer">
-              <span class="cta-motion__label">Скачать карточку предприятия</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-            </a>
-            <button type="button" class="requisites-toggle" aria-expanded="false" aria-controls="all-requisites" hidden>
-              <span>Показать все реквизиты</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
-            </button>
-          </div>
+          <a class="button button-primary cta-motion company-download" href="https://drive.google.com/uc?export=download&amp;id=1kfC2S8IuoIvQdGswN6dsljYJsGh-28TW" target="_blank" rel="noopener noreferrer">
+            <span class="cta-motion__label">Скачать карточку предприятия</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          </a>
         </section>
 
         <section id="all-requisites" aria-labelledby="full-title">
@@ -110,57 +104,46 @@
             <h3 id="full-title">Все реквизиты</h3>
             <button type="button" data-copy-all hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>Скопировать все</button>
           </div>
-          <div class="company-details">
-            <table aria-label="Идентификация">
-              <colgroup><col><col></colgroup>
-              <tbody>
-                <tr><th colspan="2" scope="rowgroup">Идентификация</th></tr>
-                <tr><th scope="row">Полное наименование</th><td>ИП Буторин Эдуард Вячеславович</td></tr>
-                <tr><th scope="row">Торговое наименование</th><td>A1-Интернет Эксперт</td></tr>
-                <tr><th scope="row">ИНН</th><td><div class="copy-line"><span data-copy="ИНН">860230186705</span></div></td></tr>
-                <tr><th scope="row">КПП</th><td><div class="copy-line"><span data-copy="КПП">860201001</span></div></td></tr>
-                <tr><th scope="row">ОГРНИП / ОГРН</th><td><div class="copy-line"><span data-copy="ОГРНИП / ОГРН" data-value="313860211400052">313860211400052 от 24.04.2013 г.</span></div></td></tr>
-                <tr><th scope="row">Дата регистрации</th><td>24.04.2013 г.</td></tr>
-              </tbody>
-            </table>
-            <table aria-label="Банковские реквизиты">
-              <colgroup><col><col></colgroup>
-              <tbody>
-                <tr><th colspan="2" scope="rowgroup">Банковские реквизиты</th></tr>
-                <tr><th scope="row">Расчётный счёт</th><td><div class="copy-line"><span data-copy="Расчётный счёт">40802810713500000411</span></div></td></tr>
-                <tr><th scope="row">Банк</th><td>ООО «Банк Точка»<br> ИНН 9721194461, КПП 997950001</td></tr>
-                <tr><th scope="row">БИК</th><td><div class="copy-line"><span data-copy="БИК">044525104</span></div></td></tr>
-                <tr><th scope="row">Корреспондентский счёт</th><td><div class="copy-line"><span data-copy="Корреспондентский счёт">30101810745374525104</span></div></td></tr>
-                <tr><th scope="row">Город банка</th><td>Москва</td></tr>
-              </tbody>
-            </table>
-            <table aria-label="Контакты">
-              <colgroup><col><col></colgroup>
-              <tbody>
-                <tr><th colspan="2" scope="rowgroup">Контакты</th></tr>
-                <tr><th scope="row">Адрес регистрации</th><td>628403, Ханты-Мансийский автономный округ — Югра, АО, Сургут, ул. Сибирская, 15, кв. 109</td></tr>
-                <tr><th scope="row">Телефон</th><td><a href="tel:+73462604516">+7 (3462) 60-45-16</a></td></tr>
-                <tr><th scope="row">Email</th><td><a href="mailto:butorin.e.v@gmail.com">butorin.e.v@gmail.com</a><br> <a href="mailto:a1-reklama.ru@yandex.ru">a1-reklama.ru@yandex.ru</a></td></tr>
-                <tr><th scope="row">Сайт</th><td><a href="https://a1-reklama.ru/" target="_blank" rel="noopener noreferrer">a1-reklama.ru</a></td></tr>
-                <tr><th scope="row">ЭДО</th><td>Контур.Диадок</td></tr>
-              </tbody>
-            </table>
-            <table aria-label="Коды и налогообложение">
-              <colgroup><col><col></colgroup>
-              <tbody>
-                <tr><th colspan="2" scope="rowgroup">Коды и налогообложение</th></tr>
-                <tr><th scope="row">ОКВЭД</th><td>85.41.9, 62.01, 62.02, 62.03, 63.11, 63.11.1, 73.11, 82.99</td></tr>
-                <tr><th scope="row">ГРН и дата ЕГРИП</th><td>415860200276571, 22.05.2015</td></tr>
-                <tr><th scope="row">ОКПО</th><td><div class="copy-line"><span data-copy="ОКПО">0190223095</span></div></td></tr>
-                <tr><th scope="row">ОКАТО</th><td><div class="copy-line"><span data-copy="ОКАТО">71136000000</span></div></td></tr>
-                <tr><th scope="row">ОКТМО</th><td><div class="copy-line"><span data-copy="ОКТМО">71876000001</span></div></td></tr>
-                <tr><th scope="row">ОКОГУ</th><td><div class="copy-line"><span data-copy="ОКОГУ">4210015</span></div></td></tr>
-                <tr><th scope="row">ОКФС</th><td><div class="copy-line"><span data-copy="ОКФС">16</span></div></td></tr>
-                <tr><th scope="row">ОКОПФ</th><td><div class="copy-line"><span data-copy="ОКОПФ">50102</span></div></td></tr>
-                <tr><th scope="row">Система налогообложения</th><td>УСН + НДС 5%</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <table class="company-details" aria-labelledby="full-title">
+            <colgroup><col><col></colgroup>
+            <tbody>
+              <tr><th colspan="2" scope="rowgroup">Идентификация</th></tr>
+              <tr><th scope="row">Полное наименование</th><td>ИП Буторин Эдуард Вячеславович</td></tr>
+              <tr><th scope="row">Торговое наименование</th><td>A1-Интернет Эксперт</td></tr>
+              <tr><th scope="row">ИНН</th><td><div class="copy-line"><span data-copy="ИНН">860230186705</span></div></td></tr>
+              <tr><th scope="row">КПП</th><td><div class="copy-line"><span data-copy="КПП">860201001</span></div></td></tr>
+              <tr><th scope="row">ОГРНИП / ОГРН</th><td><div class="copy-line"><span data-copy="ОГРНИП / ОГРН" data-value="313860211400052">313860211400052 от 24.04.2013 г.</span></div></td></tr>
+              <tr><th scope="row">Дата регистрации</th><td>24.04.2013 г.</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="2" scope="rowgroup">Банковские реквизиты</th></tr>
+              <tr><th scope="row">Расчётный счёт</th><td><div class="copy-line"><span data-copy="Расчётный счёт">40802810713500000411</span></div></td></tr>
+              <tr><th scope="row">Банк</th><td>ООО «Банк Точка»<br> ИНН 9721194461, КПП 997950001</td></tr>
+              <tr><th scope="row">БИК</th><td><div class="copy-line"><span data-copy="БИК">044525104</span></div></td></tr>
+              <tr><th scope="row">Корреспондентский счёт</th><td><div class="copy-line"><span data-copy="Корреспондентский счёт">30101810745374525104</span></div></td></tr>
+              <tr><th scope="row">Город банка</th><td>Москва</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="2" scope="rowgroup">Контакты</th></tr>
+              <tr><th scope="row">Адрес регистрации</th><td>628403, Ханты-Мансийский автономный округ — Югра, АО, Сургут, ул. Сибирская, 15, кв. 109</td></tr>
+              <tr><th scope="row">Телефон</th><td><a href="tel:+73462604516">+7 (3462) 60-45-16</a></td></tr>
+              <tr><th scope="row">Email</th><td><a href="mailto:butorin.e.v@gmail.com">butorin.e.v@gmail.com</a><br> <a href="mailto:a1-reklama.ru@yandex.ru">a1-reklama.ru@yandex.ru</a></td></tr>
+              <tr><th scope="row">Сайт</th><td><a href="https://a1-reklama.ru/" target="_blank" rel="noopener noreferrer">a1-reklama.ru</a></td></tr>
+              <tr><th scope="row">ЭДО</th><td>Контур.Диадок</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="2" scope="rowgroup">Коды и налогообложение</th></tr>
+              <tr><th scope="row">ОКВЭД</th><td>85.41.9, 62.01, 62.02, 62.03, 63.11, 63.11.1, 73.11, 82.99</td></tr>
+              <tr><th scope="row">ГРН и дата ЕГРИП</th><td>415860200276571, 22.05.2015</td></tr>
+              <tr><th scope="row">ОКПО</th><td><div class="copy-line"><span data-copy="ОКПО">0190223095</span></div></td></tr>
+              <tr><th scope="row">ОКАТО</th><td><div class="copy-line"><span data-copy="ОКАТО">71136000000</span></div></td></tr>
+              <tr><th scope="row">ОКТМО</th><td><div class="copy-line"><span data-copy="ОКТМО">71876000001</span></div></td></tr>
+              <tr><th scope="row">ОКОГУ</th><td><div class="copy-line"><span data-copy="ОКОГУ">4210015</span></div></td></tr>
+              <tr><th scope="row">ОКФС</th><td><div class="copy-line"><span data-copy="ОКФС">16</span></div></td></tr>
+              <tr><th scope="row">ОКОПФ</th><td><div class="copy-line"><span data-copy="ОКОПФ">50102</span></div></td></tr>
+              <tr><th scope="row">Система налогообложения</th><td>УСН + НДС 5%</td></tr>
+            </tbody>
+          </table>
         </section>
       </div>
 

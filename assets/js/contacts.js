@@ -50,23 +50,6 @@
     }
   });
 
-  // В статической версии все реквизиты сразу доступны.
-  const toggle = document.querySelector('.requisites-toggle');
-  const full = document.getElementById(toggle.getAttribute('aria-controls'));
-  function expand(open) {
-    full.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('span').textContent = open ? 'Скрыть все реквизиты' : 'Показать все реквизиты';
-  }
-  expand(location.hash === '#' + full.id);
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => expand(full.hidden));
-  full.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    expand(false);
-    toggle.focus();
-  });
-
   const control = document.querySelector('#copy-control').content.firstElementChild;
   const feedback = document.querySelector('.copy-feedback');
   let clearFeedback;
@@ -80,8 +63,8 @@
   const details = document.querySelector('.company-details');
   all.hidden = false;
   all.addEventListener('click', async () => {
-    const text = [...details.querySelectorAll('table')].map(table =>
-      [...table.rows].map(row =>
+    const text = [...details.tBodies].map(group =>
+      [...group.rows].map(row =>
         [...row.cells].map(cell => cell.innerText.trim().replace(/\s+/g, ' ')).join(': ')
       ).join('\n')
     ).join('\n\n');
