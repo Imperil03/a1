@@ -1,9 +1,6 @@
 {intro}
 <div class="sc-review-report">
-  <div class="sc-review-report__heading">
-    <h3>{title}</h3>
-    <span>{example_note}</span>
-  </div>
+  <h3 class="sc-review-report__heading">{title}</h3>
   <div class="sc-review-report__figures">
     <div class="sc-review-report__metrics">
       {metrics}

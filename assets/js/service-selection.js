@@ -77,27 +77,20 @@
 
   // Один показ трёх запросов. После ручного выбора остаёмся на выбранной странице.
   function searchStory(story) {
-    const options = [...story.querySelectorAll('.sc-search-options button')];
+    const chooser = story.querySelector('.sc-search-options');
+    const options = [...chooser.querySelectorAll('button')];
     const pages = [...story.querySelectorAll('.sc-search-pages > div')];
     const field = story.querySelector('.sc-search-field span');
-    const play = story.querySelector('.sc-search-play');
-    const caption = play.querySelector('span');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const hold = 5300;
-    const canObserve = 'IntersectionObserver' in window;
     let index = 0;
     let visible = false;
-    let mode = 'play';
+    let automatic = true;
     let timer;
-    story.style.setProperty('--search-hold', hold + 'ms');
 
     function render() {
       clearTimeout(timer);
-      const query = options[index].firstElementChild.textContent;
-      const playing = mode === 'play' && !reduced.matches && visible && !document.hidden;
-      play.hidden = !canObserve || reduced.matches;
-      play.classList.toggle('is-stopped', mode !== 'play');
-      caption.textContent = {play: 'Пауза', pause: 'Продолжить', end: 'Повторить'}[mode];
+      const query = options[index].getAttribute('aria-label');
+      const playing = automatic && !reduced.matches && visible && !document.hidden;
       options.forEach((button, i) => {
         button.setAttribute('aria-pressed', String(i === index));
         pages[i].setAttribute('aria-hidden', String(i !== index));
@@ -117,33 +110,32 @@
         }
         story.classList.remove('is-typing');
         story.classList.add('is-revealing');
+        if (index === options.length - 1) {
+          automatic = false;
+          return;
+        }
         timer = setTimeout(() => {
-          if (index === options.length - 1) mode = 'end';
-          else index++;
+          index++;
           render();
-        }, hold);
+        }, 3800);
       }
       type();
     }
 
     function choose(i) {
       index = i;
-      mode = index === options.length - 1 ? 'end' : 'pause';
+      automatic = false;
       render();
     }
     options.forEach((button, i) => {
-      button.disabled = false;
       button.addEventListener('click', () => choose(i));
       button.addEventListener('focus', () => {
-        if (mode === 'play' && button.matches(':focus-visible')) {
-          mode = 'pause';
-          render();
-        }
+        if (automatic && button.matches(':focus-visible')) choose(index);
       });
       button.addEventListener('keydown', event => {
         const next = {
-          ArrowUp: (i + options.length - 1) % options.length,
-          ArrowDown: (i + 1) % options.length,
+          ArrowLeft: (i + options.length - 1) % options.length,
+          ArrowRight: (i + 1) % options.length,
           Home: 0, End: options.length - 1
         }[event.key];
         if (next === undefined) return;
@@ -152,12 +144,8 @@
         options[next].focus();
       });
     });
-    play.addEventListener('click', () => {
-      if (mode === 'end') index = 0;
-      mode = mode === 'play' ? 'pause' : 'play';
-      render();
-    });
-    if (!canObserve) return;
+    chooser.hidden = false;
+    if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       const inView = entry.intersectionRatio >= .5;
       if (inView === visible) return;

@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../../assets/css/team.css?v=04b3b63de3">
     <link rel="stylesheet" href="../../assets/css/service.css?v=17effc655c">
-    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=e89f37a35f">
+    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=0e47874bf9">
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -27,7 +27,7 @@
     <script defer src="../../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../../assets/js/service.js?v=4c2d847cac"></script>
-    <script defer src="../../assets/js/service-selection.js?v=c3de81e2f2"></script>
+    <script defer src="../../assets/js/service-selection.js?v=db71a2d4bf"></script>
     <script defer src="../../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -316,41 +316,24 @@
         </section>
         <section class="sc-choice sc-journey" data-source-section="seo-growth-title" aria-labelledby="seo-growth-title">
           <div class="sc-container">
-            <header class="sc-service-section-intro">
-              <h2 class="service-content__title" id="seo-growth-title">Привлекаем клиентов, которые <em>уже ищут</em> ваши товары и услуги</h2>
-              <div class="sc-intro-copy"><p>Каждый день люди ищут в Яндексе и Google товары, услуги и компании, готовые решить их задачу. Чем заметнее ваш сайт в результатах поиска по таким запросам, тем больше потенциальных клиентов могут узнать о вашем предложении.</p><p>SEO помогает привлекать эту аудиторию без оплаты за каждый переход из обычных результатов поиска.</p></div>
-            </header>
             <div class="sc-search-story">
-              <div class="sc-search-explanation">
-                <h3 id="seo-search-heading">Один и тот же товар или услугу ищут по-разному</h3>
-                <p>Например, потенциальные покупатели кухни могут искать конкретную планировку, выбирать материалы или сравнивать стоимость.</p><p>Мы изучаем эти запросы, объединяем их по смыслу и создаём на сайте отдельные страницы под разные потребности покупателей. Оптимизируем каждую страницу, чтобы она занимала высокие позиции в результатах поиска.</p>
-              </div>
-              <div class="sc-search-queries" role="group" aria-labelledby="seo-search-heading">
-                <div class="sc-search-labels"><span>Как ищут покупатели</span><span>Какую страницу создаём</span></div>
-                <div class="sc-search-options">
-                  <button type="button" disabled aria-pressed="true" aria-controls="seo-search-preview">
-                    <span>угловая кухня на 6 м²</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Угловые кухни для маленьких помещений</span>
-                  </button>
-                  <button type="button" disabled aria-pressed="false" aria-controls="seo-search-preview">
-                    <span>белая кухня с фасадами под дерево</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Белые кухни с отделкой под дерево</span>
-                  </button>
-                  <button type="button" disabled aria-pressed="false" aria-controls="seo-search-preview">
-                    <span>сколько стоит кухня с установкой</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Цены на кухни с установкой</span>
-                  </button>
-                </div>
-              </div>
-              <figure class="sc-search-preview" id="seo-search-preview">
+              <header class="sc-service-section-intro">
+                <h2 class="service-content__title" id="seo-growth-title">Привлекаем клиентов, которые <em>уже ищут</em> ваши товары и услуги</h2>
+                <p class="sc-intro-copy">Под разные запросы создаём отдельные страницы. Продвигаем их в Яндексе и Google без оплаты за каждый переход.</p>
+              </header>
+              <figure class="sc-search-preview">
                 <figcaption>
-                  Пример поисковой выдачи
-                  <button type="button" class="sc-search-play" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8Z"/></svg>
-                    <span>Пауза</span>
-                  </button>
+                  <span>Пример для мастерской кухонь</span>
+                  <span class="sc-search-options" hidden>
+                    <button type="button" aria-pressed="true" aria-controls="seo-search-preview" aria-label="угловая кухня на 6 м²" title="угловая кухня на 6 м²"></button>
+                    <button type="button" aria-pressed="false" aria-controls="seo-search-preview" aria-label="кухня под дерево" title="кухня под дерево"></button>
+                    <button type="button" aria-pressed="false" aria-controls="seo-search-preview" aria-label="цена кухни с установкой" title="цена кухни с установкой"></button>
+                  </span>
                 </figcaption>
-                <div class="sc-search-window">
-                  <div class="sc-search-field" aria-hidden="true">
+                <div class="sc-search-window" id="seo-search-preview">
+                  <div class="sc-search-field">
                     <span>угловая кухня на 6 м²</span>
-                    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
                   </div>
                   <div class="sc-search-match">
                     <span class="sc-search-badge">Ваш сайт</span>
@@ -360,16 +343,16 @@
                     </div>
                     <div class="sc-search-pages">
                       <div aria-hidden="false" data-view="interior">
-                        <strong>Угловые кухни для маленьких помещений</strong>
-                        <p>Проекты для кухонь площадью 6 м². Фото интерьеров, схемы планировок и размеры мебели.</p>
+                        <strong>Компактные угловые кухни</strong>
+                        <p>Фото и схемы для кухни на 6 м².</p>
                       </div>
                       <div aria-hidden="true" data-view="finishes">
-                        <strong>Белые кухни с отделкой под дерево</strong>
-                        <p>Как сочетать белые фасады с дубом, ясенем и орехом. Фото готовых кухонь и образцы отделки.</p>
+                        <strong>Кухни с отделкой под дерево</strong>
+                        <p>Проекты и образцы фасадов.</p>
                       </div>
                       <div aria-hidden="true" data-view="estimate">
                         <strong>Цены на кухни с установкой</strong>
-                        <p>Примеры расчётов для разных планировок. Стоимость мебели, доставки, сборки и установки.</p>
+                        <p>Мебель, доставка и сборка.</p>
                       </div>
                     </div>
                     <div class="sc-search-thumb" aria-hidden="true">
@@ -386,13 +369,12 @@
                     </div>
                   </div>
                   <ul class="sc-search-others" aria-hidden="true">
-                    <li><strong>Кухни от производителя</strong><span>Каталог кухонь по форме, стилю и цвету.</span></li>
-                    <li><strong>Дизайн кухни</strong><span>Идеи для интерьера и советы по выбору мебели.</span></li>
+                    <li>Кухни от производителя</li>
+                    <li>Дизайн кухни</li>
                   </ul>
                 </div>
               </figure>
             </div>
-            <p class="sc-search-conclusion">Чем больше потребностей потенциальных клиентов охватывает ваш сайт, тем больше возможностей привлечь их из поиска. При этом каждый посетитель сразу видит предложение, которое соответствует его запросу.</p>
           </div>
         </section>
         <section class="sc-choice sc-assessment" data-source-section="seo-assessment-title" aria-labelledby="seo-assessment-title">
@@ -646,10 +628,7 @@
               <div class="sc-intro-copy"><p>Ежемесячно предоставляем отчёт, в котором показываем результаты продвижения, выполненные работы и план дальнейшего развития сайта.</p><p>Объясняем, какие направления бизнеса растут в поиске, что изменилось за отчётный период и над чем будем работать дальше.</p></div>
             </header>
             <div class="sc-review-report">
-              <div class="sc-review-report__heading">
-                <h3>Пример отчёта за июль 2026 года</h3>
-                <span>Данные условные</span>
-              </div>
+              <h3 class="sc-review-report__heading">Пример отчёта за июль 2026 года</h3>
               <div class="sc-review-report__figures">
                 <div class="sc-review-report__metrics">
                   <div class="sc-report-stat">

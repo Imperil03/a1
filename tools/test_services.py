@@ -489,11 +489,14 @@ class ServiceTests(TestCase):
         self.assertEqual(len({row['title'] for row in journey['items']}), 3)
         for item in journey['items']:
             self.assertIn(escape(item['query']), story)
-            self.assertEqual(story.count(escape(item['title'])), 2)
+            self.assertEqual(story.count(escape(item['title'])), 1)
             self.assertIn(escape(item['snippet']), story)
         self.assertIn('assets/service-seo/kitchen.webp', story)
-        self.assertIn('Пример поисковой выдачи', story)
-        self.assertIn(escape(journey['closing']), story)
+        self.assertIn(escape(journey['example']['caption']), story)
+        self.assertIn(escape(journey['intro']), story)
+        for removed in ('sc-search-play', 'sc-search-queries', 'sc-search-conclusion',
+                        'Повторить', 'Пауза', '<h3'):
+            self.assertNotIn(removed, story)
         self.assertEqual(page.menu, [
             'seo-formats-title', 'seo-growth-title', 'seo-assessment-title', 'service-cases-title',
             'service-process-title', 'seo-delivery-title', 'seo-reporting-title',
@@ -582,7 +585,9 @@ class ServiceTests(TestCase):
         spec = deepcopy(dict(services())[SEO])
         example = spec['results']['example']
         block = read(SEO).split('data-source-section="seo-reporting-title"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('Данные условные', block)
+        self.assertIn(escape(example['title']), block)
+        self.assertIn('Пример отчёта', block)
+        self.assertNotIn('Данные условные', block)
         for removed in ('Кожа', 'estee', 'Calltouch', 'Яндекс', 'Посмотреть кейс', 'href=', 'evidence-'):
             self.assertNotIn(removed, block)
         for metric in example['metrics']:

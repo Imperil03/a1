@@ -1,26 +1,16 @@
 <div class="sc-search-story">
-  <div class="sc-search-explanation">
-    <h3 id="seo-search-heading">{subheading}</h3>
-    {copy}
-  </div>
-  <div class="sc-search-queries" role="group" aria-labelledby="seo-search-heading">
-    <div class="sc-search-labels"><span>{query_label}</span><span>{page_label}</span></div>
-    <div class="sc-search-options">
-{queries}
-    </div>
-  </div>
-  <figure class="sc-search-preview" id="seo-search-preview">
+  {intro}
+  <figure class="sc-search-preview">
     <figcaption>
-      {caption}
-      <button type="button" class="sc-search-play" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8Z"/></svg>
-        <span>Пауза</span>
-      </button>
+      <span>{caption}</span>
+      <span class="sc-search-options" hidden>
+{queries}
+      </span>
     </figcaption>
-    <div class="sc-search-window">
-      <div class="sc-search-field" aria-hidden="true">
+    <div class="sc-search-window" id="seo-search-preview">
+      <div class="sc-search-field">
         <span>{query}</span>
-        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       </div>
       <div class="sc-search-match">
         <span class="sc-search-badge">{badge}</span>
@@ -50,4 +40,3 @@
     </div>
   </figure>
 </div>
-<p class="sc-search-conclusion">{closing}</p>

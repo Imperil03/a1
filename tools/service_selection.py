@@ -60,24 +60,19 @@ def journey(section, heading_id, root):
     example = section['example']
     queries, results = [], []
     for i, item in enumerate(section['items']):
-        title = esc(item['title'])
-        queries.append(f'''<button type="button" disabled aria-pressed="{str(i == 0).lower()}" aria-controls="seo-search-preview">
-  <span>{esc(item['query'])}</span>{ARROW}<span>{title}</span>
-</button>''')
+        query = esc(item['query'])
+        queries.append(f'<button type="button" aria-pressed="{str(i == 0).lower()}" '
+                       f'aria-controls="seo-search-preview" aria-label="{query}" title="{query}"></button>')
         results.append(f'''<div aria-hidden="{str(i != 0).lower()}" data-view="{esc(item['view'])}">
-  <strong>{title}</strong>
+  <strong>{esc(item['title'])}</strong>
   <p>{esc(item['snippet'])}</p>
 </div>''')
-    others = [f'<li><strong>{esc(row["title"])}</strong><span>{esc(row["snippet"])}</span></li>'
-              for row in example['others']]
-    story = component('service-search', subheading=esc(section['subheading']),
-                      copy=paragraphs(section['copy']), queries=lines(queries, 6),
-                      query_label=esc(example['queries']), page_label=esc(example['pages']),
-                      caption=esc(example['caption']), query=esc(section['items'][0]['query']),
-                      brand=esc(example['brand']), badge=esc(example['badge']),
-                      image=image_url(example['image'], root), results=lines(results, 10),
-                      others=lines(others, 8), closing=esc(section['closing']))
-    return f'{heading(section, heading_id)}\n{story}'
+    others = [f'<li>{esc(title)}</li>' for title in example['others']]
+    return component('service-search', intro=heading(section, heading_id), queries=lines(queries, 8),
+                     caption=esc(example['caption']), query=esc(section['items'][0]['query']),
+                     brand=esc(example['brand']), badge=esc(example['badge']),
+                     image=image_url(example['image'], root), results=lines(results, 10),
+                     others=lines(others, 8))
 
 
 def models(section, heading_id, root):
@@ -252,8 +247,7 @@ def report(section, heading_id, root):
 </div>''' for item in example['metrics']]
     changes = [f'<div><dt>{esc(name)}</dt><dd>{esc(text)}</dd></div>' for name, text in work['items']]
     return component('service-seo-report', intro=heading(section, heading_id),
-                     title=esc(example['title']), example_note=esc(example['note']),
-                     metrics='\n'.join(metrics),
+                     title=esc(example['title']), metrics='\n'.join(metrics),
                      chart_title=esc(chart['title']), chart_note=esc(chart['note']),
                      top_three=esc(chart['columns'][0]), top_ten=esc(chart['columns'][1]),
                      columns=rank_columns(chart), work_title=esc(work['title']),
