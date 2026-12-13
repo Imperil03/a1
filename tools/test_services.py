@@ -9,9 +9,10 @@ from urllib.parse import parse_qs, urlsplit
 import json
 import zlib
 
+import blog
 import cases
 import prototype
-from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
+from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
 from check_site import BASE, CASE_DETAILS, Page
@@ -322,7 +323,7 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('<li id="model-'), 5)
         self.assertEqual(source.count('₽/мес.'), 5)
         self.assertIn('href="#seo-pricing-title"', source)
-        self.assertIn('href="../../prototype/blog/neyroseti-v-seo/"', source)
+        self.assertIn('href="../../blog/neyroseti-v-seo/"', source)
         self.assertNotIn('hero-development.mp4', source)
         self.assertNotIn('от 3 месяцев', source)
 
@@ -352,9 +353,52 @@ class ServiceTests(TestCase):
             self.assertGreaterEqual(page.links.count(url), 3 if path == HOME else 2)
             for model in ('positions', 'traffic', 'leads', 'geo'):
                 self.assertIn((BASE + SEO if path == SEO else url) + '#model-' + model, page.links)
-        old = 'prototype/blog/index.html'
+        old = 'prototype/company/reviews/index.html'
         self.assertEqual(prototype.navigation(old, 'header').count(f'href="../{SEO_URL}"'), 2)
         self.assertIn(f'href="../{SEO_URL}"', prototype.navigation(old, 'footer'))
+
+    def test_blog_catalog_and_navigation(self):
+        source = read(BLOG)
+        posts = data('blog')['articles']
+        self.assertEqual(source.count('data-topic="'), 6)
+        self.assertEqual(source.count('class="post-card"'), len(posts))
+        self.assertGreaterEqual(len(posts), 10)
+        self.assertIn('<h1>Блог <span>A1-Интернет Эксперт</span></h1>', source)
+        for page in (HOME, ABOUT, PRICES, CAREERS, CASES, CONTACTS, *dict(services()), *blog.pages()):
+            with self.subTest(page=page):
+                self.assertGreaterEqual(Page(page).links.count(BASE + BLOG_URL), 2)
+                self.assertNotIn('prototype/blog/', read(page))
+        self.assertEqual(Page('prototype/seo/index.html').links.count(BASE + BLOG_URL), 3)
+        for page in (BLOG, blog.AUTHOR, blog.article_path('neyroseti-v-seo')):
+            legacy = 'prototype/' + page
+            self.assertIn(BASE + page.removesuffix('index.html'), Page(legacy).links)
+            self.assertIn('assets/js/redirect.js', read(legacy))
+
+    def test_blog_articles(self):
+        listing, profile = Page(BLOG), Page(blog.AUTHOR)
+        for slug, item in data('blog')['articles'].items():
+            with self.subTest(slug=slug):
+                path = blog.article_path(slug)
+                address = BASE + path.removesuffix('index.html')
+                self.assertIn(address, listing.links)
+                self.assertEqual(address in profile.links, item['author'] == 'anna-ivanova')
+                html = read(path)
+                self.assertIn('<h1>' + escape(item['title']) + '</h1>', html)
+                self.assertEqual(html.count('class="post-card"'), 3)
+                chapters = html.count('class="chapter"')
+                self.assertGreater(chapters, 0)
+                self.assertEqual(chapters, html.count('href="#contents"'))
+                self.assertEqual(chapters, html.split('class="post-contents"')[1].split('</details>')[0].count('<li>'))
+                for ext, asset in (('css', 'heading-reveal'), ('js', 'heading-reveal'),
+                                   ('js', 'blog'), ('css', 'blog'), ('css', 'blog-article')):
+                    self.assertEqual(html.count(f'assets/{ext}/{asset}.{ext}?v='), 1)
+                for related in item['related']:
+                    self.assertIn(f'href="../../blog/{related}/"', html)
+        main = read(blog.article_path('neyroseti-v-seo'))
+        self.assertEqual(main.count('class="chapter"'), 6)
+        self.assertIn('id="publication"', main)
+        self.assertIn('<table class="article-table">', main)
+        self.assertIn('data-checklist', main)
 
     def test_contacts(self):
         info = data('components/offices')
@@ -579,7 +623,7 @@ class ServiceTests(TestCase):
         for name in ('careers', 'heading-reveal'):
             for ext in ('css', 'js'):
                 self.assertEqual(source.count(f'assets/{ext}/{name}.{ext}?v='), 1)
-        for path in (HOME, ABOUT, CASES, PRICES, CONTACTS, *dict(services()), 'prototype/blog/index.html'):
+        for path in (HOME, ABOUT, CASES, PRICES, CONTACTS, *dict(services()), BLOG, 'prototype/seo/index.html'):
             with self.subTest(path=path):
                 self.assertGreaterEqual(Page(path).links.count(BASE + CAREERS_URL), 2)
         old = Page('prototype/company/careers/index.html')

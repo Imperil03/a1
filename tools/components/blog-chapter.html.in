@@ -1,0 +1,9 @@
+<section class="chapter" aria-labelledby="{key}-title" id="{key}" tabindex="-1">
+  <div class="chapter-rail">
+    <h2 id="{key}-title">{title}</h2>
+    <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+  <div class="chapter-text">
+    {copy}
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" data-surface="warm">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fcfbf9">
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+    {assets}
+  </head>
+  <body class="type-study blog-page" data-heading-entrance="chapter">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    {header}
+    <main id="main-content" tabindex="-1">
+      <div class="journal container">
+        {breadcrumbs}
+        {content}
+        <div class="blog-notice" role="status"></div>
+      </div>
+      {contact}
+    </main>
+    {footer}
+  </body>
+</html>

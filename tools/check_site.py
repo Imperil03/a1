@@ -7,15 +7,16 @@ from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
+import blog
 import cases
-from assembly import (ABOUT, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
+from assembly import (ABOUT, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       HOME, PRICES, ROOT, read, services)
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
 CASE_DETAILS = {page for page, _, _ in cases.detail_pages()}
-DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, *SERVICES, *CASE_DETAILS}
-FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL, CAREERS_URL)
+DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, *SERVICES, *CASE_DETAILS, *blog.pages()}
+FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL, CAREERS_URL, BLOG_URL)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
@@ -168,6 +169,8 @@ def inspect(pages):
             yield f'{name} — не найдена иллюстрация {path}#{parts.fragment}'
         elif path in pages and parts.fragment and unquote(parts.fragment) not in pages[path].ids:
             yield f'{name} — не найден {path}#{parts.fragment}'
+        elif path.startswith('prototype/blog/'):
+            yield f'{name} — ссылка на прежнюю версию блога'
         elif path == 'prototype/complex-marketing/index.html':
             yield f'{name} — ссылка на прежнюю версию комплексного маркетинга'
         elif path == 'prototype/razrabotka-sajtov/index.html':

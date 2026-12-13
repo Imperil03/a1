@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ru" data-surface="warm">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fcfbf9">
+    <title>Как правильно настроить цели в веб-аналитике — Блог A1-Интернет Эксперт</title>
+    <meta name="description" content="Отделяем реальные обращения от промежуточных действий и определяем, какие события нужны для оценки рекламы и SEO.">
+    <link rel="icon" href="../../assets/favicon.svg">
+    <link rel="preload" href="../../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=18baf7baad">
+    <link rel="stylesheet" href="../../assets/css/contact.css?v=52a68f9bf6">
+    <link rel="stylesheet" href="../../assets/css/blog.css?v=43cb5d42f1">
+    <link rel="stylesheet" href="../../assets/css/blog-article.css?v=a94124af17">
+    <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
+    <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
+    <script defer src="../../assets/js/navigation.js?v=2003b8caa9"></script>
+    <script defer src="../../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
+    <script defer src="../../assets/js/blog.js?v=454a0293ad"></script>
+    <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
+    <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
+    <script type="module" src="../../assets/footer-critter/load.js?v=4086066624"></script>
+  </head>
+  <body class="type-study blog-page" data-heading-entrance="chapter">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    <header class="site-header" id="top">
+      <div class="site-header-inner">
+        <a aria-label="A1-Интернет Эксперт, на главную" class="site-brand brand-preview" href="../../#top">
+          <picture aria-hidden="true" class="brand-art">
+            <source height="430" media="(max-width: 759px)" srcset="../../assets/a1-test-mark.svg" width="696"/><img alt="" decoding="async" height="430" src="../../assets/a1-test-lockup.svg" width="1823"/>
+          </picture><span class="brand-wordmark-text"><strong>A1</strong><span>Интернет<br/>Эксперт</span></span></a>
+        <button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+        <div id="site-nav">
+          <nav aria-label="Основная навигация" class="site-navigation">
+            <div class="company-nav">
+              <a class="company-link" href="../../about_us/">О компании</a>
+              <details class="nav-pop">
+                <summary aria-label="Другие разделы компании"></summary>
+                <div class="company-drop">
+                  <a href="../../prototype/company/reviews/" rel="noopener" target="_blank">Отзывы</a>
+                  <a href="../../careers/">Вакансии</a>
+                </div>
+              </details>
+            </div>
+            <details class="nav-pop services-pop">
+              <summary aria-controls="services-catalog">Услуги</summary>
+              <div class="services-drop catalog-menu" id="services-catalog">
+                <div class="catalog-rail">
+                  <p class="catalog-label">Направления</p>
+                  <div aria-label="Направления" class="catalog-tabs">
+                    <button aria-controls="catalog-panel-web-development" class="catalog-tab" data-catalog-tab="web-development" id="catalog-tab-web-development" type="button"><span aria-hidden="true" class="catalog-order">01</span><span>Разработка сайтов</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-seo" class="catalog-tab" data-catalog-tab="seo" id="catalog-tab-seo" type="button"><span aria-hidden="true" class="catalog-order">02</span><span>SEO-продвижение</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-ads" class="catalog-tab" data-catalog-tab="ads" id="catalog-tab-ads" type="button"><span aria-hidden="true" class="catalog-order">03</span><span>Контекстная реклама</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-complex" class="catalog-tab" data-catalog-tab="complex" id="catalog-tab-complex" type="button"><span aria-hidden="true" class="catalog-order">04</span><span>Комплексный интернет-маркетинг</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-crm" class="catalog-tab" data-catalog-tab="crm" id="catalog-tab-crm" type="button"><span aria-hidden="true" class="catalog-order">05</span><span>Внедрение CRM</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-mobile" class="catalog-tab" data-catalog-tab="mobile" id="catalog-tab-mobile" type="button"><span aria-hidden="true" class="catalog-order">06</span><span>Мобильные приложения</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-design" class="catalog-tab" data-catalog-tab="design" id="catalog-tab-design" type="button"><span aria-hidden="true" class="catalog-order">07</span><span>Веб-дизайн</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-industries" class="catalog-tab" data-catalog-tab="industries" id="catalog-tab-industries" type="button"><span aria-hidden="true" class="catalog-order">08</span><span>Отраслевая экспертиза</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-support" class="catalog-tab" data-catalog-tab="support" id="catalog-tab-support" type="button"><span aria-hidden="true" class="catalog-order">09</span><span>Техподдержка сайтов</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-geomarketing" class="catalog-tab" data-catalog-tab="geomarketing" id="catalog-tab-geomarketing" type="button"><span aria-hidden="true" class="catalog-order">10</span><span>Геомаркетинг</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                  </div>
+                </div>
+                <div class="catalog-content">
+                  <div class="catalog-panels">
+                    <section aria-labelledby="catalog-tab-web-development" class="catalog-panel" data-catalog-panel="web-development" data-menu-art="../../assets/menu-v2-web.webp" id="catalog-panel-web-development"><strong class="catalog-title">Разработка сайтов</strong>
+                      <p class="catalog-description">Разрабатываем корпоративные сайты, интернет-магазины, лендинги и личные кабинеты под задачи бизнеса: от структуры и прототипа до запуска, интеграций и дальнейшей поддержки. Работаем на 1С-Битрикс, WordPress, Tilda и Laravel.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 7">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/razrabotka-sajtov/" rel="noopener" target="_blank">Разработка сайтов<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на 1С-Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на WordPress</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на Tilda</span>
+                        </li>
+                        <li><span class="catalog-destination">Разработка на Laravel</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на Joomla</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на MODX</span>
+                        </li>
+                        <li><span class="catalog-destination">Интернет-магазины</span>
+                        </li>
+                        <li><span class="catalog-destination">Корпоративные сайты</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты под SEO</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты-визитки</span>
+                        </li>
+                        <li><span class="catalog-destination">Лендинги</span>
+                        </li>
+                        <li><span class="catalog-destination">Личные кабинеты</span>
+                        </li>
+                        <li><span class="catalog-destination">Интеграция с 1С</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-seo" class="catalog-panel" data-catalog-panel="seo" data-menu-art="../../assets/menu-v2-search.webp" id="catalog-panel-seo"><strong class="catalog-title">SEO-продвижение</strong>
+                      <p class="catalog-description">Комплексно продвигаем сайты в Яндексе и Google: собираем семантику, усиливаем техническую оптимизацию, контент, перелинковку и аналитику, чтобы сайт рос не только по позициям, но и по заявкам.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 6">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/seo/" rel="noopener" target="_blank">SEO-продвижение<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-positions">Продвижение по позициям</a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-traffic">Продвижение по трафику</a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-leads">Продвижение по лидам</a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a>
+                        </li>
+                        <li><span class="catalog-destination">SEO-аудит</span>
+                        </li>
+                        <li><span class="catalog-destination">SEO для 1С-Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">SEO для Tilda</span>
+                        </li>
+                        <li><span class="catalog-destination">SEO для WordPress</span>
+                        </li>
+                        <li><span class="catalog-destination">Продвижение в Яндексе</span>
+                        </li>
+                        <li><span class="catalog-destination">Продвижение в Google</span>
+                        </li>
+                        <li><span class="catalog-destination">Продвижение новых сайтов</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-ads" class="catalog-panel" data-catalog-panel="ads" data-menu-art="../../assets/menu-v2-ads.webp" id="catalog-panel-ads"><strong class="catalog-title">Контекстная реклама</strong>
+                      <p class="catalog-description">Настраиваем и ведём контекстную и таргетированную рекламу в Яндекс Директе, ВКонтакте и Telegram Ads: от запуска и тестов до ретаргетинга, оптимизации и сквозной аналитики. Работаем на заявки, продажи и понятную стоимость лида.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 3">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/kontekstnaya-reklama/" rel="noopener" target="_blank">Контекстная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#reklama-v-rsya" rel="noopener" target="_blank">Реклама в РСЯ<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#audit-direct" rel="noopener" target="_blank">Аудит Яндекс Директа<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#retargeting" rel="noopener" target="_blank">Ретаргетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#tovarnaya-reklama" rel="noopener" target="_blank">Товарная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-complex" class="catalog-panel" data-catalog-panel="complex" data-menu-art="../../assets/menu-v2-complex.webp" id="catalog-panel-complex"><strong class="catalog-title">Комплексный интернет-маркетинг</strong>
+                      <p class="catalog-description">За стратегию продвижения, реализацию и аналитику отвечает одна команда A1. Все специалисты работают по общему плану, а инструменты дополняют друг друга и решают одну задачу — привлекать больше целевых обращений.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 1">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/complex-marketing/" rel="noopener" target="_blank">Комплексный интернет-маркетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-crm" class="catalog-panel" data-catalog-panel="crm" data-menu-art="../../assets/menu-v2-crm.webp" id="catalog-panel-crm"><strong class="catalog-title">Внедрение CRM</strong>
+                      <p class="catalog-description">Внедряем amoCRM и Битрикс24: настраиваем воронки, автоматизации и интеграции с сайтом, телефонией и мессенджерами, обучаем команду — чтобы заявки не терялись, а работа отдела продаж была прозрачной и управляемой.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 2">
+                        <li><span class="catalog-destination">amoCRM</span>
+                        </li>
+                        <li><span class="catalog-destination">Битрикс24</span>
+                        </li>
+                        <li><span class="catalog-destination">Техподдержка CRM</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-mobile" class="catalog-panel" data-catalog-panel="mobile" data-menu-art="../../assets/menu-v2-mobile.webp" id="catalog-panel-mobile"><strong class="catalog-title">Мобильные приложения</strong>
+                      <p class="catalog-description">Разрабатываем мобильные приложения для iOS и Android: от проектирования и дизайна до разработки, тестирования и публикации. Делаем нативные и кроссплатформенные решения под задачи бизнеса.</p>
+                    </section>
+                    <section aria-labelledby="catalog-tab-design" class="catalog-panel" data-catalog-panel="design" data-menu-art="../../assets/menu-v2-design.webp" id="catalog-panel-design"><strong class="catalog-title">Веб-дизайн</strong>
+                      <p class="catalog-description">Проектируем интерфейсы для сайтов, лендингов, личных кабинетов и приложений: продумываем структуру, сценарии, прототипы и дизайн, чтобы пользователю было удобно, понятно и легко совершить целевое действие.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 2">
+                        <li><span class="catalog-destination">Дизайн сайтов</span>
+                        </li>
+                        <li><span class="catalog-destination">Редизайн сайта</span>
+                        </li>
+                        <li><span class="catalog-destination">Дизайн мобильных приложений</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-industries" class="catalog-panel" data-catalog-panel="industries" data-menu-art="../../assets/menu-v2-industries.webp" id="catalog-panel-industries"><strong class="catalog-title">Отраслевая экспертиза</strong>
+                      <p class="catalog-description">Маркетинг и разработка для конкретных ниш: стоматологии, автосалоны, медицинские и косметологические клиники, онлайн-курсы, новые ЖК.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 2">
+                        <li><span class="catalog-destination">Для стоматологий</span>
+                        </li>
+                        <li><span class="catalog-destination">Для автосалонов</span>
+                        </li>
+                        <li>
+                          <a class="catalog-destination" href="../../prototype/otraslevaya-ekspertiza/medicinskie-kliniki/" rel="noopener" target="_blank">Для медицинских клиник<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><span class="catalog-destination">Для косметологии</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-support" class="catalog-panel" data-catalog-panel="support" data-menu-art="../../assets/menu-v2-support.webp" id="catalog-panel-support"><strong class="catalog-title">Техподдержка сайтов</strong>
+                      <p class="catalog-description">Берём сайты на сопровождение: дорабатываем функционал, обновляем CMS и контент, следим за стабильностью, безопасностью и резервным копированием, чтобы проект работал без сбоев и не терял заявки.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 3">
+                        <li><span class="catalog-destination">Доработка сайта</span>
+                        </li>
+                        <li><span class="catalog-destination">Обновление CMS</span>
+                        </li>
+                        <li><span class="catalog-destination">Перенос на Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">Лицензия Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">Лечение от вирусов</span>
+                        </li>
+                        <li><span class="catalog-destination">Наполнение сайтов</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-geomarketing" class="catalog-panel" data-catalog-panel="geomarketing" data-menu-art="../../assets/menu-v2-geo.webp" id="catalog-panel-geomarketing"><strong class="catalog-title">Геомаркетинг</strong>
+                      <p class="catalog-description">Усиливаем локальную видимость бизнеса в Яндекс Картах, 2ГИС и Google: оформляем и развиваем карточки, подключаем георекламу и следим за актуальностью информации.</p>
+                    </section>
+                  </div>
+                </div>
+                <aside class="catalog-feature"><img alt="" data-catalog-art="" decoding="async" height="900" loading="lazy" src="../../assets/menu-v2-web.webp" width="720"/>
+                  <a class="catalog-case-link" href="../../cases/">Посмотреть кейсы<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                </aside>
+                <div class="catalog-consult"><span aria-hidden="true" class="catalog-help-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path><path d="M7 10h.01M12 10h.01M17 10h.01"></path></svg></span>
+                  <div class="catalog-consult-copy"><strong>Не знаете, с чего начать?</strong>
+                    <p>Бесплатная консультация — подберём подходящие услуги под вашу задачу.</p>
+                  </div>
+                  <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="../../kontakty/#channels"><span class="cta-motion__label">Получить консультацию</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                </div>
+              </div>
+            </details>
+            <a href="../../cases/">Кейсы</a>
+            <a href="../../blog/" aria-current="location">Блог</a>
+            <a href="../../prices/">Цены</a>
+            <a href="../../kontakty/">Контакты</a>
+          </nav>
+        </div>
+        <div class="header-extras">
+          <details class="city-choice">
+            <summary>Выбрать город</summary>
+            <div>
+              <button data-city="Сургут" value="surgut" type="button">Сургут</button>
+              <button data-city="Тюмень" value="tyumen" type="button">Тюмень</button>
+            </div>
+          </details>
+          <a class="header-phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
+          <a class="button button-primary header-cta cta-motion" href="../../kontakty/#channels"><span class="cta-motion__label">Обсудить проект</span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="journal container">
+        <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumb-list"><li><a href="../../">Главная</a></li><li><a href="../../blog/">Блог</a></li><li aria-current="page">Цели в аналитике</li></ol>
+        </nav>
+        <article class="post" data-article="celi-v-analitike">
+          <div class="reading-progress" aria-hidden="true"></div>
+          <header class="post-head">
+            <h1>Как правильно настроить цели в веб-аналитике</h1>
+            <p>Покупатель нажал «Отправить», увидел ошибку в телефоне, исправил номер и нажал ещё раз. Отдел продаж получил одно обращение. Посмотрим, сколько событий увидит маркетолог.</p>
+            <div class="post-byline">
+              <span>Команда A1-Интернет Эксперт</span>
+              <a class="post-topic" href="../../blog/?category=analytics#materials">Аналитика</a>
+              <time datetime="2026-05-27">27 мая 2026</time>
+              <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 мин</span>
+              <div class="post-buttons">
+                <button class="post-save" type="button" data-save="celi-v-analitike" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg><span>В закладки</span></button>
+                <button class="post-share" type="button" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/></svg>
+                  Скопировать ссылку
+                </button>
+              </div>
+            </div>
+          </header>
+          <div class="post-opening">
+            <details class="post-contents" id="contents" open>
+              <summary>Содержание статьи<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <ol>
+                <li><a href="#event"><span aria-hidden="true">01</span>Выбор события</a></li>
+                <li><a href="#cases"><span aria-hidden="true">02</span>Тестовые сценарии</a></li>
+                <li><a href="#report"><span aria-hidden="true">03</span>Сверка отчёта</a></li>
+              </ol>
+            </details>
+            <aside class="post-summary" aria-label="Краткие выводы">
+              <strong>Коротко</strong>
+              <p>Выделите действие, которое действительно произошло, и дайте ему точное название. Нажатие кнопки показывает попытку. Подтверждение приёма формы показывает отправку. Качество обращения определяет отдел продаж.</p>
+            </aside>
+          </div>
+          <section class="chapter" aria-labelledby="event-title" id="event" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="event-title">Что происходит после нажатия</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Форма проверяет номер, пытается передать данные и ждёт ответа. В некоторых случаях сайт принял сообщение, но оно ещё не дошло до менеджера. Разложите этот путь на события, чтобы ошибка на одном этапе не исчезла в общем числе.</p>
+              <dl>
+                <dt>Нажатие «Отправить»</dt><dd>Показывает попытку. По повторным нажатиям можно искать проблемы в форме.</dd>
+                <dt>Форма принята</dt><dd>Сайт подтвердил успешный приём данных. Сохраните идентификатор отправки для сверки.</dd>
+                <dt>Обращение зарегистрировано</dt><dd>В CRM появилась запись. Менеджер может найти её и взять в работу.</dd>
+              </dl>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="cases-title" id="cases" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="cases-title">Проверьте четыре сценария</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <ul data-checklist>
+                <li>Отправьте пустую форму. Ошибка видна, успешных отправок нет.</li>
+                <li>Введите тестовые данные и отправьте один раз. Найдите одно подтверждение и одну запись в CRM.</li>
+                <li>Обновите страницу с благодарностью. Предыдущая отправка не должна учитываться повторно.</li>
+                <li>Откройте ссылку на мессенджер и закройте его без сообщения. В отчёте должен остаться только переход.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="report-title" id="report" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="report-title">Сопоставьте события с работой менеджера</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>В начале примера покупатель дважды нажал на кнопку. Корректный итог проверки — две попытки, одна принятая форма и одно обращение. Если в отчёте две заявки, посмотрите, в какой момент отправляется событие и не дублируют ли его два обработчика.</p>
+              <p>Вынесите в отдельную строку заявки, которые менеджер признал целевыми. Так будет видно, где теряются обращения и какие кампании приводят людей с подходящей задачей.</p>
+            </div>
+          </section>
+          <aside class="post-service">
+            <div>
+              <h2>Комплексный интернет-маркетинг</h2>
+            </div>
+            <a class="button button-primary" href="../../preview/complex-marketing/">Подробнее об услуге <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </aside>
+        </article>
+        <section class="post-selection" aria-labelledby="related-title">
+          <div class="post-selection-head">
+            <h2 id="related-title">Материалы по теме</h2>
+            <a class="journal-link" href="../../blog/">Все материалы блога <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <div class="post-grid">
+            <article class="post-card" data-post="istochnik-zayavki" data-category="analytics" data-keywords="заявки, CRM, UTM, метки, сквозная аналитика, трафик">
+              <svg class="post-cover cover-pipe" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../../assets/blog/covers.svg?v=e30a77e304#pipe"/>
+                <use class="post-motion" href="../../assets/blog/covers.svg?v=e30a77e304#pipe-motion"/>
+              </svg>
+              <div class="post-info">
+                <a class="post-topic" href="../../blog/?category=analytics#materials">Аналитика</a>
+                <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 мин</span>
+                <button class="post-save" type="button" data-save="istochnik-zayavki" aria-pressed="false" aria-label="В закладки. Откуда пришла заявка: базовая схема аналитики без лишней сложности" title="В закладки" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg></button>
+              </div>
+              <h3 class="post-title"><a href="../../blog/istochnik-zayavki/">Откуда пришла заявка: базовая схема аналитики без лишней сложности</a></h3>
+              <p>Показываем, какие данные связать, чтобы видеть источник обращения и не собирать отчётность ради отчётности.</p>
+              <div class="post-date"><time datetime="2026-05-14">14 мая 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+            </article>
+            <article class="post-card" data-post="pozicii-i-zayavki" data-category="seo" data-keywords="заявки, конверсия, лиды, трафик, сео">
+              <svg class="post-cover cover-chart" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../../assets/blog/covers.svg?v=e30a77e304#chart"/>
+                <use class="post-motion" href="../../assets/blog/covers.svg?v=e30a77e304#chart-motion"/>
+              </svg>
+              <div class="post-info">
+                <a class="post-topic" href="../../blog/?category=seo#materials">SEO</a>
+                <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 мин</span>
+                <button class="post-save" type="button" data-save="pozicii-i-zayavki" aria-pressed="false" aria-label="В закладки. Почему позиции растут, а заявок больше не становится" title="В закладки" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg></button>
+              </div>
+              <h3 class="post-title"><a href="../../blog/pozicii-i-zayavki/">Почему позиции растут, а заявок больше не становится</a></h3>
+              <p>Разбираем разрыв между видимостью сайта и обращениями: запросы, посадочные страницы, предложение, формы и аналитика.</p>
+              <div class="post-date"><time datetime="2026-06-30">30 июня 2026</time><a href="../../blog/authors/anna-ivanova/">Анна Иванова</a></div>
+            </article>
+            <article class="post-card" data-post="proverka-pered-direktom" data-category="ads" data-keywords="лендинг, чек-лист, реклама, форма, Яндекс Директ">
+              <svg class="post-cover cover-target" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../../assets/blog/covers.svg?v=e30a77e304#target"/>
+                <use class="post-motion" href="../../assets/blog/covers.svg?v=e30a77e304#target-motion"/>
+              </svg>
+              <div class="post-info">
+                <a class="post-topic" href="../../blog/?category=ads#materials">Контекстная реклама</a>
+                <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 мин</span>
+                <button class="post-save" type="button" data-save="proverka-pered-direktom" aria-pressed="false" aria-label="В закладки. Что проверить на посадочной странице до запуска Директа" title="В закладки" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg></button>
+              </div>
+              <h3 class="post-title"><a href="../../blog/proverka-pered-direktom/">Что проверить на посадочной странице до запуска Директа</a></h3>
+              <p>Практический список: соответствие объявлению, содержание первого экрана, доказательства, форма обращения и настройка целей.</p>
+              <div class="post-date"><time datetime="2026-06-06">6 июня 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+            </article>
+          </div>
+        </section>
+        <div class="blog-notice" role="status"></div>
+      </div>
+      <section aria-labelledby="contact-title" class="home-section contact-section" data-contact-layout="dialogue" id="contact">
+        <div class="section-inner">
+          <div class="contact-panel contact-panel--personal">
+            <div class="contact-intro">
+              <h2 data-contact-stroke-heading="" id="contact-title"><span class="contact-stroke-label">Нужно решить похожую задачу?</span></h2>
+              <p class="contact-copy">Расскажите о проекте. Мы изучим текущую ситуацию, зададим уточняющие вопросы и предложим подходящий первый шаг.</p>
+            </div>
+            <div class="contact-person">
+              <figure class="contact-director">
+                <div class="contact-portrait"><img alt="Эдуард Буторин" decoding="async" loading="lazy" src="../../assets/onest/butorin.jpg"/>
+                </div>
+                <figcaption><strong>Эдуард Буторин</strong><span>Директор A1-Интернет Эксперт</span>
+                </figcaption>
+              </figure>
+              <div class="contact-actions">
+                <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="https://t.me/EduardButorin" rel="noopener" target="_blank"><span class="cta-motion__label">Написать в Telegram</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                <a class="button button-light" href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">MAX<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                <a class="button button-light" href="tel:+79222534516">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="onest-footer a1-footer" id="footer">
+      <div class="footer-inner">
+        <div class="footer-overview">
+          <div class="footer-contact">
+            <h2>Контакты</h2>
+            <p>Диджитал-агентство полного цикла</p>
+            <a class="footer-contact__phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
+            <p class="footer-contact__region">Сургут и Тюмень</p>
+            <div class="footer-contact__channels">
+              <a href="mailto:info@a1-reklama.ru">info@a1-reklama.ru</a>
+              <a href="https://t.me/EduardButorin" rel="noopener" target="_blank">Telegram</a>
+              <a href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">Max</a>
+            </div>
+          </div>
+          <section aria-labelledby="footer-offices-title" class="footer-offices" data-office-list>
+            <h2 id="footer-offices-title">Офисы</h2>
+            <div class="footer-office" data-office="surgut">
+              <h3>
+                <a href="../../kontakty/#map-surgut">Сургут</a>
+              </h3>
+              <address><span>улица Маяковского, 57, ТЦ «Гулливер», офис 590</span>
+                <a href="tel:+73462758211">+7 (3462) 75-82-11</a>
+              </address>
+            </div>
+            <div class="footer-office" data-office="tyumen">
+              <h3>
+                <a href="../../kontakty/#map-tyumen">Тюмень</a>
+              </h3>
+              <address><span>улица 30 лет Победы, 38, строение 10</span>
+                <a href="tel:+79222534516">+7 (922) 253-45-16</a>
+              </address>
+            </div>
+          </section>
+        </div>
+        <div class="footer-critters" data-critter-host="" data-critter-fallback="true" id="footer-critters">
+          <div aria-hidden="true" data-critter-mount="">
+          </div>
+          <div class="footer-directory">
+            <nav aria-labelledby="footer-services-title" class="footer-services">
+              <h2 id="footer-services-title">Услуги</h2>
+              <div class="footer-services__lists">
+                <ul>
+                  <li>
+                    <a href="../../preview/razrabotka-sajtov/">Разработка сайтов</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/razrabotka-sajtov/#site-types-title">Корпоративные сайты</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-development">Интернет-магазины</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-design">Веб-дизайн</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-mobile-apps">Мобильные приложения</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-support">Техподдержка сайтов</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-crm">Внедрение CRM</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/razrabotka-sajtov/#service-stage-5">Интеграция с 1С</a>
+                  </li>
+                </ul>
+                <ul>
+                  <li>
+                    <a href="../../preview/complex-marketing/">Комплексный интернет-маркетинг</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/seo/">SEO-продвижение</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/kontekstnaya-reklama/">Контекстная реклама</a>
+                  </li>
+                  <li>
+                    <a href="https://a1-reklama.ru/service_smm/">Продвижение в соцсетях</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-seo">SEO-аудит</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-ads">Аудит Яндекс Директа</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-geomarketing">Геомаркетинг</a>
+                  </li>
+                  <li>
+                    <a href="../../prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Отраслевая экспертиза</a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+            <nav aria-labelledby="footer-company-title" class="footer-company">
+              <h2 id="footer-company-title">Компания</h2>
+              <ul>
+                <li>
+                  <a href="../../about_us/">О компании</a>
+                </li>
+                <li>
+                  <a href="../../cases/">Кейсы</a>
+                </li>
+                <li>
+                  <a href="../../blog/" aria-current="location">Блог</a>
+                </li>
+                <li>
+                  <a href="../../prototype/company/reviews/">Отзывы</a>
+                </li>
+                <li>
+                  <a href="../../careers/">Вакансии</a>
+                </li>
+                <li>
+                  <a href="../../prices/">Цены</a>
+                </li>
+                <li>
+                  <a href="../../kontakty/">Контакты</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div aria-hidden="true" class="footer-critters__landing" data-critter-landing="">
+          </div>
+          <img alt="" class="footer-critters__poster" decoding="async" height="300" loading="lazy" src="../../assets/footer-critter/still.webp?v=e2f1b5be85" width="1560"/>
+        </div>
+        <div class="site-footer__bottom">
+          <div>© 2026 A1-Интернет Эксперт. Все права защищены.</div>
+          <div>
+            <a href="https://a1-reklama.ru/upload/Politika_obrabotki_a1_reklama.pdf">Политика конфиденциальности</a><span>Пользовательское соглашение</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<section class="author-note" aria-labelledby="author-title">
+  <span class="initials" aria-hidden="true">АИ</span>
+  <div>
+    <h2 id="author-title"><a href="{author}">{author_name}</a></h2>
+    <p>{role}</p>
+    <p>{specialty}</p>
+    <a class="journal-link" href="{author}">Все статьи автора {arrow}</a>
+  </div>
+</section>

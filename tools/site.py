@@ -5,6 +5,7 @@ from textwrap import indent
 import json
 import zlib
 
+import blog
 import careers
 import cases
 import prices
@@ -12,7 +13,7 @@ import prototype
 import reviews
 import service
 import team
-from assembly import (ABOUT, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
+from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
                       ROOT, SEO, SEO_URL, breadcrumbs, component, data, prefix, read, replace,
                       run, services, stamp, version)
@@ -64,7 +65,12 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     if page == ABOUT:
         css += ['about-scenes']
         js += ['about-scenes']
-    if is_case:
+    if page.startswith(BLOG_URL):
+        css.append('blog')
+        js.append('blog')
+        if page not in (BLOG, blog.AUTHOR):
+            css.append('blog-article')
+    elif is_case:
         css.append('cases')
         if page == CASES:
             css.append('case-catalog')
@@ -112,6 +118,9 @@ def layout(page, name, spec=None):
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     seo = '' if page == SEO else root + SEO_URL
     contacts = '' if page == CONTACTS else root + CONTACTS_URL
+    blog_current = ''
+    if page.startswith(BLOG_URL):
+        blog_current = ' aria-current="page"' if page == BLOG else ' aria-current="location"'
     cases_current = ''
     if page.startswith(CASES_URL):
         cases_current = ' aria-current="page"' if page == CASES else ' aria-current="location"'
@@ -123,6 +132,7 @@ def layout(page, name, spec=None):
                  map_surgut=contacts + '#map-surgut', map_tyumen=contacts + '#map-tyumen',
                  current_contacts=' aria-current="page"' if page == CONTACTS else '',
                  cases_url=root + CASES_URL, cases_current=cases_current,
+                 blog_url=root + BLOG_URL, blog_current=blog_current,
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
@@ -131,7 +141,7 @@ def layout(page, name, spec=None):
         poster = 'assets/footer-critter/still.webp'
         slots['critter_poster'] = f'{root}{poster}?v={version(poster)}'
     if name == 'contact':
-        variant = (spec or {}).get('contact', 'default')
+        variant = 'blog' if page.startswith(BLOG_URL) else (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]
         response = content['response']
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
@@ -300,6 +310,13 @@ def build_pages():
                                            {name: layout(path, name) for name in COMMON})
     result[PRICES] = prices.render(assets=styles_and_scripts(PRICES),
                                    **{name: layout(PRICES, name) for name in COMMON})
+    for path in blog.pages():
+        result[path] = blog.render(path, assets=styles_and_scripts(path),
+                                   **{name: layout(path, name) for name in COMMON})
+    for path, title in ((BLOG, 'Блог'), (blog.AUTHOR, 'Анна Иванова'),
+                        (blog.article_path('neyroseti-v-seo'), 'Нейросети в SEO')):
+        old = 'prototype/' + path
+        result[old] = redirect(old, path.removesuffix('index.html'), title, title)
     for path, spec in services():
         result[path] = build_service(path, spec)
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):

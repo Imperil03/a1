@@ -30,7 +30,7 @@
         <ul>
           <li><a href="../about_us/">О компании</a></li>
           <li><a href="{cases_url}">Кейсы</a></li>
-          <li><a href="blog/">Блог</a></li>
+          <li><a href="{blog_url}">Блог</a></li>
           <li><a href="company/reviews/">Отзывы</a></li>
           <li><a href="{careers}">Вакансии</a></li>
           <li><a href="{prices}">Цены</a></li>

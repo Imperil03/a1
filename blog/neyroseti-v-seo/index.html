@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ru" data-surface="warm">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fcfbf9">
+    <title>Нейросети в SEO: как ускорить работу и не потерять качество — Блог A1-Интернет Эксперт</title>
+    <meta name="description" content="Разбираем, какие SEO-задачи можно передать нейросети, где нужен контроль специалиста и как выстроить процесс от исходных данных до публикации.">
+    <link rel="icon" href="../../assets/favicon.svg">
+    <link rel="preload" href="../../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/base.css?v=18baf7baad">
+    <link rel="stylesheet" href="../../assets/css/contact.css?v=52a68f9bf6">
+    <link rel="stylesheet" href="../../assets/css/blog.css?v=43cb5d42f1">
+    <link rel="stylesheet" href="../../assets/css/blog-article.css?v=a94124af17">
+    <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
+    <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
+    <script defer src="../../assets/js/navigation.js?v=2003b8caa9"></script>
+    <script defer src="../../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
+    <script defer src="../../assets/js/blog.js?v=454a0293ad"></script>
+    <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
+    <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
+    <script type="module" src="../../assets/footer-critter/load.js?v=4086066624"></script>
+  </head>
+  <body class="type-study blog-page" data-heading-entrance="chapter">
+    <a class="skip-link" href="#main-content">К содержимому</a>
+    <header class="site-header" id="top">
+      <div class="site-header-inner">
+        <a aria-label="A1-Интернет Эксперт, на главную" class="site-brand brand-preview" href="../../#top">
+          <picture aria-hidden="true" class="brand-art">
+            <source height="430" media="(max-width: 759px)" srcset="../../assets/a1-test-mark.svg" width="696"/><img alt="" decoding="async" height="430" src="../../assets/a1-test-lockup.svg" width="1823"/>
+          </picture><span class="brand-wordmark-text"><strong>A1</strong><span>Интернет<br/>Эксперт</span></span></a>
+        <button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+        <div id="site-nav">
+          <nav aria-label="Основная навигация" class="site-navigation">
+            <div class="company-nav">
+              <a class="company-link" href="../../about_us/">О компании</a>
+              <details class="nav-pop">
+                <summary aria-label="Другие разделы компании"></summary>
+                <div class="company-drop">
+                  <a href="../../prototype/company/reviews/" rel="noopener" target="_blank">Отзывы</a>
+                  <a href="../../careers/">Вакансии</a>
+                </div>
+              </details>
+            </div>
+            <details class="nav-pop services-pop">
+              <summary aria-controls="services-catalog">Услуги</summary>
+              <div class="services-drop catalog-menu" id="services-catalog">
+                <div class="catalog-rail">
+                  <p class="catalog-label">Направления</p>
+                  <div aria-label="Направления" class="catalog-tabs">
+                    <button aria-controls="catalog-panel-web-development" class="catalog-tab" data-catalog-tab="web-development" id="catalog-tab-web-development" type="button"><span aria-hidden="true" class="catalog-order">01</span><span>Разработка сайтов</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-seo" class="catalog-tab" data-catalog-tab="seo" id="catalog-tab-seo" type="button"><span aria-hidden="true" class="catalog-order">02</span><span>SEO-продвижение</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-ads" class="catalog-tab" data-catalog-tab="ads" id="catalog-tab-ads" type="button"><span aria-hidden="true" class="catalog-order">03</span><span>Контекстная реклама</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-complex" class="catalog-tab" data-catalog-tab="complex" id="catalog-tab-complex" type="button"><span aria-hidden="true" class="catalog-order">04</span><span>Комплексный интернет-маркетинг</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-crm" class="catalog-tab" data-catalog-tab="crm" id="catalog-tab-crm" type="button"><span aria-hidden="true" class="catalog-order">05</span><span>Внедрение CRM</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-mobile" class="catalog-tab" data-catalog-tab="mobile" id="catalog-tab-mobile" type="button"><span aria-hidden="true" class="catalog-order">06</span><span>Мобильные приложения</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-design" class="catalog-tab" data-catalog-tab="design" id="catalog-tab-design" type="button"><span aria-hidden="true" class="catalog-order">07</span><span>Веб-дизайн</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-industries" class="catalog-tab" data-catalog-tab="industries" id="catalog-tab-industries" type="button"><span aria-hidden="true" class="catalog-order">08</span><span>Отраслевая экспертиза</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-support" class="catalog-tab" data-catalog-tab="support" id="catalog-tab-support" type="button"><span aria-hidden="true" class="catalog-order">09</span><span>Техподдержка сайтов</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                    <button aria-controls="catalog-panel-geomarketing" class="catalog-tab" data-catalog-tab="geomarketing" id="catalog-tab-geomarketing" type="button"><span aria-hidden="true" class="catalog-order">10</span><span>Геомаркетинг</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
+                  </div>
+                </div>
+                <div class="catalog-content">
+                  <div class="catalog-panels">
+                    <section aria-labelledby="catalog-tab-web-development" class="catalog-panel" data-catalog-panel="web-development" data-menu-art="../../assets/menu-v2-web.webp" id="catalog-panel-web-development"><strong class="catalog-title">Разработка сайтов</strong>
+                      <p class="catalog-description">Разрабатываем корпоративные сайты, интернет-магазины, лендинги и личные кабинеты под задачи бизнеса: от структуры и прототипа до запуска, интеграций и дальнейшей поддержки. Работаем на 1С-Битрикс, WordPress, Tilda и Laravel.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 7">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/razrabotka-sajtov/" rel="noopener" target="_blank">Разработка сайтов<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на 1С-Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на WordPress</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на Tilda</span>
+                        </li>
+                        <li><span class="catalog-destination">Разработка на Laravel</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на Joomla</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты на MODX</span>
+                        </li>
+                        <li><span class="catalog-destination">Интернет-магазины</span>
+                        </li>
+                        <li><span class="catalog-destination">Корпоративные сайты</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты под SEO</span>
+                        </li>
+                        <li><span class="catalog-destination">Сайты-визитки</span>
+                        </li>
+                        <li><span class="catalog-destination">Лендинги</span>
+                        </li>
+                        <li><span class="catalog-destination">Личные кабинеты</span>
+                        </li>
+                        <li><span class="catalog-destination">Интеграция с 1С</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-seo" class="catalog-panel" data-catalog-panel="seo" data-menu-art="../../assets/menu-v2-search.webp" id="catalog-panel-seo"><strong class="catalog-title">SEO-продвижение</strong>
+                      <p class="catalog-description">Комплексно продвигаем сайты в Яндексе и Google: собираем семантику, усиливаем техническую оптимизацию, контент, перелинковку и аналитику, чтобы сайт рос не только по позициям, но и по заявкам.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 6">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/seo/" rel="noopener" target="_blank">SEO-продвижение<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-positions">Продвижение по позициям</a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-traffic">Продвижение по трафику</a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-leads">Продвижение по лидам</a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/seo/#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a>
+                        </li>
+                        <li><span class="catalog-destination">SEO-аудит</span>
+                        </li>
+                        <li><span class="catalog-destination">SEO для 1С-Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">SEO для Tilda</span>
+                        </li>
+                        <li><span class="catalog-destination">SEO для WordPress</span>
+                        </li>
+                        <li><span class="catalog-destination">Продвижение в Яндексе</span>
+                        </li>
+                        <li><span class="catalog-destination">Продвижение в Google</span>
+                        </li>
+                        <li><span class="catalog-destination">Продвижение новых сайтов</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-ads" class="catalog-panel" data-catalog-panel="ads" data-menu-art="../../assets/menu-v2-ads.webp" id="catalog-panel-ads"><strong class="catalog-title">Контекстная реклама</strong>
+                      <p class="catalog-description">Настраиваем и ведём контекстную и таргетированную рекламу в Яндекс Директе, ВКонтакте и Telegram Ads: от запуска и тестов до ретаргетинга, оптимизации и сквозной аналитики. Работаем на заявки, продажи и понятную стоимость лида.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 3">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/kontekstnaya-reklama/" rel="noopener" target="_blank">Контекстная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#reklama-v-rsya" rel="noopener" target="_blank">Реклама в РСЯ<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#audit-direct" rel="noopener" target="_blank">Аудит Яндекс Директа<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#retargeting" rel="noopener" target="_blank">Ретаргетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><a class="catalog-destination" href="../../preview/kontekstnaya-reklama/#tovarnaya-reklama" rel="noopener" target="_blank">Товарная реклама<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-complex" class="catalog-panel" data-catalog-panel="complex" data-menu-art="../../assets/menu-v2-complex.webp" id="catalog-panel-complex"><strong class="catalog-title">Комплексный интернет-маркетинг</strong>
+                      <p class="catalog-description">За стратегию продвижения, реализацию и аналитику отвечает одна команда A1. Все специалисты работают по общему плану, а инструменты дополняют друг друга и решают одну задачу — привлекать больше целевых обращений.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 1">
+                        <li>
+                          <a class="catalog-destination" href="../../preview/complex-marketing/" rel="noopener" target="_blank">Комплексный интернет-маркетинг<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-crm" class="catalog-panel" data-catalog-panel="crm" data-menu-art="../../assets/menu-v2-crm.webp" id="catalog-panel-crm"><strong class="catalog-title">Внедрение CRM</strong>
+                      <p class="catalog-description">Внедряем amoCRM и Битрикс24: настраиваем воронки, автоматизации и интеграции с сайтом, телефонией и мессенджерами, обучаем команду — чтобы заявки не терялись, а работа отдела продаж была прозрачной и управляемой.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 2">
+                        <li><span class="catalog-destination">amoCRM</span>
+                        </li>
+                        <li><span class="catalog-destination">Битрикс24</span>
+                        </li>
+                        <li><span class="catalog-destination">Техподдержка CRM</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-mobile" class="catalog-panel" data-catalog-panel="mobile" data-menu-art="../../assets/menu-v2-mobile.webp" id="catalog-panel-mobile"><strong class="catalog-title">Мобильные приложения</strong>
+                      <p class="catalog-description">Разрабатываем мобильные приложения для iOS и Android: от проектирования и дизайна до разработки, тестирования и публикации. Делаем нативные и кроссплатформенные решения под задачи бизнеса.</p>
+                    </section>
+                    <section aria-labelledby="catalog-tab-design" class="catalog-panel" data-catalog-panel="design" data-menu-art="../../assets/menu-v2-design.webp" id="catalog-panel-design"><strong class="catalog-title">Веб-дизайн</strong>
+                      <p class="catalog-description">Проектируем интерфейсы для сайтов, лендингов, личных кабинетов и приложений: продумываем структуру, сценарии, прототипы и дизайн, чтобы пользователю было удобно, понятно и легко совершить целевое действие.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 2">
+                        <li><span class="catalog-destination">Дизайн сайтов</span>
+                        </li>
+                        <li><span class="catalog-destination">Редизайн сайта</span>
+                        </li>
+                        <li><span class="catalog-destination">Дизайн мобильных приложений</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-industries" class="catalog-panel" data-catalog-panel="industries" data-menu-art="../../assets/menu-v2-industries.webp" id="catalog-panel-industries"><strong class="catalog-title">Отраслевая экспертиза</strong>
+                      <p class="catalog-description">Маркетинг и разработка для конкретных ниш: стоматологии, автосалоны, медицинские и косметологические клиники, онлайн-курсы, новые ЖК.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 2">
+                        <li><span class="catalog-destination">Для стоматологий</span>
+                        </li>
+                        <li><span class="catalog-destination">Для автосалонов</span>
+                        </li>
+                        <li>
+                          <a class="catalog-destination" href="../../prototype/otraslevaya-ekspertiza/medicinskie-kliniki/" rel="noopener" target="_blank">Для медицинских клиник<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                        </li>
+                        <li><span class="catalog-destination">Для косметологии</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-support" class="catalog-panel" data-catalog-panel="support" data-menu-art="../../assets/menu-v2-support.webp" id="catalog-panel-support"><strong class="catalog-title">Техподдержка сайтов</strong>
+                      <p class="catalog-description">Берём сайты на сопровождение: дорабатываем функционал, обновляем CMS и контент, следим за стабильностью, безопасностью и резервным копированием, чтобы проект работал без сбоев и не терял заявки.</p>
+                      <ul class="catalog-links" style="--catalog-link-rows: 3">
+                        <li><span class="catalog-destination">Доработка сайта</span>
+                        </li>
+                        <li><span class="catalog-destination">Обновление CMS</span>
+                        </li>
+                        <li><span class="catalog-destination">Перенос на Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">Лицензия Битрикс</span>
+                        </li>
+                        <li><span class="catalog-destination">Лечение от вирусов</span>
+                        </li>
+                        <li><span class="catalog-destination">Наполнение сайтов</span>
+                        </li>
+                      </ul>
+                    </section>
+                    <section aria-labelledby="catalog-tab-geomarketing" class="catalog-panel" data-catalog-panel="geomarketing" data-menu-art="../../assets/menu-v2-geo.webp" id="catalog-panel-geomarketing"><strong class="catalog-title">Геомаркетинг</strong>
+                      <p class="catalog-description">Усиливаем локальную видимость бизнеса в Яндекс Картах, 2ГИС и Google: оформляем и развиваем карточки, подключаем георекламу и следим за актуальностью информации.</p>
+                    </section>
+                  </div>
+                </div>
+                <aside class="catalog-feature"><img alt="" data-catalog-art="" decoding="async" height="900" loading="lazy" src="../../assets/menu-v2-web.webp" width="720"/>
+                  <a class="catalog-case-link" href="../../cases/">Посмотреть кейсы<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                </aside>
+                <div class="catalog-consult"><span aria-hidden="true" class="catalog-help-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path><path d="M7 10h.01M12 10h.01M17 10h.01"></path></svg></span>
+                  <div class="catalog-consult-copy"><strong>Не знаете, с чего начать?</strong>
+                    <p>Бесплатная консультация — подберём подходящие услуги под вашу задачу.</p>
+                  </div>
+                  <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="../../kontakty/#channels"><span class="cta-motion__label">Получить консультацию</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                </div>
+              </div>
+            </details>
+            <a href="../../cases/">Кейсы</a>
+            <a href="../../blog/" aria-current="location">Блог</a>
+            <a href="../../prices/">Цены</a>
+            <a href="../../kontakty/">Контакты</a>
+          </nav>
+        </div>
+        <div class="header-extras">
+          <details class="city-choice">
+            <summary>Выбрать город</summary>
+            <div>
+              <button data-city="Сургут" value="surgut" type="button">Сургут</button>
+              <button data-city="Тюмень" value="tyumen" type="button">Тюмень</button>
+            </div>
+          </details>
+          <a class="header-phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
+          <a class="button button-primary header-cta cta-motion" href="../../kontakty/#channels"><span class="cta-motion__label">Обсудить проект</span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="journal container">
+        <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+          <ol class="breadcrumb-list"><li><a href="../../">Главная</a></li><li><a href="../../blog/">Блог</a></li><li aria-current="page">Нейросети в SEO</li></ol>
+        </nav>
+        <article class="post" data-article="neyroseti-v-seo">
+          <div class="reading-progress" aria-hidden="true"></div>
+          <header class="post-head">
+            <h1>Нейросети в SEO: как ускорить работу и не потерять качество</h1>
+            <p>Нейросеть помогает быстрее собирать варианты, структурировать информацию и готовить черновики. Но результат зависит не от самого инструмента, а от исходных данных, контроля специалиста и понятного процесса проверки.</p>
+            <div class="post-byline">
+              <a class="post-author" href="../../blog/authors/anna-ivanova/"><span class="initials" aria-hidden="true">АИ</span><span>Анна Иванова<small>SEO-специалист</small></span></a>
+              <a class="post-topic" href="../../blog/?category=seo#materials">SEO</a>
+              <time datetime="2026-08-02">2 августа 2026</time>
+              <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 мин</span>
+              <div class="post-buttons">
+                <button class="post-save" type="button" data-save="neyroseti-v-seo" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg><span>В закладки</span></button>
+                <button class="post-share" type="button" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/></svg>
+                  Скопировать ссылку
+                </button>
+              </div>
+            </div>
+          </header>
+          <div class="post-opening">
+            <details class="post-contents" id="contents" open>
+              <summary>Содержание статьи<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <ol>
+                <li><a href="#process"><span aria-hidden="true">01</span>SEO-процесс</a></li>
+                <li><a href="#source-data"><span aria-hidden="true">02</span>Исходные данные</a></li>
+                <li><a href="#tasks"><span aria-hidden="true">03</span>Задачи для нейросети</a></li>
+                <li><a href="#publication"><span aria-hidden="true">04</span>От черновика к публикации</a></li>
+                <li><a href="#check"><span aria-hidden="true">05</span>Проверка материала</a></li>
+                <li><a href="#team-process"><span aria-hidden="true">06</span>Процесс в команде</a></li>
+              </ol>
+            </details>
+            <aside class="post-summary" aria-label="Краткие выводы">
+              <strong>Коротко</strong>
+              <ul>
+              <li>Используйте нейросеть там, где нужно быстро подготовить варианты, сгруппировать информацию или собрать первый черновик.</li>
+              <li>Передавайте ей контекст: задачу страницы, аудиторию, поисковый спрос, факты о продукте и ограничения.</li>
+              <li>Проверяйте смысл, факты, соответствие запросу, полезность и связь страницы с остальным сайтом.</li>
+              <li>Не масштабируйте процесс, пока не понятно, кто отвечает за исходные данные и принимает материал перед публикацией.</li>
+              </ul>
+            </aside>
+          </div>
+          <section class="chapter" aria-labelledby="process-title" id="process" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="process-title">Нейросеть не заменяет SEO-процесс</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Нейросеть полезна не как автор, которому можно передать страницу целиком, а как инструмент для отдельных операций. Она быстро предлагает варианты структуры, формулировок и группировки данных. SEO-специалист по-прежнему определяет задачу страницы, проверяет поисковый спрос, выбирает источники и отвечает за итоговый материал.</p>
+              <p>Официальная позиция поисковых систем строится вокруг качества и пользы, а не вокруг запрета конкретного инструмента. Google рекомендует следить за точностью, качеством и релевантностью автоматически подготовленного контента и предупреждает, что массовое создание страниц без дополнительной ценности может нарушать правила о масштабированном контенте. Яндекс отдельно советует писать для людей, избегать запросного спама и не увеличивать объём текста без пользы для читателя.</p>
+              <p><a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" target="_blank" rel="noopener noreferrer">Рекомендации Google по использованию генеративного ИИ</a> и <a href="https://yandex.ru/support/webmaster/ru/threat/seo-text" target="_blank" rel="noopener noreferrer">рекомендации Яндекса по SEO-текстам</a> помогают задать рамки проверки.</p>
+              <blockquote class="article-quote">Нейросеть ускоряет работу с вариантами. Ответственность за смысл, факты и итоговое решение остаётся у специалиста.</blockquote>
+              <h3>Где инструмент помогает</h3>
+              <ul>
+                <li>сгруппировать запросы по близкому смыслу;</li>
+                <li>предложить несколько вариантов структуры страницы;</li>
+                <li>найти повторы и пробелы в черновике;</li>
+                <li>упростить сложную формулировку;</li>
+                <li>подготовить варианты title и description;</li>
+                <li>превратить заметки эксперта в последовательный первый черновик;</li>
+                <li>проверить единообразие терминов и оформления.</li>
+              </ul>
+              <h3>Что не стоит отдавать без контроля</h3>
+              <ul>
+                <li>окончательное распределение запросов по страницам;</li>
+                <li>выбор приоритетов продвижения;</li>
+                <li>факты о компании, услуге и продукте;</li>
+                <li>выводы по аналитике и поведению пользователей;</li>
+                <li>публикацию материалов в тематиках, где ошибка может навредить человеку;</li>
+                <li>решение о том, готова ли страница к индексации.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="source-data-title" id="source-data" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="source-data-title">Качественный результат начинается с исходных данных</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Слабый результат часто появляется ещё до первого запроса к нейросети. Если написать только «подготовь SEO-текст про услугу», инструменту придётся самостоятельно угадывать аудиторию, задачу страницы, особенности предложения и факты. Получится гладкий, но общий текст, который легко подходит нескольким компаниям одновременно.</p>
+              <p><strong>Перед началом работы соберите короткий пакет исходных данных. Он не должен быть большим, но должен отвечать на семь вопросов:</strong></p>
+              <ol>
+                <li>Какую задачу решает страница?</li>
+                <li>Кто будет её читать и что уже знает о продукте?</li>
+                <li>По каким запросам человек может искать решение?</li>
+                <li>Какой следующий шаг мы от него ждём?</li>
+                <li>Какие факты и ограничения нельзя искажать?</li>
+                <li>Какие материалы уже есть: интервью, аналитика, карточки услуг, документы?</li>
+                <li>В каком формате нужен результат: структура, список вопросов, черновик или проверка готового текста?</li>
+              </ol>
+              <h3>Шаблон задания</h3>
+              <pre class="article-prompt"><code>Задача: подготовить структуру страницы об услуге.
+              Аудитория: [кто читает и в какой ситуации].
+              Целевое действие: [что должен сделать человек].
+              Поисковые запросы: [список или группы].
+              Факты, которые можно использовать: [проверенные сведения].
+              Что нельзя утверждать: [ограничения].
+              Формат ответа: H1, H2, вопросы пользователя и краткая задача каждого раздела.
+              Не добавляй цифры, клиентов, результаты и свойства услуги, которых нет в исходных данных.</code></pre>
+              <aside class="article-note"><strong>Важно:</strong> если исходных данных нет, нейросеть может заполнить пробелы правдоподобными, но неподтверждёнными деталями. Такие фрагменты нельзя оставлять на странице только потому, что они звучат убедительно.</aside>
+              <figure class="article-figure"><div class="article-example">
+                <div><strong>Общее задание</strong><p>Напиши текст про ремонт.</p></div>
+                <div><strong>С контекстом</strong><p>Составь план страницы для владельца кофемашины. Отдели признаки поломки от условий приёма. Отметь, что нужно узнать у мастера.</p></div>
+              </div><figcaption>Чем точнее рамки задачи, тем меньше времени уходит на исправление общего или недостоверного черновика.</figcaption></figure>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="tasks-title" id="tasks" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="tasks-title">Какие задачи можно передать нейросети</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Нейросеть удобнее подключать после того, как специалист разобрался в задаче и собрал источники. На каждом этапе у инструмента своя роль, а у человека — свой контроль.</p>
+              <div class="article-table-wrap"><table class="article-table">
+                <thead><tr><th>Задача</th><th>Что делает нейросеть</th><th>Что проверяет специалист</th></tr></thead>
+                <tbody>
+                  <tr><td data-label="Задача">Группировка запросов</td><td data-label="Нейросеть">Предлагает объединение близких формулировок</td><td data-label="Специалист">Смысл, интент и необходимость отдельной страницы</td></tr>
+                  <tr><td data-label="Задача">Структура материала</td><td data-label="Нейросеть">Собирает варианты H2 и H3</td><td data-label="Специалист">Полноту ответа, порядок и отсутствие повторов</td></tr>
+                  <tr><td data-label="Задача">Первый черновик</td><td data-label="Нейросеть">Превращает факты и заметки в связный текст</td><td data-label="Специалист">Точность, полезность, тон и соответствие услуге</td></tr>
+                  <tr><td data-label="Задача">Метаданные</td><td data-label="Нейросеть">Предлагает варианты title и description</td><td data-label="Специалист">Поисковый интент, уникальность и обещание страницы</td></tr>
+                  <tr><td data-label="Задача">Внутренние ссылки</td><td data-label="Нейросеть">Находит места для тематических переходов</td><td data-label="Специалист">Релевантность страницы и естественность анкоров</td></tr>
+                  <tr><td data-label="Задача">Редакторская проверка</td><td data-label="Нейросеть">Ищет повторы, длинные предложения и разные термины</td><td data-label="Специалист">Смысл правок и сохранность профессиональных нюансов</td></tr>
+                </tbody>
+              </table></div>
+              <h3>Пример: подготовка структуры услуги</h3>
+              <p>Исходная задача: на сайте есть одна общая страница о ремонте оборудования, хотя пользователи ищут диагностику, срочный ремонт и обслуживание по договору отдельно.</p>
+              <p>Нейросеть может сгруппировать формулировки, выписать повторяющиеся вопросы и предложить черновой состав страниц. Но решение о разделении принимает специалист: он сопоставляет спрос с реальными услугами, регионом работы и возможностями компании.</p>
+              <p>Результатом этапа становится не автоматически опубликованная структура, а рабочая гипотеза для проверки.</p>
+              <p><a href="../../preview/razrabotka-sajtov/">Подробнее о том, как мы проектируем структуру сайта для продвижения</a>.</p>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="publication-title" id="publication" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="publication-title">Как пройти путь от черновика до публикации</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Работа становится управляемой, когда у каждого этапа есть результат и ответственный. Для небольшой команды достаточно семи шагов.</p>
+              <figure class="article-process-figure"><ol class="article-flow">
+                <li>Задача и факты</li><li>План</li><li>Черновик</li><li>Проверка</li><li>Публикация</li>
+              </ol><figcaption>Нейросеть подключается к отдельным этапам SEO-процесса, но не заменяет постановку задачи и итоговую проверку.</figcaption></figure>
+              <ol>
+                <li><strong>Определить задачу страницы.</strong> Зафиксировать аудиторию, поисковый интент и целевое действие.</li>
+                <li><strong>Собрать источники.</strong> Добавить сведения о продукте, интервью с экспертом, поисковые запросы и доступную аналитику.</li>
+                <li><strong>Подготовить структуру.</strong> Попросить нейросеть предложить варианты, затем собрать из них один логичный план.</li>
+                <li><strong>Утвердить смысл до написания текста.</strong> Проверить, отвечает ли каждый раздел на отдельный вопрос читателя.</li>
+                <li><strong>Собрать черновик частями.</strong> Работать по одному разделу, передавая только относящиеся к нему факты и ограничения.</li>
+                <li><strong>Провести экспертную и редакторскую проверку.</strong> Сначала проверить факты и профессиональный смысл, затем язык, оформление и ссылки.</li>
+                <li><strong>Опубликовать и наблюдать.</strong> После индексации смотреть не только позиции, но и переходы, поведение на странице и обращения.</li>
+              </ol>
+              <h3>Почему не стоит генерировать всю страницу одним запросом</h3>
+              <p>Большой запрос кажется быстрым способом получить готовый материал. На практике в длинном ответе сложнее заметить повтор, выдуманный факт или неверный переход между разделами. Работа частями упрощает проверку: специалист видит, на каких исходных данных построен каждый вывод.</p>
+              <aside class="article-inline-cta"><h3>Нужно выстроить SEO-процесс для сайта?</h3><p>Разберём текущую структуру, найдём приоритетные задачи и определим, где автоматизация поможет команде, а где нужен ручной анализ.</p><a class="section-link" href="../../preview/seo/">Обсудить SEO-продвижение<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></aside>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="check-title" id="check" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="check-title">Что проверить перед публикацией</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Готовность текста нельзя оценить по тому, насколько уверенно он написан. Проверка начинается с вопроса: получит ли человек точный и полезный ответ, ради которого открыл страницу?</p>
+              <h3>Чек-лист выпускающего редактора</h3>
+              <ul data-checklist>
+                <li>Страница отвечает на конкретный поисковый интент.</li>
+                <li>Заголовок обещает то, что раскрывает текст.</li>
+                <li>Все цифры, условия и факты можно проверить по источнику.</li>
+                <li>В тексте нет выдуманных клиентов, результатов, функций и цитат.</li>
+                <li>Есть собственный пример, наблюдение специалиста или полезный инструмент.</li>
+                <li>Разделы не повторяют одну мысль разными словами.</li>
+                <li>Термины используются последовательно и объяснены читателю.</li>
+                <li>Внутренние ссылки помогают продолжить путь, а не вставлены ради SEO.</li>
+                <li>Призыв к действию связан с темой страницы.</li>
+                <li>Материал прочитан человеком целиком, включая подписи, метаданные и текст кнопок.</li>
+              </ul>
+              <h3>Пример редакторской правки</h3>
+              <div class="article-example"><div><strong>До</strong><p>Нейросети являются современным и эффективным инструментом, который позволяет существенно улучшить SEO-продвижение сайта и создавать качественный контент в кратчайшие сроки.</p></div><div><strong>После</strong><p>Нейросеть может сгруппировать запросы, предложить структуру и подготовить черновик. Специалист проверяет интент, факты и пользу страницы перед публикацией.</p></div></div>
+              <p>Во втором варианте нет обещания результата без доказательств. Читатель понимает, какие действия выполняет инструмент и за что отвечает человек.</p>
+              <aside class="article-note"><strong>Важное замечание:</strong> проверяйте не только ошибки, но и отсутствие собственной ценности. Фактически верный текст всё равно может быть бесполезным, если он лишь пересказывает то, что уже опубликовано на десятках сайтов.</aside>
+            </div>
+          </section>
+          <section class="chapter" aria-labelledby="team-process-title" id="team-process" tabindex="-1">
+            <div class="chapter-rail">
+              <h2 id="team-process-title">Как закрепить процесс в команде</h2>
+              <a href="#contents">К содержанию <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+            <div class="chapter-text">
+              <p>Разовые удачные запросы не превращают нейросеть в рабочий инструмент. Команде нужны общие правила: какие данные разрешено передавать, кто проверяет факты, где хранится актуальная версия и кто принимает материал.</p>
+              <h3>Минимальный регламент</h3>
+              <ol>
+                <li>У каждой задачи есть владелец и понятный ожидаемый результат.</li>
+                <li>Проверенные факты хранятся отдельно от сгенерированного черновика.</li>
+                <li>Неподтверждённые сведения помечаются и не попадают в публикацию.</li>
+                <li>Эксперт проверяет профессиональный смысл, редактор — структуру и язык.</li>
+                <li>Финальное решение принимает человек, который отвечает за страницу.</li>
+                <li>Удачные шаблоны заданий сохраняются вместе с пояснением, для каких задач они подходят.</li>
+              </ol>
+              <p>Оценивать процесс лучше по рабочим признакам: сколько времени проходит от брифа до проверенного черновика, сколько существенных ошибок находит редактор, какие разделы приходится переписывать и на каком этапе теряются источники. Эти показатели помогают улучшать процесс, но сами по себе не доказывают рост трафика или заявок.</p>
+              <h3>Частые вопросы</h3>
+              <div class="article-faq">
+                <details><summary>Можно ли публиковать текст, подготовленный нейросетью?</summary><p>Можно, если материал проверен, полезен читателю и соответствует правилам поисковых систем. Сам способ подготовки не заменяет оценку качества. Перед публикацией проверьте факты, оригинальную ценность, соответствие запросу и отсутствие массово созданных страниц, которые отличаются только отдельными словами.</p></details>
+                <details><summary>Заменит ли нейросеть SEO-специалиста?</summary><p>Она может сократить ручную работу с вариантами и черновиками, но не определяет цели бизнеса и не отвечает за достоверность. Специалист связывает поисковый спрос с услугами компании, выбирает приоритеты, оценивает ограничения сайта и принимает итоговое решение.</p></details>
+                <details><summary>С каких задач лучше начать?</summary><p>Начните с операций, где ошибку легко заметить и исправить: группировки заметок, вариантов структуры, поиска повторов или редакторской проверки. Не начинайте с автоматической публикации большого числа страниц. Сначала проверьте процесс на одном материале и зафиксируйте правила контроля.</p></details>
+              </div>
+              <h3>Вывод</h3>
+              <p>Нейросеть приносит пользу в SEO, когда встроена в понятный процесс. Дайте ей задачу, контекст и проверенные источники, используйте для конкретного этапа, а затем проверьте результат по смыслу и фактам. Такой подход ускоряет подготовительную работу, не передавая инструменту ответственность за содержание страницы.</p>
+            </div>
+          </section>
+          <aside class="post-service">
+            <div>
+              <h2>SEO-продвижение сайтов</h2>
+              <p>Развиваем структуру сайта, расширяем его видимость по целевым запросам и привлекаем поисковый трафик.</p>
+            </div>
+            <a class="button button-primary" href="../../preview/seo/">Подробнее об услуге <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </aside>
+          <section class="author-note" aria-labelledby="author-title">
+            <span class="initials" aria-hidden="true">АИ</span>
+            <div>
+              <h2 id="author-title"><a href="../../blog/authors/anna-ivanova/">Анна Иванова</a></h2>
+              <p>SEO-специалист</p>
+              <p>Проектирует структуру сайта, анализирует поисковый спрос и отвечает за развитие органического трафика.</p>
+              <a class="journal-link" href="../../blog/authors/anna-ivanova/">Все статьи автора <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </section>
+        </article>
+        <section class="post-selection" aria-labelledby="related-title">
+          <div class="post-selection-head">
+            <h2 id="related-title">Материалы по теме</h2>
+            <a class="journal-link" href="../../blog/">Все материалы блога <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+          <div class="post-grid">
+            <article class="post-card" data-post="stranicy-dlya-seo" data-category="seo" data-keywords="продвижение, спрос, семантика, сео">
+              <svg class="post-cover cover-map" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../../assets/blog/covers.svg?v=e30a77e304#map"/>
+                <use class="post-motion" href="../../assets/blog/covers.svg?v=e30a77e304#map-motion"/>
+              </svg>
+              <div class="post-info">
+                <a class="post-topic" href="../../blog/?category=seo#materials">SEO</a>
+                <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 мин</span>
+                <button class="post-save" type="button" data-save="stranicy-dlya-seo" aria-pressed="false" aria-label="В закладки. Как понять, какие страницы нужны сайту для продвижения" title="В закладки" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg></button>
+              </div>
+              <h3 class="post-title"><a href="../../blog/stranicy-dlya-seo/">Как понять, какие страницы нужны сайту для продвижения</a></h3>
+              <p>Объясняем, как превратить поисковые запросы в понятную структуру и не создавать несколько страниц с одинаковым смыслом.</p>
+              <div class="post-date"><time datetime="2026-07-09">9 июля 2026</time><a href="../../blog/authors/anna-ivanova/">Анна Иванова</a></div>
+            </article>
+            <article class="post-card" data-post="celi-v-analitike" data-category="analytics" data-keywords="заявки, лиды, метрика, конверсия, форма, чек-лист">
+              <svg class="post-cover cover-funnel" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../../assets/blog/covers.svg?v=e30a77e304#funnel"/>
+                <use class="post-motion" href="../../assets/blog/covers.svg?v=e30a77e304#funnel-motion"/>
+              </svg>
+              <div class="post-info">
+                <a class="post-topic" href="../../blog/?category=analytics#materials">Аналитика</a>
+                <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 мин</span>
+                <button class="post-save" type="button" data-save="celi-v-analitike" aria-pressed="false" aria-label="В закладки. Как правильно настроить цели в веб-аналитике" title="В закладки" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg></button>
+              </div>
+              <h3 class="post-title"><a href="../../blog/celi-v-analitike/">Как правильно настроить цели в веб-аналитике</a></h3>
+              <p>Отделяем реальные обращения от промежуточных действий и определяем, какие события нужны для оценки рекламы и SEO.</p>
+              <div class="post-date"><time datetime="2026-05-27">27 мая 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+            </article>
+            <article class="post-card" data-post="struktura-sajta" data-category="web" data-keywords="карта сайта, прототип, меню, навигация, страницы">
+              <svg class="post-cover cover-windows" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
+                <use href="../../assets/blog/covers.svg?v=e30a77e304#windows"/>
+                <use class="post-motion" href="../../assets/blog/covers.svg?v=e30a77e304#windows-motion"/>
+              </svg>
+              <div class="post-info">
+                <a class="post-topic" href="../../blog/?category=web#materials">Разработка сайтов</a>
+                <span class="read-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 мин</span>
+                <button class="post-save" type="button" data-save="struktura-sajta" aria-pressed="false" aria-label="В закладки. Как подготовить структуру сайта до начала дизайна" title="В закладки" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1.5 1.5-1.5h11Q19 2.5 19 4v17l-7-4.5Z"/></svg></button>
+              </div>
+              <h3 class="post-title"><a href="../../blog/struktura-sajta/">Как подготовить структуру сайта до начала дизайна</a></h3>
+              <p>Показываем, как связать поисковый спрос, услуги компании и путь пользователя, чтобы после дизайна не пришлось заново собирать разделы.</p>
+              <div class="post-date"><time datetime="2026-07-28">28 июля 2026</time><span>Команда A1-Интернет Эксперт</span></div>
+            </article>
+          </div>
+        </section>
+        <div class="blog-notice" role="status"></div>
+      </div>
+      <section aria-labelledby="contact-title" class="home-section contact-section" data-contact-layout="dialogue" id="contact">
+        <div class="section-inner">
+          <div class="contact-panel contact-panel--personal">
+            <div class="contact-intro">
+              <h2 data-contact-stroke-heading="" id="contact-title"><span class="contact-stroke-label">Нужно решить похожую задачу?</span></h2>
+              <p class="contact-copy">Расскажите о проекте. Мы изучим текущую ситуацию, зададим уточняющие вопросы и предложим подходящий первый шаг.</p>
+            </div>
+            <div class="contact-person">
+              <figure class="contact-director">
+                <div class="contact-portrait"><img alt="Эдуард Буторин" decoding="async" loading="lazy" src="../../assets/onest/butorin.jpg"/>
+                </div>
+                <figcaption><strong>Эдуард Буторин</strong><span>Директор A1-Интернет Эксперт</span>
+                </figcaption>
+              </figure>
+              <div class="contact-actions">
+                <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="https://t.me/EduardButorin" rel="noopener" target="_blank"><span class="cta-motion__label">Написать в Telegram</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                <a class="button button-light" href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">MAX<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+                <a class="button button-light" href="tel:+79222534516">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="onest-footer a1-footer" id="footer">
+      <div class="footer-inner">
+        <div class="footer-overview">
+          <div class="footer-contact">
+            <h2>Контакты</h2>
+            <p>Диджитал-агентство полного цикла</p>
+            <a class="footer-contact__phone" href="tel:+79222534516">+7 (922) 253-45-16</a>
+            <p class="footer-contact__region">Сургут и Тюмень</p>
+            <div class="footer-contact__channels">
+              <a href="mailto:info@a1-reklama.ru">info@a1-reklama.ru</a>
+              <a href="https://t.me/EduardButorin" rel="noopener" target="_blank">Telegram</a>
+              <a href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">Max</a>
+            </div>
+          </div>
+          <section aria-labelledby="footer-offices-title" class="footer-offices" data-office-list>
+            <h2 id="footer-offices-title">Офисы</h2>
+            <div class="footer-office" data-office="surgut">
+              <h3>
+                <a href="../../kontakty/#map-surgut">Сургут</a>
+              </h3>
+              <address><span>улица Маяковского, 57, ТЦ «Гулливер», офис 590</span>
+                <a href="tel:+73462758211">+7 (3462) 75-82-11</a>
+              </address>
+            </div>
+            <div class="footer-office" data-office="tyumen">
+              <h3>
+                <a href="../../kontakty/#map-tyumen">Тюмень</a>
+              </h3>
+              <address><span>улица 30 лет Победы, 38, строение 10</span>
+                <a href="tel:+79222534516">+7 (922) 253-45-16</a>
+              </address>
+            </div>
+          </section>
+        </div>
+        <div class="footer-critters" data-critter-host="" data-critter-fallback="true" id="footer-critters">
+          <div aria-hidden="true" data-critter-mount="">
+          </div>
+          <div class="footer-directory">
+            <nav aria-labelledby="footer-services-title" class="footer-services">
+              <h2 id="footer-services-title">Услуги</h2>
+              <div class="footer-services__lists">
+                <ul>
+                  <li>
+                    <a href="../../preview/razrabotka-sajtov/">Разработка сайтов</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/razrabotka-sajtov/#site-types-title">Корпоративные сайты</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-development">Интернет-магазины</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-design">Веб-дизайн</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-mobile-apps">Мобильные приложения</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-support">Техподдержка сайтов</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-crm">Внедрение CRM</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/razrabotka-sajtov/#service-stage-5">Интеграция с 1С</a>
+                  </li>
+                </ul>
+                <ul>
+                  <li>
+                    <a href="../../preview/complex-marketing/">Комплексный интернет-маркетинг</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/seo/">SEO-продвижение</a>
+                  </li>
+                  <li>
+                    <a href="../../preview/kontekstnaya-reklama/">Контекстная реклама</a>
+                  </li>
+                  <li>
+                    <a href="https://a1-reklama.ru/service_smm/">Продвижение в соцсетях</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-seo">SEO-аудит</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-ads">Аудит Яндекс Директа</a>
+                  </li>
+                  <li>
+                    <a href="../../prices/#price-geomarketing">Геомаркетинг</a>
+                  </li>
+                  <li>
+                    <a href="../../prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Отраслевая экспертиза</a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+            <nav aria-labelledby="footer-company-title" class="footer-company">
+              <h2 id="footer-company-title">Компания</h2>
+              <ul>
+                <li>
+                  <a href="../../about_us/">О компании</a>
+                </li>
+                <li>
+                  <a href="../../cases/">Кейсы</a>
+                </li>
+                <li>
+                  <a href="../../blog/" aria-current="location">Блог</a>
+                </li>
+                <li>
+                  <a href="../../prototype/company/reviews/">Отзывы</a>
+                </li>
+                <li>
+                  <a href="../../careers/">Вакансии</a>
+                </li>
+                <li>
+                  <a href="../../prices/">Цены</a>
+                </li>
+                <li>
+                  <a href="../../kontakty/">Контакты</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div aria-hidden="true" class="footer-critters__landing" data-critter-landing="">
+          </div>
+          <img alt="" class="footer-critters__poster" decoding="async" height="300" loading="lazy" src="../../assets/footer-critter/still.webp?v=e2f1b5be85" width="1560"/>
+        </div>
+        <div class="site-footer__bottom">
+          <div>© 2026 A1-Интернет Эксперт. Все права защищены.</div>
+          <div>
+            <a href="https://a1-reklama.ru/upload/Politika_obrabotki_a1_reklama.pdf">Политика конфиденциальности</a><span>Пользовательское соглашение</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

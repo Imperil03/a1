@@ -44,7 +44,7 @@
         </button>
       </div>
       <a href="{cases_url}">Кейсы</a>
-      <a href="blog/">Блог</a>
+      <a href="{blog_url}">Блог</a>
       <a href="{prices}">Цены</a>
       <a href="{contacts}">Контакты</a>
     </nav>
@@ -437,7 +437,7 @@
         </ul>
       </details>
       <a href="{cases_url}">Кейсы</a>
-      <a href="blog/">Блог</a>
+      <a href="{blog_url}">Блог</a>
       <a href="{prices}">Цены</a>
       <a href="akcii/">Акции</a>
       <a href="{contacts}">Контакты</a>

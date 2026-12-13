@@ -198,7 +198,7 @@
           </div>
         </details>
         <a href="{cases_url}"{cases_current}>Кейсы</a>
-        <a href="{root}prototype/blog/" rel="noopener" target="_blank">Блог</a>
+        <a href="{blog_url}"{blog_current}>Блог</a>
         <a href="{prices}"{prices_current}>Цены</a>
         <a href="{contacts}"{current_contacts}>Контакты</a>
       </nav>

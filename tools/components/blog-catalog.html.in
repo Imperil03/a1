@@ -1,0 +1,46 @@
+<header class="journal-intro">
+  <h1>{title}</h1>
+  <p>{lead}</p>
+  <button class="journal-random" type="button" hidden>
+    {mascot}
+    <span>Случайная статья</span>
+  </button>
+</header>
+<section class="library" id="materials" aria-label="Материалы блога" tabindex="-1">
+  <div class="journal-tools" hidden>
+    <div class="journal-tabs" role="group" aria-label="Темы статей">
+      {tabs}
+    </div>
+    <label class="journal-select field-shell">
+      <select aria-controls="post-grid" aria-label="Тема статей">
+        {options}
+      </select>
+      <span aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <span class="journal-count" aria-hidden="true">{count}</span>
+    <div class="journal-actions">
+      <button type="button" class="search-toggle" aria-controls="blog-search" aria-expanded="false" aria-label="Поиск по блогу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <label class="journal-search" id="blog-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" aria-label="Поиск по блогу" placeholder="Поиск по блогу" maxlength="100" aria-controls="post-grid" autocomplete="off">
+      </label>
+      <button type="button" class="saved-toggle" aria-controls="post-grid" aria-pressed="false" title="Закладки" aria-label="Закладки">
+        {bookmark}
+        <span hidden></span>
+      </button>
+    </div>
+  </div>
+  <p class="journal-status" role="status"></p>
+  <div class="post-grid" id="post-grid">
+    {cards}
+  </div>
+  <div class="journal-empty" hidden>
+    <h2>Ничего не найдено</h2>
+    <p>Попробуйте другую тему или измените запрос.</p>
+    <button class="button button-primary" type="button">Все материалы</button>
+  </div>
+  <nav class="journal-pages" aria-label="Страницы блога" hidden></nav>
+</section>

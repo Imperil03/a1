@@ -3,13 +3,11 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import (ADVERTISING_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
+from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
                       PRICES_URL, ROOT, SEO_URL, data, read, replace, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
-    'data-blog-grid': 'blog',
-    'data-article-toc': 'article',
     'data-contact-maps': 'contact-maps',
     'data-team-track': 'sliders',
     'data-reviews-track': 'sliders',
@@ -18,7 +16,7 @@ SCRIPTS = {
 
 @lru_cache(maxsize=None)
 def available(target):
-    if target in ('../' + PRICES_URL, '../' + CAREERS_URL, '../' + CASES_URL, '../' + CONTACTS_URL):
+    if target in ('../' + PRICES_URL, '../' + CAREERS_URL, '../' + CASES_URL, '../' + CONTACTS_URL, '../' + BLOG_URL):
         return True
     # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
     if target.startswith('../preview/'):
@@ -47,7 +45,7 @@ def navigation(page, name):
         marketing='../' + MARKETING_URL,
         seo='../' + SEO_URL,
         development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,
-        cases_url='../' + CASES_URL,
+        cases_url='../' + CASES_URL, blog_url='../' + BLOG_URL,
         company=' class="is-current"' if route.startswith('company/') else '',
         motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),
         consult=label.format('Получить консультацию'),

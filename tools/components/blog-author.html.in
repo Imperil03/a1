@@ -1,0 +1,22 @@
+<header class="author-intro">
+  <div class="initials" aria-hidden="true">АИ
+    <svg viewBox="0 0 160 200" shape-rendering="crispEdges"><use href="{sprite}#monogram"/></svg>
+  </div>
+  <div>
+    <h1>{author_name}</h1>
+    <p>{role}</p>
+    <dl>
+      <div><dt>Опыт</dt><dd>{experience}</dd></div>
+      <div><dt>Специализация деятельности</dt><dd>{specialty}</dd></div>
+    </dl>
+  </div>
+</header>
+<section class="post-selection" aria-labelledby="author-articles-title">
+  <div class="post-selection-head">
+    <h2 id="author-articles-title">Статьи автора</h2>
+    <a class="journal-link" href="{catalog}">Все материалы блога {arrow}</a>
+  </div>
+  <div class="post-grid">
+    {cards}
+  </div>
+</section>

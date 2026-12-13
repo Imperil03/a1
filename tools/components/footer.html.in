@@ -103,7 +103,7 @@
               <a href="{cases_url}"{cases_current}>Кейсы</a>
             </li>
             <li>
-              <a href="{root}prototype/blog/">Блог</a>
+              <a href="{blog_url}"{blog_current}>Блог</a>
             </li>
             <li>
               <a href="{root}prototype/company/reviews/">Отзывы</a>

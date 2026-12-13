@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" stroke="none" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#43143f" d="M0 0h1v1H0zM1 1h1v1H1z"/>
+    </pattern>
+    <pattern id="light" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#fff1cd" d="M0 0h1v1H0zM2 2h1v1H2z"/>
+    </pattern>
+    <path id="glint" d="M5 0h2v4h2v2h3v2H9v2H7v4H5v-4H3V8H0V6h3V4h2z"/>
+    <path id="plus" d="M2 0h2v2h2v2H4v2H2V4H0V2h2z"/>
+    <g id="cursor">
+      <path fill="#351036" d="M0 0h4v2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h2v3h-7v3h2v4h2v4h-4v2H9v-4H7v-4H5v-2H4v2H2v2H0z"/>
+      <path fill="#fff5d8" d="M2 4h2v2h2v2h2v2h2v2h2v2h2v2h2v1h-6v4h2v4h2v3h-3v-2H9v-4H7v-3H5v1H3v2H2z"/>
+    </g>
+    <g id="landscape">
+      <path fill="#fff2d6" d="M0 0h32v15H0z"/>
+      <path fill="#fe601c" d="M22 2h4v1h1v1h1v3h-1v1h-1v1h-4V8h-1V7h-1V4h1V3h1z"/>
+      <path fill="#af7ca5" d="M0 12h3V9h3V7h2V5h2V3h2v2h2v2h2v2h2v2h2V9h2v2h2v2h3v2H0z"/>
+      <path fill="url(#dots)" opacity=".5" d="M0 12h4v-2h2V8h3V6h2v4h2v2h3v2h4v1H0z"/>
+    </g>
+    <g id="browser">
+      <path fill="url(#dots)" d="M5 6h34v21H5z"/>
+      <path fill="#381037" d="M0 2h2V0h32v2h2v20h-2v2H2v-2H0z"/>
+      <path fill="#d99cb5" d="M2 2h32v4H2z"/>
+      <path fill="#381037" d="M4 3h2v2H4zm4 0h2v2H8zm4 0h2v2h-2z"/>
+      <path fill="url(#dots)" opacity=".6" d="M21 2h13v4H21z"/>
+      <path fill="#fff1d2" d="M2 8h32v14H2z"/>
+      <use href="#landscape" transform="translate(4 8) scale(.7)"/>
+      <path fill="#7d426b" d="M4 19h20v1H4zm21-9h7v2h-7zm0 4h5v1h-5z"/>
+    </g>
+    <g id="sheet">
+      <path fill="#361138" d="M0 0h32v2h2v2h2v2h2v2h2v42H0z"/>
+      <path fill="#fff4d6" d="M2 2h27v9h9v37H2z"/>
+      <path fill="#c788ac" d="M31 3h1v2h2v2h2v2h-5z"/>
+      <path fill="#522046" d="M6 8h16v3H6zm0 8h28v2H6zm0 6h28v2H6zm0 6h23v2H6zm0 6h28v2H6zm0 6h20v2H6z"/>
+    </g>
+    <g id="stars">
+      <use href="#glint" x="18" y="20" fill="#ff9e37"/>
+      <use href="#plus" x="132" y="57" fill="#fdb663"/>
+      <use href="#glint" x="122" y="11" fill="#fff1cf"/>
+      <use href="#plus" x="14" y="65" fill="#fff1cf"/>
+      <path fill="#fff1cf" d="M8 47h2v2H8zm23-36h2v2h-2zm9 62h2v2h-2zm107-39h2v2h-2zm-15 44h2v2h-2zm-24-51h2v2h-2z"/>
+      <path fill="#ff6c1d" d="M46 19h3v3h-3zm-19 63h3v3h-3zm85-77h2v2h-2zm26 34h3v3h-3z"/>
+    </g>
+  </defs>
+
+  <g id="monogram">
+    <use href="#stars" y="4"/>
+    <use href="#stars" transform="translate(160 200) rotate(180)"/>
+    <path fill="url(#light)" opacity=".65" d="M0 0h38v8H25v8H15v8H8v12H0zm160 200h-38v-8h13v-8h10v-8h7v-12h8z"/>
+  </g>
+
+  <!-- Нейросети. Поворот лупы вокруг правого глаза. -->
+  <g id="robot">
+    <path fill="#3b0f43" d="M0 0h160v96H0z"/>
+    <path fill="#5e225b" d="M0 90h21v-4h21v-3h15v-4h45v4h17v3h22v4h19v6H0z"/>
+    <path fill="url(#light)" opacity=".32" d="M0 90h21v-4h21v-3h15v-4h45v4h17v3h22v4h19v6H0z"/>
+    <use href="#stars"/>
+    <path fill="#240c2a" d="M65 63h20v11h9v3h7v4h5v15H42V81h5v-4h9v-3h9z"/>
+    <path fill="#b378aa" d="M67 65h16v12H67z"/>
+    <path fill="#ff6827" d="M58 77h9v2h16v-2h10v3h6v4h4v12H45V84h4v-4h9z"/>
+    <path fill="#ffc349" d="M49 81h9v-2h8v2h-8v2h-7v3h-3v10h-3V84h4z"/>
+    <path fill="url(#dots)" d="M57 87h3v9H47v-3h7v-3h3zm27-8h9v2h5v3h4v12H89v-8h-5z"/>
+    <path fill="#2e0b34" d="M60 84h27v12H60z"/>
+    <path fill="#fff1cb" d="M63 87h21v9H63z"/>
+    <path fill="#ff6725" d="M67 90h3v3h-3zm6 0h7v3h-7z"/>
+    <path fill="#2a0c32" d="M69 14h6v13h-6zM38 39h75v21H38z"/>
+    <path fill="#fff2cb" d="M71 16h2v11h-2z"/>
+    <path fill="#ff6b18" d="M69 7h6v2h2v6h-2v2h-6v-2h-2V9h2zM37 40h7v18h-7zm68 0h7v18h-7z"/>
+    <path fill="#ffd276" d="M69 9h3v2h-3zM37 40h3v14h-3zm68 0h7v3h-7z"/>
+    <path fill="#2d0d35" d="M48 24h49v2h5v3h3v4h2v30h-2v4h-3v3h-4v2H49v-2h-4v-3h-3v-4h-2V33h2v-4h3v-3h3z"/>
+    <path fill="#c28ab8" d="M49 27h48v2h4v4h3v30h-3v4h-4v2H50v-2h-4v-4h-3V33h3v-4h3z"/>
+    <path fill="#fff1d5" d="M49 27h44v2h3v3h3v29h-3v4H49v-2h-4V34h1v-5h3z"/>
+    <path fill="url(#dots)" opacity=".6" d="M98 32h4v3h2v27h-3v4h-4v3H55v-2h38v-2h5z"/>
+    <path fill="#ffb06c" d="M51 28h15v2H51zm-4 3h3v3h-3z"/>
+    <path fill="#341037" d="M53 35h38v2h4v4h2v15h-2v4h-4v2H53v-2h-4v-4h-2V41h2v-4h4z"/>
+    <path fill="#6e3864" d="M54 37h19v2H54v2h-2v3h-3v-3h2v-2h3z"/>
+    <path fill="#ffeeca" d="M57 43h6v10h-6zm25 0h6v10h-6zm-15 9h2v2h6v-2h2v3h-2v1h-6v-1h-2z"/>
+    <path fill="#ff763b" d="M53 54h6v2h-6zm33 0h6v2h-6z"/>
+    <path fill="#ff7f23" d="M56 14h2v6h-2zm-5 2h3v2h-3zm34-2h2v6h-2zm4 2h3v2h-3z"/>
+  </g>
+  <g id="robot-motion">
+    <path fill="#230925" d="M99 56h9v4h4v4h4v4h4v4h4v4h4v8h-4v4h-7v-4h-4v-4h-4v-4h-4v-4h-4v-4h-4z"/>
+    <path fill="#ff671e" d="M103 66h5v2h4v4h4v4h4v4h4v3h-3v2h-3v-3h-4v-4h-4v-4h-4v-4h-3z"/>
+    <path fill="#ffb538" d="M107 65h3v3h4v4h4v4h4v4h3v3h-3v-2h-3v-3h-3v-3h-3v-3h-3v-3h-3z"/>
+    <path fill="#2c0a30" d="M82 25h15v2h5v3h4v4h3v5h2v15h-2v5h-3v4h-4v3h-5v2H82v-2h-5v-3h-4v-4h-3v-5h-2V39h2v-5h3v-4h4v-3h5z"/>
+    <path fill="#ff8b1f" d="M83 28h13v2h5v3h4v5h3v17h-3v5h-4v3h-5v2H83v-2h-5v-3h-4v-5h-3V38h3v-5h4v-3h5z"/>
+    <path fill="#ffedba" d="M82 30h12v2H82v2h-4v4h-3v5h-2v-6h2v-4h4v-2h3zm19 25h4v4h-4z"/>
+    <path fill="#451647" d="M84 32h11v2h5v4h2v3h2v11h-2v4h-3v3h-4v2H84v-2h-5v-3h-3v-5h-1V41h2v-4h3v-3h4z"/>
+    <path fill="#fff3ce" d="M84 39h8v15h-8zm11-3h3v3h2v4h-3v-3h-2z"/>
+    <path fill="#fe7442" d="M92 54h6v2h-6z"/>
+    <path fill="url(#light)" d="M76 42h5v10h3v5h-4v-3h-3z"/>
+  </g>
+
+  <!-- Структура сайта. -->
+  <g id="windows">
+    <path fill="#ff691f" d="M0 0h160v96H0z"/>
+    <path fill="url(#light)" opacity=".65" d="M0 0h27v7h-7v7h-7v7H6v7H0zm160 96h-28v-7h7v-7h7v-7h7v-7h7z"/>
+    <path fill="#391038" d="M79 33h2v20h-2zM31 44h98v2H31zm0 2h2v8h-2zm96 0h2v8h-2z"/>
+    <g transform="translate(57 8) scale(1.28)"><use href="#browser"/></g>
+    <use href="#browser" x="14" y="53"/>
+    <use href="#browser" x="62" y="53"/>
+    <use href="#browser" x="110" y="53"/>
+    <path fill="#ffb02f" d="M64 55h32v4H64z"/>
+    <path fill="#361036" d="M66 56h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+    <use href="#glint" x="34" y="19" fill="#fff1cf"/>
+    <use href="#plus" x="128" y="26" fill="#ffdf9f"/>
+    <use href="#plus" x="24" y="35" fill="#381039"/>
+    <path fill="#fff1cf" d="M22 14h2v2h-2zm93 18h3v3h-3zm-6-19h2v2h-2z"/>
+  </g>
+  <g id="windows-motion">
+    <use href="#cursor" transform="translate(83 62) scale(.93)"/>
+    <path fill="#ff9b32" d="M79 57h2v3h-2zm4-1h2v3h-2zm-8 5h3v2h-3z"/>
+  </g>
+
+  <!-- Материалы к запуску. -->
+  <g id="folder">
+    <path fill="#dfc4ef" d="M0 0h160v96H0z"/>
+    <path fill="url(#light)" d="M0 0h160v96H0z"/>
+    <path fill="url(#dots)" opacity=".55" d="M49 79h72v3h-4v3H42v-3h7z"/>
+    <path fill="#381137" d="M36 30h3v-2h25v2h4v3h4v2h45v2h3v41H36z"/>
+    <path fill="#ef5020" d="M39 31h24v2h3v3h4v2h47v36H39z"/>
+    <path fill="#ffa224" d="M40 31h23v2H40z"/>
+    <use href="#glint" x="19" y="44" fill="#fff3cf"/>
+    <use href="#glint" x="126" y="22" fill="#ff6223"/>
+    <use href="#plus" x="31" y="14" fill="#501747"/>
+    <use href="#plus" x="137" y="62" fill="#481240"/>
+    <use href="#plus" x="67" y="7" fill="#fff3cf"/>
+  </g>
+  <g id="folder-motion">
+    <use href="#sheet" transform="translate(74 12) rotate(8 20 25)"/>
+    <g transform="translate(44 22) rotate(-9 20 20)">
+      <path fill="#361038" d="M0 0h45v36H0z"/>
+      <path fill="#fff0d4" d="M2 2h41v32H2z"/>
+      <path fill="#fab694" d="M5 5h35v22H5z"/>
+      <use href="#landscape" transform="translate(5 7) scale(1.07 1.28)"/>
+    </g>
+    <path fill="#381038" d="M31 41h34v2h4v3h5v2h48v-3h7v4h-1v6h-1v5h-1v6h-1v6h-1v6h-2v3H38v-3h-2v-6h-1v-6h-1v-6h-1v-6h-1v-6h-1z"/>
+    <path fill="#ff9125" d="M34 44h30v2h4v3h5v2h51v7h-1v6h-1v6h-1v6h-2v2H40v-2h-1v-6h-1v-6h-1v-6h-1v-6h-1v-6h-1z"/>
+    <path fill="#ffcd55" d="M34 44h30v2h4v3h5v2h51v3H71v-2h-5v-3h-4v-2H37v6h1v6h1v6h1v6h1v5h-2v-6h-1v-6h-1v-6h-1v-6h-1v-6h-1z"/>
+    <path fill="url(#dots)" opacity=".65" d="M118 54h6v4h-1v6h-1v6h-1v6h-2v2H41v-3h56v-3h10v-4h6v-4h3v-6h2z"/>
+    <path fill="#39133e" d="M46 57h24v12H46z"/>
+    <path fill="#fff2cc" d="M48 59h20v8H48z"/>
+    <path fill="#743051" d="M51 61h13v1H51zm0 3h9v1h-9z"/>
+    <path fill="#351038" d="M103 44h8v2h2v12h-2v3h-6v-2h-2V49h2v9h4V47h-5v-1h-1z"/>
+  </g>
+
+  <!-- Распределение запросов по страницам. -->
+  <g id="map">
+    <path fill="#ffc4a1" d="M0 0h160v96H0z"/>
+    <path fill="url(#dots)" d="M31 30h106v45h-18v5H86v-4H64v-3H31z"/>
+    <path fill="#391039" d="M25 28l35-9 37 10 35-10v49l-35 10-37-10-35 10z"/>
+    <path fill="#fff0c9" d="M28 30l31-8 38 10 32-9v43l-32 9-37-10-32 9z"/>
+    <path fill="#f7aa76" d="M61 23l34 9v42l-34-9z"/>
+    <path fill="url(#dots)" opacity=".4" d="M90 31l6 1v42l-6-1zM55 23l5-1v43l-5 2z"/>
+    <path fill="none" stroke="#793968" stroke-width="2" stroke-dasharray="3 3" d="M39 42v12h16v-8h17v11h16v6h20V41h11"/>
+    <use href="#browser" transform="translate(35 28) scale(.65)"/>
+    <use href="#browser" transform="translate(100 46) scale(.63)"/>
+    <use href="#glint" fill="#fff4c9" x="10" y="52"/>
+    <use href="#plus" fill="#ff6217" x="140" y="30"/>
+  </g>
+  <g id="map-motion">
+    <path fill="#381038" d="M70 10h18v3h5v5h3v16h-3v5h-4v5h-4v5h-4v4h-4v-4h-4v-5h-4v-5h-4v-5h-3V18h3v-5h5z"/>
+    <path fill="#ff5a17" d="M71 13h16v3h4v4h2v13h-3v5h-4v5h-4v4h-6v-4h-4v-5h-4v-5h-3V20h2v-4h4z"/>
+    <path fill="#ffbc4d" d="M71 15h8v2h-7v3h-3v4h-2v-5h2v-2h2z"/>
+    <path fill="#461244" d="M74 19h10v3h3v9h-3v3H74v-3h-3v-9h3z"/>
+    <path fill="#fff1d0" d="M75 22h8v2h1v5h-2v2h-6v-2h-2v-5h1z"/>
+  </g>
+
+  <!-- График. -->
+  <g id="chart">
+    <path fill="#431143" d="M0 0h160v96H0z"/>
+    <use href="#stars"/>
+    <path fill="#f7c1a3" d="M33 61h19v17H33zm49-15h19v32H82z"/>
+    <path fill="#fab038" d="M57 49h19v29H57zm50-15h19v44h-19z"/>
+    <path fill="url(#dots)" d="M46 61h6v17h-6zm24-12h6v29h-6zm25-3h6v32h-6zm25-12h6v44h-6z"/>
+    <path fill="#fff2cb" d="M33 61h19v2H33zm24-12h19v2H57zm25-3h19v2H82zm25-12h19v2h-19zM26 80h107v2H26z"/>
+  </g>
+  <g id="chart-motion">
+    <path fill="none" stroke="#ff6920" stroke-width="4" d="M32 53 61 29 83 38 117 13"/>
+    <path fill="#ff6920" d="M98 10h22v22h-5V15H98z"/>
+    <path fill="#ffebc2" d="M57 25h8v8h-8zm22 9h8v8h-8z"/>
+  </g>
+
+  <!-- Объявление. -->
+  <g id="speaker">
+    <path fill="#ffb340" d="M0 0h160v96H0z"/>
+    <path fill="url(#light)" d="M0 0h160v96H0z"/>
+    <g transform="rotate(-16 80 48)">
+      <path fill="#361135" d="M31 36h9v-5h28l38-15v60L68 60h-4v6h-3v17H44V60h-6v-5h-7z"/>
+      <path fill="#fb5c20" d="M41 34h26v23H41zm6 26h10v20H47z"/>
+      <path fill="url(#dots)" d="M41 50h27v7H41zm6 11h10v7H47z"/>
+      <path fill="#fff3d3" d="M70 33l33-13v51L70 58zM34 39h4v13h-4zM43 36h21v3H43z"/>
+      <path fill="#cf88a5" d="M70 51l33 6v14L70 58z"/>
+      <path fill="#3a1139" d="M99 15h9v-3h9v4h3v58h-3v4h-9v-3h-9z"/>
+      <path fill="#ff6421" d="M102 18h6v55h-6z"/>
+      <path fill="#79335c" d="M111 16h5v58h-5z"/>
+      <path fill="#fce8c9" d="M111 36h3v3h2v14h-2v2h-3z"/>
+    </g>
+  </g>
+  <path id="speaker-motion" fill="#45113e" d="M124 12h4v5h-4zm-4 6h4v5h-4zm12 15h5v-2h9v4h-8v2h-6zm1 14h5v2h6v4h-7v-2h-4z"/>
+
+  <g id="target">
+    <path fill="#e4c6ef" d="M0 0h160v96H0z"/>
+    <use href="#browser" transform="translate(33 15) scale(2.55)"/>
+    <use href="#glint" fill="#ff6420" x="14" y="18"/>
+    <use href="#plus" fill="#41143b" x="137" y="48"/>
+    <path fill="#ff6a20" d="M94 54h25v10H94z"/>
+  </g>
+  <g id="target-motion">
+    <use href="#cursor" x="101" y="58"/>
+    <path fill="#ffc445" d="M95 48h3v6h-3zm-4 7h4v3h-4zm14-7h3v5h-3z"/>
+  </g>
+
+  <g id="funnel">
+    <path fill="#3d123e" d="M0 0h160v96H0z"/>
+    <use href="#stars"/>
+    <path fill="#ff7220" d="M34 27h92l-16 16H50z"/>
+    <path fill="#ffa04f" d="M53 46h54L93 60H67z"/>
+    <path fill="#fff3d6" d="M70 63h20l-7 7v6h-6v-6z"/>
+    <path fill="url(#dots)" d="M41 34h78l-9 9H50zm19 19h40l-7 7H67z"/>
+    <path fill="#fff2c7" d="M34 25h92v3H34zm21 59h8v2h-8zm42 0h8v2h-8z"/>
+    <path fill="none" stroke="#fff3d2" stroke-width="4" d="m72 84 6 6 12-11"/>
+  </g>
+  <g id="funnel-motion">
+    <path fill="#ff6a25" d="M47 14h5v5h-5zm24-8h6v6h-6zm24 8h4v4h-4z"/>
+    <path fill="#fff2cb" d="M61 12h4v4h-4zm24-4h5v5h-5zm22 2h5v5h-5zM78 16h5v5h-5z"/>
+  </g>
+
+  <g id="pipe">
+    <path fill="#ff742f" d="M0 0h160v96H0z"/>
+    <path fill="none" stroke="#361237" stroke-width="2" stroke-dasharray="3 3" d="M39 45v23h82V45"/>
+    <use href="#browser" transform="translate(16 21) scale(1.23)"/>
+    <use href="#sheet" transform="translate(107 14) scale(.9)"/>
+    <use href="#plus" x="132" y="67" fill="#fff0d0"/>
+    <use href="#glint" x="74" y="12" fill="#fff0d0"/>
+  </g>
+  <g id="pipe-motion">
+    <path fill="url(#dots)" d="M62 55h44v28H62z"/>
+    <path fill="#361137" d="M58 50h44v29H58z"/>
+    <path fill="#fff0cd" d="M61 53h38v23H61z"/>
+    <path fill="none" stroke="#361137" stroke-width="2" d="m60 53 20 14 20-14M60 76l14-13m25 13L86 63"/>
+  </g>
+
+  <g id="lock">
+    <path fill="#ffcead" d="M0 0h160v96H0z"/>
+    <use href="#stars"/>
+    <path fill="url(#dots)" d="M54 43h59v41H54z"/>
+    <path fill="#341039" d="M51 37h57v43H51z"/>
+    <path fill="#ffa12b" d="M54 40h51v37H54z"/>
+    <path fill="url(#dots)" d="M97 41h8v36H54v-4h43z"/>
+    <path fill="#fff3d0" d="M56 42h3v20h-3zm5 0h18v3H61z"/>
+    <path fill="#451149" d="M76 49h8v2h3v8h-3v9h-8v-9h-3v-8h3z"/>
+  </g>
+  <g id="lock-motion">
+    <path fill="#311035" d="M60 38V24h2v-6h5v-4h5v-2h16v2h5v4h4v5h2v15H88V24h-3v-2H74v2h-3v14z"/>
+    <path fill="#b28aa7" d="M63 37V23h2v-4h4v-3h6v-2h10v2h6v3h3v4h2v14h-5V22h-4v-3H72v3h-4v15z"/>
+    <path fill="#fff5cc" d="M64 24h2v10h-2zm3-5h4v2h-4zm6-3h9v2h-9z"/>
+    <use href="#glint" x="100" y="16" fill="#fff3d3"/>
+  </g>
+</svg>
