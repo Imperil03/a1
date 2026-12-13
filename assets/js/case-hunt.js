@@ -12,8 +12,16 @@
   const hint = game.querySelector('.hunt-hint');
   const replay = game.querySelector('.hunt-replay');
   const title = game.querySelector('#hunt-title');
+  const tidy = game.querySelector('.hunt-tidy');
+  const contact = game.querySelector('.hunt-contact');
+  const face = trigger.querySelector('.hunt-face');
+  game.querySelector('.hunt-buddy').prepend(face.cloneNode(true));
+  const remark = document.createElement('span');
+  remark.className = 'hunt-remark';
+  remark.setAttribute('aria-hidden', 'true');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const goal = 3;
+  const reactions = ['Упс!', 'Почти!', 'Улизнул!'];
+  const goal = reactions.length;
 
   // x и y в процентах от слоя с предметом, у постера — от всей фотографии.
   const spots = {
@@ -59,7 +67,7 @@
   if (scenes.length < goal) return;
 
   let rounds = [];
-  let found, timer, returnY;
+  let attempt, timer, returnY, contactReadyAt;
 
   function pick(items) {
     return items[Math.floor(Math.random() * items.length)];
@@ -72,27 +80,39 @@
     player.dataset.side = side;
     player.style.setProperty('--x', x + '%');
     player.style.setProperty('--y', y + '%');
-    player.append(trigger.querySelector('svg').cloneNode(true));
+    player.append(face.cloneNode(true));
     return {cover, scene, player, clue};
   }
 
-  function hide() {
-    if (found) rounds[found - 1].player.remove();
-    const {cover, player} = rounds[found];
-    board.dataset.round = found + 1;
+  function showRound() {
+    const {cover, player} = rounds[attempt];
+    board.dataset.round = attempt + 1;
+    score.textContent = (attempt + 1) + ' из ' + goal;
     cover.prepend(player);
     message.textContent = [
-      'Я прячусь на обложках. Поймай меня три раза!',
-      'Попался! А теперь где я?',
-      'Остался один раз. Смотри внимательно!'
-    ][found];
+      'Я прячусь на обложках. Попробуй меня поймать!',
+      'Я уже на другой обложке. Где я теперь?',
+      'Последняя попытка! Смотри внимательно.'
+    ][attempt];
+  }
+
+  function reset() {
+    clearTimeout(timer);
     timer = null;
+    remark.remove();
+    for (const {player} of rounds) player.remove();
+    for (const {scene} of scenes) scene.getAnimations?.().forEach(animation => animation.cancel());
+    delete game.dataset.stage;
+    game.setAttribute('aria-labelledby', 'hunt-title');
+    game.setAttribute('aria-describedby', 'hunt-message');
+    board.inert = false;
+    hint.hidden = false;
+    replay.hidden = true;
   }
 
   function play() {
+    reset();
     const pool = [...scenes];
-    for (const {player} of rounds) player.remove();
-    board.inert = false;
     rounds = [];
     // Первое укрытие всегда за предметом. В одной партии обложки не повторяются.
     while (rounds.length < goal) {
@@ -100,51 +120,87 @@
       rounds.push(hideout(target));
       pool.splice(pool.indexOf(target), 1);
     }
-    found = 0;
-    score.textContent = '0 из ' + goal;
-    hint.hidden = false;
-    replay.hidden = true;
-    hide();
+    attempt = 0;
+    showRound();
   }
 
   function search(event, scene) {
-    if (timer || found === goal) return;
-    const {scene: target, player} = rounds[found];
+    if (timer || attempt === goal) return;
+    const {scene: target, player} = rounds[attempt];
     if (scene !== target) {
       message.textContent = 'Здесь меня нет. Попробуй другую обложку!';
       return;
     }
 
     // Для касания оставляем запас вокруг глаз. С клавиатуры выбирают обложку.
-    if (event.detail) {
-      const rect = player.querySelector('svg').getBoundingClientRect();
-      const radius = Math.max(26, rect.width * .72);
-      if (Math.hypot(event.clientX - rect.left - rect.width / 2,
-                     event.clientY - rect.top - rect.height / 2) > radius) {
-        message.textContent = 'Теплее! Нажми прямо на меня.';
-        return;
-      }
+    const rect = player.querySelector('svg').getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    if (event.detail && Math.hypot(event.clientX - x, event.clientY - y) > Math.max(26, rect.width * .72)) {
+      message.textContent = 'Теплее! Нажми прямо на меня.';
+      return;
     }
 
-    player.classList.add('is-found');
-    found++;
-    score.textContent = found + ' из ' + goal;
-    if (found === goal) {
-      // В финале вспоминаем все три тайника этой партии.
-      for (const previous of rounds.slice(0, -1)) {
-        previous.player.className = 'hunt-plane is-remembered';
-        previous.cover.prepend(previous.player);
-      }
-      board.inert = true;
-      message.textContent = 'Вот все три моих тайника. Сыграем ещё?';
-      hint.hidden = true;
-      replay.hidden = false;
-      if (!event.detail) replay.focus({preventScroll: true});
-    } else {
-      message.textContent = 'Нашли! Прячусь снова…';
-      timer = setTimeout(hide, reduced.matches ? 400 : 740);
+    // Персонаж уходит за тот край, из-за которого выглядывал. До клика он неподвижен.
+    player.classList.remove('is-hinted');
+    player.classList.add('is-escaping');
+    const box = scene.getBoundingClientRect();
+    remark.style.setProperty('--at-x', (x - box.left) / box.width * 100 + '%');
+    remark.style.setProperty('--at-y', (y - box.top) / box.height * 100 + '%');
+    remark.textContent = reactions[attempt];
+    scene.append(remark);
+    message.textContent = ['Ускользнул в последний момент!', 'Опять спрятался!', 'А если бы я был кнопкой?'][attempt];
+    timer = setTimeout(() => {
+      timer = null;
+      player.remove();
+      remark.remove();
+      attempt++;
+      if (attempt === goal) finish();
+      else showRound();
+    }, attempt === goal - 1 ? 1350 : 900);
+  }
+
+  function setStage(stage) {
+    const heading = game.querySelector('#hunt-' + stage);
+    game.dataset.stage = stage;
+    game.setAttribute('aria-labelledby', heading.id);
+    game.setAttribute('aria-describedby', heading.nextElementSibling.id);
+    heading.focus({preventScroll: true});
+    const rect = game.getBoundingClientRect();
+    if (rect.top < 0 || heading.getBoundingClientRect().top > innerHeight) {
+      game.scrollIntoView({block: 'start', behavior: 'instant'});
     }
   }
+
+  function finish() {
+    const animate = !reduced.matches && Element.prototype.animate;
+    const before = animate && scenes.map(({scene}) => scene.getBoundingClientRect());
+    board.inert = true;
+    hint.hidden = true;
+    replay.hidden = false;
+    setStage('question');
+    if (!animate) return;
+
+    // У тех же обложек меняются колонки и размер. Начинаем переход с прежних мест.
+    const after = scenes.map(({scene}) => scene.getBoundingClientRect());
+    scenes.forEach(({scene}, i) => {
+      const from = before[i], to = after[i];
+      scene.animate([
+        {transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) ' +
+          'scale(' + from.width / to.width + ',' + from.height / to.height + ')'},
+        {transform: 'none'}
+      ], {duration: 580, easing: 'cubic-bezier(.22, .7, .18, 1)'});
+    });
+  }
+
+  tidy.addEventListener('click', () => {
+    contactReadyAt = performance.now() + 450;
+    setStage('ready');
+  });
+  contact.addEventListener('click', event => {
+    // Не открываем мессенджер вторым случайным касанием. Клавиатура доступна сразу.
+    if (event.detail && performance.now() < contactReadyAt) event.preventDefault();
+  });
 
   function start() {
     returnY = window.scrollY;
@@ -162,8 +218,7 @@
 
   function exit() {
     if (!game.open) return;
-    clearTimeout(timer);
-    for (const {player} of rounds) player.remove();
+    reset();
     for (const {home, cover} of scenes) home.prepend(cover);
     game.close();
     trigger.focus({preventScroll: true});
@@ -171,8 +226,8 @@
   }
 
   hint.addEventListener('click', () => {
-    if (timer) return;
-    const {player, clue} = rounds[found];
+    if (timer || attempt === goal) return;
+    const {player, clue} = rounds[attempt];
     message.textContent = clue;
     player.classList.add('is-hinted');
   });

@@ -709,6 +709,10 @@ class ServiceTests(TestCase):
         self.assertIn('aria-label="Сыграть в «Найди меня»"', catalog)
         game = catalog.split('<dialog id="case-hunt"', 1)[1].split('</dialog>', 1)[0]
         self.assertIn('class="hunt-board"', game)
+        self.assertIn('А вашим клиентам легко оставить заявку?', game)
+        self.assertIn('Навести порядок', game)
+        self.assertIn('Написать в Telegram', game)
+        self.assertEqual(Page(CASES, game).links, [data('components/offices')['telegram']])
         self.assertNotIn('<img', game)
         self.assertNotIn('<video', game)
         self.assertNotIn('Чей результат?', catalog)

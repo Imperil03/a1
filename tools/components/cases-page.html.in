@@ -65,7 +65,26 @@
             </div>
             <p id="hunt-message" role="status"></p>
           </div>
-          <div class="hunt-board" role="group" aria-label="Обложки кейсов"></div>
+          <div class="hunt-ending">
+            <div class="hunt-question">
+              <h2 id="hunt-question" tabindex="-1">А вашим клиентам легко оставить заявку?</h2>
+              <p id="hunt-reason">Вы попробовали три раза. Клиент может уйти после первой попытки.</p>
+              <button class="button button-primary hunt-tidy" type="button">
+                Навести порядок
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="hunt-ready">
+              <h2 id="hunt-ready" tabindex="-1">Больше не прячусь!</h2>
+              <p id="hunt-invite">Пришлите ссылку на ваш сайт. Обсудим, как упростить путь до заявки.</p>
+              <a class="button button-primary hunt-contact" href="{telegram}" target="_blank" rel="noopener">Написать в Telegram{link_arrow}</a>
+            </div>
+          </div>
+          <div class="hunt-board" role="group" aria-label="Обложки кейсов">
+            <span class="hunt-buddy" aria-hidden="true">
+              <svg class="hunt-grin" viewBox="0 0 28 14"><path d="M3 3C7 13 21 13 25 3"/></svg>
+            </span>
+          </div>
         </dialog>
         <p class="cases-status" role="status"></p>
         <div class="works" id="cases-list">

@@ -135,5 +135,6 @@ def render_catalog(assets, shared):
     source = component(
         'cases-page', breadcrumbs=breadcrumbs(CASES, 'Кейсы'), assets=assets,
         count=len(collection['projects']), projects=render_projects(CASES),
+        telegram=escape(data('components/offices')['telegram']), link_arrow=LINK_ARROW,
         filters=filters, header=shared['header'], contact=shared['contact'], footer=shared['footer'])
     return '\n'.join(line for line in source.splitlines() if line.strip()) + '\n'
