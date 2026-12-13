@@ -9,6 +9,8 @@ from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_A
 
 # Подборки на главной и в услугах сохраняют согласованный объём.
 FEATURED_LIMIT = 6
+DEMO_URL = CASES_URL + 'demo/'
+DEMO_PAGE = DEMO_URL + 'index.html'
 TOPICS = {
     'seo': (SEO_URL, 'SEO-продвижение'),
     'development': (DEVELOPMENT_URL, 'Разработка сайтов'),
@@ -23,6 +25,8 @@ def detail_url(project):
 
 def destination(project, page):
     """Одинаковое назначение у карточки в подборке, каталоге и ссылки на следующий кейс."""
+    if data('components/cases').get('demo'):
+        return prefix(page) + DEMO_URL, ''
     if project.get('url'):
         return escape(project['url']), ' rel="noopener" target="_blank"'
     return prefix(page) + detail_url(project), ''
@@ -93,33 +97,57 @@ def detail_pages():
             yield detail_url(project) + 'index.html', project, following
 
 
-def render_detail(page, project, following, assets, shared):
+def media_preview(project, page):
+    if 'video' in project:
+        poster = 'assets/project-led/case-' + project['video'] + '-poster.webp'
+        return (f'<img alt="" loading="lazy" src="{prefix(page)}{poster}?v={version(poster)}" '
+                'width="1080" height="720">')
+    return media(project, page)
+
+
+def render_page(page, assets, shared, *, project, headline, intro, cover, back,
+                metric='', jump='', film='', story='', next_link='', theme=''):
+    """Один каркас страницы проекта, в том числе для примера полного кейса."""
     root = prefix(page)
-    catalog = root + CASES_URL
-    title = escape(project['title'])
     topics = []
     for key in project['categories']:
         if key in TOPICS:
             url, label = TOPICS[key]
-            topics.append(f'<a href="{root}{url}">{escape(label)}{LINK_ARROW}</a>')
-    related = ('<div class="case-topics"><span>Услуги по теме</span>' + ''.join(topics) + '</div>'
-               if topics else '')
+            topics.append(f'<li><a href="{root}{url}">{escape(label)}{LINK_ARROW}</a></li>')
+    related = ('<section class="case-topics" aria-labelledby="case-services-title">'
+               '<h2 id="case-services-title">Услуги в проекте</h2><ul>' + ''.join(topics) +
+               '</ul></section>' if topics else '')
+    source = component(
+        'case-detail', assets=assets, **shared, title=escape(project['title']), theme=theme,
+        kind='пример кейса' if page == DEMO_PAGE else 'кейс',
+        breadcrumbs=breadcrumbs(page, project['title'], parent=(CASES_URL, 'Кейсы')),
+        headline=headline, intro=escape(intro), metric=metric, jump=jump, description=escape(project['description']),
+        cover=cover, film=film, related=related, story=story, back=back, next_link=next_link)
+    return '\n'.join(line for line in source.splitlines() if line.strip()) + '\n'
+
+
+def render_detail(page, project, following, assets, shared):
+    title = escape(project['title'])
+    metric = (f'<p class="case-result"><strong>{escape(project["result"])}</strong>'
+              f'<span>{escape(project["caption"])}</span></p>')
     next_link = ''
     if following:
         href, target = destination(following, page)
         next_link = (f'<a class="case-next" href="{href}"{target}>'
-                     f'<span>Следующий кейс</span>{escape(following["title"])}{LINK_ARROW}</a>')
-    return component(
-        'case-detail', assets=assets, **shared, title=title,
-        breadcrumbs=breadcrumbs(page, project['title'], parent=(CASES_URL, 'Кейсы')),
-        description=escape(project['description']), result=escape(project['result']),
-        caption=escape(project['caption']), cover=media(project, page), related=related,
-        back=catalog + '#' + project['id'], next_link=next_link) + '\n'
+                     f'<div>{media_preview(following, page)}</div>'
+                     f'<span><small>Следующий кейс</small>{escape(following["title"])}</span>{LINK_ARROW}</a>')
+    film = (f' role="img" aria-label="{title}" aria-describedby="{project["id"]}-film-description"'
+            if 'video' in project else '')
+    return render_page(page, assets, shared, project=project, headline=title,
+                       intro=project['description'], metric=metric, film=film, cover=media(project, page),
+                       back=prefix(page) + CASES_URL + '#' + project['id'], next_link=next_link)
 
 
 def render_catalog(assets, shared):
     collection = data('components/cases')
     ids = [item['id'] for item in collection['projects']]
+    if 'demo' in ids:
+        raise ValueError('Адрес cases/demo/ занят образцом страницы проекта')
     if not ids or len(set(ids)) != len(ids) or not all(re.fullmatch(r'[a-z][a-z0-9-]*', key)
                                                        for key in (*ids, *collection['categories'])):
         raise ValueError('Проверьте идентификаторы кейсов и направлений')

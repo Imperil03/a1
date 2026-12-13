@@ -1,0 +1,20 @@
+<section class="case-comparison" id="outcome" aria-labelledby="outcome-heading">
+  <div class="case-comparison-inner">
+    <div class="case-comparison-copy">
+      <h2 id="outcome-heading">{heading}</h2>
+      <p>{intro}</p>
+      <div class="case-periods" role="group" aria-label="Период сравнения" hidden>
+        {periods}
+      </div>
+    </div>
+    <div class="case-comparison-plot">
+      <div class="case-figures" aria-live="polite" aria-atomic="true">
+        {figures}
+      </div>
+      <div class="case-key">
+        <span>{unit}</span>
+        <span>{period}</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,4 @@
+<section id="{anchor}" aria-labelledby="{anchor}-heading" class="case-chapter">
+  <h2 id="{anchor}-heading">{heading}</h2>
+  {content}
+</section>

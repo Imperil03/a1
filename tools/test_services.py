@@ -297,7 +297,7 @@ class ServiceTests(TestCase):
         self.assertCountEqual(page.resources.elements(), [root + asset for asset in resources])
 
     def test_shared_breadcrumbs(self):
-        for path in (PRICES, CONTACTS, CASES, REVIEWS, *CASE_DETAILS, *dict(services())):
+        for path in (PRICES, CONTACTS, CASES, REVIEWS, cases.DEMO_PAGE, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('aria-label="Хлебные крошки"'), 1)
@@ -309,7 +309,7 @@ class ServiceTests(TestCase):
         header = (ROOT / poster).read_bytes()[:30]
         self.assertEqual(header[8:16], b'WEBPVP8X')
         self.assertTrue(header[20] & 0x10, 'У резервного кадра должна быть прозрачность')
-        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, REVIEWS, *CASE_DETAILS, *dict(services())):
+        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, REVIEWS, cases.DEMO_PAGE, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('data-critter-host='), 1)
@@ -938,8 +938,12 @@ class ServiceTests(TestCase):
                 order = []
                 selected = projects if path == CASES else projects[:6]
                 self.assertEqual(block.count('class="case-result"'), len(selected))
+                if collection.get('demo'):
+                    self.assertEqual(Page(path, block).anchors.count(BASE + cases.DEMO_URL), len(selected))
+                    self.assertNotRegex(block, r'<a class="(?:work|project-case)"[^>]*target=')
                 for project in selected:
-                    target = project.get('url') or BASE + CASES_URL + project['id'] + '/'
+                    target = BASE + cases.DEMO_URL if collection.get('demo') else (
+                        project.get('url') or BASE + CASES_URL + project['id'] + '/')
                     for field in ('title', 'result', 'caption'):
                         self.assertIn(escape(project[field]), block)
                     self.assertNotIn(escape(project['description']), block)
@@ -956,7 +960,7 @@ class ServiceTests(TestCase):
                         self.assertNotIn('<button', card)
                         self.assertNotIn('tabindex="-1"', card)
                         self.assertIn('class="project-case work-media"', card)
-                        self.assertIn(f'href="{escape(project.get("url") or "../cases/" + project["id"] + "/")}"', card)
+                        self.assertEqual(Page(path, '<a ' + card + '</a>').anchors, [target])
                         self.assertIn(escape(project['title']), card)
                         self.assertIn(escape(project['result']), card)
                 self.assertEqual(order, sorted(order))
@@ -995,7 +999,9 @@ class ServiceTests(TestCase):
                     self.assertIn(escape(project[key]), source)
                 self.assertIn(BASE + CASES_URL + '#' + project['id'], page.links)
                 if len(projects) > 1:
-                    self.assertIn(following.get('url') or BASE + CASES_URL + following['id'] + '/', page.links)
+                    target = BASE + cases.DEMO_URL if data('components/cases').get('demo') else (
+                        following.get('url') or BASE + CASES_URL + following['id'] + '/')
+                    self.assertIn(target, page.links)
                 self.assertNotIn('assets/js/cases.js?', source)
                 self.assertIn('assets/css/project-cover.css?', source)
                 self.assertNotIn('assets/css/showcase.css?', source)
@@ -1005,6 +1011,44 @@ class ServiceTests(TestCase):
                 self.assertNotIn('assets/js/case-hunt.js?', source)
                 self.assertNotIn('assets/css/case-hunt.css?', source)
                 self.assertEqual('assets/js/home-cases.js?' in source, 'video' in project)
+
+    def test_case_demo(self):
+        source = read(cases.DEMO_PAGE)
+        page = Page(cases.DEMO_PAGE, source)
+        self.assertEqual(page.headings, 1)
+        self.assertNotIn('class="case-next"', source)
+        self.assertNotIn(BASE + cases.DEMO_URL, page.links)
+        self.assertIn('<a class="case-back" href="../../cases/">', source)
+        self.assertIn('name="robots" content="noindex, nofollow"', source)
+        self.assertIn('<title>Загородный отель «12 у озера» — пример кейса', source)
+        self.assertEqual(source.count('data-scene="'), 4)
+        self.assertEqual(source.count('class="case-chapter"'), 10)
+        self.assertEqual(source.count('data-enlarge'), 6)
+        self.assertEqual(source.count('class="case-pair"'), 3)
+        self.assertIn('data-counts="24 76"', source)
+        self.assertIn('data-counts="72 48"', source)
+        self.assertIn('id="budget"', source)
+        self.assertIn('id="bill"', source)
+        for module in ('case-lake', 'case-story', 'evidence-viewer', 'heading-reveal'):
+            self.assertEqual(source.count(f'assets/js/{module}.js?'), 1)
+            self.assertEqual(source.count(f'assets/css/{module}.css?'), 1)
+
+    def test_switch_case_destinations(self):
+        collection = deepcopy(data('components/cases'))
+        with patch.object(cases, 'data', return_value=collection):
+            for path in (HOME, CASES, DEVELOPMENT):
+                projects = collection['projects']
+                if path != CASES:
+                    projects = projects[:cases.FEATURED_LIMIT]
+                collection['demo'] = True
+                cards = cases.render_projects(path)
+                self.assertEqual(Page(path, cards).anchors, [BASE + 'cases/demo/'] * len(projects))
+                self.assertNotIn('target="_blank"', cards)
+                collection['demo'] = False
+                cards = cases.render_projects(path)
+                self.assertEqual(Page(path, cards).anchors, [
+                    row.get('url') or BASE + CASES_URL + row['id'] + '/' for row in projects
+                ])
 
     def test_cases_catalog_growth(self):
         collection = deepcopy(data('components/cases'))
@@ -1020,7 +1064,10 @@ class ServiceTests(TestCase):
                     cards = cases.render_projects(CASES)
                     self.assertEqual(cards.count('<a class="work"'), count)
                     self.assertEqual(cards.count(' data-lead '), 1)
-                    self.assertIn(f'href="../cases/test-{count}/"', cards)
+                    if collection.get('demo'):
+                        self.assertEqual(Page(CASES, cards).anchors, [BASE + cases.DEMO_URL] * count)
+                    else:
+                        self.assertIn(f'href="../cases/test-{count}/"', cards)
                     self.assertNotRegex(cards, r'<a class="work"[^>]*\bhidden\b')
                     self.assertEqual(cards.count('src="../assets/project-led/case-estee-poster.webp"'), count - 6)
                     self.assertEqual(cases.render_projects(HOME), featured)

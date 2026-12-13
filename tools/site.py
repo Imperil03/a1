@@ -8,6 +8,7 @@ import zlib
 import blog
 import careers
 import cases
+import case_demo
 import prices
 import prototype
 import reviews
@@ -81,6 +82,9 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
             js += ['cases', 'case-hunt']
         else:
             css.append('case-detail')
+            if page == cases.DEMO_PAGE:
+                css += ['case-story', 'evidence-viewer', 'case-lake']
+                js += ['case-story', 'evidence-viewer', 'case-lake']
     elif page == REVIEWS:
         css += ['reviews', 'reviews-page']
         js.append('reviews-page')
@@ -337,6 +341,8 @@ def build_pages():
         result[path] = reviews.assemble(source, ratings[path], review_info)
     result[CASES] = cases.render_catalog(styles_and_scripts(CASES),
                                          {name: layout(CASES, name) for name in COMMON})
+    result[cases.DEMO_PAGE] = case_demo.render(
+        styles_and_scripts(cases.DEMO_PAGE), {name: layout(cases.DEMO_PAGE, name) for name in COMMON})
     for path, project, following in cases.detail_pages():
         assets = styles_and_scripts(path, case_video='video' in project)
         result[path] = cases.render_detail(path, project, following, assets,

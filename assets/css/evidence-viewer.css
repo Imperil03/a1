@@ -1,0 +1,46 @@
+/* Просмотр исходных материалов в услугах и кейсах. */
+html:has(.sc-enlarged[open]) { overflow: hidden; }
+.sc-enlarged {
+  position: fixed;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: 16px;
+  width: min(94vw, 1200px);
+  max-width: none;
+  max-height: 92svh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sc-enlarged[open] { display: flex; flex-direction: column; }
+.sc-enlarged::backdrop { background: rgb(24 12 30 / 82%); }
+.sc-enlarged header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 10px 16px;
+}
+.sc-enlarged strong { font-size: clamp(15px, 1.28vw, 21px); font-weight: 540; }
+.sc-enlarged button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--surface-line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sc-enlarged button:first-of-type { margin-left: auto; }
+.sc-enlarged button[aria-pressed="true"] .zoom-in { display: none; }
+.sc-enlarged button:hover { background: var(--surface-panel); }
+.sc-enlarged button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.sc-enlarged__viewport { overflow: auto; overscroll-behavior: contain; background: white; }
+.sc-enlarged__viewport:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+.sc-enlarged__viewport img { display: block; height: auto; width: 100%; margin: auto; cursor: zoom-in; }
+.sc-enlarged__viewport[data-fit]:not([data-full]) img { max-height: calc(92svh - 78px); object-fit: contain; }
+.sc-enlarged__viewport[data-full] img { max-width: none; width: auto; min-width: 135%; cursor: zoom-out; }

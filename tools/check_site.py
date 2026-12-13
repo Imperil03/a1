@@ -15,7 +15,7 @@ from assembly import (ABOUT, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, C
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
 CASE_DETAILS = {page for page, _, _ in cases.detail_pages()}
-DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, REVIEWS, *SERVICES, *CASE_DETAILS, *blog.pages()}
+DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, REVIEWS, *SERVICES, cases.DEMO_PAGE, *CASE_DETAILS, *blog.pages()}
 FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL,
            CAREERS_URL, BLOG_URL, REVIEWS_URL)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
@@ -30,6 +30,7 @@ class Page(HTMLParser):
         self.base = urljoin(BASE, name)
         self.ids = Counter()
         self.links = []
+        self.anchors = []
         self.controls = set()
         self.resources = Counter()
         self.company = []
@@ -73,6 +74,8 @@ class Page(HTMLParser):
             self.sections.append(attrs['data-source-section'])
         if tag == 'div' and attrs.get('id') == 'service-index-links':
             self.in_menu = True
+        if tag == 'a' and attrs.get('href'):
+            self.anchors.append(urljoin(self.base, attrs['href']))
         if tag == 'a' and self.in_menu:
             self.menu.append(attrs['href'].removeprefix('#'))
         for name in ('hero-category', 'hero-statement'):
