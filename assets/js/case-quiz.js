@@ -113,4 +113,40 @@
   trigger.addEventListener('click', start);
   dialog.querySelector('.quiz-close').addEventListener('click', () => dialog.close());
   trigger.hidden = false;
+
+  // Подсказываем, пока счётчик виден и посетитель ещё не открыл игру.
+  if (!('IntersectionObserver' in window)) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+  let hintTimer;
+
+  function peek() {
+    const showing = trigger.classList.toggle('is-peeking');
+    hintTimer = setTimeout(peek, showing ? 1000 : 2000);
+  }
+
+  function syncHint() {
+    clearTimeout(hintTimer);
+    trigger.classList.remove('is-peeking');
+    if (inView && !document.hidden && !reduced.matches) hintTimer = setTimeout(peek, 2000);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .75;
+    syncHint();
+  }, {threshold: .75});
+  observer.observe(trigger);
+  // При смене фильтра сначала даём прочитать новое число.
+  const counts = new MutationObserver(syncHint);
+  counts.observe(document.querySelector('[data-case-count]'), {childList: true});
+  document.addEventListener('visibilitychange', syncHint);
+  reduced.addEventListener('change', syncHint);
+  trigger.addEventListener('click', () => {
+    observer.disconnect();
+    counts.disconnect();
+    document.removeEventListener('visibilitychange', syncHint);
+    reduced.removeEventListener('change', syncHint);
+    inView = false;
+    syncHint();
+  }, {once: true});
 })();
