@@ -54,196 +54,387 @@
     document.dispatchEvent(new CustomEvent('a1:citychange', { detail: button.value }));
   }));
 
-  // Общее меню для наведения, касания и клавиатуры.
+  // Обе подписи в шапке работают как единые раскрытия.
   const desktop = matchMedia('(min-width: 760px)');
   const hover = matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pops = [...header.querySelectorAll('.nav-pop')];
+  const services = catalog.closest('details');
   const states = new Map(pops.map(pop => {
-    const summary = pop.querySelector(':scope > summary');
+    const summary = pop.querySelector('summary');
     const panel = pop.querySelector('.catalog-menu, .company-drop');
     const bridge = document.createElement('span');
     bridge.className = 'nav-pointer-bridge';
     bridge.setAttribute('aria-hidden', 'true');
     bridge.hidden = true;
     pop.insertBefore(bridge, panel);
-    return [pop, { timer: 0, suppressed: false, summary, panel, bridge }];
+    return [pop, { timer: 0, suppressed: false, byHover: false, summary, panel, bridge }];
   }));
 
   function fitMenu() {
-    if (desktop.matches && catalog.closest('details').open) {
-      catalog.style.setProperty('--catalog-available', `${Math.max(180, innerHeight - catalog.getBoundingClientRect().top - 16)}px`);
-    }
-    pops.forEach(pop => {
-      const { summary, panel, bridge } = states.get(pop);
-      if (!pop.open || !hover.matches) { bridge.hidden = true; return; }
-      const triggerRect = (pop.closest('.company-nav') || summary).getBoundingClientRect();
-      const panelRect = panel.getBoundingClientRect();
-      const top = triggerRect.bottom - 2;
-      const bottom = panelRect.top + 2;
-      if (bottom <= top) { bridge.hidden = true; return; }
+    for (const [pop, { summary, panel, bridge }] of states) {
+      bridge.hidden = true;
+      if (!desktop.matches || !pop.open) continue;
+      const bounds = panel.getBoundingClientRect();
+      panel.style.setProperty('--menu-available', Math.max(180, innerHeight - bounds.top - 16) + 'px');
+      if (pop === services) moveCursor();
+      if (!hover.matches) continue;
+
+      // Оставляем проход от кнопки к панели за пределами прокручиваемой области.
+      const trigger = summary.getBoundingClientRect();
+      const top = trigger.bottom - 2;
+      const bottom = bounds.top + 2;
+      if (bottom <= top) continue;
       bridge.hidden = false;
-      const parentRect = bridge.offsetParent.getBoundingClientRect();
-      const left = Math.min(triggerRect.left, panelRect.left);
-      const right = Math.max(triggerRect.right, panelRect.right);
-      // A sibling avoids clipping by the dropdown's scroll container.
+      const parent = bridge.offsetParent.getBoundingClientRect();
+      const left = Math.min(trigger.left, bounds.left);
+      const right = Math.max(trigger.right, bounds.right);
       Object.assign(bridge.style, {
-        left: `${left - parentRect.left}px`,
-        top: `${top - parentRect.top}px`,
-        width: `${right - left}px`,
-        height: `${bottom - top}px`
+        left: (left - parent.left) + 'px', top: (top - parent.top) + 'px',
+        width: (right - left) + 'px', height: (bottom - top) + 'px'
       });
-    });
+    }
   }
-  function cancelClose(pop) { clearTimeout(states.get(pop).timer); }
+
   function open(pop) {
-    cancelClose(pop);
-    pops.forEach(other => { if (other !== pop) { cancelClose(other); other.open = false; } });
-    if (!pop.open) pop.open = true;
-    else fitMenu();
+    clearTimeout(states.get(pop).timer);
+    chooser.open = false;
+    for (const other of pops) {
+      if (other !== pop) other.open = false;
+    }
+    pop.open = true;
+    fitMenu();
   }
-  function scheduleClose(pop) {
-    cancelClose(pop);
-    states.get(pop).timer = setTimeout(() => {
-      if (!(pop.closest('.company-nav') || pop).matches(':hover') && !pop.contains(document.activeElement)) pop.open = false;
-    }, 220);
-  }
-  pops.forEach(pop => {
-    const { summary, panel, bridge } = states.get(pop);
-    const company = pop.closest('.company-nav');
-    const trigger = company || pop;
-    trigger.addEventListener('pointerenter', () => {
-      if (hover.matches && !states.get(pop).suppressed) open(pop);
-    });
-    trigger.addEventListener('pointerleave', () => {
-      states.get(pop).suppressed = false;
-      if (hover.matches) scheduleClose(pop);
-    });
-    pop.addEventListener('focusin', () => cancelClose(pop));
-    pop.addEventListener('focusout', () => scheduleClose(pop));
-    pop.addEventListener('toggle', () => {
-      if (pop.open) open(pop);
-    });
-    [panel, bridge].forEach(region => region.addEventListener('pointerenter', () => cancelClose(pop)));
-    summary.addEventListener('click', event => {
-      if (!hover.matches || event.detail === 0) return;
-      if (company) {
-        states.get(pop).suppressed = pop.open;
-        return;
-      }
-      event.preventDefault();
+
+  chooser.addEventListener('toggle', () => {
+    if (chooser.open) pops.forEach(pop => { pop.open = false; });
+  });
+
+  for (const [pop, state] of states) {
+    const { summary } = state;
+    function scheduleClose() {
+      clearTimeout(state.timer);
+      state.timer = setTimeout(() => {
+        if ((hover.matches && pop.matches(':hover')) || pop.contains(document.activeElement)) return;
+        pop.open = false;
+      }, 220);
+    }
+    pop.addEventListener('pointerenter', event => {
+      if (!hover.matches || event.pointerType === 'touch' || state.suppressed) return;
+      if (!pop.open) state.byHover = true;
       open(pop);
+    });
+    pop.addEventListener('pointerleave', () => {
+      state.suppressed = false;
+      if (hover.matches) scheduleClose();
+    });
+    pop.addEventListener('focusin', () => clearTimeout(state.timer));
+    pop.addEventListener('focusout', scheduleClose);
+    pop.addEventListener('toggle', () => {
+      if (pop.open) {
+        open(pop);
+        if (pop === services && desktop.matches) paint(selected, true);
+      } else {
+        state.byHover = false;
+        if (pop === services) {
+          clearTimeout(switchTimer);
+          cancelAnimationFrame(frame);
+          if (catalog.hasAttribute('data-deep')) goBack(false);
+        }
+      }
+    });
+    summary.addEventListener('click', event => {
+      // Первый клик по уже наведённой кнопке оставляет список открытым.
+      if (state.byHover && pop.open && event.detail && event.pointerType !== 'touch') {
+        event.preventDefault();
+      }
+      state.byHover = false;
+      state.suppressed = pop.open && pop.matches(':hover');
     });
     summary.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown') return;
       event.preventDefault();
       open(pop);
-      const first = pop.querySelector('.catalog-tab[aria-selected=true]') || pop.querySelector('.catalog-tab, .company-drop a');
-      first?.focus();
+      const first = pop.querySelector('.catalog-tab[aria-expanded=true]') || pop.querySelector('.catalog-tab, .company-drop a');
+      first.focus();
     });
-  });
+  }
+
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const pop = pops.find(item => item.open);
-    if (pop) {
-      cancelClose(pop);
-      states.get(pop).suppressed = true;
+    if (pop === services && catalog.hasAttribute('data-deep')) {
+      goBack();
+    } else if (pop) {
+      const state = states.get(pop);
+      clearTimeout(state.timer);
+      state.suppressed = pop.matches(':hover');
       const restore = pop.contains(document.activeElement);
       pop.open = false;
-      if (restore) states.get(pop).summary.focus();
-    } else {
-      const city = header.querySelector('.city-choice[open]');
-      if (city) {
-        city.open = false;
-        city.querySelector('summary').focus();
-      } else if (menu.classList.contains('is-open')) {
-        setMenu(false);
-        menuButton.focus();
-      } else return;
-    }
+      if (restore) state.summary.focus();
+    } else if (chooser.open) {
+      chooser.open = false;
+      summary.focus();
+    } else if (menu.classList.contains('is-open')) {
+      setMenu(false);
+      menuButton.focus();
+    } else return;
     event.preventDefault();
   });
 
-  const tabs = [...catalog.querySelectorAll('[data-catalog-tab]')];
-  const panels = [...catalog.querySelectorAll('[data-catalog-panel]')];
-  const tabList = catalog.querySelector('.catalog-tabs');
-  const panelList = catalog.querySelector('.catalog-panels');
-  const featureImage = catalog.querySelector('[data-catalog-art]');
-  let selected = tabs[0].dataset.catalogTab;
-  let mobileOpen = null;
+  // Статическая разметка содержит все названия и ссылки. Кнопки добавляем
+  // только для групп с подпунктами, сохраняя естественный порядок Tab.
+  const list = catalog.querySelector('.catalog-list');
+  const back = list.querySelector('.catalog-back');
+  const panels = [...list.querySelectorAll('[data-catalog-panel]')];
+  const tabs = panels.map(panel => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'catalog-tab';
+    tab.textContent = panel.querySelector('.catalog-title').textContent;
+    tab.setAttribute('aria-controls', panel.id);
+    panel.tabIndex = -1;
+    panel.before(tab);
+    return tab;
+  });
+  const rows = [...list.querySelectorAll('.catalog-tab, .catalog-direct, .catalog-pending')];
+  const actions = rows.filter(row => row.matches('button, a'));
+  const cursor = document.createElement('span');
+  cursor.className = 'catalog-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  list.style.setProperty('--rows', rows.length);
+  list.append(cursor);
+  let selected = 0;
+  let savedScroll = 0;
   let switchTimer;
 
-  function render() {
+  function moveCursor() {
+    const tab = tabs[selected];
+    cursor.style.setProperty('--cursor-y', (tab.offsetTop + tab.offsetHeight / 2) + 'px');
+  }
+
+  function showPanel(index) {
     tabs.forEach((tab, i) => {
-      const active = tab.dataset.catalogTab === (desktop.matches ? selected : mobileOpen);
-      const panel = panels[i];
-      if (desktop.matches) {
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-selected', String(active));
-        tab.removeAttribute('aria-expanded');
-        tab.tabIndex = active ? 0 : -1;
-        panel.setAttribute('role', 'tabpanel');
-        panel.tabIndex = 0;
-      } else {
-        tab.removeAttribute('role');
-        tab.removeAttribute('aria-selected');
-        tab.removeAttribute('tabindex');
-        tab.setAttribute('aria-expanded', String(active));
-        panel.setAttribute('role', 'region');
-        panel.removeAttribute('tabindex');
-      }
-      panel.hidden = !active;
-      if (active) {
-        if (featureImage && featureImage.getAttribute('src') !== panel.dataset.menuArt) featureImage.src = panel.dataset.menuArt;
-      }
+      const active = i === index;
+      tab.setAttribute('aria-expanded', String(active));
+      panels[i].hidden = !active;
     });
   }
-  function select(tab) {
-    selected = tab.dataset.catalogTab;
-    render();
-  }
-  function adapt() {
+
+  function select(index) {
     clearTimeout(switchTimer);
-    if (desktop.matches) {
-      tabList.setAttribute('role', 'tablist');
-      tabList.setAttribute('aria-orientation', 'vertical');
-      panels.forEach(panel => panelList.append(panel));
-    } else {
-      tabList.removeAttribute('role');
-      tabList.removeAttribute('aria-orientation');
-      tabs.forEach((tab, i) => tab.after(panels[i]));
+    if (desktop.matches && selected === index) return;
+    selected = index;
+    if (!desktop.matches) {
+      savedScroll = menu.scrollTop;
+      catalog.setAttribute('data-deep', '');
+      menu.scrollTop = 0;
+      back.focus({ preventScroll: true });
     }
-    catalog.dataset.enhanced = '';
-    render();
-    fitMenu();
+    showPanel(index);
+    if (desktop.matches) moveCursor();
+    paint(index, true);
   }
+
+  function goBack(restore = true) {
+    catalog.removeAttribute('data-deep');
+    showPanel(-1);
+    cancelAnimationFrame(frame);
+    if (restore) {
+      menu.scrollTop = savedScroll;
+      tabs[selected].focus({ preventScroll: true });
+    }
+  }
+
+  back.addEventListener('click', () => goBack());
+  let previousX = 0;
+  list.addEventListener('pointermove', event => { previousX = event.clientX; });
   tabs.forEach((tab, index) => {
-    tab.addEventListener('pointerenter', () => {
-      if (!hover.matches || panels.some(panel => panel.contains(document.activeElement))) return;
+    const panel = panels[index];
+    tab.addEventListener('pointerenter', event => {
+      if (!hover.matches || event.pointerType === 'touch' || panels[selected].querySelector(':focus-visible')) return;
+      // При движении по диагонали к ссылкам не подменяем панель под курсором.
+      const toPanel = event.clientX > previousX + 3;
       clearTimeout(switchTimer);
-      switchTimer = setTimeout(() => select(tab), 100);
+      switchTimer = setTimeout(() => select(index), toPanel ? 240 : 85);
     });
     tab.addEventListener('pointerleave', () => clearTimeout(switchTimer));
-    tab.addEventListener('focus', () => { if (desktop.matches) select(tab); });
-    tab.addEventListener('click', () => {
-      if (desktop.matches) select(tab);
-      else { mobileOpen = mobileOpen === tab.dataset.catalogTab ? null : tab.dataset.catalogTab; render(); }
-    });
+    tab.addEventListener('focus', () => { if (desktop.matches) select(index); });
+    tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', event => {
-      if (!desktop.matches) return;
-      let next;
-      if (event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else if (event.key === 'ArrowRight') { event.preventDefault(); panels[index].focus(); return; }
-      else return;
+      if (!desktop.matches || event.key !== 'ArrowRight') return;
       event.preventDefault();
-      tabs[next].focus();
+      select(index);
+      (panel.querySelector('a') || panel).focus();
+    });
+    panel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      if (desktop.matches) tab.focus();
+      else goBack();
     });
   });
-  panels.forEach((panel, index) => panel.addEventListener('keydown', event => {
-    if (desktop.matches && event.key === 'ArrowLeft') { event.preventDefault(); tabs[index].focus(); }
-  }));
+  list.addEventListener('keydown', event => {
+    const index = actions.indexOf(event.target);
+    if (index < 0) return;
+    const next = {
+      ArrowDown: (index + 1) % actions.length,
+      ArrowUp: (index + actions.length - 1) % actions.length,
+      Home: 0, End: actions.length - 1
+    }[event.key];
+    if (typeof next !== 'number') return;
+    event.preventDefault();
+    actions[next].focus();
+  });
+
+  // «Импульс A1». Один растр для всех направлений. При переключении
+  // волна проходит только по пикселям, меняющим форму или цвет.
+  function makeMark(name) {
+    const pixels = new Uint8Array(29 * 24);
+    const dot = (x, y, color = 1) => {
+      pixels[Math.round(y) * 29 + Math.round(x)] = color;
+    };
+    function block(x, y, width, height, color) {
+      for (let i = 0; i < width; i++) {
+        for (let j = 0; j < height; j++) dot(x + i, y + j, color);
+      }
+    }
+    function line(x, y, endX, endY, color, size = 1) {
+      const length = Math.max(Math.abs(endX - x), Math.abs(endY - y), 1);
+      for (let i = 0; i <= length; i++) {
+        block(x + (endX - x) * i / length, y + (endY - y) * i / length, size, size, color);
+      }
+    }
+    function box(x, y, width, height, color) {
+      block(x, y, width, 2, color);
+      block(x, y + height - 2, width, 2, color);
+      block(x, y, 2, height, color);
+      block(x + width - 2, y, 2, height, color);
+    }
+    function circle(x, y, radius, color) {
+      for (let a = 0; a < 2 * Math.PI; a += .03) {
+        for (const r of [radius, radius - 1]) dot(x + r * Math.cos(a), y + r * Math.sin(a), color);
+      }
+    }
+    function pointer(x, y) {
+      block(x - 1, y, 12, 15, 0);
+      for (let i = 0; i < 10; i++) block(x, y + i, i + 1, 1, 2);
+      block(x, y + 10, 4, 1, 2);
+      block(x, y + 11, 3, 1, 2);
+      block(x, y + 12, 2, 1, 2);
+      line(x + 4, y + 9, x + 7, y + 13, 2, 2);
+    }
+    switch (name) {
+      case 'web-development':
+        box(1, 2, 23, 17);
+        block(2, 7, 21, 1);
+        for (const x of [4, 6, 8]) dot(x, 5, 2);
+        pointer(15, 9);
+        break;
+      case 'seo':
+        circle(11, 9, 8);
+        line(17, 15, 23, 21, 2, 3);
+        line(6, 12, 10, 8, 2);
+        line(10, 8, 12, 10, 2);
+        line(12, 10, 16, 6, 2);
+        block(14, 6, 3, 1, 2);
+        block(16, 6, 1, 3, 2);
+        break;
+      case 'ads':
+        circle(11, 10, 9);
+        circle(11, 10, 5);
+        circle(11, 10, 1, 2);
+        pointer(14, 9);
+        break;
+      case 'crm':
+        box(2, 2, 9, 7);
+        box(18, 2, 9, 7, 2);
+        box(10, 16, 9, 7);
+        block(6, 9, 1, 4);
+        block(6, 12, 17, 1);
+        block(22, 9, 1, 4);
+        block(14, 12, 1, 4, 2);
+        break;
+      case 'design':
+        line(4, 3, 21, 7, 1, 2);
+        line(4, 3, 8, 19, 1, 2);
+        line(8, 19, 13, 20, 1, 2);
+        line(21, 7, 22, 12, 1, 2);
+        line(5, 4, 11, 10);
+        circle(13, 12, 2, 2);
+        line(13, 20, 22, 11, 2, 2);
+        line(16, 22, 24, 14, 2, 2);
+        break;
+      case 'industries':
+        box(2, 10, 8, 12);
+        box(9, 2, 11, 20, 2);
+        box(19, 7, 8, 15);
+        for (let y = 5; y < 18; y += 3) {
+          block(12, y, 2, 1, 2);
+          block(15, y, 2, 1, 2);
+        }
+        block(1, 21, 27, 1);
+        for (const y of [14, 17]) block(5, y, 2, 1);
+        for (const y of [11, 14]) block(22, y, 2, 1);
+        break;
+      case 'support':
+        circle(14, 11.5, 8);
+        circle(14, 11.5, 3, 2);
+        for (let i = 0; i < 8; i++) {
+          const x = Math.cos(i * Math.PI / 4);
+          const y = Math.sin(i * Math.PI / 4);
+          line(13 + x * 8, 10.5 + y * 8, 13 + x * 10, 10.5 + y * 10, 1, 3);
+        }
+        break;
+    }
+    return pixels;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'catalog-art';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.width = 640;
+  canvas.height = 528;
+  const marks = [];
+  let currentMark;
+  let frame;
+  function paint(index, animate) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    if (!canvas.isConnected) list.append(canvas);
+    const styles = getComputedStyle(catalog);
+    const colors = ['--surface-strong', '--ink', '--orange'].map(key => styles.getPropertyValue(key).trim());
+    const next = marks[index] ??= makeMark(panels[index].dataset.catalogPanel);
+    const from = currentMark || new Uint8Array(next.length);
+    currentMark = next;
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    function draw(now) {
+      const moving = animate && !reduced.matches && !navigator.connection?.saveData && !document.hidden;
+      const time = moving ? Math.min(1, (now - start) / 320) : 1;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < next.length; i++) {
+        const x = i % 29;
+        const y = Math.floor(i / 29);
+        const progress = Math.max(0, Math.min(1, (time - .45 * (x + y / 2) / 40) / .55));
+        const flip = from[i] === next[i] ? 1 : Math.abs(2 * progress - 1);
+        const color = progress < .5 ? from[i] : next[i];
+        const size = color ? 16 * flip + 1 : 4;
+        ctx.fillStyle = colors[color];
+        ctx.fillRect(26 + x * 21 - size / 2, 22 + y * 21 - size / 2, size, size);
+      }
+      if (time < 1) frame = requestAnimationFrame(draw);
+    }
+    draw(start);
+  }
+
+  function adapt() {
+    clearTimeout(switchTimer);
+    catalog.removeAttribute('data-deep');
+    showPanel(desktop.matches ? selected : -1);
+    catalog.dataset.enhanced = '';
+    fitMenu();
+  }
   desktop.addEventListener('change', () => { setMenu(false); adapt(); });
   hover.addEventListener('change', fitMenu);
   window.addEventListener('resize', fitMenu, { passive: true });
@@ -330,10 +521,10 @@
     animation.addEventListener('cancel', finish, { once: true });
   }
 
-  root.querySelectorAll('.faq-list > details, .site-header .nav-pop, .site-header .city-choice')
+  root.querySelectorAll('.faq-list > details, .site-header .city-choice')
     .forEach(disclosure => {
       const panel = disclosure.querySelector(
-        ':scope > .faq-answer, :scope > .catalog-menu, :scope > .company-drop, :scope > div',
+        ':scope > .faq-answer, :scope > div',
       );
       if (!panel) return;
       let open = disclosure.open;
@@ -344,23 +535,6 @@
         else cancelWithin(panel);
       });
     });
-
-  if ('MutationObserver' in window) {
-    const panels = [...root.querySelectorAll('[data-catalog-panel]')];
-    const openStates = new WeakMap(panels.map(panel => [panel, !panel.hidden]));
-    const observer = new MutationObserver(records => {
-      for (const panel of new Set(records.map(record => record.target))) {
-        const open = !panel.hidden;
-        if (openStates.get(panel) === open) continue;
-        openStates.set(panel, open);
-        if (open) reveal(panel);
-        else cancelWithin(panel);
-      }
-    });
-    panels.forEach(panel => observer.observe(panel, {
-      attributes: true, attributeFilter: ['hidden'],
-    }));
-  }
 
   root.addEventListener('focusin', event => {
     for (const target of masks.keys()) {

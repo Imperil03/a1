@@ -15,7 +15,7 @@ import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
-from check_site import BASE, CASE_DETAILS, Page
+from check_site import BASE, CASE_DETAILS, DESIGNED, Page
 from service import sections_for
 
 # site — также имя встроенного модуля Python.
@@ -119,6 +119,28 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('class="result-label"'), 6)
         for stage in self.spec['process']['items']:
             self.assertIn(escape(stage['result']), source)
+
+    def test_header_dropdowns(self):
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                source = site_builder['layout'](path, 'header')
+                company = source.split('id="company-menu">', 1)[1].split('</details>', 1)[0]
+                self.assertEqual(Page(path, company).links, [
+                    BASE + 'about_us/', BASE + 'prototype/company/reviews/', BASE + CAREERS_URL])
+                self.assertIn('>Компания</summary>', source)
+                catalog = source.split('id="services-catalog">', 1)[1].split('</details>', 1)[0]
+                self.assertEqual(catalog.count('catalog-destination'), 48)
+                self.assertEqual(catalog.count('data-catalog-panel=')
+                                 + catalog.count('class="catalog-direct ')
+                                 + catalog.count('class="catalog-pending"'), 10)
+                for label in ('Мобильные приложения', 'Геомаркетинг'):
+                    self.assertIn(f'<span class="catalog-pending">{label}</span>', catalog)
+                for old in ('data-menu-art', 'catalog-description', 'catalog-order',
+                            'Направления', 'catalog-consult', 'Цены'):
+                    self.assertNotIn(old, company + catalog)
+                self.assertFalse(any(href.startswith(BASE + PRICES_URL)
+                                     for href in Page(path, company + catalog).links))
+                self.assertEqual(Page(path, source).links.count(BASE + PRICES_URL), 1)
 
     def test_development_navigation(self):
         for path in (HOME, ABOUT, *dict(services())):
@@ -533,8 +555,11 @@ class ServiceTests(TestCase):
                 if path not in (CASES, HOME):
                     self.assertIn('showreel-control', source)
                 self.assertEqual(block.count('class="case-more"'), int(path != CASES))
-        for path in (ABOUT, HOME, CASES, CONTACTS, PRICES, *dict(services())):
-            self.assertGreaterEqual(Page(path).links.count(BASE + CASES_URL), 3)
+        for path in DESIGNED:
+            for component in ('header', 'footer'):
+                with self.subTest(path=path, component=component):
+                    source = site_builder['layout'](path, component)
+                    self.assertEqual(Page(path, source).links.count(BASE + CASES_URL), 1)
         href = f'href="../{CASES_URL}"'
         for component, count in (('header', 2), ('footer', 1)):
             self.assertEqual(prototype.navigation('prototype/seo/index.html', component).count(href), count)

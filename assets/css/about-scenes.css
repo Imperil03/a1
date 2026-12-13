@@ -50,7 +50,7 @@
 .about-page .site-header .city-choice > summary::before { background-color: #ff8650; }
 .about-page .site-header :is(.header-phone:hover, .city-choice[open] > summary, .city-choice > summary:hover) { color: #ff8650; }
 @media (min-width: 760px) {
-  .about-page .site-navigation :is(.company-link, a:hover, .nav-pop > summary:hover, .nav-pop[open] > summary) { color: #ff8650; }
+  .about-page .site-navigation :is(.company-nav > summary, a:hover, .nav-pop > summary:hover, .nav-pop[open] > summary) { color: #ff8650; }
   .about-page .site-navigation :is(.company-drop, .catalog-menu) a:hover { color: var(--brand-600); }
 }
 @media (min-width: 760px) and (max-width:1199px) {
