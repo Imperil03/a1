@@ -7,12 +7,14 @@ from xml.etree import ElementTree
 from urllib.parse import unquote, urljoin, urlsplit
 import re
 
-from assembly import ABOUT, CASES, CASES_URL, CONTACTS, CONTACTS_URL, HOME, PRICES, ROOT, read, services
+from assembly import (ABOUT, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
+                      HOME, PRICES, ROOT, read, services)
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
-DESIGNED = {HOME, ABOUT, CASES, CONTACTS, PRICES, *SERVICES}
-FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL)
+DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, *SERVICES}
+FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL, CAREERS_URL)
+FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
 MEDIA = {'src', 'poster', 'data-menu-art', 'data-case-video-src'}
@@ -171,6 +173,8 @@ def inspect(pages):
             yield f'{name} — ссылка на прежнюю версию контекстной рекламы'
         elif path == 'prototype/kontakty/index.html' and name != path:
             yield f'{name} — ссылка на прежнюю версию контактов'
+        elif path == 'prototype/company/careers/index.html':
+            yield f'{name} — ссылка на прежнюю версию вакансий'
         elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
             yield f'{name} — ссылка на прежний адрес компании'
 

@@ -152,7 +152,7 @@
           <h2 id="jobs-title">Хотите работать у нас?</h2>
           <p>Пришлите резюме на <a href="mailto:hr@a1-reklama.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5">hr@a1-reklama.ru</a></p>
         </div>
-        <a class="careers-link" href="{root}prototype/company/careers/">Вакансии<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="careers-link" href="{careers}">Вакансии<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </section>
     </main>
     {footer}

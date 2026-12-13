@@ -9,9 +9,9 @@ import json
 import zlib
 
 import prototype
-from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
-                      HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL, ROOT, SEO, SEO_URL,
-                      data, read, services, unique_keys)
+from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
+                      CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
+                      PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys)
 from check_site import BASE, Page
 from service import sections_for
 
@@ -275,7 +275,7 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('<table '), 1)
         self.assertEqual(source.count('<tbody>'), 4)
         self.assertIn('>hr@a1-reklama.ru<', source)
-        self.assertIn(BASE + 'prototype/company/careers/', page.links)
+        self.assertGreaterEqual(page.links.count(BASE + CAREERS_URL), 3)
         self.assertIn('data-copy-all', source)
         for unused in ('<video', 'two-cities', 'contact-stroke.js', 'css/contact.css',
                        'id="contact"', 'class="contacts-requests"', 'Открыть в Яндекс Картах',
@@ -359,6 +359,42 @@ class ServiceTests(TestCase):
         href = f'href="../{CASES_URL}"'
         for component, count in (('header', 2), ('footer', 1)):
             self.assertEqual(prototype.navigation('prototype/seo/index.html', component).count(href), count)
+
+    def test_careers(self):
+        source = read(CAREERS)
+        page = Page(CAREERS, source)
+        self.assertEqual(page.headings, 1)
+        self.assertIn('<h1 id="careers-title">', source)
+        self.assertIn('mailto:hr@a1-reklama.ru', page.links)
+        self.assertIn('vacancies', page.ids)
+        self.assertIn('application', page.ids)
+        self.assertIn('action="mailto:hr@a1-reklama.ru"', source)
+        self.assertNotIn('type="file"', source)
+        self.assertEqual(source.count('href="./" aria-current="page">Вакансии'), 2)
+        self.assertEqual(source.count('type="checkbox"'), 9)
+        self.assertEqual(source.count('<details class="vacancy"'), 3)
+        for job in data('careers'):
+            anchor = 'job-' + job['id']
+            self.assertIn(anchor, page.ids)
+            card = source.split(f'id="{anchor}"', 1)[1].split('</details>', 1)[0]
+            self.assertIn(f'data-application-role="{escape(job["title"])}"', card)
+            self.assertEqual(card.count(escape(job['salary'])), 2)
+            self.assertIn(escape(job['format']), card)
+            for field in ('intro', 'tasks', 'requirements', 'conditions'):
+                for line in job[field]:
+                    self.assertIn(escape(line), card)
+        team = source.split('id="team"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(team.count('<figure>'), 5)
+        self.assertIn('kirillov.jpg', team)
+        self.assertNotIn('davidov.jpg', team)
+        for name in ('careers', 'heading-reveal'):
+            for ext in ('css', 'js'):
+                self.assertEqual(source.count(f'assets/{ext}/{name}.{ext}?v='), 1)
+        for path in (HOME, ABOUT, CASES, PRICES, CONTACTS, *dict(services()), 'prototype/blog/index.html'):
+            with self.subTest(path=path):
+                self.assertGreaterEqual(Page(path).links.count(BASE + CAREERS_URL), 2)
+        old = Page('prototype/company/careers/index.html')
+        self.assertIn(BASE + CAREERS_URL, old.links)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []
