@@ -1,5 +1,5 @@
 <li{anchor} class="offer" style="--offer-stack-order: {order}">
-  <a class="offer-link" href="{target}" aria-label="{label}" aria-describedby="{terms}" title="{label}">
+  <a class="offer-link" href="{target}"{planned} aria-label="{label}" aria-describedby="{terms}" title="{label}">
     <svg class="offer-symbol" viewBox="0 0 60 60" aria-hidden="true" focusable="false">{icon}</svg>
     <h3 class="offer-title">{title}</h3>
     <div class="offer-copy">{copy}</div>

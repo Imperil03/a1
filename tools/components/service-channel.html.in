@@ -1,0 +1,11 @@
+<details{anchor}>
+  <summary>
+    {icon}
+    <span class="channel-title">{heading}</span>
+    <span class="channel-when">{situation}</span>
+    {plus}
+  </summary>
+  <div class="channel-copy">
+    {copy}{link}
+  </div>
+</details>

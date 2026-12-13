@@ -2,7 +2,7 @@
 <div class="landing-copy">
   {copy}
 </div>
-<div class="landing-examples" data-service-switch>
+<div class="landing-examples sc-needs" data-needs aria-labelledby="{id}">
   {items}
 </div>
 <p class="service-note">{note}</p>

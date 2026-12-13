@@ -84,10 +84,13 @@ def models(section, heading_id, root):
     items, extras = [], []
     for item in section['items']:
         key = esc(item['id'])
-        label = esc(f'{item["title"]} — {section["action"]}')
+        label = esc(f'{item["title"]} — {item.get("action", section["action"])}')
         extra = item.get('additional')
-        row = component('service-offer', anchor=f' id="model-{key}"', order=0 if extra else len(items),
-                        target='#contact-title', label=label, terms=f'rate-{key}',
+        anchor = esc(item.get('anchor', 'model-' + item['id']))
+        target = root + item['path'] if 'path' in item else '#contact-title'
+        planned = f' data-planned-href="{esc(item["planned"])}"' if 'planned' in item else ''
+        row = component('service-offer', anchor=f' id="{anchor}"', order=0 if extra else len(items),
+                        target=esc(target), planned=planned, label=label, terms=f'rate-{key}',
                         icon=icons[item['icon']], title=title_html(item['title']),
                         copy=paragraphs([item['copy']]), price=esc(item['price']), timing='')
         if extra:
@@ -100,9 +103,14 @@ def models(section, heading_id, root):
         else:
             items.append(row)
     cost = section['cost']
-    return f'''<div id="seo-pricing-title">
-{indent(heading(section, heading_id), '  ')}
-</div>
+    intro = heading(section, heading_id)
+    if heading_id == 'seo-formats-title':
+        intro = '<div id="seo-pricing-title">\n' + indent(intro, '  ') + '\n</div>'
+    explanation = cost['intro']
+    copy = paragraphs(explanation if isinstance(explanation, list) else [explanation])
+    if cost.get('items'):
+        copy += '\n    ' + checklist(cost['items'])
+    return f'''{intro}
 <div data-service-sheets>
   <ul class="sc-models__list offers-grid services-list">
 {lines(items, 4)}
@@ -112,7 +120,7 @@ def models(section, heading_id, root):
 <div class="sc-models__estimate">
   <details class="sc-factors">
     <summary><h3>{esc(cost["factors"])}</h3>{PLUS}</summary>
-    <p>{esc(cost["intro"])}</p>
+    {copy}
     <p>{esc(cost["note"])}</p>
   </details>
   {component('service-action', action=esc(section["action"]))}

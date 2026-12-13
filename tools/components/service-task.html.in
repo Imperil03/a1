@@ -1,0 +1,8 @@
+<details{opened}>
+  <summary>{heading}{plus}</summary>
+  <div class="sc-solution" id="task-solution-{number}">
+    <img src="{image}" width="380" height="380" alt="" loading="lazy" decoding="async">
+    <p>{copy}</p>
+    <a href="#{target}">{link} {arrow}</a>
+  </div>
+</details>

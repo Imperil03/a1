@@ -1,0 +1,24 @@
+{intro}
+<div class="monthly-report">
+  <dl>
+    {summary}
+  </dl>
+  <img src="{image}" width="820" height="820" alt="" loading="lazy" decoding="async">
+</div>
+<details class="direct-work">
+  <summary>{details}{plus}</summary>
+  <div class="report-details">
+    <div>
+      <h3>{basic}</h3>
+      {metrics}
+    </div>
+    <div>
+      <h3>{crm}</h3>
+      <p>{condition}</p>
+      {sales}
+    </div>
+  </div>
+</details>
+<div class="report-access">
+  {closing}
+</div>

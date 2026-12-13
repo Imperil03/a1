@@ -61,13 +61,13 @@ class ServiceTests(TestCase):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
 
     def test_service_resources_follow_sections(self):
-        for path, module in ((DEVELOPMENT, 'delivery'), (ADVERTISING, 'advertising'),
-                             (MARKETING, 'marketing'), (SEO, 'selection')):
+        for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection'}),
+                              (MARKETING, {'marketing'}), (SEO, {'selection'})):
             with self.subTest(page=path):
                 source = read(path)
                 for name in ('delivery', 'advertising', 'marketing', 'selection'):
                     for ext in ('css', 'js'):
-                        self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(name == module))
+                        self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(name in modules))
                 for asset in ('css/services-list.css', 'js/offer-stack.js'):
                     self.assertEqual(f'assets/{asset}?' in source, 'offers-grid' in source)
 
@@ -75,7 +75,7 @@ class ServiceTests(TestCase):
         spec = self.spec
         spec['tasks'] = dict(services())[ADVERTISING]['tasks']
         source = build_service('preview/mixed/index.html', spec)
-        for name in ('delivery', 'advertising'):
+        for name in ('delivery', 'advertising', 'selection'):
             self.assertEqual(source.count(f'assets/css/service-{name}.css?'), 1)
 
     def test_another_service_at_a_different_depth(self):
@@ -359,22 +359,35 @@ class ServiceTests(TestCase):
     def test_advertising(self):
         spec = dict(services())[ADVERTISING]
         page = Page(ADVERTISING)
-        self.assertEqual(spec['hero']['heading'], 'Агентство контекстной рекламы')
+        source = read(ADVERTISING)
+        self.assertEqual(page.hero, {'hero-statement': ('h1', None)})
+        self.assertNotIn('Агентство контекстной рекламы', source)
         self.assertEqual(spec['hero']['short_name'], 'Контекстная реклама')
-        self.assertEqual(' '.join(spec['hero']['slogan']), 'Контекстная реклама в Яндекс Директе')
+        self.assertEqual(' '.join(spec['hero']['slogan']), 'Контекстная реклама в Яндекс.Директе')
+        opening = source.partition('class="service-opening')[2].partition('</section>')[0]
+        self.assertIn('muted loop playsinline', opening)
+        self.assertNotIn(' controls', opening)
+        self.assertNotIn('showreel-control', opening)
+        self.assertIn('href="#service-pricing-title"', opening)
         self.assertEqual(page.stage_details, 7)
-        self.assertEqual(page.menu[:6], [
-            'service-tasks-title', 'service-pricing-title', 'service-quality-title',
+        self.assertEqual(page.menu[:7], [
+            'service-pricing-title', 'ads-evolution-title', 'service-tasks-title', 'service-quality-title',
             'service-landing-title', 'service-assessment-title', 'service-channels-title',
         ])
-        self.assertIn('service-steps services-list offers-grid', read(ADVERTISING))
-        self.assertEqual(read(ADVERTISING).count('class="landing-view"'), 4)
+        self.assertEqual(source.count('data-service-sheets'), 2)
+        self.assertEqual(source.count('class="offer-link"'), 4)
+        self.assertIn('service-steps services-list offers-grid', source)
+        self.assertEqual(source.count('class="landing-view '), 4)
+        self.assertEqual(source.count('class="sample-before"'), 4)
+        self.assertEqual(source.count('class="sample-after"'), 4)
         self.assertEqual(len(spec['tasks']['items']), 6)
         for task in spec['tasks']['items']:
             self.assertIn(task['target'], page.ids)
             self.assertIn(BASE + ADVERTISING + '#' + task['target'], page.links)
         assessment = spec['assessment']
-        self.assertEqual(set().union(*assessment['connections']), set(range(len(assessment['columns'][1]['items']))))
+        self.assertEqual(len(assessment['criteria']['items']), 7)
+        self.assertEqual(len(assessment['outcomes']['items']), 5)
+        self.assertNotIn('data-service-map', source)
         self.assertEqual(len(spec['faq']['items']), 8)
         self.assertEqual([row['price'] for row in spec['pricing']['items']],
                          ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽ в месяц', 'От 30 000 ₽'])

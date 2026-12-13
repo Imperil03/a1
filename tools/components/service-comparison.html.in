@@ -1,21 +1,15 @@
-{lead}
-<div class="service-comparison" data-service-map>
-  <div class="assessment-inputs">
-    <h3>{criteria}</h3>
-    <ul>
-      {items}
-    </ul>
-  </div>
-  <div class="assessment-route" aria-hidden="true">
-    <svg></svg>
-    <img src="{image}" width="820" height="820" alt="" loading="lazy" decoding="async">
-  </div>
-  <div class="assessment-results">
+{intro}
+<div class="assessment">
+  <div class="assessment-options">
+    <h3>{heading}</h3>
     {outcomes}
+    <details class="direct-work">
+      <summary>{criteria}{plus}</summary>
+      {inputs}
+    </details>
   </div>
-</div>
-<div class="service-conclusion">
-  <div>
+  <div class="assessment-action">
     {closing}
-  </div>{action}
+    {action}
+  </div>
 </div>

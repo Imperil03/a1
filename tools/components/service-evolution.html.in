@@ -1,0 +1,13 @@
+{intro}
+<div class="direct-story">
+  <div class="direct-story__text">
+    {copy}
+  </div>
+  <img src="{image}" width="1152" height="1152" alt="" loading="lazy" decoding="async">
+</div>
+<details class="direct-work">
+  <summary><h3>{subheading}</h3>{plus}</summary>
+  <ul>
+    {items}
+  </ul>
+</details>
