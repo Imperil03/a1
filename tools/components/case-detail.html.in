@@ -19,7 +19,7 @@
         <div class="case-summary">
           {cover}
           <div class="case-overview">
-            <p class="work-result"><strong>{result}</strong><span>{caption}</span></p>
+            <p class="case-result"><strong>{result}</strong><span>{caption}</span></p>
             <p class="case-brief">{description}</p>
             <a class="button button-primary cta-motion" href="#contact-title"><span class="cta-motion__label">Обсудить похожий проект</span></a>
             {related}

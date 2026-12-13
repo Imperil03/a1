@@ -23,13 +23,14 @@
     'Кнопка сбежала на другую обложку. Попробуйте ещё раз.',
     'И снова ускользнула! Последняя попытка.'
   ];
-  const scenes = [...document.querySelectorAll('#cases-list .work')].slice(0, 6).map(card => {
-    const cover = card.querySelector('.project-cover');
+  const covers = [...document.querySelectorAll('#cases-list .work .project-cover')].slice(0, 6);
+  if (covers.length < prompts.length) return;
+  const scenes = covers.map(cover => {
     const scene = document.createElement('div');
     scene.className = 'hunt-scene';
     return {home: cover.parentElement, cover, scene};
   });
-  if (scenes.length < prompts.length) return;
+  board.append(...scenes.map(({scene}) => scene));
 
   const visited = [];
   let timer, flight, touchId, pointer, returnY;
@@ -193,13 +194,14 @@
     game.dataset.stage = 'ready';
   });
 
+  let stopHint = initHint();
+
   function start() {
+    stopHint?.();
+    stopHint = null;
     returnY = window.scrollY;
     // На поле временно переносим сами обложки. Ссылки, фильтр и пагинация остаются в каталоге.
-    for (const {scene, cover} of scenes) {
-      scene.prepend(cover);
-      board.append(scene);
-    }
+    for (const {scene, cover} of scenes) scene.prepend(cover);
     play();
     game.show();
     if (game.getBoundingClientRect().bottom > innerHeight - 20) {
@@ -229,38 +231,40 @@
   trigger.addEventListener('click', start);
   trigger.hidden = false;
 
-  // Подсказываем, пока счётчик виден и посетитель ещё не открыл игру.
-  if (!('IntersectionObserver' in window)) return;
-  let inView = false;
-  let hintTimer;
+  // Подсказка живёт до первого открытия игры. После этого наблюдатели ей не нужны.
+  function initHint() {
+    if (!('IntersectionObserver' in window)) return;
+    let inView = false;
+    let hintTimer;
 
-  function peek() {
-    const showing = trigger.classList.toggle('is-peeking');
-    hintTimer = setTimeout(peek, showing ? 1000 : 2000);
+    function peek() {
+      const showing = trigger.classList.toggle('is-peeking');
+      hintTimer = setTimeout(peek, showing ? 1000 : 2000);
+    }
+
+    function syncHint() {
+      clearTimeout(hintTimer);
+      trigger.classList.remove('is-peeking');
+      if (inView && !document.hidden && !reduced.matches) hintTimer = setTimeout(peek, 2000);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .75;
+      syncHint();
+    }, {threshold: .75});
+    observer.observe(trigger);
+    // При смене фильтра сначала даём прочитать новое число.
+    const counts = new MutationObserver(syncHint);
+    counts.observe(document.querySelector('[data-case-count]'), {childList: true});
+    document.addEventListener('visibilitychange', syncHint);
+    reduced.addEventListener('change', syncHint);
+    return () => {
+      observer.disconnect();
+      counts.disconnect();
+      document.removeEventListener('visibilitychange', syncHint);
+      reduced.removeEventListener('change', syncHint);
+      inView = false;
+      syncHint();
+    };
   }
-
-  function syncHint() {
-    clearTimeout(hintTimer);
-    trigger.classList.remove('is-peeking');
-    if (inView && !document.hidden && !reduced.matches) hintTimer = setTimeout(peek, 2000);
-  }
-
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.intersectionRatio >= .75;
-    syncHint();
-  }, {threshold: .75});
-  observer.observe(trigger);
-  // При смене фильтра сначала даём прочитать новое число.
-  const counts = new MutationObserver(syncHint);
-  counts.observe(document.querySelector('[data-case-count]'), {childList: true});
-  document.addEventListener('visibilitychange', syncHint);
-  reduced.addEventListener('change', syncHint);
-  trigger.addEventListener('click', () => {
-    observer.disconnect();
-    counts.disconnect();
-    document.removeEventListener('visibilitychange', syncHint);
-    reduced.removeEventListener('change', syncHint);
-    inView = false;
-    syncHint();
-  }, {once: true});
 })();

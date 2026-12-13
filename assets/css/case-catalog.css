@@ -1,3 +1,5 @@
+.cases-page { --work-gap: clamp(28px, 3.4 * var(--layout-vw), 80px); }
+
 .cases-heading {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -14,8 +16,13 @@
 }
 
 .cases-count {
+  --face-size: clamp(30px, .86 * var(--page-title-size), 44px);
+  --show-face: 0;
+  --show-count: calc(1 - var(--show-face));
   position: relative;
   align-self: flex-start;
+  min-width: min(40px, var(--face-size));
+  text-align: center;
   margin-top: .28em;
   color: var(--case-link);
   font-size: max(16px, .35em);
@@ -81,7 +88,8 @@
 
 .cases-view svg { width: 22px; height: 22px; }
 
-.cases-view button[aria-pressed="true"] {
+.cases-view button[aria-pressed="true"],
+.cases-pages [aria-current] {
   color: var(--paper);
   background: var(--ink);
 }
@@ -270,7 +278,6 @@
 }
 
 .cases-pages a:hover { color: var(--case-link); background: var(--surface-panel); }
-.cases-pages [aria-current] { color: var(--paper); background: var(--ink); }
 .cases-pages :is([rel="prev"], [rel="next"]) { color: var(--case-link); }
 .cases-pages [rel="prev"] svg { transform: rotate(180deg); }
 .cases-pages svg { width: 20px; height: 20px; }

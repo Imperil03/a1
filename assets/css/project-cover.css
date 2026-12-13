@@ -5,18 +5,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  height: auto;
   min-height: 0;
-  grid-column: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
   color: var(--ink);
   isolation: isolate;
-  overflow: visible;
-  text-decoration: none;
 }
 
 .project-cover {
@@ -136,22 +127,15 @@
   .project-cover { border-radius: 12px; }
 }
 
-.project-case .project-cover img {
-  transform-origin: 50% 54%;
-  transition: transform 420ms var(--case-motion-ease);
-}
-
-:is(.project-case-body, .work-link) > svg {
-  transition: transform 260ms var(--case-motion-ease);
-}
-
 @media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
   .project-cover.is-resonance-entering {
     animation: resonance-cover-enter 480ms var(--case-motion-ease) var(--cover-enter-delay, 0ms) backwards;
   }
 
   [data-motion-tempo="soft"] .project-case .project-cover.is-resonance-entering {
-    animation: resonance-cover-enter-soft 820ms cubic-bezier(.28, .4, .32, 1) var(--cover-enter-delay, 0ms) backwards;
+    --cover-inset: 54%;
+    animation-duration: 820ms;
+    animation-timing-function: cubic-bezier(.28, .4, .32, 1);
   }
 
   [data-motion-tempo="soft"] .project-case .project-cover.is-resonance-pending {
@@ -162,57 +146,34 @@
     animation: resonance-cover-settle-soft 820ms cubic-bezier(.22, .61, .36, 1) var(--cover-enter-delay, 0ms) backwards;
   }
 
-  :is(a.project-case, .work):focus-visible .project-cover--inset > img {
-    transform: scale(1.032) translateY(-.35%);
+  .project-case .project-cover--inset > img {
+    transform-origin: 50% 54%;
+    transition: transform 420ms var(--case-motion-ease);
   }
 
-  :is(a.project-case, .work):focus-visible :is(.project-case-body, .work-link) > svg {
-    transform: translate(3px, -3px);
+  :is(.project-case-body, .work-link) > svg {
+    transition: transform 260ms var(--case-motion-ease);
+  }
+
+  :is(a.project-case, .work):is(:hover, :focus-visible) {
+    & .project-cover--inset > img { transform: scale(1.032) translateY(-.35%); }
+    & :is(.project-case-body, .work-link) > svg { transform: translate(3px, -3px); }
+  }
+
+  /* Касание не оставляет карточку увеличенной. С клавиатуры эффект доступен везде. */
+  @media not ((hover: hover) and (pointer: fine)) {
+    :is(a.project-case, .work):hover:not(:focus-visible) :is(.project-cover--inset > img, .project-case-body > svg, .work-link > svg) {
+      transform: none;
+    }
   }
 }
 
 @keyframes resonance-cover-enter {
-  from {
-  clip-path: inset(0 37% 0 0);
-  }
-  to {
-  clip-path: inset(0);
-  }
-}
-
-@keyframes resonance-cover-enter-soft {
-  from {
-  clip-path: inset(0 54% 0 0);
-  }
-  to {
-  clip-path: inset(0);
-  }
+  from { clip-path: inset(0 var(--cover-inset, 37%) 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @keyframes resonance-cover-settle-soft {
-  from {
-  scale: 1.025;
-  translate: .6% 0;
-  }
-  to {
-  scale: 1;
-  translate: 0 0;
-  }
-}
-
-@media (min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(a.project-case, .work):hover .project-cover--inset > img {
-    transform: scale(1.032) translateY(-.35%);
-  }
-
-  :is(a.project-case, .work):hover :is(.project-case-body, .work-link) > svg {
-    transform: translate(3px, -3px);
-  }
-}
-
-@media (max-width: 759px), (prefers-reduced-motion: reduce) {
-  .project-case .project-cover img,
-  :is(.project-case-body, .work-link) > svg {
-    transition: none;
-  }
+  from { scale: 1.025; translate: .6% 0; }
+  to { scale: 1; translate: 0 0; }
 }
