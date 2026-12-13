@@ -1697,7 +1697,7 @@ body.type-study #credentials > .section-inner {
 .system-map {
   --assembled: 1;
   width: 100%;
-  max-width: 830px;
+  max-width: 700px;
   margin: 0;
   justify-self: center;
 }
@@ -1715,7 +1715,12 @@ body.type-study #credentials > .section-inner {
     font-size: clamp(30px, 3.42 * var(--layout-vw), 64px);
     letter-spacing: -.035em;
   }
-  .system-map { justify-self: end; }
+  .system-map {
+    /* На небольших экранах оставляем достаточно места для подписей каналов. */
+    width: 85%;
+    min-width: min(520px, 100%);
+    justify-self: end;
+  }
 }
 
 #system-title .system-line { display: block; }
