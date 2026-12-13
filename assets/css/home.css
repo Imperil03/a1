@@ -1832,8 +1832,9 @@ main>.system-demo>.system-inner {
 }
 
 .process-section {
-  --ribbon-width: clamp(34px, 11vw, 68px);
-  --ribbon-origin: .58em;
+  --path-width: clamp(34px, 11vw, 64px);
+  --path-origin: .58em;
+  --path-stop: calc(var(--path-width) * .8125);
   --process-accent: #b83b08;
   background: var(--paper);
 }
@@ -1856,7 +1857,7 @@ main>.system-demo>.system-inner {
   }
 }
 
-.process-palette {
+.process-symbols {
   position: absolute;
   width: 0;
   height: 0;
@@ -1869,7 +1870,21 @@ main>.system-demo>.system-inner {
 .process-step {
   position: relative;
   min-width: 0;
-  padding-left: calc(var(--ribbon-width) + 10px);
+  padding-left: calc(var(--path-width) + 10px);
+}
+
+.process-step::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--path-origin);
+  left: var(--path-stop);
+  translate: -50% -50%;
+  width: .48em;
+  aspect-ratio: 1;
+  background: var(--orange);
+  outline: 2px solid var(--paper);
+  pointer-events: none;
 }
 
 .process-step:not(:last-child) {
@@ -1897,30 +1912,47 @@ main>.system-demo>.system-inner {
   color: var(--process-accent);
 }
 
-.process-ribbon {
+.process-path {
   position: absolute;
-  top: var(--ribbon-origin);
+  top: var(--path-origin);
   left: 0;
-  width: var(--ribbon-width);
+  width: var(--path-width);
   height: 100%;
-  overflow: visible;
   pointer-events: none;
-  stroke: none;
 }
 
-.process-ribbon--wide { display: none; }
+/* До первого кадра и без JavaScript видна та же ломаная. */
+.process-path svg,
+.process-path canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 
-/* На широком экране каждый этап занимает две строки сетки, а изгиб ленты одну. */
+.process-path svg {
+  stroke: var(--orange);
+  stroke-width: 5;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-dasharray: 5 2;
+}
+
+.process-path-wide, .process-number svg { display: none; }
+.process-path canvas + svg { display: none; }
+
+/* Каждый этап занимает две строки сетки, переход до следующего номера одну. */
 @media screen and (min-width: 960px) {
   .process-section {
-    --ribbon-width: min(18vw, 400px);
-    --ribbon-origin: .99em;
+    --path-width: min(18vw, 400px);
+    --path-origin: .99em;
+    --path-stop: calc(var(--path-width) * 2.5 / 34);
+    --process-accent: var(--action);
     --number-space: 3.7em;
   }
 
   .project-process {
     display: grid;
-    grid-template-columns: 1fr var(--ribbon-width) 1fr;
+    grid-template-columns: 1fr var(--path-width) 1fr;
     grid-auto-rows: 1fr;
     max-width: 2130px;
     margin-inline: auto;
@@ -1944,6 +1976,16 @@ main>.system-demo>.system-inner {
     grid-column: 3;
     padding-inline: var(--number-space) 0;
     text-align: left;
+  }
+
+  .process-step::before {
+    left: calc(100% + var(--path-stop));
+    width: .56em;
+    outline-width: 3px;
+  }
+
+  .process-step:nth-child(even)::before {
+    left: calc(-1 * var(--path-stop));
   }
 
   .process-step:not(:last-child) {
@@ -1972,23 +2014,35 @@ main>.system-demo>.system-inner {
     left: -1.82em;
   }
 
-  .process-ribbon--wide {
+  .process-number svg {
     display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    stroke: none;
+    fill: currentColor;
+  }
+
+  .process-path {
     left: 100%;
     height: 50%;
   }
 
-  .process-step:nth-child(even) .process-ribbon--wide {
+  .process-step:nth-child(even) .process-path {
     left: auto;
     right: 100%;
+    transform: scaleX(-1);
   }
 
-  .process-ribbon--narrow { display: none; }
+  .process-path-wide { display: inline; }
+  .process-path-narrow { display: none; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .project-process.is-tracing [data-trace] {
-    mask: var(--trace);
+  .project-process.is-tracing .process-step::before {
+    background: color-mix(in srgb, var(--orange) calc(var(--arrival) * 100%), var(--surface-line));
   }
 
   .project-process.is-tracing .process-number {
@@ -1996,7 +2050,12 @@ main>.system-demo>.system-inner {
   }
 }
 
+@media (forced-colors: active) {
+  .process-number svg, .process-path canvas { display: none; }
+  .process-path canvas + svg { display: block; stroke: CanvasText; }
+}
+
 @media print {
   .process-step { break-inside: avoid; padding: 0; }
-  .process-ribbon { display: none; }
+  .process-step::before, .process-path { display: none; }
 }

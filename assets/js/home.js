@@ -161,67 +161,138 @@
   syncPlaybackState();
 })();
 
-/* Путь проекта. У каждого изгиба свой контур и ось, по которой он открывается. */
+/* Маршрут проекта. Квадраты собираются по ходу прокрутки в обе стороны. */
 (() => {
   'use strict';
   const list = document.querySelector('#process .project-process');
   if (!list || !('IntersectionObserver' in window)) return;
-
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 960px)');
   const clamp = value => Math.max(0, Math.min(1, value));
-  const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
   const steps = [...list.children];
-  const numbers = steps.map(step => step.querySelector('.process-number'));
-  let turns = [];
+  const paths = [...list.querySelectorAll('.process-path')].map(box => {
+    const canvas = document.createElement('canvas');
+    return { box, canvas, pen: canvas.getContext('2d') };
+  });
+  if (paths.some(path => !path.pen)) return;
+
+  // Тот же рисунок 5×7, что у дат в «Истории компании». Сам номер остаётся текстом.
+  const digits = [
+    [14,17,17,17,17,17,14], [4,12,4,4,4,4,14], [14,17,1,2,4,8,31],
+    [30,1,1,14,1,1,30], [2,6,10,18,31,2,2], [31,16,16,30,1,1,30], [14,16,16,30,17,17,14],
+    [31,1,1,2,4,8,8], [14,17,17,14,17,17,14], [14,17,17,15,1,1,14]
+  ];
+  function drawNumber(number) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 13 7');
+    svg.setAttribute('aria-hidden', 'true');
+    let ink = 'M12 6h.88v.88H12Z';
+    let paper = '';
+    for (const [index, value] of [...number.textContent.slice(0, 2)].entries()) {
+      digits[value].forEach((bits, row) => {
+        for (let col = 0; col < 5; col++) {
+          const cell = 'M' + (index * 6 + col) + ' ' + row + 'h.86v.86h-.86Z';
+          if (bits & (16 >> col)) ink += cell;
+          else paper += cell;
+        }
+      });
+    }
+    svg.innerHTML = '<path fill="#eeeae8" d="' + paper + '"/><path d="' + ink + '"/>';
+    number.append(svg);
+  }
+
+  // Размер пикселя задаёт ширина пути, число рядов зависит от высоты текста.
+  function prepare(path, rect, points) {
+    const { canvas } = path;
+    const scale = Math.min(2, window.devicePixelRatio || 1);
+    const width = Math.round(rect.width * scale);
+    const height = Math.round(rect.height * scale);
+    if (path.cells && canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
+    const columns = wide.matches ? 34 : 8;
+    const pitch = canvas.width / columns;
+    const rows = Math.max(2, Math.round(canvas.height / pitch));
+    const stops = points.map(({ x, y }) => [
+      Math.round((columns - 1) * x / 100), Math.round((rows - 1) * y / 100)
+    ]);
+    const cells = [];
+    for (let i = 1; i < stops.length; i++) {
+      const [x, y] = stops[i - 1];
+      const dx = stops[i][0] - x;
+      const dy = stops[i][1] - y;
+      const count = Math.max(Math.abs(dx), Math.abs(dy));
+      if (!count) continue;
+      for (let j = cells.length ? 1 : 0; j <= count; j++) {
+        cells.push({
+          x: (Math.round(x + dx * j / count) + .5) * pitch,
+          y: (Math.round(y + dy * j / count) + .5) * canvas.height / rows,
+          vertical: Math.abs(dx) < Math.abs(dy)
+        });
+      }
+    }
+    path.cells = cells;
+    path.pitch = pitch;
+    path.progress = -1;
+  }
+
+  const shades = ['#f45b16', '#ff7022', '#ed4e0b', '#ff8235', '#f45b16'];
+  function draw(path, progress) {
+    if (path.progress === progress) return;
+    path.progress = progress;
+    const { canvas, pen, cells, pitch } = path;
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    function square(x, y, size, color) {
+      const side = Math.max(1, Math.round(pitch * size));
+      pen.fillStyle = color;
+      pen.fillRect(Math.round(x - side / 2), Math.round(y - side / 2), side, side);
+    }
+    const head = progress * (cells.length + 7);
+    cells.forEach(({ x, y, vertical }, i) => {
+      const distance = head - i;
+      if (distance <= 0) {
+        square(x, y, .46, '#d8d2cd');
+        return;
+      }
+      // У каждого квадрата свой вылет. На обратном ходе он возвращается по тем же координатам.
+      const flight = (1 - clamp(distance / 8)) ** 2;
+      const dx = ((i * 11 % 9) - 4) * pitch * flight;
+      const dy = ((i * 5 % 7) - 3) * pitch * flight;
+      if (wide.matches && i > 0 && i < cells.length - 1) {
+        const inset = x < canvas.width / 2 ? pitch : -pitch;
+        square(x + (vertical ? inset : 0) - dx, y + (vertical ? 0 : pitch) - dy,
+          .79 - .43 * flight, flight > .12 ? '#ffb578' : '#d34309');
+      }
+      square(x + dx, y + dy, .86 - .36 * flight, flight > .26 ? '#ff9b4c' : shades[i % shades.length]);
+      if (flight > 0) {
+        square(x - dx * .7, y + dy * 1.5, .7 * Math.sin(flight * Math.PI), '#ff812d');
+      }
+    });
+    if (!canvas.isConnected) path.box.prepend(canvas);
+  }
+
   let visible = false;
   let frame = 0;
   let position;
   let previousTime;
-
-  function prepare(step, index) {
-    const ribbon = step.querySelector(wide.matches ? '.process-ribbon--wide' : '.process-ribbon--narrow');
-    let total = 0;
-    const paths = [...ribbon.querySelectorAll('[data-trace]')].map((piece, part) => {
-      const mask = svg('mask');
-      mask.id = 'ribbon-' + index + '-' + part;
-      const stroke = svg('path');
-      stroke.setAttribute('d', piece.dataset.trace);
-      stroke.setAttribute('fill', 'none');
-      stroke.setAttribute('stroke', 'white');
-      stroke.setAttribute('stroke-width', wide.matches ? 54 : 26);
-      stroke.setAttribute('pathLength', 1);
-      stroke.setAttribute('stroke-dasharray', '1 2');
-      mask.append(stroke);
-      ribbon.append(mask);
-      const start = total;
-      const length = stroke.getTotalLength();
-      total += length;
-      return { piece, mask, stroke, start, length };
-    });
-    return { ribbon, paths, total };
-  }
-
-  function draw(turn, progress) {
-    if (turn.progress === progress) return;
-    turn.progress = progress;
-    for (const { piece, mask, stroke, start, length } of turn.paths) {
-      const part = clamp((turn.total * progress - start) / length);
-      piece.style.setProperty('--trace', part === 1 ? 'none' : 'url(#' + mask.id + ')');
-      stroke.setAttribute('stroke-dashoffset', (1 - part).toFixed(4));
-      stroke.setAttribute('opacity', Math.min(1, part * 9));
-    }
-  }
+  let resize = true;
 
   function paint(now) {
     frame = 0;
-    if (!visible || reduced.matches || document.hidden) return;
-    const line = innerHeight * .73;
-    const target = turns.reduce((sum, { ribbon }) => {
-      const rect = ribbon.getBoundingClientRect();
-      return sum + clamp((line - rect.top) / rect.height);
-    }, 0);
+    if (!visible || document.hidden) return;
+    const rects = paths.map(path => path.box.getBoundingClientRect());
+    if (resize) {
+      const points = [...document.getElementById(wide.matches ? 'process-wide' : 'process-narrow').points];
+      paths.forEach((path, i) => prepare(path, rects[i], points));
+      resize = false;
+    }
 
+    if (reduced.matches) {
+      paths.forEach(path => draw(path, 1));
+      return;
+    }
+    const line = innerHeight * .73;
+    const target = rects.reduce((sum, rect) => sum + clamp((line - rect.top) / rect.height), 0);
     // При входе в середину раздела пройденная часть уже видна.
     position ??= list.getBoundingClientRect().top < 0 ? target : 0;
     const dt = Math.min(40, now - previousTime || 16);
@@ -232,43 +303,40 @@
     const advance = Math.min(dt / 205, distance * (1 - Math.exp(-dt / 78)));
     position = distance < .002 ? target : target - Math.sign(lag) * (distance - advance);
 
-    numbers.forEach((number, index) => {
-      const arrival = clamp((position - index + .27) / .27);
-      number.style.setProperty('--arrival', (arrival * (2 - arrival)).toFixed(3));
-      if (turns[index]) draw(turns[index], clamp(position - index));
+    steps.forEach((step, index) => {
+      const arrival = clamp((position - index + .16) / .16);
+      step.style.setProperty('--arrival', (arrival * (2 - arrival)).toFixed(3));
     });
+    paths.forEach((path, index) => draw(path, clamp(position - index)));
     list.classList.add('is-tracing');
     if (position !== target) schedule();
   }
 
   function schedule() {
-    if (visible && !frame && !document.hidden && !reduced.matches) frame = requestAnimationFrame(paint);
+    if (visible && !frame && !document.hidden) frame = requestAnimationFrame(paint);
   }
 
-  function reset() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    position = undefined;
-    previousTime = undefined;
-    list.classList.remove('is-tracing');
-    for (const turn of turns) turn.paths.forEach(({ mask }) => mask.remove());
-    turns = reduced.matches ? [] : steps.slice(0, -1).map(prepare);
+  function measure() {
+    resize = true;
     schedule();
   }
 
+  list.querySelectorAll('.process-number').forEach(drawNumber);
   new IntersectionObserver(entries => {
     // При загрузке по якорю в одной пачке бывают положения до и после перехода.
     visible = entries.at(-1).isIntersecting;
     schedule();
   }, { rootMargin: '120px 0px' }).observe(list);
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(list);
-  reduced.addEventListener('change', reset);
-  wide.addEventListener('change', reset);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(list);
+  reduced.addEventListener('change', () => {
+    position = undefined;
+    list.classList.remove('is-tracing');
+    schedule();
+  });
   document.addEventListener('visibilitychange', schedule);
-  window.addEventListener('pageshow', schedule);
-  window.addEventListener('resize', schedule);
-  window.addEventListener('scroll', schedule, { passive: true });
-  reset();
+  window.addEventListener('pageshow', measure);
+  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', () => { if (!reduced.matches) schedule(); }, { passive: true });
 })();
 
 /* link-effects */

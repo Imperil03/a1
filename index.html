@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/css/showcase.css?v=5009f247d0">
     <link rel="stylesheet" href="assets/css/services-list.css?v=99a79a43b7">
     <link rel="stylesheet" href="assets/css/team.css?v=7c1b68bc38">
-    <link rel="stylesheet" href="assets/css/home.css?v=97ec928a66">
+    <link rel="stylesheet" href="assets/css/home.css?v=9e39ab54cf">
     <link rel="stylesheet" href="assets/css/proof.css?v=57d8ee5004">
     <link rel="stylesheet" href="assets/css/reviews.css?v=8738c7a2f6">
     <link rel="stylesheet" href="assets/css/cta-motion.css?v=555e5899a8">
@@ -24,7 +24,7 @@
     <script defer src="assets/js/home-cases.js?v=22712abde6"></script>
     <script defer src="assets/js/offer-stack.js?v=c706008281"></script>
     <script defer src="assets/js/team-entrance.js?v=a5ea565825"></script>
-    <script defer src="assets/js/home.js?v=95e00d81a7"></script>
+    <script defer src="assets/js/home.js?v=dd9e03a995"></script>
     <script defer src="assets/js/marquee.js?v=b2c537a209"></script>
     <script defer src="assets/js/galleries.js?v=75d4d5055c"></script>
     <script defer src="assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -753,102 +753,62 @@
       ><section class="home-section process-section" id="process" aria-labelledby="process-title">
         <div class="section-inner">
           <header class="section-heading"><h2 id="process-title">Как проходит работа над проектом</h2></header>
-          <svg class="process-palette" aria-hidden="true" focusable="false" width="0" height="0">
+          <svg class="process-symbols" aria-hidden="true" focusable="false" width="0" height="0">
             <defs>
-              <linearGradient id="process-silk">
-                <stop stop-color="#b42904"/>
-                <stop offset=".08" stop-color="#f5540e"/>
-                <stop offset=".26" stop-color="#ff7932"/>
-                <stop offset=".42" stop-color="#ffae66"/>
-                <stop offset=".57" stop-color="#ff8739"/>
-                <stop offset=".8" stop-color="#ff5b0c"/>
-                <stop offset="1" stop-color="#ba3003"/>
-              </linearGradient>
-              <linearGradient id="process-fold">
-                <stop stop-color="#b42904"/>
-                <stop offset=".13" stop-color="#ff610e"/>
-                <stop offset=".4" stop-color="#f84705"/>
-                <stop offset=".67" stop-color="#d53204"/>
-                <stop offset=".88" stop-color="#982006"/>
-                <stop offset="1" stop-color="#ba3003"/>
-              </linearGradient>
-              <linearGradient id="process-ripple" x1="0" x2="0" y1="0" y2="1">
-                <stop stop-color="#d53904"/>
-                <stop offset=".14" stop-color="#ff6421"/>
-                <stop offset=".28" stop-color="#ff9d52"/>
-                <stop offset=".5" stop-color="#ea4107"/>
-                <stop offset=".6" stop-color="#ae2706"/>
-                <stop offset=".81" stop-color="#ff8032"/>
-                <stop offset="1" stop-color="#d53904"/>
-              </linearGradient>
-              <path id="process-wave" fill="url(#process-ripple)"
-                d="M41 -1C41 59 3 63 3 131C3 185 41 209 41 241H46C46 191 10 172 10 131C10 88 46 65 46 -1Z"/>
+              <polyline id="process-wide" vector-effect="non-scaling-stroke" points="7.35,0 7.35,10 20,38 36,38 48,62 80,62 92.65,90 92.65,100"/>
+              <polyline id="process-narrow" vector-effect="non-scaling-stroke" points="81.25,0 81.25,7 18.75,19 18.75,81 81.25,93 81.25,100"/>
             </defs>
           </svg>
           <ol class="project-process" role="list">
             <li class="process-step" id="process-board-step-1">
               <h3><span class="process-number">01.</span> Знакомимся с&nbsp;бизнесом и&nbsp;задачей</h3>
               <p id="process-copy-1">Обсуждаем продукт, бизнес-модель, целевую аудиторию и цели компании. Определяем, какую задачу нужно решить и какие результаты важны для вас.</p>
-              <svg class="process-ribbon process-ribbon--wide" aria-hidden="true" focusable="false" viewBox="0 0 252 144" preserveAspectRatio="none">
-                <path fill="url(#process-silk)" data-trace="M44 -21 Q10 -17 10 0 C10 82 242 39 242 144"
-                  d="M8 0Q8 -20 35 -31L58 -12Q13 -13 13 0C13 58 244 18 244 145H239C239 70 8 106 8 0Z"/>
-              </svg>
-              <svg class="process-ribbon process-ribbon--narrow" aria-hidden="true" focusable="false" viewBox="0 0 52 240" preserveAspectRatio="none">
-                <path fill="url(#process-ripple)" data-trace="M14 -20 Q43 -16 43 0 C43 60 6 80 6 131 C6 182 43 204 43 240"
-                  d="M12 -28Q46 -26 46 0C46 65 10 88 10 131C10 172 46 191 46 241H41C41 209 3 185 3 131C3 63 41 59 41 0Q41 -13 12 -14L18 -21Z"/>
-              </svg>
+              <div class="process-path" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <use class="process-path-wide" href="#process-wide"/>
+                  <use class="process-path-narrow" href="#process-narrow"/>
+                </svg>
+              </div>
             </li>
             <li class="process-step" id="process-board-step-2">
               <h3><span class="process-number">02.</span> Анализируем рынок и&nbsp;текущую ситуацию</h3>
               <p id="process-copy-2">Изучаем спрос, конкурентов, существующий сайт и рекламные кампании. Определяем исходные показатели проекта и возможности для роста.</p>
-              <svg class="process-ribbon process-ribbon--wide" aria-hidden="true" focusable="false" viewBox="0 0 252 144" preserveAspectRatio="none">
-                <path fill="url(#process-fold)" data-trace="M242 0 C242 96 10 49 10 144"
-                  d="M239 -1C239 72 8 59 8 145H13C13 48 244 117 244 -1Z"/>
-              </svg>
-              <svg class="process-ribbon process-ribbon--narrow" aria-hidden="true" focusable="false" viewBox="0 0 52 240" preserveAspectRatio="none">
-                <use href="#process-wave" data-trace="M43 0 C43 60 6 80 6 131 C6 182 43 204 43 240"/>
-              </svg>
+              <div class="process-path" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <use class="process-path-wide" href="#process-wide"/>
+                  <use class="process-path-narrow" href="#process-narrow"/>
+                </svg>
+              </div>
             </li>
             <li class="process-step" id="process-board-step-3">
               <h3><span class="process-number">03.</span> Согласовываем стратегию и&nbsp;план работ</h3>
               <p id="process-copy-3">Определяем приоритеты, выбираем инструменты, формируем перечень работ. Согласовываем сроки, бюджет и критерии оценки результата.</p>
-              <svg class="process-ribbon process-ribbon--wide" aria-hidden="true" focusable="false" viewBox="0 0 252 144" preserveAspectRatio="none">
-                <path fill="url(#process-silk)" data-trace="M10 0 C10 90 165 131 165 56"
-                  d="M8 -1C8 105 168 141 168 56H162C162 119 13 70 13 -1Z"/>
-                <path fill="url(#process-fold)" data-trace="M165 56 C165 9 85 15 85 70 C85 140 242 69 242 144"
-                  d="M168 57C168 -6 82 2 82 70C82 157 239 85 239 145H244C244 48 90 129 90 70C90 33 162 27 162 57Z"/>
-              </svg>
-              <svg class="process-ribbon process-ribbon--narrow" aria-hidden="true" focusable="false" viewBox="0 0 52 240" preserveAspectRatio="none">
-                <path fill="url(#process-ripple)" data-trace="M43 0 C43 74 4 85 4 123 C4 159 48 152 48 119"
-                  d="M41 -1C41 62 1 83 1 123C1 164 51 157 51 119H45C45 148 8 152 8 123C8 90 46 83 46 -1Z"/>
-                <path fill="url(#process-fold)" data-trace="M48 119 C48 80 8 106 8 153 C8 189 43 209 43 240"
-                  d="M51 120C51 72 4 101 4 153C4 198 41 211 41 241H46C46 199 12 185 12 153C12 117 45 86 45 120Z"/>
-              </svg>
+              <div class="process-path" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <use class="process-path-wide" href="#process-wide"/>
+                  <use class="process-path-narrow" href="#process-narrow"/>
+                </svg>
+              </div>
             </li>
             <li class="process-step" id="process-board-step-4">
               <h3><span class="process-number">04.</span> Собираем команду и&nbsp;запускаем работу</h3>
               <p id="process-copy-4">Подключаем профильных специалистов и назначаем руководителя проекта. Он координирует работу команды, контролирует сроки и поддерживает связь с вами.</p>
-              <svg class="process-ribbon process-ribbon--wide" aria-hidden="true" focusable="false" viewBox="0 0 252 144" preserveAspectRatio="none">
-                <path fill="url(#process-silk)" data-trace="M242 0 C242 64 10 34 10 144"
-                  d="M239 -1C239 43 8 14 8 145H13C13 65 244 88 244 -1Z"/>
-              </svg>
-              <svg class="process-ribbon process-ribbon--narrow" aria-hidden="true" focusable="false" viewBox="0 0 52 240" preserveAspectRatio="none">
-                <use href="#process-wave" data-trace="M43 0 C43 60 6 80 6 131 C6 182 43 204 43 240"/>
-              </svg>
+              <div class="process-path" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <use class="process-path-wide" href="#process-wide"/>
+                  <use class="process-path-narrow" href="#process-narrow"/>
+                </svg>
+              </div>
             </li>
             <li class="process-step" id="process-board-step-5">
               <h3><span class="process-number">05.</span> Отчитываемся о&nbsp;результатах</h3>
               <p id="process-copy-5">Показываем выполненные работы, динамику ключевых показателей и результаты продвижения. Объясняем, какие изменения произошли и с чем они связаны.</p>
-              <svg class="process-ribbon process-ribbon--wide" aria-hidden="true" focusable="false" viewBox="0 0 252 144" preserveAspectRatio="none">
-                <path fill="url(#process-fold)" data-trace="M10 0 C10 102 242 25 242 144"
-                  d="M8 -1C8 114 239 59 239 144H244C244 -6 13 98 13 -1Z"/>
-                <path fill="url(#process-silk)" data-trace="M242 144 Q242 186 166 193"
-                  d="M239 143C239 159 208 167 151 178L171 195L163 215C234 202 244 167 244 143Z"/>
-              </svg>
-              <svg class="process-ribbon process-ribbon--narrow" aria-hidden="true" focusable="false" viewBox="0 0 52 240" preserveAspectRatio="none">
-                <path fill="url(#process-ripple)" data-trace="M43 0 C43 60 6 80 6 131 C6 182 43 204 43 240 Q43 258 16 265"
-                  d="M41 -1C41 59 3 63 3 131C3 185 41 209 41 240Q41 251 13 258L20 265L16 273Q46 263 46 240C46 191 10 172 10 131C10 88 46 65 46 -1Z"/>
-              </svg>
+              <div class="process-path" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <use class="process-path-wide" href="#process-wide"/>
+                  <use class="process-path-narrow" href="#process-narrow"/>
+                </svg>
+              </div>
             </li>
             <li class="process-step" id="process-board-step-6">
               <h3><span class="process-number">06.</span> Планируем дальнейшее развитие</h3>
