@@ -660,7 +660,7 @@
   .sc-benefits .benefit-reason:hover::before { transform: scaleX(1); }
 }
 
-.sc-reading { background: var(--surface-panel); }
+.sc-reading { background: var(--surface-canvas); }
 .sc-reading .sc-container {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);

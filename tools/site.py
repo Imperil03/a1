@@ -127,6 +127,9 @@ def layout(page, name, spec=None):
                  marketing='./' if page == MARKETING else root + MARKETING_URL,
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
+    if name == 'footer':
+        poster = 'assets/footer-critter/still.webp'
+        slots['critter_poster'] = f'{root}{poster}?v={version(poster)}'
     if name == 'contact':
         variant = (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]

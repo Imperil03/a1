@@ -148,7 +148,7 @@
 .has-scenes .scene-next { pointer-events: auto; }
 .has-scenes .about-story { margin-top: -100svh; }
 .about-page main .section { padding-block: var(--section-space); }
-.about-page main :is(.about-history, .about-insights) { background: var(--paper); }
+.about-page main .about-history { background: var(--paper); }
 .about-page main .section:not(.about-story) h2 {
   margin: 0;
   max-width: 21em;
@@ -328,7 +328,8 @@
 }
 
 /* Команда и принципы. */
-.about-team, .about-life { background: var(--surface-panel); }
+.about-team { background: var(--surface-canvas); }
+.about-life { background: var(--surface-panel); }
 .team-directory { margin-top: var(--section-heading-gap); }
 .about-team__grid { display: grid; gap: 36px; grid-template-columns: repeat(3, minmax(0,1fr)); }
 .about-person-card__media {
@@ -509,7 +510,7 @@
 .about-page #reviews :focus-visible { outline-color: #ff955d; }
 .about-page #reviews .review-card :focus-visible { outline-color: var(--action); }
 
-.about-page main .credentials-section { background: white; border: 0; }
+.about-page main .credentials-section { border: 0; }
 .about-more {
   display: inline-flex;
   align-items: center;
@@ -588,7 +589,7 @@
 }
 
 /* Материалы агентства. Заголовок и вводный текст стоят на одной оси. */
-.about-page main .about-insights { background: #f6f3ee; }
+.about-page main .about-insights { background: var(--surface-canvas); }
 .about-insights .about-reading-column {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

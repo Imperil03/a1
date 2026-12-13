@@ -1,7 +1,7 @@
 /* Сертификаты и логотипы. Поведение лент подключается в marquee.js. */
 
 .credentials-section {
-  background: #fffdf9;
+  background: #fff;
 }
 
 .credentials-section>.section-inner>h2 {

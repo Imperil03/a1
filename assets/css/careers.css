@@ -328,7 +328,6 @@
 .careers-page #team {
   --people-visible: 4;
   --people-gap: clamp(16px, 2 * var(--layout-vw), 40px);
-  background: var(--surface-panel);
 }
 .careers-page #team .section-heading { margin-bottom: var(--section-heading-gap); }
 .careers-page #team .section-heading > .project-team-intro {

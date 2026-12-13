@@ -13,7 +13,7 @@ import cases
 import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
-                      PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys)
+                      PRICES_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
 from check_site import BASE, CASE_DETAILS, Page
 from service import sections_for
 
@@ -177,12 +177,17 @@ class ServiceTests(TestCase):
                 self.assertEqual(source.count('class="breadcrumb-list"'), 1)
 
     def test_shared_footer_scene(self):
+        poster = 'assets/footer-critter/still.webp'
+        # В заголовке расширенного WebP флаг альфа-канала защищает от возврата заливки.
+        header = (ROOT / poster).read_bytes()[:30]
+        self.assertEqual(header[8:16], b'WEBPVP8X')
+        self.assertTrue(header[20] & 0x10, 'У резервного кадра должна быть прозрачность')
         for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, *CASE_DETAILS, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('data-critter-host='), 1)
                 self.assertEqual(source.count('data-critter-fallback='), 1)
-                self.assertEqual(source.count('assets/footer-critter/still.jpg'), 1)
+                self.assertEqual(source.count(f'{poster}?v={version(poster)}'), 1)
                 self.assertEqual(source.count('assets/footer-critter/load.js?v='), 1)
 
     def test_prices(self):
