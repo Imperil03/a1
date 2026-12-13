@@ -14,15 +14,15 @@
     <link rel="stylesheet" href="../assets/css/project-cover.css?v=af249d769f">
     <link rel="stylesheet" href="../assets/css/cases.css?v=b190d9c04a">
     <link rel="stylesheet" href="../assets/css/case-catalog.css?v=75a17884b9">
-    <link rel="stylesheet" href="../assets/css/case-quiz.css?v=04b9e643b3">
+    <link rel="stylesheet" href="../assets/css/case-hunt.css?v=fb27067a4b">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <link rel="stylesheet" href="../assets/css/mobile-menu.css?v=3d15c7d257" media="(max-width: 759px)">
     <script defer src="../assets/js/navigation.js?v=8fc376aefd"></script>
     <script defer src="../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
-    <script defer src="../assets/js/home-cases.js?v=8a09e18bc1"></script>
+    <script defer src="../assets/js/home-cases.js?v=1887782db9"></script>
     <script defer src="../assets/js/cases.js?v=fee372cc0e"></script>
-    <script defer src="../assets/js/case-quiz.js?v=192595008b"></script>
+    <script defer src="../assets/js/case-hunt.js?v=8846a596a8"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../assets/footer-critter/load.js?v=4086066624"></script>
@@ -204,8 +204,8 @@
             <h1 id="cases-title" tabindex="-1">Кейсы</h1>
             <span class="cases-count">
               <span data-case-count aria-hidden="true">6</span>
-              <button class="quiz-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-quiz" aria-label="Сыграть в «Чей результат?»" title="Сыграть в «Чей результат?»">
-                <svg aria-hidden="true" viewBox="0 0 32 24">
+              <button class="hunt-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-hunt" aria-label="Сыграть в «Найди меня»" title="Сыграть в «Найди меня»">
+                <svg class="hunt-face" aria-hidden="true" viewBox="0 0 32 24">
                   <g fill="white"><ellipse cx="9" cy="12" rx="7" ry="10"/><ellipse cx="23" cy="12" rx="7" ry="10"/></g>
                   <g fill="currentColor"><circle cx="11" cy="13" r="3.5"/><circle cx="25" cy="13" r="3.5"/></g>
                 </svg>
@@ -232,6 +232,29 @@
             </button>
           </div>
         </header>
+        <dialog id="case-hunt" class="case-hunt" aria-labelledby="hunt-title" aria-describedby="hunt-message">
+          <div class="hunt-header">
+            <div class="hunt-title">
+              <h2 id="hunt-title" tabindex="-1" autofocus>Найди меня</h2>
+              <span class="hunt-score" aria-live="polite"></span>
+            </div>
+            <div class="hunt-actions">
+              <button class="hunt-hint" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17v-1.1c0-2.7-3.5-3.6-3.5-8a6.5 6.5 0 0 1 13 0c0 4.4-3.5 5.3-3.5 8V17H9ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg>
+                Подсказка
+              </button>
+              <button class="hunt-replay" type="button" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+                Ещё раз
+              </button>
+              <button class="hunt-close" type="button" aria-label="Закончить игру и вернуться к кейсам" title="К кейсам">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+              </button>
+            </div>
+            <p id="hunt-message" role="status"></p>
+          </div>
+          <div class="hunt-board" role="group" aria-label="Обложки кейсов"></div>
+        </dialog>
         <p class="cases-status" role="status"></p>
         <div class="works" id="cases-list">
           <a class="work" id="kozha" href="https://imperil03.github.io/estee/" rel="noopener" target="_blank" aria-labelledby="kozha-title" aria-describedby="kozha-film-description" data-lead data-categories="seo">
@@ -300,39 +323,6 @@
         </div>
         <nav class="cases-pages" aria-label="Страницы кейсов" hidden></nav>
       </section>
-      <dialog class="case-quiz" id="case-quiz" aria-labelledby="quiz-title" closedby="any">
-        <div class="quiz-inner">
-          <header>
-            <h2 id="quiz-title">Чей результат?</h2>
-            <button class="quiz-close" type="button" aria-label="Закрыть игру">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
-            </button>
-          </header>
-          <div class="quiz-round">
-            <p class="quiz-question" tabindex="-1" autofocus aria-describedby="quiz-status">
-              <strong></strong>
-              <span class="quiz-caption"></span>
-            </p>
-            <div class="quiz-options" role="group" aria-label="Выберите проект"></div>
-            <template>
-              <button type="button" class="quiz-option">
-                <span class="quiz-name"></span>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="m5 12 5 5 9-10"/>
-                  <path d="M6 6l12 12M18 6 6 18"/>
-                </svg>
-              </button>
-            </template>
-          </div>
-          <div class="quiz-finish" hidden>
-            <p tabindex="-1"></p>
-          </div>
-          <div class="quiz-controls">
-            <p role="status" id="quiz-status"></p>
-            <button class="button button-primary" type="button" disabled>Дальше</button>
-          </div>
-        </div>
-      </dialog>
       <section aria-labelledby="contact-title" class="home-section contact-section" data-contact-layout="dialogue" id="contact">
         <div class="section-inner">
           <div class="contact-panel contact-panel--personal">

@@ -1,0 +1,251 @@
+/* У числа и лица один центр. Область нажатия всегда не меньше 44 × 44. */
+.cases-count {
+  --face-size: clamp(30px, .86 * var(--page-title-size), 44px);
+  --show-face: 0;
+  --show-count: calc(1 - var(--show-face));
+  min-width: min(40px, var(--face-size));
+  text-align: center;
+}
+
+.cases-count .hunt-trigger {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: max(100%, 44px);
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.cases-count:has(.hunt-trigger:is(.is-peeking, :focus-visible)) { --show-face: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .cases-count:has(.hunt-trigger:hover) { --show-face: 1; }
+}
+
+.cases-count [data-case-count] { opacity: var(--show-count); }
+
+.hunt-face {
+  width: var(--face-size);
+  height: var(--face-size);
+  padding: calc(.135 * var(--face-size));
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--ink);
+  stroke: none;
+  opacity: var(--show-face, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Сначала убираем один знак, затем на том же месте показываем другой. */
+  .cases-count [data-case-count] {
+    transition: opacity 80ms ease-out calc(95ms * var(--show-count));
+  }
+  .hunt-trigger svg {
+    transform: scale(calc(.78 + .22 * var(--show-face)));
+    transition: opacity 115ms ease-out, transform 220ms var(--case-motion-ease);
+    transition-delay: calc(70ms * var(--show-face));
+  }
+  .hunt-trigger.is-peeking g {
+    transform-origin: center;
+    animation: hunt-blink 210ms 420ms ease-in-out;
+  }
+}
+
+@keyframes hunt-blink {
+  0%, 100% { transform: scaleY(1); }
+  42%, 54% { transform: scaleY(.075); }
+}
+
+/* Игровое поле занимает место каталога. Шапка сайта и прокрутка остаются доступны. */
+#cases:has(.case-hunt[open]) .cases-heading,
+.case-hunt[open] ~ :is(.cases-status, .works, .cases-pages),
+.case-hunt:not([open]) { display: none; }
+
+.case-hunt {
+  position: relative;
+  inset: auto;
+  width: min(100%, max(920px, 215svh - 520px));
+  margin: clamp(14px, 1.3 * var(--layout-vw), 28px) auto 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+}
+
+.hunt-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 2vw, 36px);
+}
+
+.hunt-title, .hunt-actions, .hunt-actions button {
+  display: flex;
+  align-items: center;
+}
+
+.hunt-title { align-items: baseline; gap: clamp(14px, 1.6vw, 28px); }
+
+#hunt-title {
+  font-size: clamp(32px, 3.9 * var(--layout-vw), 68px);
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+#cases #hunt-title:focus { outline: none; }
+.hunt-score {
+  color: var(--case-link);
+  font-size: var(--type-project-title);
+  font-weight: 540;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#hunt-message {
+  grid-column: 1 / -1;
+  font-size: var(--type-copy);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.hunt-actions { gap: 12px; }
+.hunt-actions button {
+  background: var(--surface-panel);
+  color: var(--ink);
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  min-height: 48px;
+  justify-content: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 520;
+}
+
+.hunt-actions svg { width: 22px; height: 22px; }
+.hunt-actions .hunt-close { width: 48px; padding: 0; }
+.hunt-actions .hunt-replay { background: var(--ink); color: var(--paper); }
+.hunt-hint svg { color: var(--case-link); }
+
+.hunt-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.55vw, 28px);
+}
+
+.hunt-scene { position: relative; isolation: isolate; container-type: inline-size; }
+.hunt-scene .project-cover { aspect-ratio: 16/9; animation: none; }
+.hunt-scene .project-cover-video { display: none; }
+.hunt-scene button {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 16px;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hunt-actions button:hover { background: var(--surface-strong); }
+  .hunt-actions .hunt-replay:hover { background: var(--case-link); }
+  .hunt-scene button:hover { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .65); }
+}
+
+/* Координаты следуют за слоем 3:2 внутри object-fit: contain на любой ширине. */
+.hunt-plane {
+  --face-size: clamp(28px, 12cqw, 56px);
+  --dx: 0%;
+  --dy: -29%;
+  --tilt: -8deg;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.project-cover--inset .hunt-plane {
+  width: auto;
+  height: 76%;
+  aspect-ratio: 3/2;
+}
+
+.hunt-board[data-round="2"] .hunt-plane { --face-size: clamp(25px, 10cqw, 47px); }
+.hunt-board[data-round="3"] .hunt-plane { --face-size: clamp(22px, 8cqw, 38px); }
+
+.hunt-plane[data-side="left"] { --dx: -37%; --dy: 0%; --tilt: -24deg; }
+.hunt-plane[data-side="right"] { --dx: 37%; --dy: 0%; --tilt: 24deg; }
+
+.hunt-plane .hunt-face {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: calc(-50% + var(--dx)) calc(-50% + var(--dy));
+  rotate: var(--tilt);
+  filter: drop-shadow(0 2px 3px rgb(41 21 55 / .24));
+}
+
+.hunt-plane.is-hinted { z-index: 1; }
+.hunt-plane.is-hinted .hunt-face { outline: 2px solid white; outline-offset: 2px; }
+.hunt-plane.is-found { z-index: 1; }
+.hunt-plane.is-found .hunt-face {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  rotate: 0deg;
+  scale: 1.16;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hunt-plane:is(.is-hinted, .is-remembered):not(.is-found) g {
+    transform-origin: center;
+    animation: hunt-blink 220ms 120ms ease-in-out;
+  }
+  .hunt-plane.is-found .hunt-face {
+    animation: hunt-caught 560ms var(--case-motion-ease);
+  }
+}
+
+@keyframes hunt-caught {
+  0% { scale: 1; rotate: var(--tilt); }
+  48% { scale: 1.35; rotate: 8deg; }
+  100% { scale: 1.16; rotate: 0deg; }
+}
+
+@media (max-width: 760px) {
+  .case-hunt { margin-top: 6px; }
+  .hunt-header { gap: 10px; margin-bottom: 18px; }
+  .hunt-actions { gap: 6px; }
+  .hunt-actions button { min-height: 44px; padding-inline: 12px; font-size: 16px; }
+  .hunt-actions .hunt-close { width: 44px; }
+  .hunt-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hunt-scene .project-cover { aspect-ratio: 3/2; }
+  .hunt-scene button { border-radius: 12px; }
+  .hunt-score { font-size: 18px; }
+  #hunt-message { font-size: 16px; min-height: 2lh; }
+}
+
+@media (max-width: 530px) {
+  .hunt-header { grid-template-columns: minmax(0, 1fr) 44px; }
+  .hunt-actions { display: contents; }
+  .hunt-actions .hunt-close { grid-area: 1 / 2; }
+  .hunt-actions button:is(.hunt-replay, .hunt-hint) {
+    grid-area: 3 / 1 / auto / -1;
+    justify-self: start;
+    padding: 0;
+    background: transparent;
+    color: var(--case-link);
+    min-height: 44px;
+  }
+  .hunt-header { row-gap: 4px; margin-bottom: 12px; }
+  #hunt-message { grid-row: 2; }
+  #hunt-title { font-size: clamp(26px, 7.8vw, 34px); }
+  .hunt-title { gap: 10px; }
+  .hunt-score { font-size: 16px; }
+}

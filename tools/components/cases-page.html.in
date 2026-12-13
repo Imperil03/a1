@@ -20,8 +20,8 @@
             <h1 id="cases-title" tabindex="-1">Кейсы</h1>
             <span class="cases-count">
               <span data-case-count aria-hidden="true">{count}</span>
-              <button class="quiz-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-quiz" aria-label="Сыграть в «Чей результат?»" title="Сыграть в «Чей результат?»">
-                <svg aria-hidden="true" viewBox="0 0 32 24">
+              <button class="hunt-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="case-hunt" aria-label="Сыграть в «Найди меня»" title="Сыграть в «Найди меня»">
+                <svg class="hunt-face" aria-hidden="true" viewBox="0 0 32 24">
                   <g fill="white"><ellipse cx="9" cy="12" rx="7" ry="10"/><ellipse cx="23" cy="12" rx="7" ry="10"/></g>
                   <g fill="currentColor"><circle cx="11" cy="13" r="3.5"/><circle cx="25" cy="13" r="3.5"/></g>
                 </svg>
@@ -44,45 +44,35 @@
             </button>
           </div>
         </header>
+        <dialog id="case-hunt" class="case-hunt" aria-labelledby="hunt-title" aria-describedby="hunt-message">
+          <div class="hunt-header">
+            <div class="hunt-title">
+              <h2 id="hunt-title" tabindex="-1" autofocus>Найди меня</h2>
+              <span class="hunt-score" aria-live="polite"></span>
+            </div>
+            <div class="hunt-actions">
+              <button class="hunt-hint" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17v-1.1c0-2.7-3.5-3.6-3.5-8a6.5 6.5 0 0 1 13 0c0 4.4-3.5 5.3-3.5 8V17H9ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg>
+                Подсказка
+              </button>
+              <button class="hunt-replay" type="button" hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+                Ещё раз
+              </button>
+              <button class="hunt-close" type="button" aria-label="Закончить игру и вернуться к кейсам" title="К кейсам">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+              </button>
+            </div>
+            <p id="hunt-message" role="status"></p>
+          </div>
+          <div class="hunt-board" role="group" aria-label="Обложки кейсов"></div>
+        </dialog>
         <p class="cases-status" role="status"></p>
         <div class="works" id="cases-list">
           {projects}
         </div>
         <nav class="cases-pages" aria-label="Страницы кейсов" hidden></nav>
       </section>
-      <dialog class="case-quiz" id="case-quiz" aria-labelledby="quiz-title" closedby="any">
-        <div class="quiz-inner">
-          <header>
-            <h2 id="quiz-title">Чей результат?</h2>
-            <button class="quiz-close" type="button" aria-label="Закрыть игру">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
-            </button>
-          </header>
-          <div class="quiz-round">
-            <p class="quiz-question" tabindex="-1" autofocus aria-describedby="quiz-status">
-              <strong></strong>
-              <span class="quiz-caption"></span>
-            </p>
-            <div class="quiz-options" role="group" aria-label="Выберите проект"></div>
-            <template>
-              <button type="button" class="quiz-option">
-                <span class="quiz-name"></span>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="m5 12 5 5 9-10"/>
-                  <path d="M6 6l12 12M18 6 6 18"/>
-                </svg>
-              </button>
-            </template>
-          </div>
-          <div class="quiz-finish" hidden>
-            <p tabindex="-1"></p>
-          </div>
-          <div class="quiz-controls">
-            <p role="status" id="quiz-status"></p>
-            <button class="button button-primary" type="button" disabled>Дальше</button>
-          </div>
-        </div>
-      </dialog>
       {contact}
     </main>
     {footer}

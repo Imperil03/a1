@@ -703,9 +703,15 @@ class ServiceTests(TestCase):
         self.assertEqual(catalog.count('data-filter="'), len(collection['categories']) + 1)
         self.assertEqual(catalog.count('href="../cases/" aria-current="page"'), 2)
         self.assertIn('class="cases-pages" aria-label="Страницы кейсов" hidden', catalog)
-        self.assertIn('class="quiz-trigger" type="button" hidden', catalog)
-        self.assertIn('aria-controls="case-quiz"', catalog)
-        self.assertEqual(catalog.count('id="case-quiz"'), 1)
+        self.assertIn('class="hunt-trigger" type="button" hidden', catalog)
+        self.assertIn('aria-controls="case-hunt"', catalog)
+        self.assertEqual(catalog.count('id="case-hunt"'), 1)
+        self.assertIn('aria-label="Сыграть в «Найди меня»"', catalog)
+        game = catalog.split('<dialog id="case-hunt"', 1)[1].split('</dialog>', 1)[0]
+        self.assertIn('class="hunt-board"', game)
+        self.assertNotIn('<img', game)
+        self.assertNotIn('<video', game)
+        self.assertNotIn('Чей результат?', catalog)
         for path in (HOME, CASES, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
@@ -713,8 +719,8 @@ class ServiceTests(TestCase):
                 self.assertIn('assets/css/project-cover.css?', source)
                 self.assertIn('assets/js/home-cases.js?', source)
                 self.assertEqual('assets/css/case-catalog.css?' in source, path == CASES)
-                self.assertEqual('assets/js/case-quiz.js?' in source, path == CASES)
-                self.assertEqual('assets/css/case-quiz.css?' in source, path == CASES)
+                self.assertEqual('assets/js/case-hunt.js?' in source, path == CASES)
+                self.assertEqual('assets/css/case-hunt.css?' in source, path == CASES)
                 self.assertEqual('assets/css/showcase.css?' in source, path != CASES)
                 if path != CASES:
                     self.assertIn('>Наши кейсы</h2>', block)
@@ -785,8 +791,8 @@ class ServiceTests(TestCase):
                 self.assertIn('assets/css/project-cover.css?', source)
                 self.assertNotIn('assets/css/showcase.css?', source)
                 self.assertNotIn('assets/css/case-catalog.css?', source)
-                self.assertNotIn('assets/js/case-quiz.js?', source)
-                self.assertNotIn('assets/css/case-quiz.css?', source)
+                self.assertNotIn('assets/js/case-hunt.js?', source)
+                self.assertNotIn('assets/css/case-hunt.css?', source)
                 self.assertEqual('assets/js/home-cases.js?' in source, 'video' in project)
 
     def test_cases_catalog_growth(self):

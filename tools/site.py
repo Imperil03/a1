@@ -77,8 +77,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     elif is_case:
         css.append('cases')
         if page == CASES:
-            css += ['case-catalog', 'case-quiz']
-            js += ['cases', 'case-quiz']
+            css += ['case-catalog', 'case-hunt']
+            js += ['cases', 'case-hunt']
     elif page == REVIEWS:
         css += ['reviews', 'reviews-page']
         js.append('reviews-page')
