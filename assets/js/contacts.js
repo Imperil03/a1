@@ -9,6 +9,7 @@
   const regionalMap = () => document.getElementById('map-' + offices.firstElementChild.dataset.office);
 
   function showMap(current) {
+    releaseMap();
     for (const panel of panels) panel.hidden = panel !== current;
     for (const link of links) {
       const selected = link.hash === '#' + current.id;
@@ -25,6 +26,19 @@
   }
   restoreMap();
   maps.dataset.enhanced = '';
+  // На сенсорном экране первый свайп прокручивает страницу. Касание включает карту.
+  const touch = matchMedia('(pointer: coarse)');
+  function releaseMap() {
+    maps.querySelector('.is-interactive')?.classList.remove('is-interactive');
+  }
+  maps.addEventListener('click', event => {
+    if (!touch.matches || !panels.includes(event.target)) return;
+    event.target.classList.add('is-interactive');
+    document.addEventListener('pointerdown', releaseMap, { once: true, passive: true });
+    window.addEventListener('scroll', releaseMap, { once: true, passive: true });
+  });
+  touch.addEventListener('change', releaseMap);
+
   window.addEventListener('pageshow', restoreMap);
   window.addEventListener('popstate', restoreMap);
   window.addEventListener('hashchange', restoreMap);

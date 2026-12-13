@@ -1,6 +1,5 @@
 """Проверки шаблона без создания тестовых страниц на диске."""
 from copy import deepcopy
-import json
 from runpy import run_path
 from unittest import TestCase, main
 from urllib.parse import parse_qs, urlsplit
@@ -275,7 +274,8 @@ class ServiceTests(TestCase):
         self.assertIn(BASE + 'prototype/company/careers/', page.links)
         self.assertIn('data-copy-all', source)
         for unused in ('<video', 'two-cities', 'contact-stroke.js', 'css/contact.css',
-                       'id="contact"', 'class="contacts-requests"', '<iframe'):
+                       'id="contact"', 'class="contacts-requests"', 'Открыть в Яндекс Картах',
+                       'assets/contacts/office-'):
             self.assertNotIn(unused, source)
         for asset in ('css/heading-reveal.css', 'js/heading-reveal.js',
                       'contacts/butorin.webp', 'js/contacts.js'):
@@ -296,12 +296,12 @@ class ServiceTests(TestCase):
             self.assertIn('map-' + slug, page.ids)
             self.assertIn(office['address'].replace('улица ', 'ул. ', 1), source)
             self.assertIn('tel:' + office.get('phone', info['phone']), page.links)
-            self.assertIn(office['map'], page.links)
-            for suffix in ('', '-mobile'):
-                asset = 'office-' + slug + suffix + '.webp'
-                self.assertIn('assets/contacts/' + asset + '?v=', source)
-                metadata = json.loads(read('assets/contacts/' + asset + '.json'))
-                self.assertEqual(metadata['center'], list(map(float, office['point'].split(','))))
+            block = source.split(f'id="map-{slug}"', 1)[1].split('</figure>', 1)[0]
+            self.assertIn('loading="lazy"', block)
+            self.assertNotIn('<a ', block)
+            point = office['point']
+            self.assertIn(f'https://yandex.ru/map-widget/v1/?ll={point}&amp;pt={point},', block)
+        self.assertEqual(source.count('<iframe '), len(info['offices']))
         self.assertEqual(source.count('class="office-select"'), len(info['offices']))
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
             with self.subTest(path=path):

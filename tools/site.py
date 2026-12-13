@@ -197,7 +197,7 @@ def build_contacts():
     fields = office_data()
     cards, maps = [], []
     card = read('tools/components/contacts-office.html.in').strip()
-    preview = read('tools/components/contacts-map.html.in').strip()
+    widget = read('tools/components/contacts-map.html.in').strip()
     for slug, office in info['offices'].items():
         city = escape(office['city'])
         address = fields[slug + '_office'].replace('улица ', 'ул. ', 1)
@@ -205,12 +205,9 @@ def build_contacts():
             slug=slug, city=city, address=address,
             phone=escape(office.get('phone', info['phone'])),
             phone_label=escape(office.get('phone_label', info['phone_label']))))
-        image = f'assets/contacts/office-{slug}'
-        maps.append(preview.format(
-            slug=slug, city=city, address=address, url=escape(office['map']),
-            caption=escape(office['caption']) if 'caption' in office else address,
-            image=f'{root}{image}.webp?v={version(image + ".webp")}',
-            mobile=f'{root}{image}-mobile.webp?v={version(image + "-mobile.webp")}'))
+        maps.append(widget.format(
+            slug=slug, city=city, address=address, point=escape(office['point']),
+            caption=escape(office['caption']) if 'caption' in office else address))
     return read('tools/components/contacts.html.in').format(
         **fields, root=root,
         header=indent(layout(CONTACTS, 'header'), '    ').lstrip(),

@@ -74,11 +74,12 @@
 }
 .contacts-lead {
   max-width: 47ch;
-  margin-top: 16px;
+  margin-top: 22px;
   font-size: clamp(18px, 1.42vw, 26px);
   text-wrap: balance;
 }
-.contacts-direct { margin: 20px 0 22px; }
+.contacts-direct { margin: 26px 0; }
+.contacts-direct .copy-line + .copy-line { margin-top: 8px; }
 .contacts-direct a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.24; }
 .contacts-phone {
   font-size: clamp(30px, 2.5vw, 44px);
@@ -92,7 +93,7 @@
   text-decoration-color: transparent;
 }
 .contacts-hours {
-  margin-top: 9px;
+  margin-top: 14px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -188,7 +189,7 @@
 }
 .office.is-current { background: #fff4eb; border-color: var(--action); }
 .office:not(.is-current):hover { border-color: var(--surface-control); }
-.office-select, .office-phone, .office-map figcaption a, .careers-link {
+.office-select, .office-phone, .careers-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -199,18 +200,18 @@
   color: var(--contacts-link);
   font-size: clamp(15px, 1.09vw, 20px);
 }
-.office-select svg, .office-map figcaption svg, .careers-link svg { width: 1.16em; height: 1.16em; flex: none; }
-.office-select::after, .office-map figcaption a::after {
+.office-select svg, .careers-link svg { width: 1.16em; height: 1.16em; flex: none; }
+.office-select::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--contacts-radius);
 }
-.office-select:hover, .office-map figcaption a:hover, .careers-link:hover { text-decoration: underline; }
+.office-select:hover, .careers-link:hover { text-decoration: underline; }
 .office-select[aria-current] svg { fill: var(--action); stroke: var(--action); }
 .office-select[aria-current] circle { fill: var(--paper); stroke: var(--paper); }
-.contacts-page main :is(.office-select,.office-map figcaption a):focus-visible { outline: none; }
-.office-select:focus-visible::after, .office-map figcaption a:focus-visible::after {
+.contacts-page main .office-select:focus-visible { outline: none; }
+.office-select:focus-visible::after {
   outline: 3px solid var(--action);
   outline-offset: 3px;
 }
@@ -225,13 +226,12 @@
 .office-phone, .office .contact-copy-button { position: relative; z-index: 1; }
 .office-phone { grid-column: 1/-1; justify-self: start; letter-spacing: -.01em; }
 
-/* Метка находится в центре схемы при любом кадрировании. */
+/* Карточки и ссылки подвала переключают виджет с меткой выбранного офиса. */
 .office-maps { min-width: 0; }
 .office-map {
-  position: relative;
   display: grid;
   height: 100%;
-  grid-template-rows: minmax(320px, 1fr) auto;
+  grid-template-rows: minmax(340px, 1fr) auto;
   border-radius: var(--contacts-radius);
   background: var(--paper);
   scroll-margin-top: 76px;
@@ -240,63 +240,30 @@
 .office-maps:not([data-enhanced]) .office-map:not(:first-child,:target),
 .office-maps:not([data-enhanced]):has(:target) .office-map:not(:target) { display: none; }
 .map-frame {
-  position: relative;
-  background: var(--surface-strong);
-  border-radius: var(--contacts-radius) var(--contacts-radius) 0 0;
-  overflow: hidden;
-}
-.map-frame picture, .map-frame img {
   display: block;
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: 0;
+  background: var(--surface-strong);
+  border-radius: var(--contacts-radius) var(--contacts-radius) 0 0;
 }
-.office-marker {
-  position: absolute;
-  width: 42px;
-  height: 53px;
-  left: 50%;
-  bottom: 50%;
-  transform: translateX(-50%);
-  fill: var(--action);
-  stroke: white;
-  stroke-width: 2.4;
-  filter: drop-shadow(0 4px 4px rgb(48 26 13 / 20%));
-}
-.office-marker circle { fill: white; }
-.map-credit {
-  position: absolute;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  bottom: 0;
-  right: 0;
-  max-width: 100%;
-  font-size: 11px;
-  color: var(--text-body);
-}
-.map-credit a {
-  display: inline-flex;
-  align-items: end;
-  padding: 0 5px 3px;
-  min-height: 44px;
-  background: linear-gradient(transparent 23px, rgb(255 255 255 / 94%) 23px);
-}
-.map-credit a:hover { text-decoration: underline; text-underline-offset: 2px; }
-.contacts-page main .map-credit a:focus-visible { outline-offset: -3px; }
 .office-map figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2px 18px;
-  flex-wrap: wrap;
-  padding: 12px 22px;
+  padding: 16px 22px;
+  font-size: clamp(17px, 1.25vw, 22px);
+  font-weight: 550;
 }
-.office-map figcaption strong { font-weight: 550; font-size: clamp(17px, 1.25vw, 22px); }
-.office-map figcaption a { color: var(--contacts-link); font-size: clamp(16px, 1.2vw, 22px); }
+.map-hint { display: none; }
+@media (pointer: coarse) {
+  .office-maps[data-enhanced] .office-map:not(.is-interactive) .map-frame { pointer-events: none; }
+  .office-maps[data-enhanced] .map-hint {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .office-map.is-interactive .map-hint { visibility: hidden; }
+}
 
 /* Бухгалтерия, основные сведения и полная таблица */
 .contacts-documents, .contacts-careers { margin-inline: var(--contacts-pad); }
@@ -442,8 +409,6 @@
 .careers-link { color: var(--contacts-link); gap: 14px; }
 @media (prefers-reduced-motion: no-preference) {
   .office, .channel-actions .button { transition: border-color .22s, background-color .22s; }
-  .office-map:not([hidden]) .office-marker { animation: marker-in .4s cubic-bezier(.16, 1, .3, 1); }
-  @keyframes marker-in { from { transform: translate(-50%, -10px); opacity: .45; } }
 }
 
 @media (max-width: 1199px) {
@@ -487,11 +452,12 @@
   .contacts-intro { padding-top: 0; }
   .contacts-path { margin-bottom: 8px; }
   .contacts-page h1 { font-size: clamp(38px, 9.8vw, 48px); }
-  .contacts-lead { margin-top: 12px; font-size: 17px; }
-  .contacts-direct { margin: 12px 0 18px; }
+  .contacts-lead { margin-top: 16px; font-size: 17px; }
+  .contacts-direct { margin: 18px 0 22px; }
+  .contacts-direct .copy-line + .copy-line { margin-top: 4px; }
   .contacts-phone { font-size: clamp(25px, 7.15vw, 32px); }
   .contacts-email { font-size: 21px; }
-  .contacts-hours { margin-top: 4px; font-size: 16px; }
+  .contacts-hours { margin-top: 8px; font-size: 16px; }
   .channel-actions { gap: 10px; }
   .channel-actions .button { min-height: 50px; padding: 12px; }
   .contacts-person {
@@ -508,9 +474,8 @@
   .office-select { font-size: 14px; gap: 4px; }
   .office address { justify-content: space-between; }
   .office-phone { font-size: 18px; }
-  .office-map { grid-template-rows: clamp(222px, 55vw, 300px) auto; scroll-margin-top: 24px; }
-  .office-map figcaption { padding: 14px 16px 8px; }
-  .office-marker { width: 36px; height: 46px; }
+  .office-map { grid-template-rows: clamp(300px, 44svh, 360px) auto; scroll-margin-top: 24px; }
+  .office-map figcaption { padding: 14px 16px; }
   .contacts-page main :is(.billing h2, .company-summary h2, .contacts-careers h2) { font-size: clamp(24px, 6vw, 30px); }
   .billing h2, .company-summary h2 { margin-bottom: 10px; }
   .billing-channels { margin-block: 10px; }

@@ -1,17 +1,6 @@
 <figure class="office-map" id="map-{slug}" tabindex="-1" aria-label="Карта офиса, {city}">
-  <div class="map-frame">
-    <picture>
-      <source media="(max-width: 759px)" srcset="{mobile}" width="980" height="644">
-      <img src="{image}" alt="{city}, {address}. Отмечено здание офиса." loading="lazy" decoding="async" width="2160" height="780">
-    </picture>
-    <svg class="office-marker" viewBox="0 0 48 60" aria-hidden="true">
-      <path d="M24 58C20 52 2 37 2 24a22 22 0 0 1 44 0c0 13-18 28-22 34Z"/>
-      <circle cx="24" cy="24" r="8"/>
-    </svg>
-    <small class="map-credit"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></small>
-  </div>
-  <figcaption>
-    <strong>{city} · {caption}</strong>
-    <a href="{url}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  </figcaption>
+  <iframe class="map-frame" loading="lazy" allowfullscreen
+          title="Яндекс Карты — {city}, {address}"
+          src="https://yandex.ru/map-widget/v1/?ll={point}&amp;pt={point},pm2orgm&amp;z=17"></iframe>
+  <figcaption>{city} · {caption}<span class="map-hint">Коснитесь карты для управления</span></figcaption>
 </figure>
