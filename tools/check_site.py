@@ -134,9 +134,8 @@ def inspect(pages):
                     yield f'{name} — порядок разделов и ссылок меню не совпадает'
                 if len(page.sections) != len(set(page.sections)):
                     yield f'{name} — повторный раздел услуги'
-                category, statement = ('p', 'h1') if 'eyebrow' in spec['hero'] else ('h1', 'p')
-                if (page.hero.get('hero-category') != (category, None) or
-                        page.hero.get('hero-statement') != (statement, None)):
+                if (page.hero.get('hero-category') != ('h1', None) or
+                        page.hero.get('hero-statement') != ('p', None)):
                     yield f'{name} — проверьте назначение H1 в первом экране'
             for key in page.controls - page.ids.keys():
                 yield f'{name} — нет элемента с id="{key}"'

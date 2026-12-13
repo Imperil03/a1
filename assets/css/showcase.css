@@ -791,15 +791,6 @@ main>.services-lab {
   grid-row: 1;
 }
 
-.service-page .hero-title .hero-statement {
-  max-width: none;
-  font-size: var(--type-display);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -.04em;
-  text-wrap: initial;
-}
-
 .type-study .hero-title .hero-statement .type-line {
   display: block;
   color: var(--ink);
@@ -959,11 +950,6 @@ main>.services-lab {
 }
 
 @media (max-width: 700px) {
-  .service-page .hero-title .hero-statement {
-    font-size: clamp(36px, 9.2vw, 58px);
-    line-height: 1.06;
-  }
-
   .type-study .case-tile h3 {
     font-size: 27px;
   }

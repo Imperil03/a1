@@ -22,7 +22,8 @@
             <div class="hero-layout">
               <div class="service-hero-lead">
                 <div class="hero-title">
-                  {hero_title}
+                  <h1 class="hero-category" id="service-hero-title">{heading}</h1>
+                  <p class="hero-statement"><span class="type-line type-line--accent">{accent}</span> <span class="type-line">{continuation}</span></p>
                 </div>
                 <div class="hero-copy">
                   <p class="hero-description">{lead}</p>
@@ -36,7 +37,7 @@
                   {video_control}
                 </div>
               </div>
-              <dl aria-label="Ключевые показатели" class="hero-facts">
+              <dl aria-label="Ключевые показатели" class="hero-facts{facts_variant}">
                 {facts}
               </dl>
             </div>
@@ -46,7 +47,7 @@
       <nav class="service-index" aria-label="Разделы страницы услуги" data-section-index>
         <button type="button" hidden aria-expanded="false" aria-controls="service-index-links" aria-label="Выбрать раздел страницы">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8"/></svg>
-          <span>{heading}</span><svg class="index-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span>{short_name}</span><svg class="index-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div id="service-index-links">{links}</div>
       </nav>

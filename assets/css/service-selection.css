@@ -1,8 +1,4 @@
 /* Вариант услуги с отдельным сравнением форматов и прайсом. */
-.service-page .service-opening .hero-title h1.hero-statement {
-  font-size: clamp(38px, 3.95vw, 104px);
-  text-wrap: balance;
-}
 .service-page #hero .hero-facts dt {
   font-size: clamp(18px, 1.58vw, 36px);
   white-space: normal;
@@ -15,12 +11,7 @@
   .service-page #hero .hero-facts > div:first-child { padding-left: 0; }
   .service-page #hero .hero-facts > div:last-child { padding-right: 0; }
 }
-@media (max-width: 999px) {
-  .service-page .service-opening .hero-title h1.hero-statement { font-size: clamp(30px, 6.8vw, 62px); }
-}
 @media (max-width: 599px) {
-  .service-page .service-opening .hero-title h1.hero-statement { font-size: clamp(23px, (100vw - 48px) / 11.65, 47px); }
-  .service-page .service-opening .hero-title h1.hero-statement .type-line:last-child { font-size: .93em; }
   .service-page #hero .hero-facts { gap: 18px; }
   .service-page #hero .hero-facts > div { display: grid; padding-block: 0 18px; }
   .service-page #hero .hero-facts dt { font-size: clamp(20px, 5.35vw, 25px); margin-bottom: 0; }

@@ -31,9 +31,14 @@ class ServiceTests(TestCase):
                 self.assertTrue(source == read(path), 'Пересоберите страницу через tools/site.py')
                 page = Page(path, source)
                 self.assertEqual(page.headings, 1)
-                category, statement = ('p', 'h1') if 'eyebrow' in spec['hero'] else ('h1', 'p')
-                self.assertEqual(page.hero['hero-category'], (category, None))
-                self.assertEqual(page.hero['hero-statement'], (statement, None))
+                self.assertEqual(page.hero['hero-category'], ('h1', None))
+                self.assertEqual(page.hero['hero-statement'], ('p', None))
+                hero = spec['hero']
+                name = escape(hero.get('short_name', hero['heading']))
+                self.assertIn(f'id="service-hero-title">{escape(hero["heading"])}</h1>', source)
+                self.assertIn(f'aria-current="page">{name}</li>', source)
+                menu_button = source.partition('aria-controls="service-index-links"')[2].partition('</button>')[0]
+                self.assertIn(f'<span>{name}</span>', menu_button)
                 self.assertEqual(page.menu, [row[1] for row in sections_for(spec)])
                 self.assertEqual(page.sections, ['service-hero-title', *page.menu, 'contact-title'])
                 self.assertEqual(page.controls - page.ids.keys(), set())
@@ -176,7 +181,8 @@ class ServiceTests(TestCase):
     def test_advertising(self):
         spec = dict(services())[ADVERTISING]
         page = Page(ADVERTISING)
-        self.assertEqual(page.hero['hero-statement'], ('h1', None))
+        self.assertEqual(spec['hero']['heading'], 'Агентство контекстной рекламы')
+        self.assertEqual(spec['hero']['short_name'], 'Контекстная реклама')
         self.assertEqual(' '.join(spec['hero']['slogan']), 'Контекстная реклама в Яндекс Директе')
         self.assertEqual(page.stage_details, 7)
         self.assertEqual(page.menu[:6], [
@@ -245,8 +251,7 @@ class ServiceTests(TestCase):
     def test_seo_structure_and_copy(self):
         page = Page(SEO)
         source = read(SEO)
-        self.assertEqual(page.hero['hero-statement'], ('h1', None))
-        self.assertEqual(Page(DEVELOPMENT).hero['hero-category'], ('h1', None))
+        self.assertIn('id="service-hero-title">SEO-продвижение</h1>', source)
         self.assertEqual(page.stage_details, 9)
         self.assertEqual(page.menu[:4], ['seo-growth-title', 'seo-formats-title',
                                          'seo-pricing-title', 'seo-assessment-title'])

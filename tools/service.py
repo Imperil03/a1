@@ -23,17 +23,6 @@ def fact(item):
     return f'<div><dt>{value}</dt><dd>{esc(item["description"])}</dd></div>'
 
 
-def hero_title(hero):
-    accent, continuation = map(esc, hero['slogan'])
-    statement = (f'<span class="type-line type-line--accent">{accent}</span> '
-                 f'<span class="type-line">{continuation}</span>')
-    if 'eyebrow' in hero:
-        return (f'<p class="hero-category">{esc(hero["eyebrow"])}</p>\n'
-                f'<h1 class="hero-statement" id="service-hero-title">{statement}</h1>')
-    return (f'<h1 class="hero-category" id="service-hero-title">{esc(hero["heading"])}</h1>\n'
-            f'<p class="hero-statement">{statement}</p>')
-
-
 def intro(section, heading_id):
     return f'''<div class="sc-service-section-intro delivery-intro">
   <h2 class="service-content__title" id="{heading_id}">{esc(section["heading"])}</h2>
@@ -517,6 +506,8 @@ def render(page, spec, *, assets, shared, video_control):
         groups.append(content)
 
     hero = spec['hero']
+    short_name = hero.get('short_name', hero['heading'])
+    accent, continuation = map(esc, hero['slogan'])
     movie = hero['video']
     if duration := movie.get('duration'):
         video_control = component('service-seek', button=video_control, duration=int(duration),
@@ -526,10 +517,12 @@ def render(page, spec, *, assets, shared, video_control):
         price_link = (f' <a class="sc-price-jump" href="#seo-pricing-title">'
                       f'{esc(hero["price_link"])} {selection.ARROW}</a>')
     return component('service', assets=assets, header=shared['header'], footer=shared['footer'],
-                     breadcrumbs=breadcrumbs(page, hero['heading']),
+                     breadcrumbs=breadcrumbs(page, short_name),
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
                      hero_variant=' service-opening--compact' if hero.get('compact') else '',
-                     heading=esc(hero['heading']), hero_title=hero_title(hero),
+                     short_name=esc(short_name), heading=esc(hero['heading']),
+                     accent=accent, continuation=continuation,
+                     facts_variant=' hero-facts--long' if hero.get('long_facts') else '',
                      price_link=price_link, lead=esc(hero['lead']), action=esc(hero['action']), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
