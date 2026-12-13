@@ -317,6 +317,8 @@ def build_pages():
         if path == HOME:
             for suffix in ('.mp4', '-mobile.mp4', '-poster.jpg'):
                 source = stamp(source, 'assets/apparel-showreel/four-project-reel' + suffix)
+            for image in ('monitor', 'notebook'):
+                source = stamp(source, f'assets/home/{image}.webp')
         for name in COMMON:
             source = insert(source, name, layout(path, name))
         if path == HOME:

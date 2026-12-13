@@ -190,6 +190,23 @@ class ServiceTests(TestCase):
                 self.assertNotIn('contact-conversation', contact)
                 self.assertEqual(contact.count('<a '), 3)
 
+    def test_home_system_and_process(self):
+        """Каналы и оглавление этапов доступны до запуска сценариев."""
+        source = read(HOME)
+        page = Page(HOME, source)
+        for name in ('monitor', 'notebook'):
+            path = f'assets/home/{name}.webp'
+            self.assertIn(f'{path}?v={version(path)}', source)
+        for channel in ('seo', 'ads', 'maps'):
+            self.assertIn(f'name="channel" id="channel-{channel}"', source)
+            self.assertIn(f'<label for="channel-{channel}">', source)
+            self.assertIn(f'class="signal-route route-{channel}"', source)
+        for number in range(1, 7):
+            anchor = f'process-board-step-{number}'
+            self.assertEqual(page.ids[anchor], 1)
+            self.assertIn(page.base + '#' + anchor, page.links)
+            self.assertIn(f'assets/home/work.svg#step-{number}', source)
+
     def test_prices_components_and_assets(self):
         """В прайсе по одному общему блоку и только нужные ресурсы."""
         source = read(PRICES)

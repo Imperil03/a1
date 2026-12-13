@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- У всех шести схем одна область рисунка на листе и общая толщина пера. -->
+  <symbol id="step-1" viewBox="0 0 240 130">
+    <g fill="none" stroke="#351d42" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#ffbb83" d="M126 47h59a21 21 0 0 1 21 21v14a21 21 0 0 1-21 21h-3l6 17-29-17h-33a21 21 0 0 1-21-21V68a21 21 0 0 1 21-21Z"/>
+      <path fill="#fffaf1" d="M57 12h68a26 26 0 0 1 26 26v14a26 26 0 0 1-26 26H86L55 97l6-19h-4a26 26 0 0 1-26-26V38a26 26 0 0 1 26-26Z"/>
+      <path d="M52 37h75M52 52h40M155 76l9 9 19-21"/>
+      <path stroke="#d34309" d="m195 24 6-13m5 23 14-5M33 89l-8 9m-3-19-11 2"/>
+    </g>
+  </symbol>
+  <symbol id="step-2" viewBox="0 0 240 130">
+    <g stroke="#351d42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#fffaf1">
+      <path d="M32 103h125M41 103V74h22v29m13 0V54h22v49m13 0V66h22v37"/>
+      <path fill="#ffbb83" d="M76 103V54h22v49zM164 79l9-9 38 36a7 7 0 1 1-10 10z"/>
+      <circle cx="145" cy="50" r="42"/>
+      <circle cx="145" cy="50" r="32" fill="#f7e8d9"/>
+      <path stroke="#d34309" d="m119 62 17-17 12 8 16-20m-13 1 13-1-1 13M40 26v16m-8-8h16m27-14 6 7"/>
+    </g>
+  </symbol>
+  <symbol id="step-3" viewBox="0 0 240 130">
+    <g stroke="#351d42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="39" y="17" width="129" height="102" rx="8" fill="#fffaf1"/>
+      <path fill="#ffbb83" d="M78 11h51v16H78z"/>
+      <path d="M61 41h13v13H61zM61 67h13v13H61zM61 93h13v13H61zM88 47h57M88 73h46M88 99h23"/>
+      <path stroke="#d34309" d="m61 44 7 6 12-14M61 70l7 6 12-14"/>
+      <path fill="#ffbb83" d="m136 92 59-71 15 12-59 71-22 10z"/>
+      <path d="m136 92 15 12m33-69 15 12m-56 50 48-57m-58 66 4 3"/>
+    </g>
+  </symbol>
+  <symbol id="step-4" viewBox="0 0 240 130">
+    <g stroke="#351d42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#fffaf1">
+      <rect x="23" y="21" width="151" height="89" rx="8"/>
+      <path d="M23 42h151m-139-11h2m8 0h2m8 0h2M42 59h65M42 72h44"/>
+      <rect x="42" y="85" width="37" height="10" rx="2" fill="#ffbb83"/>
+      <path fill="#ffbb83" d="m115 76 101-62-29 93-30-20-14 25-1-30z"/>
+      <path d="m142 82 74-68-59 73m-14 25 27-16"/>
+      <path fill="none" stroke="#d34309" d="M98 90h1m4-38 8-14m-18 15-3-9m132 51-9 8m3-21 13-4" transform="translate(-2 0)"/>
+    </g>
+  </symbol>
+  <symbol id="step-5" viewBox="0 0 240 130">
+    <g stroke="#351d42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#fffaf1">
+      <rect x="36" y="23" width="164" height="83" rx="3"/>
+      <rect x="28" y="12" width="180" height="13" rx="4" fill="#ffbb83"/>
+      <path d="M120 106v12m-8 0h16M57 89V70h13v19m10 0V58h13v31m10 0V42h13v47z"/>
+      <path fill="#ffbb83" d="M80 89V58h13v31z"/>
+      <circle cx="158" cy="68" r="22"/>
+      <path fill="#ffbb83" d="M164 62V36a26 26 0 0 1 26 26z"/>
+      <path fill="none" stroke="#d34309" d="m50 57 14-12 11 3 12-11M215 44h14m-17-9 7-7"/>
+    </g>
+  </symbol>
+  <symbol id="step-6" viewBox="0 0 240 130">
+    <g stroke="#351d42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M58 69a62 53 0 0 1 108-40m-1-18 2 19-21 2M182 61a62 53 0 0 1-108 40m1 18-2-19 21-2"/>
+      <path fill="#ffbb83" d="m120 31 10 21 24 4-17 17 4 23-21-11-21 11 4-23-17-17 24-4z"/>
+      <path stroke="#d34309" d="M193 25v22m-11-11h22M39 88v14m-7-7h14m-21-33h8m175 14 8 4"/>
+    </g>
+  </symbol>
+</svg>
