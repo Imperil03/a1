@@ -2,7 +2,7 @@
 <div class="sc-review-report">
   <div class="sc-review-report__heading">
     <h3>{title}</h3>
-    <a class="sc-report__case" href="{source}" target="_blank" rel="noopener">{source_label} {arrow}</a>
+    <span>{example_note}</span>
   </div>
   <div class="sc-review-report__figures">
     <div class="sc-review-report__metrics">

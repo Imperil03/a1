@@ -1,5 +1,6 @@
 """Разделы услуг с выбором формата и предварительной оценкой."""
 import re
+from datetime import date
 from html import escape as esc
 from textwrap import indent
 
@@ -213,43 +214,30 @@ def scope(section, heading_id, root):
 
 def implementation(section, heading_id, root):
     example = section['example']
-    before, after = example['before'], example['after']
-    intro = heading(dict(section, intro=[section['intro'], section['description']]), heading_id)
-    return component('service-implementation', intro=intro, note=esc(example['note']),
-                     before=esc(before['label']), after=esc(after['label']),
-                     before_alt=esc(before['alt']), after_alt=esc(after['alt']),
-                     brand=esc(example['brand']), contacts=esc(before['bottom']),
-                     old_title=esc(before['title']), old_copy=esc(before['copy']),
-                     nav=''.join(f'<span>{esc(label)}</span>' for label in after['nav']),
-                     new_title=esc(after['title']), image=image_url(after['image'], root),
-                     action=esc(after['action']), demo=esc(after['demo']), form=esc(after['form']),
-                     phone=esc(after['phone']), arrow=ARROW,
-                     before_copy=esc(before['caption']), after_copy=esc(after['caption']),
-                     list_heading=esc(section['list_heading']), benefits=checklist(section['items']),
-                     conditions=paragraphs(section['note']))
-
-
-def report_metric(item, root):
-    return component('service-evidence', url=image_url(item['image'], root),
-                     value=esc(item['value']), unit=esc(item['unit']), period=esc(item['period']),
-                     alt=esc(item['alt']), action=esc(item['expand']))
+    contractor = section['contractor']
+    return component('service-implementation', intro=heading(section, heading_id),
+                     image=image_url(example['image'], root), alt=esc(example['alt']),
+                     title=esc(example['title']), copy=paragraphs(example['copy']),
+                     count=esc(example['count']), description=esc(example['description']),
+                     question=esc(contractor['question']), answer=esc(contractor['answer']), plus=PLUS)
 
 
 def rank_columns(chart):
-    # Одна шкала для всех дат. Сохраняем в HTML подписи и значения при отключённой анимации.
+    # Одна шкала для всех месяцев. Сохраняем в HTML подписи и значения при отключённой анимации.
     columns = []
     total = chart['total']
-    months = ('янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек')
-    for date, top3, top10 in chart['rows']:
+    months = ('Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь')
+    for period, top3, top10 in chart['rows']:
+        month = date.fromisoformat(period + '-01')
         if not 0 <= top3 <= top10 <= total or total <= 0:
-            raise ValueError(f'Проверьте количество запросов на {date}')
+            raise ValueError(f'Проверьте количество запросов за {period}')
         bars = [f'<span class="sc-rank__bar" style="--height:{100 * count / total:.3f}%">'
                 f'<span class="sc-rank__label">{esc(label)} </span><b>{count}</b></span>'
-                for label, count in zip(chart['columns'][1:], (top3, top10), strict=True)]
-        day, month, year = date.split('.')
+                for label, count in zip(chart['columns'], (top3, top10), strict=True)]
         columns.append(f'''<li>
   <div class="sc-rank__bars">{''.join(bars)}</div>
-  <time class="sc-rank__date" datetime="{esc(year)}-{esc(month)}-{esc(day)}">{esc(day)} {months[int(month) - 1]} <span>{esc(year)}</span></time>
+  <time class="sc-rank__date" datetime="{period}">{months[month.month - 1]} <span>{month.year}</span></time>
 </li>''')
     return '\n'.join(columns)
 
@@ -257,13 +245,17 @@ def rank_columns(chart):
 def report(section, heading_id, root):
     example = section['example']
     work, chart = example['work'], example['positions']
+    metrics = [f'''<div class="sc-report-stat">
+  <strong>{esc(item["value"])}</strong>
+  <span class="sc-report-stat__unit">{esc(item["unit"])}</span>
+  <span class="sc-report-stat__change">{esc(item["change"])}</span>
+</div>''' for item in example['metrics']]
     changes = [f'<div><dt>{esc(name)}</dt><dd>{esc(text)}</dd></div>' for name, text in work['items']]
     return component('service-seo-report', intro=heading(section, heading_id),
-                     title=esc(example['title']), source=esc(example['source']),
-                     source_label=esc(example['source_label']), arrow=ARROW,
-                     metrics='\n'.join(report_metric(example[key], root) for key in ('traffic', 'leads')),
+                     title=esc(example['title']), example_note=esc(example['note']),
+                     metrics='\n'.join(metrics),
                      chart_title=esc(chart['title']), chart_note=esc(chart['note']),
-                     top_three=esc(chart['columns'][1]), top_ten=esc(chart['columns'][2]),
+                     top_three=esc(chart['columns'][0]), top_ten=esc(chart['columns'][1]),
                      columns=rank_columns(chart), work_title=esc(work['title']),
                      changes='\n'.join(changes), list_heading=esc(section['list_heading']),
                      plus=PLUS, items=checklist(section['items']), note=esc(section['note']))

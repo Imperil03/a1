@@ -1,9 +1,0 @@
-<a class="sc-report-stat" href="{url}" data-enlarge data-description="{alt}">
-  <strong>{value}</strong>
-  <span class="sc-report-stat__unit">{unit}</span>
-  <span class="sc-report-stat__period">{period}</span>
-  <span class="sc-report-stat__link">
-    {action}
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
-  </span>
-</a>

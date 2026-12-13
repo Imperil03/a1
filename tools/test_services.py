@@ -484,12 +484,11 @@ class ServiceTests(TestCase):
         self.assertIn('class="sc-analysis__situations"', source)
         self.assertIn('id="additional-geo"', source)
         self.assertIn('Обсудим продвижение вашего сайта?', source)
-        self.assertEqual(source.count('data-enlarge'), 2)
+        self.assertNotIn('data-enlarge', source)
         self.assertNotIn('name="report-view"', source)
         self.assertIn('data-service-sheets', source)
         self.assertNotIn('class="benefit-proof-year"', source)
-        self.assertIn('class="sc-studio__before"', source)
-        self.assertIn('class="sc-studio__after"', source)
+        self.assertNotIn('sc-studio', source)
         self.assertNotIn('service-before-morpheus', source)
         self.assertEqual(source.count('assets/js/service-selection.js?v='), 1)
         process = dict(services())[SEO]['process']
@@ -543,18 +542,40 @@ class ServiceTests(TestCase):
                 self.assertIn(escape(item), fold)
         self.assertIn('Вы хотите понять, насколько оправданны текущие расходы на SEO.', details)
 
+    def test_seo_implementation(self):
+        spec = dict(services())[SEO]['implementation']
+        case = spec['example']
+        block = read(SEO).split('data-source-section="seo-delivery-title"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('<em>Сами внедряем</em> изменения на сайте', block)
+        self.assertIn('Как мы доработали сайт клиники «Кожа»', block)
+        self.assertIn('assets/project-led/case-estee-poster.webp', block)
+        self.assertIn('<strong>68</strong>', block)
+        self.assertNotIn('Преимущества для клиента', block)
+        for text in [spec['intro'], *case['copy'], case['description']]:
+            self.assertIn(escape(text), block)
+        details = block.split('<details class="sc-contractor">', 1)[1].split('</details>', 1)[0]
+        for text in spec['contractor'].values():
+            self.assertIn(escape(text), details)
+
     def test_seo_report(self):
         spec = deepcopy(dict(services())[SEO])
         example = spec['results']['example']
-        source = read(SEO)
-        for key in ('traffic', 'leads'):
-            self.assertIn(example[key]['image'], source)
-            self.assertIn(f'<strong>{example[key]["value"]}</strong>', source)
-            self.assertIn(example[key]['period'], source)
-        for _, top3, top10 in example['positions']['rows']:
+        block = read(SEO).split('data-source-section="seo-reporting-title"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Данные условные', block)
+        for removed in ('Кожа', 'estee', 'Calltouch', 'Яндекс', 'Посмотреть кейс', 'href=', 'evidence-'):
+            self.assertNotIn(removed, block)
+        for metric in example['metrics']:
+            for text in metric.values():
+                self.assertIn(escape(text), block)
+        chart = example['positions']
+        for (period, top3, top10), month in zip(chart['rows'], ('Декабрь', 'Апрель', 'Июнь', 'Июль'), strict=True):
+            self.assertIn(f'datetime="{period}">{month} <span>{period[:4]}</span></time>', block)
             for count in (top3, top10):
-                self.assertIn(f'<b>{count}</b>', source)
-        example['positions']['rows'][0][2] = 0
+                self.assertIn(f'<b>{count}</b>', block)
+                self.assertIn(f'--height:{100 * count / chart["total"]:.3f}%', block)
+        for name, purpose in example['work']['items']:
+            self.assertIn(f'<dt>{escape(name)}</dt><dd>{escape(purpose)}</dd>', block)
+        chart['rows'][0][2] = 0
         with self.assertRaisesRegex(ValueError, 'количество запросов'):
             build_service(SEO, spec)
 
