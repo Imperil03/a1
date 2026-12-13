@@ -751,9 +751,17 @@ class ServiceTests(TestCase):
                 for line in job[field]:
                     self.assertIn(escape(line), card)
         team = source.split('id="team"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(team.count('<figure>'), 5)
-        self.assertIn('kirillov.jpg', team)
-        self.assertNotIn('davidov.jpg', team)
+        portraits = [p for p in data('team')['people'] if p.get('portrait')]
+        portraits.sort(key=lambda p: p['profile']['order'])
+        cards = team.split('<figure>')[1:]
+        self.assertTrue(portraits)
+        self.assertEqual(len(cards), len(portraits))
+        self.assertNotIn('person-placeholder', team)
+        for person, card in zip(portraits, cards):
+            with self.subTest(employee=person['name']):
+                self.assertIn(f'assets/onest/{person["portrait"]}" alt="{escape(person["name"])}"', card)
+                self.assertIn(f'<span>{escape(person["role"])}</span>', card)
+                self.assertIn(f'<p>{escape(person["profile"]["description"])}</p>', card)
         for name in ('careers', 'heading-reveal'):
             for ext in ('css', 'js'):
                 self.assertEqual(source.count(f'assets/{ext}/{name}.{ext}?v='), 1)

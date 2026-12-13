@@ -32,10 +32,11 @@ def render_team(page, people, *, before_intro=""):
     prefix = page_prefix(page["file"])
     if page.get("layout") == "directory":
         return render_directory(page, people, prefix)
-    if "profiles" in page:
-        # У вакансий собственные описания. Берём фотографию только при совпадении имени.
-        directory = {person["name"]: person for person in people}
-        people = [{**directory.get(profile["name"], {}), **profile} for profile in page["profiles"]]
+    if page.get("layout") == "portraits":
+        # На вакансиях показываем сотрудников с фотографией в порядке страницы «О компании».
+        people = [{**person, "description": person["profile"]["description"]}
+                  for person in people if person.get("portrait")]
+        people.sort(key=lambda person: person["profile"]["order"])
     heading_id = escape(page["heading_id"])
     cards = "\n".join(render_person(person, prefix) for person in people)
     return f'''{START}

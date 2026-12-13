@@ -365,9 +365,10 @@
   60% { transform: rotate(18deg); }
   80% { transform: rotate(-4deg); }
 }
-.careers-page #team .people-grid :is(.person-photo, .person-placeholder) { aspect-ratio: 1.12; }
+.careers-page #team .people-grid .person-photo { aspect-ratio: 1.12; }
+.careers-page #team .person-photo--avdonenkova img { object-position: 50% 43%; }
 .careers-page #team .person-photo--kirillov img { object-position: 50% 31%; }
-.careers-page #team .people-grid .person-placeholder { font-size: clamp(54px, 5.7 * var(--layout-vw), 106px); }
+.careers-page #team .person-photo--davidov img { object-position: 50% 33%; }
 .careers-page #team .people-grid figcaption strong { font-size: var(--type-card-name); }
 .careers-page #team .people-grid figcaption strong b { display: inline; }
 .careers-page #team .people-grid figcaption span { font-size: var(--type-caption); }
