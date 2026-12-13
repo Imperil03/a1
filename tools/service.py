@@ -180,30 +180,35 @@ def action(section):
 
 
 def evolution(section, heading_id, root):
-    example = section['comparison']
-    before, now = example['before'], example['now']
-    sliders = [f'''<label class="direct-bid">
-  <span>{esc(item['phrase'])}</span>
-  <input type="range" min="1" max="9" value="{int(item['level'])}" aria-label="{esc(before['bid'])} — {esc(item['phrase'])}">
-</label>''' for item in before['items']]
-    goals, captions = [], []
-    for index, item in enumerate(now['items']):
-        checked = ' checked' if index == 0 else ''
-        goals.append(f'<label><input type="radio" name="direct-goal" value="{index}"{checked}>'
-                     f'<span>{esc(item["label"])}</span></label>')
-        captions.append(f'<strong>{esc(item["result"])}</strong>')
+    example = section['example']
+    messages = []
+    for item in example['messages']:
+        messages.append(f"""<li class="{'is-paid' if item['paid'] else 'is-unpaid'}">
+  <img src="{media(root, item['image'])}" alt="" width="180" height="180" loading="lazy" decoding="async">
+  <div>
+    <p>{esc(item['text'])}</p>
+    <span>{esc(item['outcome'])}</span>
+  </div>
+  <span class="direct-score" aria-hidden="true"></span>
+</li>""")
+    # Меняется цель, сами обращения в примере остаются прежними.
+    form, sale = example['goals']
+    actions = [component('service-direct-action', image=media(root, step['image']),
+                         heading=esc(step['heading']), copy=esc(step['copy']),
+                         example=esc(step['example']), why=esc(step['why']), plus=selection.PLUS) for step in section['items']]
     highlight = esc(section['highlight'])
-    copy = paragraphs(section['copy']).replace(highlight, f'<strong>{highlight}</strong>', 1)
-    points = [f'<li><h4>{esc(p["heading"])}</h4><p>{esc(p["copy"])}</p></li>' for p in section['items']]
-    return component('service-evolution', intro=selection.heading(section, heading_id),
-                     example=esc(example['label']), before=esc(before['title']), now=esc(now['title']),
-                     phrases=esc(before['phrases']), bid=esc(before['bid']), sliders='\n'.join(sliders),
-                     manual=esc(before['description']), automatic=esc(now['description']),
-                     objective=esc(now['objective']), audience=esc(now['audience']),
-                     goals='\n'.join(goals), captions=''.join(captions), arrow=selection.ARROW,
-                     token=media(root, now['token']), person=media(root, now['person']),
-                     client=media(root, now['client']), copy=copy, subheading=esc(section['subheading']),
-                     items='\n'.join(points), plus=selection.PLUS)
+    takeaway = esc(section['takeaway']).replace(highlight, f'<strong>{highlight}</strong>', 1)
+    opening = selection.heading(section, heading_id)
+    for period in ('Раньше', 'Сегодня'):
+        opening = opening.replace(f'<p>{period} ', f'<p><strong>{period}</strong> ', 1)
+    return component('service-evolution', intro=opening,
+                     title=esc(example['title']), context=esc(example['context']),
+                     messages='\n'.join(messages), goal=esc(example['title_goal']),
+                     direct=media(root, example['direct']), form_label=esc(form['name']),
+                     sale_label=esc(sale['name']), forms=esc(form['value']), sales=esc(sale['value']),
+                     form_text=esc(form['explanation']), sale_text=esc(sale['explanation']),
+                     subheading=esc(section['subheading']), takeaway=takeaway,
+                     actions='\n'.join(actions))
 
 
 def tasks(section, heading_id, root):

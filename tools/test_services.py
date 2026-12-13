@@ -403,24 +403,26 @@ class ServiceTests(TestCase):
 
     def test_advertising_evolution(self):
         section = dict(services())[ADVERTISING]['evolution']
-        example = section['comparison']
+        example = section['example']
         block = read(ADVERTISING).split('data-source-section="ads-evolution-title"', 1)[1]
         block = block.split('data-source-section="service-tasks-title"', 1)[0]
-        comparison, details = block.split('<details class="direct-work">')
-        self.assertIn('id="direct-before">Раньше', comparison)
-        self.assertIn('id="direct-today">Сейчас', comparison)
-        self.assertEqual(comparison.count('type="range"'), 3)
-        self.assertEqual(comparison.count('type="radio"'), 3)
-        self.assertEqual(comparison.count(' checked>'), 1)
-        for item in example['before']['items']:
-            self.assertIn(escape(item['phrase']), comparison)
-        for item in example['now']['items']:
-            self.assertIn(escape(item['result']), comparison)
-        for text in section['copy']:
-            self.assertIn(escape(text), details.replace('<strong>', '').replace('</strong>', ''))
-        for item in section['items']:
-            self.assertIn(escape(item['heading']), details)
-            self.assertIn(escape(item['copy']), details)
+        self.assertNotIn('type="range"', block)
+        self.assertEqual(block.count('name="direct-goal"'), 2)
+        self.assertIn('value="orders" checked', block)
+        self.assertEqual(block.count('class="direct-score"'), 2)
+        for msg in example['messages']:
+            self.assertIn(escape(msg['text']), block)
+            self.assertIn(escape(msg['outcome']), block)
+        forms, sales = example['goals']
+        self.assertEqual(forms['value'], f"{len(example['messages'])} заявки")
+        self.assertEqual(sales['value'], f"{sum(m['paid'] for m in example['messages'])} заказ")
+        for goal in example['goals']:
+            for text in goal.values():
+                self.assertIn(escape(text), block)
+        self.assertEqual(block.count('<details name="direct-method">'), 3)
+        for step in section['items']:
+            for key in ('heading', 'example', 'copy', 'why'):
+                self.assertIn(escape(step[key]), block)
 
     def test_marketing(self):
         spec = deepcopy(dict(services())[MARKETING])
