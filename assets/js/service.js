@@ -82,7 +82,7 @@
       update();
     }
 
-    document.querySelectorAll('.service-reel, .sc-search-preview').forEach(player => register(player, false));
+    register(document.querySelector('.service-reel'), false);
     register(document.querySelector('.demand-film'), true);
     document.addEventListener('visibilitychange', () => players.forEach(state => state.sync()));
     reduced.addEventListener('change', () => {

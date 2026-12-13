@@ -552,20 +552,22 @@ class ServiceTests(TestCase):
         self.assertNotIn('data-search-example', source)
         story = source.split('class="sc-search-story"', 1)[1].split('</section>', 1)[0]
         journey = dict(services())[SEO]['journey']
-        video = journey['video']
+        self.assertIn('с 20-го места на 1-е', opening)
+        self.assertIn('угловые кухни на заказ', opening)
         self.assertIn(escape(journey['intro']), story)
-        self.assertEqual(story.count('<video '), 1)
-        self.assertIn('muted loop playsinline preload="none" data-wait-for-view', story)
-        self.assertIn(f'aria-label="{escape(video["label"])}"', story)
-        self.assertIn('угловая кухня на 6 м²', story)
-        self.assertIn('с третьего места на первое', story)
-        self.assertIn('отправляет заявку', story)
-        for key, attr in [('mp4', 'src'), ('poster', 'poster')]:
-            path = video[key]
-            self.assertIn(f'{attr}="../../{path}?v={version(path)}"', story)
-            self.assertNotIn(path, opening)
-        for removed in ('sc-search-options', 'sc-search-queries', 'sc-search-conclusion',
-                        ' controls', ' autoplay', 'Повторить', 'Пауза', '<button', '<h3'):
+        self.assertIn('data-search-flow', story)
+        self.assertIn(escape(journey['description']), story)
+        self.assertEqual(story.count('<button'), 2)
+        self.assertEqual(story.count('aria-pressed="false"'), 2)
+        self.assertEqual([item['name'] for item in journey['items']], ['Яндекс', 'Google'])
+        for item in journey['items']:
+            self.assertIn(f'aria-label="{escape(item["label"])}"', story)
+            self.assertIn(f'{item["image"]}?v={version(item["image"])}', story)
+        self.assertEqual(story.count('data-page='), 3)
+        self.assertEqual(story.count('href="#flow-person"'), 4)
+        for title in ['Каталог', 'Услуги', 'Цены', 'Ваш сайт']:
+            self.assertIn(f'>{title}</text>', story)
+        for removed in ('<video', 'search-process', 'кухн', 'типограф', 'data-print-map', 'Повторить', 'Пауза', '<h3'):
             self.assertNotIn(removed, story)
         self.assertEqual(page.menu, [
             'seo-formats-title', 'seo-growth-title', 'seo-assessment-title', 'service-cases-title',

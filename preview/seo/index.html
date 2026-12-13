@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../../assets/css/team.css?v=04b3b63de3">
     <link rel="stylesheet" href="../../assets/css/service.css?v=17effc655c">
-    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=cdc2987ac9">
+    <link rel="stylesheet" href="../../assets/css/service-selection.css?v=519b1298fb">
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -26,8 +26,8 @@
     <script defer src="../../assets/js/home-cases.js?v=f41551ca8f"></script>
     <script defer src="../../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../../assets/js/team-entrance.js?v=aab832dd3c"></script>
-    <script defer src="../../assets/js/service.js?v=8b823850a9"></script>
-    <script defer src="../../assets/js/service-selection.js?v=bb49fba604"></script>
+    <script defer src="../../assets/js/service.js?v=f7dd413bf3"></script>
+    <script defer src="../../assets/js/service-selection.js?v=c6ec37def7"></script>
     <script defer src="../../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -221,8 +221,8 @@
               </div>
               <div class="hero-reel-slot">
                 <div class="showreel-player service-reel">
-                  <video aria-label="Пример SEO-продвижения. Покупатель вводит запрос «угловые кухни на заказ». Сайт мастерской поднимается в выдаче. Покупатель переходит на него и оставляет заявку на расчёт." muted loop playsinline preload="none" data-wait-for-view
-                         width="960" height="1200" poster="../../assets/service-seo/hero-search.webp?v=03af572403" src="../../assets/service-seo/hero-search.mp4?v=f83662e44b"></video>
+                  <video aria-label="Пример SEO-продвижения. Покупатель вводит запрос «угловые кухни на заказ». Сайт мастерской поднимается с 20-го места на 1-е. Покупатель переходит на сайт и оставляет заявку на расчёт." muted loop playsinline preload="none" data-wait-for-view
+                         width="960" height="1200" poster="../../assets/service-seo/hero-search.webp?v=3111f448bc" src="../../assets/service-seo/hero-search.mp4?v=2b19e11ce6"></video>
                 </div>
               </div>
               <dl aria-label="Ключевые показатели" class="hero-facts hero-facts--long">
@@ -321,10 +321,111 @@
                 <h2 class="service-content__title" id="seo-growth-title">Привлекаем клиентов, которые <em>уже ищут</em> ваши товары и услуги</h2>
                 <p class="sc-intro-copy">Под разные запросы создаём отдельные страницы. Продвигаем их в Яндексе и Google без оплаты за каждый переход.</p>
               </header>
-              <div class="sc-search-preview">
-                <video muted loop playsinline preload="none" data-wait-for-view aria-label="Пример для мастерской кухонь. Группируем шесть запросов по трём страницам. Для запроса «угловая кухня на 6 м²» готовим страницу с проектами и ценами. После продвижения она поднимается с третьего места на первое. Покупатель переходит из поиска и отправляет заявку на расчёт."
-                       width="1080" height="900" poster="../../assets/service-seo/search-process.webp?v=c85b8ddebd" src="../../assets/service-seo/search-process.mp4?v=b0b994229e"></video>
-              </div>
+              <figure class="sc-flow" data-search-flow aria-label="Посетители из Яндекса и Google переходят в каталог, на страницы услуг и цен вашего сайта.">
+                <div class="sc-flow__sources">
+                  <button type="button" disabled aria-pressed="false" aria-label="Посетители из Яндекса">
+                    <img src="../../assets/onest/Yandex_logo_ru.svg?v=f1f1115018" alt="Яндекс" decoding="async">
+                  </button>
+                  <button type="button" disabled aria-pressed="false" aria-label="Посетители из Google">
+                    <img src="../../assets/service-seo/google.png?v=262084257c" alt="Google" decoding="async">
+                  </button>
+                </div>
+                <svg viewBox="0 0 640 520" class="sc-flow__map" aria-hidden="true" focusable="false">
+                  <defs>
+                    <filter id="flow-shadow" x="-35%" y="-45%" width="180%" height="210%" color-interpolation-filters="sRGB">
+                      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#12051f" flood-opacity=".26"/>
+                    </filter>
+                    <linearGradient id="flow-paper" x2=".27" y2="1">
+                      <stop stop-color="#fffdf9"/><stop offset="1" stop-color="#f6eff9"/>
+                    </linearGradient>
+                    <radialGradient id="flow-orb" cx=".32" cy=".23" r=".79">
+                      <stop stop-color="#ffdf9d"/><stop offset=".52" stop-color="#ff8938"/><stop offset="1" stop-color="#db4908"/>
+                    </radialGradient>
+                    <g id="flow-box">
+                      <path d="M0-32 32-16 0 0-32-16Z" fill="#ffa96e"/>
+                      <path d="M-32-16 0 0V34L-32 17Z" fill="#f3641b"/>
+                      <path d="M0 0 32-16V17L0 34Z" fill="#b43e13"/>
+                      <path d="M-19-23-11-27 21-11 13-6Z" fill="#ffe1b8"/>
+                      <path d="M13-6 21-11V4L13 8Z" fill="#fcb67c"/>
+                      <path d="M-25 10l12 6" stroke="#ffdfaf" stroke-width="3"/>
+                    </g>
+                    <g id="flow-layers">
+                      <path d="M0 0 34 15 0 32-34 15Z" fill="#573278"/>
+                      <path d="M0-16 34 0 0 17-34 0Z" fill="#a576dc"/>
+                      <path d="M0-32 34-16 0 1-34-16Z" fill="#f7661e"/>
+                      <path d="M-10-16l7 4 13-8" stroke="#fff0d6" stroke-width="4"/>
+                    </g>
+                    <g id="flow-window">
+                      <rect y="6" width="212" height="177" rx="17" fill="#ab96b4"/>
+                      <rect width="212" height="177" rx="17" fill="url(#flow-paper)"/>
+                      <path d="M0 17Q0 0 17 0H195Q212 0 212 17V28H0Z" fill="#e7deec"/>
+                      <circle cx="13" cy="14" r="2.8" fill="#f76218"/>
+                      <circle cx="22" cy="14" r="2.8" fill="#f5ad71"/>
+                      <circle cx="31" cy="14" r="2.8" fill="#b192c2"/>
+                      <rect x="72" y="8" width="91" height="12" rx="6" fill="#fffcfa"/>
+                    </g>
+                    <g id="flow-person">
+                      <circle r="20" fill="currentColor" stroke="#331944" stroke-width="2"/>
+                      <circle cy="-5.6" r="5.3" fill="#2b1739"/>
+                      <path d="M-10 8Q-9 1 0 1T10 8Q10 11 7 11H-7Q-10 11-10 8Z" fill="#2b1739"/>
+                    </g>
+                  </defs>
+                  <g class="sc-flow__routes" stroke-width="3.8" stroke="currentColor">
+                    <path d="M167 80C167 161 105 169 105 279" data-tall="M167 80C167 161 105 169 105 319"/>
+                    <path d="M201 80C201 171 293 147 301 237" data-tall="M201 80C201 171 293 147 301 277"/>
+                    <path d="M439 80C439 171 347 147 339 237" data-tall="M439 80C439 171 347 147 339 277"/>
+                    <path d="M473 80C473 161 535 169 535 279" data-tall="M473 80C473 161 535 169 535 319"/>
+                  </g>
+                  <g class="sc-flow__pages">
+                    <g data-page="catalog" transform="translate(112 358) rotate(-6) scale(.91)">
+                      <g transform="translate(-106 -88.5)">
+                        <use href="#flow-window"/>
+                        <text x="17" y="69">Каталог</text>
+                        <rect x="15" y="84" width="56" height="68" rx="8" fill="#f8dfcd"/>
+                        <rect x="78" y="84" width="56" height="68" rx="8" fill="#e9dafa"/>
+                        <rect x="141" y="84" width="56" height="68" rx="8" fill="#ffedd1"/>
+                        <use href="#flow-box" transform="translate(43 117) scale(.65)"/>
+                        <use href="#flow-layers" transform="translate(106 117) scale(.64)"/>
+                        <circle cx="169" cy="117" r="19" fill="url(#flow-orb)"/>
+                        <path d="M20 160h40m23 0h40m23 0h40" stroke="#b9a6c1" stroke-width="4"/>
+                      </g>
+                    </g>
+                    <g data-page="pricing" transform="translate(528 358) rotate(6) scale(.91)">
+                      <g transform="translate(-106 -88.5)">
+                        <use href="#flow-window"/>
+                        <text x="17" y="69">Цены</text>
+                        <circle cx="26" cy="91" r="9" fill="#ffb485"/>
+                        <circle cx="26" cy="120" r="9" fill="#ab83d4"/>
+                        <circle cx="26" cy="149" r="9" fill="#ffb485"/>
+                        <path d="M22 91l3 3 5-6M22 120l3 3 5-6M22 149l3 3 5-6" stroke="#2b1739" stroke-width="2"/>
+                        <path d="M48 91h75M48 120h58M48 149h85" stroke="#c5b6d0" stroke-width="6"/>
+                        <g class="sc-flow__currency" text-anchor="middle">
+                          <text x="179" y="99">₽</text><text x="179" y="128" fill="#7c4eb3">₽</text><text x="179" y="157">₽</text>
+                        </g>
+                      </g>
+                    </g>
+                    <g data-page="services" transform="translate(320 318) scale(1.06)">
+                      <g transform="translate(-106 -88.5)">
+                        <use href="#flow-window"/>
+                        <text x="16" y="68">Услуги</text>
+                        <rect x="15" y="85" width="182" height="76" rx="10" fill="#e9ddf6"/>
+                        <use href="#flow-layers" transform="translate(148 122) scale(1.03)"/>
+                        <path d="M29 103h58m-58 12h38" stroke="#816299" stroke-width="5"/>
+                        <rect x="28" y="130" width="60" height="17" rx="5" fill="#f76218"/>
+                        <path d="M48 138h20m-5-4 5 4-5 4" stroke="#fffcfa" stroke-width="2"/>
+                      </g>
+                    </g>
+                    <path d="M195 502h34m182 0h34" stroke="#9f82ae" stroke-width="2"/>
+                    <text x="320" y="511" font-size="31" font-weight="570" fill="#fffcfa" text-anchor="middle">Ваш сайт</text>
+                  </g>
+                  <g class="sc-flow__visitors">
+                    <use href="#flow-person" transform="translate(153 143) scale(1.05)"/>
+                    <use href="#flow-person" transform="translate(271 184) scale(1.05)"/>
+                    <use href="#flow-person" transform="translate(408 135) scale(1.05)"/>
+                    <use href="#flow-person" transform="translate(515 204) scale(1.05)"/>
+                  </g>
+                </svg>
+              </figure>
             </div>
           </div>
         </section>

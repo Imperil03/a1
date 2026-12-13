@@ -26,8 +26,11 @@ const film = processFilm
       script: 'scene.js',
       width: 960,
       height: 1200,
-      poster: 9.7,
-      frames: [0.35, 1.9, 3.85, 5.7, 7.5, 8.55, 10.7, 12.5, 14.45, 16.3, 18.2, 19.75, 21.15, 22.7],
+      poster: 11.14,
+      frames: [
+        0.35, 1.9, 3.85, 5.7, 6.9, 7.94, 8.7, 9.55, 10.4, 11.14, 12.47, 14.5, 16.45, 18.3, 20.2, 21.75, 23.15,
+        24.7,
+      ],
     };
 const frames = path.join(root, processFilm ? '.tmp/seo-process' : '.tmp/seo-frames');
 const data = (file) => fs.readFileSync(path.join(root, file)).toString('base64');

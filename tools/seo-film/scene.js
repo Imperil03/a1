@@ -1,5 +1,6 @@
 // Первый экран SEO. Общие функции рисования загружаются из drawing.js.
-const duration = 24;
+const duration = 26;
+const plum = '#695375';
 function back(t) {
   c.fillStyle = lin(100, 200, 840, 980, '#35184b', '#4e2565', '#321944');
   c.fillRect(0, 0, 960, 1200);
@@ -97,16 +98,16 @@ const query = 'угловые кухни на заказ';
 const peach = '#ffac72';
 const scenes = [
   [0, 'Покупатель вводит', 'запрос в поиске'],
-  [4.55, 'В выдаче появляются', 'сайты компаний'],
-  [6.8, 'С помощью SEO выводим', 'сайт клиента выше'],
-  [10.05, 'Покупатель открывает', 'сайт мастерской'],
-  [14.9, 'Оставляет заявку', 'на расчёт стоимости'],
-  [20.45, 'Мастерская получает', 'заявку из поиска'],
+  [4.55, 'Сайт мастерской', 'на 20-м месте'],
+  [6.32, 'С помощью SEO выводим', 'сайт на первое место'],
+  [12.05, 'Покупатель открывает', 'сайт мастерской'],
+  [16.9, 'Оставляет заявку', 'на расчёт стоимости'],
+  [22.45, 'Мастерская получает', 'заявку из поиска'],
 ];
 
 function caption(t) {
-  const cuts = [0, 4.55, 10.05, 14.9, 20.45, 24];
-  const reset = ease(t, 23.25, 23.95);
+  const cuts = [0, 4.55, 12.05, 16.9, 22.45, duration];
+  const reset = ease(t, 25.25, 25.95);
   txt('Пример', 65, 80, 32, '#f4e6f5', 560);
   for (let i = 0; i < 5; i++) {
     const x = 224 + i * 138;
@@ -114,11 +115,11 @@ function caption(t) {
     rect(x, 63, 122, 7, 4, '#ffffff46');
     if (part > 0.03) rect(x, 63, 122 * part, 7, 4, peach);
   }
-  const captions = scenes.concat([[23.72, ...scenes[0].slice(1)]]);
+  const captions = scenes.concat([[25.72, ...scenes[0].slice(1)]]);
   captions.forEach(([start, a, b], i) => {
-    const incoming = i === 0 ? 1 : ease(t, start - 0.27, start + 0.24);
+    const incoming = i === 0 ? 1 : ease(t, start - 0.07, start + 0.2);
     const outgoing =
-      i + 1 === captions.length ? 0 : ease(t, captions[i + 1][0] - 0.27, captions[i + 1][0] + 0.16);
+      i + 1 === captions.length ? 0 : ease(t, captions[i + 1][0] - 0.27, captions[i + 1][0] - 0.035);
     if (incoming === outgoing) return;
     layer(62, 160 + (1 - incoming) * 36 - outgoing * 30, 0, 1, incoming * (1 - outgoing));
     txt(a, 0, 0, 61, white, 600);
@@ -176,64 +177,91 @@ function search(t) {
     pointer(641 + 167 * move, 645 - 181 * move, move - ease(t, 4.15, 4.49), 0.83 - 0.13 * press(t, 4.06));
 }
 
-function row(t, index, y) {
-  const focus = index === 2;
-  const appear = ease(t, 4.29 + 0.18 * index, 4.74 + 0.18 * index);
-  const hero = ease(t, 6.55, 7.19);
-  const lift = ease(t, 7.38, 8.99);
-  const depth = focus ? hero : 0;
-  const progress = focus ? lift : ease(t, 7.5 - 0.15 * index, 8.92 - 0.1 * index);
-  if (!appear) return;
-  const shift = focus ? -2 : 1;
-  const travel = focus ? sin(pi * lift) : 0;
-  layer(
-    480 - 12 * travel,
-    y + shift * 186 * progress + 31 * (1 - appear),
-    -0.032 * travel,
-    appear * 0.035 + 0.965 + depth * 0.05 + travel * 0.03,
-    appear
-  );
-  shadow(8 + 22 * depth, 12 + 29 * depth, '#15092260');
-  rect(-366, -83, 732, 166, 24, focus ? '#fffdf9' : '#eae4f0');
+// Результаты прокручиваются за выделенным сайтом. В кадре остаются
+// только его соседи, а метки показывают реальные позиции в списке.
+const otherSites = [
+  'Кухни от производителя',
+  'Дизайн кухни',
+  'Проекты кухонь',
+  'Мебель на заказ',
+  'Кухни по размерам',
+  'Каталог кухонь',
+];
+
+function competitor(t, site, position, y, moving) {
+  const appear = ease(t, 4.29 + 0.18 * (site - 18), 4.74 + 0.18 * (site - 18));
+  if (!appear || y < 424 || y > 1185) return;
+  const depth = ease(t, 5, 5.66);
+  const fade = 1 - 0.19 * depth - 0.43 * moving;
+  layer(480, y + 31 * (1 - appear), 0, 1 - 0.045 * depth, appear * fade);
+  shadow(8, 12, '#15092260');
+  rect(-366, -83, 732, 166, 24, '#eae4f0');
   shadow();
-  if (focus) {
-    rect(-366, -83, 732, 166, 24, null, 'rgba(255,108,32,' + depth + ')', 7);
-    emblem(-304, -33, 0.91);
-    txt('Мастерская кухонь', -264, -21, 32, '#554560');
-    photo(192, -58, 143, 116, 14);
-    txt('Угловые кухни на заказ', -329, 42, 42, ink, 640);
-    if (depth) {
-      layer(228, -82 + 22 * (1 - depth), 0, 1, depth);
-      rect(-120, -30, 240, 60, 30, '#c93a04');
-      txt('Сайт клиента', 0, 11, 30, 'white', 600, true);
-      pop();
-    }
-  } else {
-    const name = index === 1 ? 'Дизайн кухни' : 'Кухни от производителя';
-    const subdued = hero * 0.37;
-    disk(-308, -33, 21, index === 1 ? '#987998' : '#8b859b');
-    rect(-264, -45, index === 1 ? 211 : 286, 20, 10, '#b8b1c1');
-    txt(name, -330, 45, 41, '#594865', 570);
-    c.save();
-    rect(203, -54, 130, 108, 14);
-    c.clip();
-    c.globalAlpha *= 0.75;
-    c.drawImage(img, index === 1 ? 480 : 66, index === 1 ? 204 : 63, 338, 280, 203, -54, 130, 108);
-    pop();
-    rect(-366, -83, 732, 166, 24, 'rgba(45,24,61,' + subdued + ')');
-  }
+  txt('№ ' + position, -328, -20, 35, plum, 620);
+  rect(-211, -45, 130 + (site % 3) * 37, 20, 10, '#c3b8cb');
+  txt(otherSites[(site - 1) % otherSites.length], -330, 46, 40, '#594865', 560);
+  c.save();
+  rect(203, -54, 130, 108, 14);
+  c.clip();
+  c.globalAlpha *= 0.75;
+  c.drawImage(img, 46 + (site % 4) * 138, 59 + (site % 3) * 74, 338, 280, 203, -54, 130, 108);
+  pop();
+  pop();
+}
+
+function workshop(t, rank, slot, moving) {
+  const appear = ease(t, 4.65, 5.14);
+  if (!appear) return;
+  const focus = ease(t, 4.88, 5.44);
+  const landing = sin(pi * cl((t - 10.8) / 0.46));
+  const size = 0.96 + 0.04 * appear + 0.045 * focus + 0.03 * moving + 0.017 * landing;
+  layer(480 - 10 * moving, 606 + 186 * slot + 30 * (1 - appear), -0.025 * moving, size, appear);
+  shadow(8 + 20 * focus, 12 + 30 * focus, '#15092277');
+  rect(-366, -83, 732, 166, 24, '#fffdf9');
+  shadow();
+  rect(-366, -83, 732, 166, 24, null, 'rgba(255,108,32,' + focus + ')', 7);
+  emblem(-304, -25, 0.91);
+  txt('Мастерская кухонь', -264, -12, 32, '#554560');
+  photo(192, -43, 143, 105, 14);
+  txt('Угловые кухни на заказ', -329, 49, 42, ink, 640);
+  layer(151, -76 + 11 * (1 - focus), 0, 1 + 0.038 * landing, focus);
+  rect(-188, -32, 376, 64, 32, '#c93a04');
+  txt('Сайт клиента  ·  № ' + rank, 0, 12, 34, 'white', 640, true);
+  pop();
   pop();
 }
 
 function results(t) {
   search(t);
-  row(t, 0, 606);
-  row(t, 1, 792);
-  row(t, 2, 978);
-  const hover = ease(t, 9.16, 10.11);
-  clickRing(t, 10.52, 564, 653);
-  if (t >= 9.16)
-    pointer(755 - 191 * hover, 879 - 222 * hover, hover - ease(t, 10.49, 10.98), 0.92 - 0.14 * press(t, 10.52));
+  if (t < 4.29) return;
+  // На 20-й позиции сайт внизу видимого окна, на 12-й и 6-й в центре,
+  // на 1-й вверху. Оставляем время прочитать каждую остановку.
+  const a = ease(t, 6.43, 7.75);
+  const b = ease(t, 8.25, 9.3);
+  const d = ease(t, 9.79, 10.92);
+  const rank = 20 - 8 * a - 6 * b - 5 * d;
+  const slot = 2 - a - d;
+  const moving = sin(pi * a) + sin(pi * b) + sin(pi * d);
+  const first = rank - slot;
+  c.save();
+  rect(78, 503, 804, 568, 26);
+  c.clip();
+  for (let site = 1; site < 20; site++) {
+    const offset = ease(site, rank - 1, rank);
+    const y = 606 + 186 * (site + offset - first);
+    competitor(t, site, site + Math.round(offset), y, moving);
+  }
+  pop();
+  workshop(t, Math.round(rank), slot, moving);
+  const hover = ease(t, 11.16, 12.11);
+  clickRing(t, 12.52, 564, 653);
+  if (t >= 11.16)
+    pointer(
+      755 - 191 * hover,
+      879 - 222 * hover,
+      hover - ease(t, 12.49, 12.98),
+      0.92 - 0.14 * press(t, 12.52)
+    );
 }
 
 function button(y, title, down) {
@@ -254,16 +282,16 @@ function form(t, v) {
   txt('Угловая', 166, 709, 40, ink, 530);
   path('M757 688l14 14 14 -14', ink, 4);
   txt('Ваш телефон', 136, 810, 35, '#71647a', 460);
-  rect(135, 834, 690, 92, 16, '#fff', t > 16.24 && t < 18.94 ? orange : '#cbbfd3', 3);
-  const count = Math.round(2 + cl((t - 16.4) / 2.07) * (phone.length - 2));
+  rect(135, 834, 690, 92, 16, '#fff', t > 18.24 && t < 20.94 ? orange : '#cbbfd3', 3);
+  const count = Math.round(2 + cl((t - 18.4) / 2.07) * (phone.length - 2));
   txt(phone.slice(0, count), 166, 894, 43, ink, 520);
   const w = c.measureText(phone.slice(0, count)).width;
-  if (t > 16.24 && t < 18.94) rect(172 + w, 858, 3, 46, 1, orange);
-  button(1014, 'Отправить заявку', press(t, 19.74));
+  if (t > 18.24 && t < 20.94) rect(172 + w, 858, 3, 46, 1, orange);
+  button(1014, 'Отправить заявку', press(t, 21.74));
   pop();
 }
 function shop(t) {
-  const f = ease(t, 15.12, 15.83);
+  const f = ease(t, 17.12, 17.83);
   emblem(164, 417, 1.12);
   txt('Мастерская кухонь', 216, 431, 42, ink, 640);
   path('M766 403h52m-52 16h52m-52 16h52', ink, 4);
@@ -271,25 +299,25 @@ function shop(t) {
     layer(0, -40 * f, 0, 1, 1 - f);
     photo(134, 483, 692, 300, 22);
     txt('Угловые кухни на заказ', 133, 889, 58, ink, 640);
-    button(1014, 'Получить расчёт', press(t, 14.95));
+    button(1014, 'Получить расчёт', press(t, 16.95));
     pop();
   }
   form(t, f);
-  const q = ease(t, 13.15, 14.55);
-  const u = ease(t, 18.72, 19.41);
-  const vis = q - ease(t, 15.1, 15.5) + u - ease(t, 19.92, 20.26);
-  clickRing(t, 14.95, 655, 1029);
-  clickRing(t, 19.74, 655, 1029);
+  const q = ease(t, 15.15, 16.55);
+  const u = ease(t, 20.72, 21.41);
+  const vis = q - ease(t, 17.1, 17.5) + u - ease(t, 21.92, 22.26);
+  clickRing(t, 16.95, 655, 1029);
+  clickRing(t, 21.74, 655, 1029);
   if (vis > 0)
     pointer(
-      802 - 147 * (q + u) + 147 * ease(t, 15.53, 16.53),
-      806 + 223 * (q + u) - 223 * ease(t, 15.53, 16.53),
+      802 - 147 * (q + u) + 147 * ease(t, 17.53, 18.53),
+      806 + 223 * (q + u) - 223 * ease(t, 17.53, 18.53),
       vis,
-      0.81 - 0.11 * (press(t, 14.95) + press(t, 19.74))
+      0.81 - 0.11 * (press(t, 16.95) + press(t, 21.74))
     );
 }
 function receipt(t) {
-  const tick = ease(t, 20.44, 20.94);
+  const tick = ease(t, 22.44, 22.94);
   layer(480, 517, 0, 0.83 + 0.17 * tick);
   disk(0, 0, 78, '#e1f0e4');
   c.setLineDash([125 * tick, 188]);
@@ -305,8 +333,8 @@ function receipt(t) {
 }
 
 function browser(t) {
-  const page = ease(t, 10.68, 11.39);
-  const received = ease(t, 19.99, 20.56);
+  const page = ease(t, 12.68, 13.39);
+  const received = ease(t, 21.99, 22.56);
   const bg = lin(40, 270, 850, 1125, '#4a345f', '#251633', '#3c264e');
   shadow(40, 60, '#10072585', 11);
   rect(76, 307, 822, 815, 46, '#896e9a');
@@ -346,7 +374,7 @@ function draw(t, type) {
   c.lineCap = 'round';
   back(t);
   caption(t);
-  const reset = ease(t, 23.44, 24);
+  const reset = ease(t, 25.44, duration);
   if (reset < 1) {
     layer(0, -45 * reset, 0, 1, 1 - reset);
     browser(t);

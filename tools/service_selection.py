@@ -57,10 +57,13 @@ def image_url(path, root):
 
 
 def journey(section, heading_id, root):
-    movie = section['video']
-    return component('service-search', intro=heading(section, heading_id),
-                     label=esc(movie['label']), width=movie['width'], height=movie['height'],
-                     poster=image_url(movie['poster'], root), film=image_url(movie['mp4'], root))
+    sources = [f'''<button type="button" disabled aria-pressed="false" aria-label="{esc(item['label'])}">
+  <img src="{image_url(item['image'], root)}" alt="{esc(item['name'])}" decoding="async">
+</button>''' for item in section['items']]
+    catalog, services, pricing = section['pages']
+    return component('service-search', intro=heading(section, heading_id), sources=lines(sources, 6),
+                     description=esc(section['description']), catalog=esc(catalog),
+                     services=esc(services), pricing=esc(pricing), site=esc(section['site']))
 
 
 def models(section, heading_id, root):

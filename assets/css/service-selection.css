@@ -100,7 +100,7 @@
   scroll-margin-top: var(--service-anchor-gap);
 }
 
-/* Разные запросы покупателей и пример мастерской из ролика. */
+/* Блоки на тёмном фоне. */
 .service-content > :is(.sc-journey, .sc-implementation) {
   --choice-accent: #ff9665;
   --choice-line: #65526f;
@@ -120,18 +120,71 @@
 .sc-search-story .sc-service-section-intro { margin-bottom: 0; }
 .sc-journey .service-content__title { max-width: none; }
 .sc-journey .sc-intro-copy { max-width: 54ch; }
-.sc-search-preview {
+
+/* Посетители из Яндекса и Google попадают на разные страницы сайта. */
+.sc-flow {
   width: 100%;
   max-width: 740px;
+  position: relative;
+  isolation: isolate;
   justify-self: end;
+  container-type: inline-size;
+  user-select: none;
 }
-.sc-search-preview video {
+.sc-flow__sources {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  z-index: 1;
+  inset: 1.094cqi 13.4375% auto;
+}
+.sc-flow__sources button {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 40.17%;
+  aspect-ratio: 188/83;
+  padding: 0;
+  border: 0;
+  border-radius: 3cqi;
+  background: #fffcfa;
+  box-shadow: 0 .625cqi #b198b5;
+}
+.sc-flow__sources button::before { content: ""; position: absolute; inset: -4px; }
+.sc-flow__sources button:disabled { cursor: default; opacity: 1; }
+.sc-flow__sources img { width: 72%; height: 69%; object-fit: contain; pointer-events: none; }
+.sc-flow__sources button + button img { width: 68.5%; translate: 0 3.5%; }
+.sc-flow__sources button:is(:focus-visible, .is-active) {
+  outline: max(2px, .55cqi) solid #ff9e68;
+  outline-offset: .34cqi;
+}
+.sc-flow__map {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--ink);
-  border-radius: clamp(14px, 1.4 * var(--layout-vw), 24px);
+  stroke: none;
+  fill: none;
+  overflow: visible;
+  font-family: Onest, sans-serif;
+  letter-spacing: -.55px;
+  font-variant-numeric: tabular-nums;
 }
+.sc-flow__routes > path, .sc-flow__visitors > use { color: #ffa979; }
+.sc-flow__routes > path:nth-child(n+3), .sc-flow__visitors > use:nth-child(n+3) { color: #c8a4ff; }
+.sc-flow__routes > path { opacity: .73; }
+.sc-flow__pages [data-page] > g { filter: url(#flow-shadow); }
+.sc-flow__pages [data-page] > g > text { fill: var(--ink); font-size: 32px; font-weight: 630; }
+.sc-flow__currency { fill: #b13910; font-size: 23px; font-weight: 670; }
+@media (min-width: 860px) and (max-height: 670px) {
+  .sc-flow { max-width: min(740px, 88svh); }
+}
+@media (max-width: 859px) {
+  .sc-flow { max-width: 552px; justify-self: center; }
+}
+@media (max-width: 419px) {
+  .sc-flow { width: calc(100% + 14px); }
+}
+
 @media (min-width: 860px) {
   /* При входе из меню верх иллюстрации должен оставаться видимым. */
   .service-page main #seo-growth-title {
@@ -140,7 +193,6 @@
 }
 @media (max-width: 859px) {
   .sc-search-story { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .sc-search-preview { max-width: 510px; justify-self: center; }
   .sc-journey .sc-intro-copy { max-width: 65ch; }
 }
 @media (max-width: 620px) {
@@ -148,7 +200,7 @@
   .service-page main #seo-growth-title { scroll-margin-top: calc(20px + 3.6svh); }
   .sc-search-story .sc-service-section-intro { gap: 14px; }
   .sc-search-story .sc-intro-copy { line-height: 1.4; }
-  .sc-search-story { gap: 12px; }
+  .sc-search-story { gap: 20px; }
 }
 @media (max-width: 620px) and (max-height: 720px) {
   .sc-search-story .sc-intro-copy { font-size: 16px; }
@@ -158,6 +210,7 @@
   .service-page main #seo-growth-title { scroll-margin-top: 36px; }
   .sc-search-story .service-content__title { font-size: 8vw; }
   .sc-search-story .sc-service-section-intro { gap: 10px; }
+  .sc-search-story { gap: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes sc-come-in { from { opacity: .3; transform: translateY(9px); } }
