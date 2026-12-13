@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const root = document.body;
-  if (!root || root.dataset.headingRevealReady || new URLSearchParams(location.search).get('headings') === 'off') return;
+  if (!root || root.dataset.headingRevealReady) return;
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

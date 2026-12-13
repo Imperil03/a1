@@ -84,14 +84,16 @@ def approach(section, heading_id, root):
                      mp4=media(root, movie['mp4']), poster=media(root, movie['poster']), sources='\n'.join(sources))
 
 
+def folded_steps(section, heading_id, root):
+    stages = [component('service-step', n=n, order=n-1, heading=esc(item['heading']),
+                        result=esc(item['result']), work=paragraphs(item['work']))
+              for n, item in enumerate(section['items'], 1)]
+    return (f'{intro(section, heading_id)}\n<div data-service-sheets>\n'
+            '  <ol class="service-steps services-list offers-grid" role="list">\n'
+            + indent('\n'.join(stages), '    ') + '\n  </ol>\n</div>')
+
+
 def process(section, heading_id, root):
-    if section.get('variant') == 'accordion':
-        stages = [component('service-step', n=n, order=n-1, heading=esc(item['heading']),
-                            result=esc(item['result']), work=paragraphs(item['work']))
-                  for n, item in enumerate(section['items'], 1)]
-        return (f'{intro(section, heading_id)}\n<div data-service-sheets>\n'
-                '  <ol class="service-steps services-list offers-grid" role="list">\n'
-                + indent('\n'.join(stages), '    ') + '\n  </ol>\n</div>')
     sprite = media(root, section['sprite'])
     stages = []
     for n, stage in enumerate(section['items'], 1):
@@ -434,9 +436,13 @@ def sections_for(spec):
         raise ValueError('Для сравнения нужны форматы и отдельный прайс')
     by_key = {row[0]: row for row in SECTIONS if row[0] in spec}
     steps = spec.get('process', {})
-    if steps.get('variant') == 'accordion' and 'result_label' in steps:
-        key, anchor, *_ = by_key['process']
-        by_key[key] = (key, anchor, 'sc-choice sc-choice-scope', selection.scope)
+    if 'process' in by_key:
+        key, anchor, classes, _ = by_key['process']
+        if steps.get('variant') == 'timeline':
+            by_key[key] = (key, anchor, 'sc-block sc-workflow', timeline)
+        elif steps.get('variant') == 'accordion':
+            by_key[key] = ((key, anchor, 'sc-choice sc-choice-scope', selection.scope)
+                           if 'result_label' in steps else (key, anchor, classes, folded_steps))
     order = spec.get('order', list(by_key))
     if len(set(order)) != len(order) or set(order) != by_key.keys():
         raise ValueError('Проверьте состав и порядок разделов услуги в order')
@@ -446,7 +452,24 @@ def sections_for(spec):
     return sections
 
 
-def render(page, spec, *, assets, shared, video_control):
+def asset_groups(spec, sections):
+    """Набор ресурсов зависит от компонентов, в том числе в смешанных услугах."""
+    groups = set()
+    for key, _, classes, renderer in sections:
+        if renderer in (formats, folded_steps, selection.models):
+            groups.add('offers')
+        if renderer in (formats, approach, process, handover):
+            groups.add('service-delivery')
+        if renderer in (tasks, quality, landing, assessment, channels, folded_steps, reporting, pricing):
+            groups.add('service-advertising')
+        if 'sc-block' in classes.split() or 'director' in spec[key] or (key == 'team' and 'details' in spec[key]):
+            groups.add('service-marketing')
+        if 'sc-choice' in classes.split():
+            groups.add('service-selection')
+    return groups
+
+
+def render(page, spec, *, plan, assets, shared, video_control):
     for section in ('hero', 'cases', 'process', 'team', 'reviews', 'faq'):
         if section not in spec:
             raise ValueError(f'{page} — отсутствует раздел {section}')
@@ -460,12 +483,10 @@ def render(page, spec, *, assets, shared, video_control):
             raise ValueError(f'{page} — нет данных в {section}.{field}')
     root = prefix(page)
     links, sections = [], []
-    for key, heading_id, classes, renderer in sections_for(spec):
+    for key, heading_id, classes, renderer in plan:
         section = spec[key]
         if key == 'rates':
             section = dict(section, models=spec['models']['items'])
-        if key == 'process' and section.get('variant') == 'timeline':
-            classes, renderer = 'sc-block sc-workflow', timeline
         links.append(f'<a href="#{heading_id}">{esc(section["nav"])}</a>')
         if key == 'cases':
             sections.append((False, shared['cases']))

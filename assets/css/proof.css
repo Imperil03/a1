@@ -95,26 +95,10 @@
 }
 
 @media (max-width:520px) {
-  .credential-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .credential-grid li {
-    padding: 22px 16px;
-    min-height: 218px;
-  }
-
-  .credential-grid img {
-    width: 105px;
-    height: 42px;
-  }
-
   .client-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
-}
 
-@media (max-width:520px) {
   .credential-grid {
     grid-template-columns: 1fr;
   }

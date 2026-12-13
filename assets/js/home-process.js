@@ -1,4 +1,4 @@
-/* Маршрут проекта на главной. Три варианта используют одинаковые номера и порядок этапов. */
+/* «Импульс». Номера этапов и статические дорожки остаются в HTML. */
 (() => {
   'use strict';
   const list = document.querySelector('#process .project-process');
@@ -39,8 +39,6 @@
     svg.innerHTML = '<path fill="#eeeae8" d="' + paper + '"/><path d="' + ink + '"/>';
     number.append(svg);
   }
-
-  let variant;
 
   // Дорожки заданы теми же точками, что и статическая схема в HTML.
   // Скругляем углы после перевода в размеры экрана, сохраняя радиус на поворотах.
@@ -131,104 +129,16 @@
     });
   }
 
-  // Фиксируем разлёт при расчёте сетки, чтобы те же пиксели двигались и на обратном пути.
-  function random(seed) {
-    const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-    return n - Math.floor(n);
-  }
-
-  // У номеров волна сужается. Её контур, плотность и цвет задаются на сетке
-  // до начала анимации. На телефоне длинная ось идёт вдоль текста.
-  function wave(columns, rows, index, add) {
-    const desktop = wide.matches;
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < columns; col++) {
-        const x = (col + .5) / columns;
-        const y = (row + .5) / rows;
-        if (desktop && (x < .04 || x > .96)) continue;
-        const t = desktop ? (x - .04) / .92 : y;
-        const arc = Math.sin(Math.PI * t);
-        const twist = Math.sin(t * Math.PI * 2.6 + index * 1.4);
-        const center = desktop
-          ? .008 + .984 * t + .074 * Math.sin(2 * Math.PI * t)
-          : .8 - .37 * Math.pow(arc, .7);
-        const radius = desktop ? .075 + .22 * arc : .16 + .27 * arc;
-        const offset = ((desktop ? y : x) - center) / radius - .28 * twist * arc;
-        if (Math.abs(offset) >= 1) continue;
-
-        const crest = Math.cos(Math.PI * (t * 3 + offset * 1.32) + index);
-        const density = (1 - offset * offset) * (.78 + .22 * crest);
-        const tone = clamp(.49 + .32 * crest + .19 * offset);
-        add(col, row, t, .18 + .68 * density, tone);
-      }
-    }
-  }
-
-  // У ломаной есть толщина: одну ячейку может занимать только один пиксель.
-  function mosaic(columns, rows, index, add) {
-    const stops = [...document.getElementById(wide.matches ? 'process-wide' : 'process-narrow').points]
-      .map(p => [p.x * columns / 100, p.y * rows / 100]);
-    const half = wide.matches ? 3.7 : 2.6;
-    for (let j = 0; j < rows; j++) {
-      for (let i = 0; i < columns; i++) {
-        let distance = Infinity;
-        let position = 0;
-        for (let k = 1; k < stops.length; k++) {
-          const [x, y] = stops[k - 1];
-          const dx = stops[k][0] - x;
-          const dy = stops[k][1] - y;
-          const t = clamp(((i + .5 - x) * dx + (j + .5 - y) * dy) / (dx * dx + dy * dy));
-          const range = Math.hypot(i + .5 - x - t * dx, j + .5 - y - t * dy);
-          if (range < distance) {
-            distance = range;
-            position = (k - 1 + t) / (stops.length - 1);
-          }
-        }
-        const r = random(i + j * columns + index * 71);
-        const taper = Math.min(1, (j + .5) * 7 / rows, (rows - j - .5) * 7 / rows);
-        if (distance > half * (.48 + taper * .52)) continue;
-        const tone = clamp(.2 + .44 * (1 - distance / half) + r * .29);
-        add(i, j, position, .84, tone);
-      }
-    }
-  }
-
-  const shades = ['#b73212', '#dc3e0d', '#ed4e0b', '#f45b16', '#ff6317', '#ff7e31', '#ffa35d'];
-
-  function prepare(path, rect, index) {
+  function prepare(path, rect) {
     const { canvas } = path;
     const scale = 2;
     const width = Math.round(rect.width * scale);
     const height = Math.round(rect.height * scale);
-    if ((path.cells || path.traces) && canvas.width === width && canvas.height === height) return;
+    if (path.traces && canvas.width === width && canvas.height === height) return;
     canvas.width = width;
     canvas.height = height;
     path.progress = -1;
-    if (variant === 'signal') {
-      prepareSignal(path);
-      return;
-    }
-    // Целый шаг сохраняет зазоры между соседними квадратами.
-    const count = variant === 'wave' ? 50 : 40;
-    const pitch = scale * Math.max(3, Math.round(rect.width / (wide.matches ? count : 12)));
-    const columns = Math.floor(width / pitch);
-    const rows = Math.floor(height / pitch);
-    const cells = [];
-    const artwork = variant === 'wave' ? wave : mosaic;
-    artwork(columns, rows, index, (i, j, t, size, tone) => {
-      const seed = i + j * columns + 723 * index;
-      const x = (i + .5) * pitch + (width % pitch) / 2;
-      const y = (j + .5) * pitch + (height % pitch) / 2;
-      cells.push({
-        x, y,
-        dx: (width * random(seed) - x) * .86,
-        dy: (height * random(seed + 143) - y) * .91,
-        delay: t * .31 + random(seed + 290) * .13,
-        size: Math.max(1, Math.round(size * pitch)),
-        color: shades[Math.round(tone * (shades.length - 1))]
-      });
-    });
-    path.cells = cells;
+    prepareSignal(path);
   }
 
   function draw(path, progress) {
@@ -236,28 +146,8 @@
     path.progress = progress;
     const { canvas, pen } = path;
     pen.clearRect(0, 0, canvas.width, canvas.height);
-    if (path.traces) drawSignal(path, progress);
-    else drawPixels(path, progress);
+    drawSignal(path, progress);
     if (!canvas.isConnected) path.box.prepend(canvas);
-  }
-
-  function drawPixels({ pen, cells }, progress) {
-    for (const cell of cells) {
-      const t = clamp((progress - cell.delay) / .56);
-      if (t === 0) {
-        const dot = Math.max(1, Math.round(cell.size * .42));
-        pen.globalAlpha = 1;
-        pen.fillStyle = '#e8e5e0';
-        pen.fillRect(Math.round(cell.x - dot / 2), Math.round(cell.y - dot / 2), dot, dot);
-        continue;
-      }
-      const flight = (1 - t) ** 2;
-      const side = Math.max(1, Math.round(cell.size * (1 - .56 * flight)));
-      pen.globalAlpha = Math.min(1, t * 3);
-      pen.fillStyle = cell.color;
-      pen.fillRect(Math.round(cell.x + cell.dx * flight - side / 2),
-        Math.round(cell.y + cell.dy * flight - side / 2), side, side);
-    }
   }
 
   // При прямой ссылке готовим маршрут к первому кадру, до ответа наблюдателя.
@@ -271,11 +161,10 @@
     if (!visible || document.hidden) return;
     const rects = paths.map(path => path.box.getBoundingClientRect());
     if (resize) {
-      paths.forEach((path, i) => prepare(path, rects[i], i));
+      paths.forEach((path, i) => prepare(path, rects[i]));
       resize = false;
     }
     const dt = Math.min(40, now - previousTime || 16);
-    const signal = variant === 'signal';
     previousTime = now;
     let moving = false;
     paths.forEach((path, i) => {
@@ -288,9 +177,9 @@
       if (path.phase !== goal) {
         // Соседний участок стартует с небольшим сдвигом. Начатая сборка доходит до конца
         // самостоятельно, даже когда прокрутка остановилась.
-        const delay = signal ? .64 : .27;
+        const delay = .64;
         const ready = goal ? !i || paths[i - 1].phase >= delay : (paths[i + 1]?.phase ?? 0) <= 1 - delay;
-        if (ready) path.phase = clamp(path.phase + (goal ? 1 : -1) * dt / (signal ? 560 : 640));
+        if (ready) path.phase = clamp(path.phase + (goal ? 1 : -1) * dt / 560);
         if (path.phase !== goal) moving = true;
       }
       draw(path, path.phase);
@@ -325,28 +214,7 @@
     schedule();
   }
 
-  function select(mode) {
-    variant = ['wave', 'wide'].includes(mode) ? mode : 'signal';
-    list.dataset.path = variant;
-    textProgress.fill(0);
-    for (const path of paths) {
-      path.phase = 0;
-      path.progress = -1;
-      path.reached = false;
-      path.traces = path.cells = null;
-      const id = variant === 'signal' ? '#signal-' : '#process-';
-      path.box.querySelector('.process-path-wide').setAttribute('href', id + 'wide');
-      path.box.querySelector('.process-path-narrow').setAttribute('href', id + 'narrow');
-    }
-    resize = true;
-    if (visible && !frame) paint(performance.now());
-  }
-
-  select(new URLSearchParams(location.search).get('preview'));
-  if (window.frameElement?.hasAttribute('data-process-review')) {
-    list.addEventListener('process-preview', event => select(event.detail));
-  }
-
+  if (visible) paint(performance.now());
   list.querySelectorAll('.process-number').forEach(drawNumber);
   new IntersectionObserver(entries => {
     // При загрузке по якорю в одной пачке бывают положения до и после перехода.

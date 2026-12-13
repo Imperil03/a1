@@ -5,47 +5,34 @@
   if (!team || team.dataset.teamEntrance || !('IntersectionObserver' in window)) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const wide = matchMedia('(min-width: 1800px)');
   if (reduced.matches) return;
 
   const portraits = [...team.querySelectorAll('.people-grid .person-photo')].map(element => ({
     element,
     cell: element.closest('li') || element,
     image: element.querySelector('img'),
-    className: 'is-team-entering',
-    animationName: 'team-portrait-in',
     done: false
   }));
-  const art = document.querySelector('#director .director-art');
-  const director = art ? {
-    element: art,
-    cell: art,
-    image: art.querySelector('img'),
-    className: 'is-director-entering',
-    animationName: 'director-art-in',
-    done: false
-  } : null;
-  const records = director ? [...portraits, director] : portraits;
-  if (!records.length) return;
+  if (!portraits.length) return;
   team.dataset.teamEntrance = 'ready';
-  const byElement = new Map(records.map(record => [record.element, record]));
+  const byElement = new Map(portraits.map(record => [record.element, record]));
   let observer;
 
   function finish(record) {
     record.done = true;
     observer?.unobserve(record.element);
-    record.element.classList.remove(record.className);
+    record.element.classList.remove('is-team-entering');
     record.element.style.removeProperty('--team-enter-delay');
   }
 
   function finishAll() {
-    records.forEach(finish);
+    portraits.forEach(finish);
     observer?.disconnect();
   }
 
   function finishRunning() {
-    records.forEach(record => {
-      if (record.element.classList.contains(record.className)) finish(record);
+    portraits.forEach(record => {
+      if (record.element.classList.contains('is-team-entering')) finish(record);
     });
   }
 
@@ -56,8 +43,8 @@
       return;
     }
     record.done = true;
-    if (record !== director) record.element.style.setProperty('--team-enter-delay', `${delay}ms`);
-    record.element.classList.add(record.className);
+    record.element.style.setProperty('--team-enter-delay', `${delay}ms`);
+    record.element.classList.add('is-team-entering');
     // Observe until completion so a fast exit can settle the image immediately.
   }
 
@@ -74,10 +61,6 @@
     entries.forEach(entry => {
       const record = byElement.get(entry.target);
       if (!record) return;
-      if (record === director && !wide.matches) {
-        observer.unobserve(record.element);
-        return;
-      }
       const bounds = entry.boundingClientRect;
       if (record.done) {
         if (!entry.isIntersecting) finish(record);
@@ -85,10 +68,6 @@
       }
       if (bounds.top < 0 || bounds.bottom <= 0) { finish(record); return; }
       if (!entry.isIntersecting || bounds.top >= innerHeight) return;
-      if (record === director) {
-        if (wide.matches) start(record, 0);
-        return;
-      }
       const current = positions.find(position => position.record === record);
       const row = positions.filter(position => Math.abs(position.bounds.top - current.bounds.top) < 4)
         .sort((a, b) => a.bounds.left - b.bounds.left);
@@ -99,18 +78,9 @@
 
   portraits.forEach(observe);
 
-  function syncDirector() {
-    if (!director) return;
-    if (!wide.matches) {
-      observer.unobserve(director.element);
-      if (director.element.classList.contains(director.className)) finish(director);
-    } else observe(director);
-  }
-  syncDirector();
-
-  records.forEach(record => {
+  portraits.forEach(record => {
     const complete = event => {
-      if (event.animationName === record.animationName) finish(record);
+      if (event.animationName === 'team-portrait-in') finish(record);
     };
     record.element.addEventListener('animationend', complete);
     record.element.addEventListener('animationcancel', complete);
@@ -118,7 +88,6 @@
   });
 
   reduced.addEventListener('change', () => { if (reduced.matches) finishAll(); });
-  wide.addEventListener('change', syncDirector);
   window.addEventListener('resize', finishRunning, { passive: true });
   window.addEventListener('pagehide', finishAll);
   window.addEventListener('beforeprint', finishAll);

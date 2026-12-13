@@ -144,7 +144,13 @@ def inspect(pages):
         for link in page.links:
             references.add((name, link))
 
+    # Файлы из этих каталогов подключаются в HTML через сборщик.
+    # У сцены футера собственный загрузчик модулей в assets/footer-critter/.
+    connected = {asset for page in pages.values() for asset in page.resources}
     for path in FILES:
+        if (path.startswith(('assets/css/', 'assets/js/')) and path.endswith(('.css', '.js'))
+                and urlsplit(BASE + path).path not in connected):
+            yield f'{path} — ресурс не подключён ни на одной странице'
         if path.endswith('.css'):
             for url in re.findall(r"""url\(\s*['"]?([^'")\s]+)""", read(path)):
                 references.add((path, urljoin(BASE + path, url)))

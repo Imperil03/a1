@@ -1,0 +1,189 @@
+/* Обложка проекта в подборке, каталоге и на странице проекта. */
+.project-case {
+  position: relative;
+  --case-motion-ease: cubic-bezier(.16, 1, .3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: auto;
+  min-height: 0;
+  grid-column: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  isolation: isolate;
+  overflow: visible;
+  text-decoration: none;
+}
+
+.project-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e8e2db;
+}
+
+/* В каталоге сохраняется исходный формат обложек 3:2. */
+.cases-section .project-cover { aspect-ratio: 16 / 9; }
+
+.project-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-cover--inset {
+  background: var(--case-cover-surface) var(--case-cover-image, none) center / cover no-repeat;
+}
+
+.project-cover--inset > img {
+  position: absolute;
+  inset: 0;
+  width: 81%;
+  height: 76%;
+  margin: auto;
+  object-fit: contain;
+}
+
+.project-cover--svarsib {
+  --case-cover-surface: #3b3b37;
+  --case-cover-image: url("../project-led/case-svarsib-stage.webp");
+}
+
+.project-cover--apparelboats {
+  --case-cover-surface: #a4bdc9;
+  --case-cover-image: url("../project-led/case-apparelboats-stage.webp");
+}
+
+.project-cover--nadja {
+  --case-cover-surface: #dce7dc;
+  --case-cover-image: url("../project-led/case-nadja-stage.webp");
+}
+
+.project-cover--algoritmika {
+  --case-cover-surface: #63556e;
+  --case-cover-image: url("../project-led/case-algoritmika-stage.webp");
+}
+
+.project-cover--koreamarket {
+  --case-cover-surface: #273f53;
+  --case-cover-image: url("../project-led/case-koreamarket-stage.webp");
+}
+
+.project-cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-cover-video {
+    transition: opacity 200ms ease;
+  }
+}
+
+.project-cover-video.is-ready { opacity: 1; }
+
+@media (max-width: 760px) {
+  .project-cover { border-radius: 12px; }
+}
+
+.project-case .project-cover img {
+  transform-origin: 50% 54%;
+  transition: transform 420ms var(--case-motion-ease);
+}
+
+.project-case .project-case-body > svg {
+  transition: transform 260ms var(--case-motion-ease);
+}
+
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .project-cover.is-resonance-entering {
+    animation: resonance-cover-enter 480ms var(--case-motion-ease) var(--cover-enter-delay, 0ms) backwards;
+  }
+
+  [data-motion-tempo="soft"] .project-case .project-cover.is-resonance-entering {
+    animation: resonance-cover-enter-soft 820ms cubic-bezier(.28, .4, .32, 1) var(--cover-enter-delay, 0ms) backwards;
+  }
+
+  [data-motion-tempo="soft"] .project-case .project-cover.is-resonance-pending {
+    clip-path: inset(0 54% 0 0);
+  }
+
+  [data-motion-tempo="soft"] .project-case .project-cover.is-resonance-entering img {
+    animation: resonance-cover-settle-soft 820ms cubic-bezier(.22, .61, .36, 1) var(--cover-enter-delay, 0ms) backwards;
+  }
+
+  .project-case:focus-visible .project-cover img {
+    transform: scale(1.032) translateY(-.35%);
+  }
+
+  .project-case:focus-visible .project-case-body > svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+@keyframes resonance-cover-enter {
+  from {
+  clip-path: inset(0 37% 0 0);
+  }
+  to {
+  clip-path: inset(0);
+  }
+}
+
+@keyframes resonance-cover-enter-soft {
+  from {
+  clip-path: inset(0 54% 0 0);
+  }
+  to {
+  clip-path: inset(0);
+  }
+}
+
+@keyframes resonance-cover-settle-soft {
+  from {
+  scale: 1.025;
+  translate: .6% 0;
+  }
+  to {
+  scale: 1;
+  translate: 0 0;
+  }
+}
+
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-case:hover .project-cover img {
+    transform: scale(1.032) translateY(-.35%);
+  }
+
+  .project-case:hover .project-case-body > svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (max-width: 759px), (prefers-reduced-motion: reduce) {
+  .project-case .project-cover img,
+    .project-case:is(:hover, :focus-visible) .project-cover img {
+    transform: none;
+    transition: none;
+  }
+
+  .project-case .project-case-body > svg {
+    transition: none;
+  }
+}
+
+/* На видео статичный постер точно совмещён с первым и последним кадром. */
+.project-case .project-cover:not(.project-cover--inset) > img {
+  transform: none;
+}

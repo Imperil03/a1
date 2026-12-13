@@ -123,11 +123,12 @@
   border-radius: 50%;
   color: var(--paper);
   background: var(--night);
+  left: 50%;
+  transform: translateX(-50%);
   bottom: max(4svh, 22px);
   cursor: pointer;
   transition: background .22s, border-color .22s;
 }
-.scene-next { left: 50%; transform: translateX(-50%); }
 .scene-next:hover { background: var(--action); border-color: var(--action); }
 .scene-next svg { width: 26px; height: 26px; stroke-width: 1.6; }
 .about-person-card__media img {

@@ -22,9 +22,11 @@ PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
 
 
-def styles_and_scripts(page, *, is_service=False, selection=False):
+def styles_and_scripts(page, *, service_groups=None, case_video=False):
     root = prefix(page)
     is_case = page.startswith(CASES_URL)
+    is_service = service_groups is not None
+    showcase = page == HOME or is_service
     css = ['base']
     js = ['navigation', 'heading-reveal']
     if page not in (CONTACTS, CAREERS):
@@ -32,22 +34,24 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if page == PRICES:
         css.append('prices')
         js.append('prices')
-    if page == HOME or is_case or is_service:
-        css.append('showcase')
+    if showcase or is_case:
+        css.append('project-cover')
+    if showcase or page == CASES or case_video:
         js.append('home-cases')
-    if page == HOME or is_service:
-        css += ['services-list', 'team']
-        js += ['offer-stack', 'team-entrance']
+    if showcase:
+        css.append('showcase')
+        if page == HOME or 'offers' in service_groups:
+            css.append('services-list')
+            js.append('offer-stack')
+        css.append('team')
+        js.append('team-entrance')
     if page == HOME:
         css += ['home']
         js += ['home', 'home-process']
     if is_service:
-        css.append('service')
-        if selection:
-            css.append('service-selection')
-        js.append('service')
-        if selection:
-            js.append('service-selection')
+        modules = ['service', *sorted(service_groups - {'offers'})]
+        css.extend(modules)
+        js.extend(modules)
     elif page == CONTACTS:
         css.append('contacts')
         js.append('contacts')
@@ -63,6 +67,7 @@ def styles_and_scripts(page, *, is_service=False, selection=False):
     if is_case:
         css.append('cases')
         if page == CASES:
+            css.append('case-catalog')
             js.append('cases')
     elif page not in (PRICES, CONTACTS, CAREERS):
         css.append('reviews')
@@ -140,7 +145,6 @@ def layout(page, name, spec=None):
         anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
             cards=indent(cases.render_projects(page), '      ').lstrip(),
-            case_title='Наши кейсы' if page == HOME else 'Избранные кейсы',
             case_section=f' aria-labelledby="{anchor}" data-source-section="{anchor}"' if anchor else '',
             case_heading=f' id="{anchor}"' if anchor else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)
@@ -206,9 +210,9 @@ def redirect(page, destination, title, label):
 
 def build_service(path, spec):
     shared = {name: layout(path, name, spec) for name in (*COMMON, 'cases')}
-    selection = any('sc-choice' in classes.split() for _, _, classes, _ in service.sections_for(spec))
-    assets = styles_and_scripts(path, is_service=True, selection=selection)
-    return service.render(path, spec, assets=assets,
+    plan = service.sections_for(spec)
+    assets = styles_and_scripts(path, service_groups=service.asset_groups(spec, plan))
+    return service.render(path, spec, plan=plan, assets=assets,
                           shared=shared, video_control=video_control('Воспроизвести видео'))
 
 
@@ -288,7 +292,8 @@ def build_pages():
     result[CASES] = cases.render_catalog(styles_and_scripts(CASES),
                                          {name: layout(CASES, name) for name in COMMON})
     for path, project, following in cases.detail_pages():
-        result[path] = cases.render_detail(path, project, following, styles_and_scripts(path),
+        assets = styles_and_scripts(path, case_video='video' in project)
+        result[path] = cases.render_detail(path, project, following, assets,
                                            {name: layout(path, name) for name in COMMON})
     result[PRICES] = prices.render(assets=styles_and_scripts(PRICES),
                                    **{name: layout(PRICES, name) for name in COMMON})
@@ -296,6 +301,8 @@ def build_pages():
         result[path] = build_service(path, spec)
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
         result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
+    old_process = 'preview/process/index.html'
+    result[old_process] = redirect(old_process, '#process', 'Как проходит работа над проектом', 'Этапы работы')
     old_home = 'prototype/index.html'
     result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
     old_prices = 'prototype/prices/index.html'

@@ -54,6 +54,24 @@ class ServiceTests(TestCase):
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
 
+    def test_service_resources_follow_sections(self):
+        for path, module in ((DEVELOPMENT, 'delivery'), (ADVERTISING, 'advertising'),
+                             (MARKETING, 'marketing'), (SEO, 'selection')):
+            with self.subTest(page=path):
+                source = read(path)
+                for name in ('delivery', 'advertising', 'marketing', 'selection'):
+                    for ext in ('css', 'js'):
+                        self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(name == module))
+                for asset in ('css/services-list.css', 'js/offer-stack.js'):
+                    self.assertEqual(f'assets/{asset}?' in source, 'offers-grid' in source)
+
+        # На новом адресе сочетание блоков определяет зависимости независимо от названия услуги.
+        spec = self.spec
+        spec['tasks'] = dict(services())[ADVERTISING]['tasks']
+        source = build_service('preview/mixed/index.html', spec)
+        for name in ('delivery', 'advertising'):
+            self.assertEqual(source.count(f'assets/css/service-{name}.css?'), 1)
+
     def test_another_service_at_a_different_depth(self):
         path = 'preview/group/example/index.html'
         spec = self.spec
@@ -413,9 +431,12 @@ class ServiceTests(TestCase):
             with self.subTest(path=path):
                 source = read(path)
                 block = source.split('id="cases"', 1)[1].split('</section>', 1)[0]
+                self.assertIn('assets/css/project-cover.css?', source)
+                self.assertIn('assets/js/home-cases.js?', source)
+                self.assertEqual('assets/css/case-catalog.css?' in source, path == CASES)
+                self.assertEqual('assets/css/showcase.css?' in source, path != CASES)
                 if path != CASES:
-                    heading = 'Наши кейсы' if path == HOME else 'Избранные кейсы'
-                    self.assertIn(f'>{heading}</h2>', block)
+                    self.assertIn('>Наши кейсы</h2>', block)
                 page = Page(path)
                 order = []
                 selected = projects if path == CASES else projects[:6]
@@ -470,6 +491,10 @@ class ServiceTests(TestCase):
                 if len(projects) > 1:
                     self.assertIn(following.get('url') or BASE + CASES_URL + following['id'] + '/', page.links)
                 self.assertNotIn('assets/js/cases.js?', source)
+                self.assertIn('assets/css/project-cover.css?', source)
+                self.assertNotIn('assets/css/showcase.css?', source)
+                self.assertNotIn('assets/css/case-catalog.css?', source)
+                self.assertEqual('assets/js/home-cases.js?' in source, 'video' in project)
 
     def test_cases_catalog_growth(self):
         collection = deepcopy(data('components/cases'))
