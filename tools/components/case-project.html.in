@@ -1,0 +1,17 @@
+<article class="work" id="{id}" aria-labelledby="{id}-title" data-categories="{categories}" tabindex="-1">
+  <div class="project-case work-media"{motion} style="view-transition-name: cover-{id}">
+    {cover}
+    {controls}
+  </div>
+  <div class="work-details">
+    <div class="work-copy">
+      <h2 id="{id}-title">{title}</h2>
+      <p>{description}</p>
+    </div>
+    <p class="work-result"><strong>{result}</strong><span>{caption}</span></p>
+    {link}
+    <a class="work-permalink" href="#{id}" aria-label="Ссылка на кейс. {title}" title="Ссылка на кейс">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 14 4-4m-7 1-2 2a4.25 4.25 0 0 0 6 6l2-2m-2-10 2-2a4.25 4.25 0 0 1 6 6l-2 2"/></svg>
+    </a>
+  </div>
+</article>

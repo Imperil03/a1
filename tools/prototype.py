@@ -3,7 +3,7 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import (ADVERTISING_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
+from assembly import (ADVERTISING_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
                       PRICES_URL, ROOT, SEO_URL, data, read, replace, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
@@ -19,7 +19,7 @@ SCRIPTS = {
 
 @lru_cache(maxsize=None)
 def available(target):
-    if target in ('../' + PRICES_URL, '../' + CONTACTS_URL):
+    if target in ('../' + PRICES_URL, '../' + CASES_URL, '../' + CONTACTS_URL):
         return True
     # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
     if target.startswith('../preview/'):
@@ -48,6 +48,7 @@ def navigation(page, name):
         marketing='../' + MARKETING_URL,
         seo='../' + SEO_URL,
         development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,
+        cases_url='../' + CASES_URL,
         company=' class="is-current"' if route.startswith('company/') else '',
         motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),
         consult=label.format('Получить консультацию'),
@@ -60,7 +61,7 @@ def navigation(page, name):
         if target.startswith('kontekstnaya-reklama/') and not available(target):
             anchor = target.rstrip('/').split('/')[-1]
             return f'href="../{ADVERTISING_URL}#{anchor}" data-planned-href="{target}"'
-        if target == route:
+        if target == route or (route == 'cases/' and target == '../' + CASES_URL):
             return match[0] + ' aria-current="page"'
         return planned_link(match)
 
@@ -104,6 +105,8 @@ def pages(*, exclude=()):
         html = html.replace('href="kontakty/"', f'href="../{CONTACTS_URL}#channels"')
         # В карточках услуг тоже есть ссылки на те же планируемые подразделы.
         html = re.sub(r'data-planned-href="([\w./-]+/)" aria-disabled="true"', planned_link, html)
+        # Карточки и хлебные крошки прежней темы. Ссылки на Niko M остаются на месте.
+        html = html.replace('href="cases/"', f'href="../{CASES_URL}"')
         scripts = ['script', *dict.fromkeys(name for attr, name in SCRIPTS.items() if attr in html)]
         tags = '\n    '.join(f'<script src="{name}.js" defer></script>' for name in scripts)
         html = replace(html, '<!-- prototype:scripts -->', '<!-- /prototype:scripts -->',

@@ -1,11 +1,12 @@
 """Проверки шаблона без создания тестовых страниц на диске."""
 from copy import deepcopy
+from html import escape
 from runpy import run_path
 from unittest import TestCase, main
 from urllib.parse import parse_qs, urlsplit
 
 import prototype
-from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
+from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
                       HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL, ROOT, SEO, SEO_URL,
                       data, read, services, unique_keys)
 from check_site import BASE, Page
@@ -124,7 +125,7 @@ class ServiceTests(TestCase):
         for section in sections:
             self.assertIn('price-' + section['id'], page.ids)
             self.assertIn(f'href="#price-{section["id"]}"', source)
-        for path in (HOME, ABOUT, PRICES, *dict(services())):
+        for path in (HOME, ABOUT, CASES, PRICES, *dict(services())):
             with self.subTest(path=path):
                 self.assertGreaterEqual(Page(path).links.count(BASE + PRICES_URL), 2)
         old_theme = 'prototype/seo/index.html'
@@ -310,6 +311,37 @@ class ServiceTests(TestCase):
                 self.assertIn(BASE + CONTACTS_URL + '#channels', links)
                 for slug in info['offices']:
                     self.assertIn(BASE + CONTACTS_URL + '#map-' + slug, links)
+
+    def test_shared_cases(self):
+        collection = data('components/cases')
+        projects = collection['projects']
+        catalog = read(CASES)
+        self.assertEqual(catalog.count('class="work"'), len(projects))
+        self.assertEqual(catalog.count('data-filter="'), len(collection['categories']) + 1)
+        self.assertEqual(catalog.count('href="../cases/" aria-current="page"'), 2)
+        for path in (HOME, CASES, *dict(services())):
+            with self.subTest(path=path):
+                source = read(path)
+                block = source.split('id="cases"', 1)[1].split('</section>', 1)[0]
+                page = Page(path)
+                order = []
+                for project in projects:
+                    anchor = '#' + project['id']
+                    for field in ('title', 'description', 'result', 'caption'):
+                        self.assertIn(escape(project[field]), block)
+                    order.append(block.index(escape(project['title'])))
+                    if path == CASES:
+                        self.assertIn(BASE + CASES + anchor, page.links)
+                    if path != CASES or 'url' in project:
+                        self.assertIn(project.get('url', BASE + CASES_URL + anchor), page.links)
+                self.assertEqual(order, sorted(order))
+                self.assertEqual(block.count('data-case-video-src='), 1)
+                self.assertEqual(block.count('class="case-more"'), int(path != CASES))
+        for path in (ABOUT, HOME, CASES, CONTACTS, PRICES, *dict(services())):
+            self.assertGreaterEqual(Page(path).links.count(BASE + CASES_URL), 3)
+        href = f'href="../{CASES_URL}"'
+        for component, count in (('header', 2), ('footer', 1)):
+            self.assertEqual(prototype.navigation('prototype/seo/index.html', component).count(href), count)
 
     def test_invalid_data(self):
         self.spec['process']['items'] = []

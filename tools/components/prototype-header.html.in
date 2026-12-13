@@ -43,7 +43,7 @@
           </svg>
         </button>
       </div>
-      <a href="cases/">Кейсы</a>
+      <a href="{cases_url}">Кейсы</a>
       <a href="blog/">Блог</a>
       <a href="{prices}">Цены</a>
       <a href="{contacts}">Контакты</a>
@@ -436,7 +436,7 @@
           <li><a href="company/careers/">Вакансии</a></li>
         </ul>
       </details>
-      <a href="cases/">Кейсы</a>
+      <a href="{cases_url}">Кейсы</a>
       <a href="blog/">Блог</a>
       <a href="{prices}">Цены</a>
       <a href="akcii/">Акции</a>
