@@ -1,115 +1,69 @@
-/* «Кожа». Один показ в зоне видимости, повтор только по кнопке. */
+/* Короткая видеообложка без звука. Один показ при появлении, затем снова постер. */
 (() => {
   'use strict';
-  const card = document.querySelector('#cases [data-case-motion]');
-  if (!card) return;
-  const video = card.querySelector('video[data-case-video-src]');
-  const button = card.querySelector('.showreel-control');
-  const cover = video?.parentElement;
-  if (!cover || !button) return;
+  const videos = document.querySelectorAll('#cases video[data-case-video-src]');
+  if (!videos.length || !('IntersectionObserver' in window)) return;
 
   const reel = document.querySelector('.showreel-player video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
-  const canObserve = 'IntersectionObserver' in window;
-  let visible = !canObserve;
-  let reelInView = Boolean(reel && canObserve);
-  let timer = 0;
-  let state = 'waiting';
-
-  function control() {
-    const playing = !video.paused && !video.ended;
-    let action = 'Воспроизвести';
-    if (playing) action = 'Приостановить';
-    else if (video.ended) action = 'Повторить';
-    else if (video.currentTime > 0) action = 'Продолжить';
-    button.toggleAttribute('data-playing', playing);
-    button.title = action + ' ролик о клинике «Кожа»';
-    button.setAttribute('aria-label', button.title);
-  }
-
-  function start() {
-    state = 'playing';
-    if (!video.hasAttribute('src')) video.src = video.dataset.caseVideoSrc;
-    video.play().catch(error => {
-      // Уход с экрана прерывает загрузку. Блокировка автозапуска оставляет ручной старт.
-      if (error.name !== 'AbortError') state = 'paused';
-      control();
-    });
-  }
+  const covers = new Map();
+  let reelInView = Boolean(reel);
 
   function sync() {
-    clearTimeout(timer);
-    if (document.hidden || !visible || (reelInView && !reel.paused)) {
-      video.pause();
-      return;
+    const still = reduced.matches || connection?.saveData;
+    for (const state of covers.values()) {
+      const {video, visible, finished} = state;
+      clearTimeout(state.timer);
+      if (still || !visible || document.hidden || reelInView) {
+        video.pause();
+        if (still) video.classList.remove('is-ready');
+      } else if (!finished && video.paused && !video.error) {
+        // При быстром пролистывании достаточно постера.
+        state.timer = setTimeout(() => {
+          if (!video.hasAttribute('src')) video.src = video.dataset.caseVideoSrc;
+          video.play().catch(() => video.classList.remove('is-ready'));
+        }, 480);
+      }
     }
-    if (state === 'playing') {
-      if (video.paused && !video.ended) start();
-      return;
-    }
-    // Быстрая прокрутка и показ верхнего шоурила не запускают загрузку обложки.
-    if (state !== 'waiting' || !canObserve || reelInView || reduced.matches || connection?.saveData) return;
-    timer = setTimeout(start, 480);
   }
 
-  function preferences() {
-    if (reduced.matches || connection?.saveData) {
-      if (state === 'playing') state = 'paused';
-      video.pause();
-      video.classList.remove('is-ready');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === reel) {
+        reelInView = entry.isIntersecting;
+      } else {
+        const state = covers.get(entry.target);
+        state.visible = entry.intersectionRatio >= .65;
+        if (!entry.isIntersecting) state.finished = false;
+      }
     }
     sync();
-  }
+  }, {threshold: [0, .65]});
 
-  button.addEventListener('click', () => {
-    clearTimeout(timer);
-    if (!video.paused && !video.ended) {
-      state = 'paused';
+  for (const video of videos) {
+    const state = {video, visible: false, finished: false, timer: 0};
+    covers.set(video.parentElement, state);
+    video.muted = true;
+    video.addEventListener('playing', () => video.classList.add('is-ready'));
+    video.addEventListener('ended', () => {
+      state.finished = true;
+      video.classList.remove('is-ready');
+    });
+    video.addEventListener('error', () => video.classList.remove('is-ready'));
+    observer.observe(video.parentElement);
+  }
+  if (reel) observer.observe(reel);
+  reduced.addEventListener('change', sync);
+  connection?.addEventListener?.('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pagehide', () => {
+    for (const {timer, video} of covers.values()) {
+      clearTimeout(timer);
       video.pause();
-    } else {
-      // Кнопка может оставаться в фокусе клавиатуры после прокрутки.
-      const { top, bottom } = cover.getBoundingClientRect();
-      if (document.hidden || bottom <= 0 || top >= innerHeight) return;
-      if (reelInView && !reel.paused) reel.pause();
-      start();
     }
   });
-  video.muted = true;
-  video.addEventListener('play', control);
-  video.addEventListener('playing', () => video.classList.add('is-ready'));
-  video.addEventListener('pause', control);
-  video.addEventListener('ended', () => {
-    state = 'finished';
-    video.classList.remove('is-ready');
-    control();
-  });
-  video.addEventListener('error', () => {
-    clearTimeout(timer);
-    state = 'failed';
-    video.classList.remove('is-ready');
-    button.hidden = true;
-  });
-
-  if (canObserve) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === reel) reelInView = entry.isIntersecting;
-        else visible = entry.intersectionRatio >= .65;
-      }
-      sync();
-    }, { threshold: [0, .65] });
-    observer.observe(cover);
-    if (reel) observer.observe(reel);
-  }
-  reel?.addEventListener('play', sync);
-  reduced.addEventListener('change', preferences);
-  connection?.addEventListener?.('change', preferences);
-  document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', () => { clearTimeout(timer); video.pause(); });
   window.addEventListener('pageshow', sync);
-  control();
-  button.hidden = false;
 })();
 
 /* resonance-case-motion */

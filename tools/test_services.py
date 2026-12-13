@@ -4,10 +4,12 @@ from copy import deepcopy
 from html import escape
 from runpy import run_path
 from unittest import TestCase, main
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 import json
 import zlib
 
+import cases
 import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
@@ -378,13 +380,15 @@ class ServiceTests(TestCase):
         self.assertEqual(catalog.count('class="work"'), len(projects))
         self.assertEqual(catalog.count('data-filter="'), len(collection['categories']) + 1)
         self.assertEqual(catalog.count('href="../cases/" aria-current="page"'), 2)
+        self.assertIn('class="cases-pages" aria-label="Страницы кейсов" hidden', catalog)
         for path in (HOME, CASES, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 block = source.split('id="cases"', 1)[1].split('</section>', 1)[0]
                 page = Page(path)
                 order = []
-                for project in projects:
+                selected = projects if path == CASES else projects[:6]
+                for project in selected:
                     anchor = '#' + project['id']
                     for field in ('title', 'description', 'result', 'caption'):
                         self.assertIn(escape(project[field]), block)
@@ -394,13 +398,39 @@ class ServiceTests(TestCase):
                     if path != CASES or 'url' in project:
                         self.assertIn(project.get('url', BASE + CASES_URL + anchor), page.links)
                 self.assertEqual(order, sorted(order))
-                self.assertEqual(block.count('data-case-video-src='), 1)
+                self.assertEqual(block.count('data-case-video-src='), sum('video' in p for p in selected))
+                self.assertNotIn('showreel-control', block)
+                self.assertNotIn('case-film-controls', block)
+                self.assertIn('aria-describedby="kozha-film-description"', block)
+                self.assertIn('muted playsinline preload="none"', block)
+                if path not in (CASES, HOME):
+                    self.assertIn('showreel-control', source)
                 self.assertEqual(block.count('class="case-more"'), int(path != CASES))
         for path in (ABOUT, HOME, CASES, CONTACTS, PRICES, *dict(services())):
             self.assertGreaterEqual(Page(path).links.count(BASE + CASES_URL), 3)
         href = f'href="../{CASES_URL}"'
         for component, count in (('header', 2), ('footer', 1)):
             self.assertEqual(prototype.navigation('prototype/seo/index.html', component).count(href), count)
+
+    def test_cases_catalog_growth(self):
+        collection = deepcopy(data('components/cases'))
+        projects = collection['projects'][:6]
+        collection['projects'] = projects
+        featured = cases.render_projects(HOME)
+        with patch.object(cases, 'data', return_value=collection):
+            for count in (7, 8, 10, 11, 21):
+                with self.subTest(count=count):
+                    while len(projects) < count:
+                        projects.append(dict(projects[1], id=f'test-{len(projects) + 1}',
+                                             cover='assets/project-led/case-estee-poster.webp'))
+                    cards = cases.render_projects(CASES)
+                    self.assertEqual(cards.count('<article '), count)
+                    self.assertEqual(cards.count(' data-lead '), 1)
+                    self.assertIn(f'href="#test-{count}"', cards)
+                    self.assertNotRegex(cards, r'<article\b[^>]*\bhidden\b')
+                    self.assertEqual(cards.count('src="../assets/project-led/case-estee-poster.webp"'), count - 6)
+                    self.assertEqual(cases.render_projects(HOME), featured)
+                    self.assertNotIn('test-7', cases.render_projects(DEVELOPMENT))
 
     def test_careers(self):
         source = read(CAREERS)

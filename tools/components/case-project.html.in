@@ -1,7 +1,6 @@
-<article class="work" id="{id}" aria-labelledby="{id}-title" data-categories="{categories}" tabindex="-1">
-  <div class="project-case work-media"{motion} style="view-transition-name: cover-{id}">
+<article class="work" id="{id}" aria-labelledby="{id}-title"{film}{lead} data-categories="{categories}" tabindex="-1">
+  <div class="project-case work-media" style="view-transition-name: cover-{id}">
     {cover}
-    {controls}
   </div>
   <div class="work-details">
     <div class="work-copy">

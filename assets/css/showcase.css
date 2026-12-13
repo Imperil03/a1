@@ -1041,7 +1041,7 @@ main>.services-lab {
   will-change: auto;
 }
 
-/* Одна кнопка у видео на странице услуги и на обложке кейса. */
+/* Управление видео на первом экране. */
 .showreel-control {
   position: absolute;
   right: 12px;
@@ -1227,21 +1227,6 @@ body.type-study #hero .hero-statement .type-line--accent {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(40px, 4.5vw, 104px) clamp(20px, 2vw, 40px);
-}
-
-.type-study.project-led #cases .case-film-controls {
-  position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 3 / 2;
-  pointer-events: none;
-}
-
-.type-study.project-led #cases .case-motion-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-column: auto;
-  min-width: 0;
 }
 
 .type-study.project-led #cases .project-case {
@@ -1536,6 +1521,6 @@ body.type-study #hero .hero-statement .type-line--accent {
 }
 
 /* На видео статичный постер точно совмещён с первым и последним кадром. */
-.type-study.project-led #cases .case-motion-card .project-case .project-cover > img {
+.type-study.project-led #cases .project-case .project-cover:not(.project-cover--inset) > img {
   transform: none;
 }

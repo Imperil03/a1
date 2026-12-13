@@ -1,4 +1,4 @@
-<a class="case-tile project-case{modifier}" href="{href}"{target}>
+<a class="case-tile project-case" href="{href}"{target}{film}>
   {cover}
   <div class="project-case-body">
     <h3{heading_id}>{title}</h3>

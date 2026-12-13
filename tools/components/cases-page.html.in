@@ -17,7 +17,7 @@
         {breadcrumbs}
         <header class="cases-heading">
           <div class="cases-title">
-            <h1 id="cases-title">Кейсы</h1>
+            <h1 id="cases-title" tabindex="-1">Кейсы</h1>
             <span data-case-count aria-hidden="true">{count}</span>
           </div>
           <div class="cases-filter" role="group" aria-label="Направление работы" hidden>
@@ -40,6 +40,7 @@
         <div class="works" id="cases-list">
           {projects}
         </div>
+        <nav class="cases-pages" aria-label="Страницы кейсов" hidden></nav>
       </section>
       {contact}
     </main>

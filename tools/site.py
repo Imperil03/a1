@@ -134,7 +134,7 @@ def layout(page, name, spec=None):
     if name == 'cases':
         anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
-            cards=indent(cases.render_projects(page, video_control), '      ').lstrip(),
+            cards=indent(cases.render_projects(page), '      ').lstrip(),
             case_section=f' aria-labelledby="{anchor}" data-source-section="{anchor}"' if anchor else '',
             case_heading=f' id="{anchor}"' if anchor else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)
@@ -276,7 +276,7 @@ def build_pages():
         source = team.assemble(teams[path], team_info['people'], source)
         result[path] = reviews.assemble(source, ratings[path], review_info)
     result[CASES] = cases.render_catalog(styles_and_scripts(CASES),
-                                         {name: layout(CASES, name) for name in COMMON}, video_control)
+                                         {name: layout(CASES, name) for name in COMMON})
     result[PRICES] = prices.render(assets=styles_and_scripts(PRICES),
                                    **{name: layout(PRICES, name) for name in COMMON})
     for path, spec in services():
