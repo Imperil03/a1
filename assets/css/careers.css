@@ -331,6 +331,44 @@
   background: var(--surface-panel);
 }
 .careers-page #team .section-heading { margin-bottom: var(--section-heading-gap); }
+.careers-page #team .section-heading > .project-team-intro {
+  margin-top: clamp(10px, .9 * var(--layout-vw), 18px);
+}
+.careers-page #team .project-team-intro > p {
+  display: flex;
+  align-items: center;
+  gap: .36em;
+  color: var(--people-accent);
+  font-size: min(var(--type-subheading), 6.7 * var(--layout-vw));
+  font-weight: 570;
+  letter-spacing: -.03em;
+  line-height: 1.16;
+}
+.careers-page #team .project-team-intro > p::after {
+  content: "";
+  flex: none;
+  width: 1.48em;
+  aspect-ratio: 1;
+  background: url("../careers/hello.svg") center / contain no-repeat;
+  transform-origin: 58% 85%;
+}
+@media (min-width: 821px) {
+  .careers-page #team .section-heading > .project-team-intro {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .careers-page #team-title[data-heading-reveal="done"] + .project-team-intro > p::after {
+    animation: team-hello .9s ease-in-out;
+  }
+}
+@keyframes team-hello {
+  20% { transform: rotate(22deg); }
+  40% { transform: rotate(-11deg); }
+  60% { transform: rotate(18deg); }
+  80% { transform: rotate(-4deg); }
+}
 .careers-page #team .people-grid :is(.person-photo, .person-placeholder) { aspect-ratio: 1.12; }
 .careers-page #team .person-photo--kirillov img { object-position: 50% 31%; }
 .careers-page #team .people-grid .person-placeholder { font-size: clamp(54px, 5.7 * var(--layout-vw), 106px); }
