@@ -352,10 +352,13 @@ class ServiceTests(TestCase):
         for href in ('tel:' + info['phone'], 'mailto:' + info['email'], info['telegram'], info['max']):
             self.assertIn(href, page.links)
         self.assertIn('mailto:hr@a1-reklama.ru?subject=', source)
+        billing = source.split('id="documents-title"', 1)[1].split('</section>', 1)[0]
+        self.assertLess(billing.index('href="tel:'), billing.index('href="mailto:'))
+        self.assertIn('доб. 5', billing)
+        self.assertIn('mailto:iavdonenkova@a1-reklama.ru?subject=', billing)
         for slug, office in info['offices'].items():
             self.assertIn(slug, page.ids)
             self.assertIn('map-' + slug, page.ids)
-            self.assertIn(office['address'].replace('улица ', 'ул. ', 1), source)
             self.assertIn('tel:' + office.get('phone', info['phone']), page.links)
             block = source.split(f'id="map-{slug}"', 1)[1].split('</figure>', 1)[0]
             self.assertIn('loading="lazy"', block)
@@ -363,7 +366,11 @@ class ServiceTests(TestCase):
             address = office['address'].replace('улица ', 'ул. ', 1)
             if office.get('details'):
                 address += ', ' + office['details']
-            self.assertIn(f"<figcaption>{office['city']} · {address}", block)
+            card = source.split(f'id="{slug}"', 1)[1].split('</article>', 1)[0]
+            self.assertIn(f'>{escape(address)}</span>', card)
+            self.assertIn(f'title="2ГИС — {office["city"]}, {escape(address)}"', block)
+            self.assertNotIn(escape(address), block.split('</iframe>', 1)[1])
+            self.assertIn('Коснитесь карты для управления', block)
             self.assertIn('https://platform.2gis.ru/api/map-constructor/widget?data=', block)
             encoded = block.split('widget?data=', 1)[1].split('"', 1)[0]
             config = json.loads(zlib.decompress(urlsafe_b64decode(encoded + '===')))

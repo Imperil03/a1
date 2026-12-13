@@ -73,29 +73,38 @@
   font-size: var(--type-copy);
   text-wrap: balance;
 }
-.contacts-direct { margin: 26px 0; }
-.contacts-direct .copy-line + .copy-line { margin-top: 8px; }
-.contacts-direct a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.24; }
-.contacts-phone {
+.contacts-direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px clamp(16px, 1.45 * var(--layout-vw), 28px);
+  margin: clamp(26px, 1.85 * var(--layout-vw), 36px) 0 26px;
+}
+.contacts-direct > .copy-line:first-child { flex-basis: 100%; }
+.contacts-phone, .billing-phone, .contacts-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.24;
+}
+.contacts-phone, .billing-phone {
   font-size: var(--type-metric);
   letter-spacing: -.03em;
   font-weight: 580;
 }
 .contacts-email {
-  color: var(--contacts-link);
-  font-size: var(--type-item-title);
-  letter-spacing: -.02em;
-  text-decoration-color: transparent;
+  color: var(--text-body);
+  font-size: var(--type-card-copy);
+  letter-spacing: -.01em;
 }
 .contacts-hours {
-  margin-top: 14px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   color: var(--muted);
   font-size: var(--type-card-copy);
 }
-.contacts-hours svg { width: 1.2em; height: 1.2em; color: var(--action); }
+.contacts-hours svg { width: 1.1em; height: 1.1em; }
 .channel-actions {
   display: flex;
   flex-wrap: wrap;
@@ -177,7 +186,7 @@
   grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
   gap: var(--contacts-columns);
 }
-.contacts-offices { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.contacts-offices { display: grid; grid-auto-rows: 1fr; gap: clamp(14px, 1.1 * var(--layout-vw), 22px); }
 .office {
   display: grid;
   position: relative;
@@ -185,7 +194,7 @@
   grid-template-columns: 1fr auto;
   align-content: center;
   align-items: center;
-  gap: 2px 12px;
+  gap: clamp(2px, 2 * var(--layout-vw) - 26px, 14px) 12px;
   min-width: 0;
   padding: 16px clamp(20px, 1.8 * var(--layout-vw), 40px);
   background: var(--paper);
@@ -232,42 +241,46 @@
 .office-phone { grid-column: 1/-1; justify-self: start; letter-spacing: -.01em; }
 
 /* Карточки и ссылки подвала переключают виджет с меткой выбранного офиса. */
-.office-maps { min-width: 0; }
+.office-maps { min-width: 0; container-type: inline-size; }
 .office-map {
-  display: grid;
+  position: relative;
   height: 100%;
-  grid-template-rows: minmax(340px, 1fr) auto;
+  /* Карта занимает всю высоту карточек, на широком экране держит пропорцию 16:9. */
+  min-height: 400px;
+  min-height: max(400px, 56.25cqi);
   border-radius: var(--contacts-radius);
-  background: var(--paper);
+  background: var(--surface-strong);
   scroll-margin-top: 76px;
 }
 .office-map:focus { outline: none; }
 .office-maps:not([data-enhanced]) .office-map:not(:first-child,:target),
 .office-maps:not([data-enhanced]):has(:target) .office-map:not(:target) { display: none; }
 .map-frame {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
-  background: var(--surface-strong);
-  border-radius: var(--contacts-radius) var(--contacts-radius) 0 0;
-}
-.office-map figcaption {
-  padding: 16px 22px;
-  font-size: var(--type-card-copy);
-  font-weight: 550;
+  border-radius: inherit;
 }
 .map-hint { display: none; }
 @media (pointer: coarse) {
   .office-maps[data-enhanced] .office-map:not(.is-interactive) .map-frame { pointer-events: none; }
-  .office-maps[data-enhanced] .map-hint {
+  .office-maps[data-enhanced] .office-map:not(.is-interactive) .map-hint {
     display: block;
-    margin-top: 4px;
-    color: var(--muted);
+    position: absolute;
+    inset: 12px 12px auto;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin-inline: auto;
+    padding: 7px 12px;
+    color: var(--text-body);
+    background: var(--paper);
+    border-radius: 10px;
+    text-align: center;
     font-size: 14px;
-    font-weight: 400;
+    pointer-events: none;
   }
-  .office-map.is-interactive .map-hint { visibility: hidden; }
 }
 
 /* Бухгалтерия, основные сведения и полная таблица */
@@ -285,15 +298,8 @@
 .billing { background: var(--surface-panel); }
 .billing h2, .company-summary h2 { margin-bottom: 12px; }
 .billing-channels { margin-block: 18px 12px; }
-.billing-channels a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: var(--type-card-title);
-  font-weight: 500;
-  letter-spacing: -.02em;
-}
-.billing-channels [href^="mailto:"] { display: inline-block; align-content: center; color: var(--contacts-link); }
+.billing-phone { font-size: var(--type-card-title); letter-spacing: -.02em; }
+.billing-edo { font-size: var(--type-card-copy); color: var(--muted); }
 .company-summary { border: 1px solid var(--surface-line); background: white; }
 .company-numbers {
   display: flex;
@@ -419,7 +425,6 @@
 @media (max-width: 1199px) {
   .contacts-offices { gap: 12px; }
   .office { padding: 14px 18px; }
-  .office-map figcaption { padding: 12px 18px; }
 }
 @media (max-width: 1050px) {
   .contacts-person { gap: 16px; }
@@ -429,7 +434,6 @@
   .channel-actions .button { font-size: 16px; padding-inline: 12px; gap: 8px; }
   .company-numbers { display: grid; margin-bottom: 12px; }
   .company-numbers > div { justify-content: space-between; }
-  .billing-channels a { font-size: 19px; }
 }
 @media (min-width: 760px) and (max-width: 920px) {
   .contacts-hero { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
@@ -442,7 +446,6 @@
   .office-select { font-size: 14px; gap: 5px; }
   .contacts-documents { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .company-download { font-size: 15px; padding-inline: 12px; }
-  .billing-channels [href^="mailto:"] { font-size: 17px; }
 }
 @media (max-width: 759px) {
   .contacts-page {
@@ -456,11 +459,9 @@
   .contacts-intro { padding-top: 0; }
   .contacts-path { margin-bottom: 8px; }
   .contacts-lead { margin-top: 16px; font-size: 17px; }
-  .contacts-direct { margin: 18px 0 22px; }
-  .contacts-direct .copy-line + .copy-line { margin-top: 4px; }
+  .contacts-direct { margin: 18px 0 20px; gap: 0 12px; }
+  .contacts-direct .copy-line { gap: 0; }
   .contacts-phone { font-size: clamp(25px, 7.15 * var(--layout-vw), 32px); }
-  .contacts-email { font-size: 21px; }
-  .contacts-hours { margin-top: 8px; font-size: 16px; }
   .channel-actions { gap: 10px; }
   .channel-actions .button { min-height: 50px; padding: 12px; }
   .contacts-person {
@@ -476,11 +477,10 @@
   .office-select { font-size: 14px; gap: 4px; }
   .office address { justify-content: space-between; }
   .office-phone { font-size: 18px; }
-  .office-map { grid-template-rows: clamp(300px, 44svh, 360px) auto; scroll-margin-top: 24px; }
-  .office-map figcaption { padding: 14px 16px; }
+  .office-map { min-height: clamp(320px, 54svh, 440px); scroll-margin-top: 24px; }
   .billing h2, .company-summary h2 { margin-bottom: 10px; }
   .billing-channels { margin-block: 10px; }
-  .billing-channels a { font-size: 18px; }
+  .billing-phone { font-size: var(--type-emphasis); }
   .company-numbers { margin-block: 10px 14px; }
   .company-numbers > div { justify-content: start; }
   .contacts-careers p { margin-top: 8px; }
@@ -523,7 +523,11 @@
   .company-details .copy-line { justify-content: space-between; }
   #all-requisites { border: 0; padding-inline: 0; }
   .billing-channels .copy-line { gap: 0; }
-  .billing-channels [href^="mailto:"] { font-size: clamp(16px, 4.35 * var(--layout-vw), 18px); }
+}
+@media (min-width: 360px) and (max-width: 409px) {
+  .contacts-direct { column-gap: 0; justify-content: space-between; }
+  .contacts-hours { font-size: var(--type-caption); letter-spacing: -.01em; }
+  .contacts-hours svg { display: none; }
 }
 @media (max-width: 389px) {
   .contacts-page { --contacts-inset: 16px; }
@@ -542,7 +546,7 @@
   .office-select { font-size: 13px; }
   .contacts-person strong { font-size: 19px; }
   .contacts-person figcaption span { font-size: 14px; }
-  .billing-channels [href^="mailto:"] { font-size: 15px; }
+  .billing-channels .contacts-email { letter-spacing: -.02em; }
 }
 @media (max-height: 500px) {
   .contacts-quick { display: none; }

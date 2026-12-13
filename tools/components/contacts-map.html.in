@@ -2,5 +2,5 @@
   <iframe class="map-frame" loading="lazy" allowfullscreen
           title="2ГИС — {city}, {address}"
           src="https://platform.2gis.ru/api/map-constructor/widget?data={map_data}"></iframe>
-  <figcaption>{city} · {address}<span class="map-hint">Коснитесь карты для управления</span></figcaption>
+  <figcaption class="map-hint">Коснитесь карты для управления</figcaption>
 </figure>

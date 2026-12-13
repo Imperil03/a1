@@ -10,7 +10,7 @@
     <link rel="icon" href="../assets/favicon.svg">
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=8f45f9ae2d">
-    <link rel="stylesheet" href="../assets/css/contacts.css?v=f2332f30ed">
+    <link rel="stylesheet" href="../assets/css/contacts.css?v=58d8fec14c">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=2003b8caa9"></script>
@@ -318,13 +318,13 @@
               <iframe class="map-frame" loading="lazy" allowfullscreen
                       title="2ГИС — Сургут, ул. Маяковского, 57, ТЦ «Гулливер», офис 590"
                       src="https://platform.2gis.ru/api/map-constructor/widget?data=eJxFkEFvm0AQhf_L5GiUjg12C1IP9jrBdvFq13XUkioHwm7ItuClywIxFv89AqvpXEZ6781o5ruANkIaKUKpC2mNkhUEvy5gz6WEAO5lYmsjwYHS6FIaO_oXsMrmg8-Pd1_BASGr1KjSKn2CANhmOWEbimnh14_dfLX_7vKCEh_jiFsRLjFyh062lFiMzCET5BNGPw8ZDQkjfic2u-a5SCeM-C37_dYyS14xZoeMkm7sqs0wZrw-exnuOl7RkGFkeGPJGeMNry2ZYMR4o9qMHtNqS4nCb3HW_m34Hz9cY9Tw2iceRtd7WlMNmQnGR17TcLVdP8z367ZJ197wXKpzbSCAG-F6LvrgQLc9CfkGwRT_Ve9AdgV4HvFc6TGtTnbcoI1Qp8SOcD-7t94MvdnMWUxvZ4vFF5w_9f2TA0VSMl2pK8UL5ImF4CPiQD7I_4eh07qAYLroHahSo_P8x6uU-eOoviR5Jft3IFyXig"></iframe>
-              <figcaption>Сургут · ул. Маяковского, 57, ТЦ «Гулливер», офис 590<span class="map-hint">Коснитесь карты для управления</span></figcaption>
+              <figcaption class="map-hint">Коснитесь карты для управления</figcaption>
             </figure>
             <figure class="office-map" id="map-tyumen" tabindex="-1" aria-label="Карта офиса, Тюмень">
               <iframe class="map-frame" loading="lazy" allowfullscreen
                       title="2ГИС — Тюмень, ул. 30 лет Победы, 38, строение 10"
                       src="https://platform.2gis.ru/api/map-constructor/widget?data=eJxFkF9vgjAUxb_L3aONK0NUSPaAzaYulRTmMnXxgdHa1YAlpf7D8N0XMW735STnnHsefhfQhgsj-FjoQlijRAXB1wXsuRQQwKtI7d4IQFAaXQpj2_wCVtn8msfzl2dAwEWVGVVapXcQAJuEHTaJcFb4-1XtjWbvblxExMdLGls-DjF1r0qmEbGYmkRy8ojpIpHRmDDi13zydvgusg4j_pFtT0dmicLLQXyIiIOpm2zJUeIli_fnnpzVocT0cN_bYDqIK37tzRN1PspZLatpNB7hJU1kRDqYLuIDJz1MP-RsHg6pG3YAQaZzbSCAB-72XOwDgnq64-IEgYPv1yCQN0jnFsGNENNqZ9sFbbjapbYF2Pe6Xt_z_CHyBl3nyfN8Z900awRFWjJdqRupC-SpheCvgiC_2v_PUGtdQOD0GwRVZnSef_4Ika9ad5PmlWh-AdfjjNw"></iframe>
-              <figcaption>Тюмень · ул. 30 лет Победы, 38, строение 10<span class="map-hint">Коснитесь карты для управления</span></figcaption>
+              <figcaption class="map-hint">Коснитесь карты для управления</figcaption>
             </figure>
           </div>
         </div>
@@ -335,10 +335,10 @@
           <h2 id="documents-title">Документы и оплата</h2>
           <p>По договорам, счетам и закрывающим документам.</p>
           <div class="billing-channels">
-            <div class="copy-line"><a data-copy="почту бухгалтерии" href="mailto:iavdonenkova@a1-reklama.ru?subject=%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%20%D0%B8%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B0">iavdonenkova@a1-reklama.ru</a></div>
-            <a href="tel:+73462758252">+7 (3462) 75-82-52, доб. 5</a>
+            <a class="billing-phone" href="tel:+73462758252">+7 (3462) 75-82-52, доб. 5</a>
+            <div class="copy-line"><a class="contacts-email" data-copy="почту бухгалтерии" href="mailto:iavdonenkova@a1-reklama.ru?subject=%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B%20%D0%B8%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B0">iavdonenkova@a1-reklama.ru</a></div>
           </div>
-          <p>ЭДО: Контур.Диадок</p>
+          <p class="billing-edo">ЭДО: Контур.Диадок</p>
         </section>
 
         <section class="company-summary" aria-labelledby="requisites-title">
