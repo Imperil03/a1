@@ -484,20 +484,20 @@ class ServiceTests(TestCase):
         self.assertNotIn('data-search-example', source)
         story = source.split('class="sc-search-story"', 1)[1].split('</section>', 1)[0]
         journey = dict(services())[SEO]['journey']
-        self.assertEqual(len(journey['items']), 3)
-        self.assertEqual(story.count('aria-controls="seo-search-preview"'), 3)
-        self.assertEqual(story.count('aria-pressed="true"'), 1)
-        self.assertEqual(story.count('aria-hidden="false" data-view='), 1)
-        self.assertEqual(len({row['title'] for row in journey['items']}), 3)
-        for item in journey['items']:
-            self.assertIn(escape(item['query']), story)
-            self.assertEqual(story.count(escape(item['title'])), 1)
-            self.assertIn(escape(item['snippet']), story)
-        self.assertIn('assets/service-seo/kitchen.webp', story)
-        self.assertIn(escape(journey['example']['caption']), story)
+        video = journey['video']
         self.assertIn(escape(journey['intro']), story)
-        for removed in ('sc-search-play', 'sc-search-queries', 'sc-search-conclusion',
-                        'Повторить', 'Пауза', '<h3'):
+        self.assertEqual(story.count('<video '), 1)
+        self.assertIn('muted loop playsinline preload="none" data-wait-for-view', story)
+        self.assertIn(f'aria-label="{escape(video["label"])}"', story)
+        self.assertIn('угловая кухня на 6 м²', story)
+        self.assertIn('с третьего места на первое', story)
+        self.assertIn('отправляет заявку', story)
+        for key, attr in [('mp4', 'src'), ('poster', 'poster')]:
+            path = video[key]
+            self.assertIn(f'{attr}="../../{path}?v={version(path)}"', story)
+            self.assertNotIn(path, opening)
+        for removed in ('sc-search-options', 'sc-search-queries', 'sc-search-conclusion',
+                        ' controls', ' autoplay', 'Повторить', 'Пауза', '<button', '<h3'):
             self.assertNotIn(removed, story)
         self.assertEqual(page.menu, [
             'seo-formats-title', 'seo-growth-title', 'seo-assessment-title', 'service-cases-title',

@@ -1,42 +1,7 @@
 <div class="sc-search-story">
   {intro}
-  <figure class="sc-search-preview">
-    <figcaption>
-      <span>{caption}</span>
-      <span class="sc-search-options" hidden>
-{queries}
-      </span>
-    </figcaption>
-    <div class="sc-search-window" id="seo-search-preview">
-      <div class="sc-search-field">
-        <span>{query}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      </div>
-      <div class="sc-search-match">
-        <span class="sc-search-badge">{badge}</span>
-        <div class="sc-search-brand">
-          <svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M-15 -2L0 -15 15 -2V13H-15ZM-4 13V2H4V13"/></svg>
-          {brand}
-        </div>
-        <div class="sc-search-pages">
-{results}
-        </div>
-        <div class="sc-search-thumb" aria-hidden="true">
-          <img src="{image}" alt="" width="860" height="646" loading="lazy" decoding="async">
-          <svg viewBox="0 0 104 104">
-            <g transform="rotate(-9 52 52)">
-              <rect x="23" y="10" width="58" height="84" rx="8" fill="currentColor"/>
-              <rect x="31" y="18" width="42" height="23" rx="3" fill="white"/>
-              <path d="M35 51h1m14 0h1m14 0h1M35 64h1m14 0h1M35 77h1m14 0h1" stroke="white" stroke-width="7"/>
-              <path d="M66 64v13" stroke="var(--choice-accent)" stroke-width="8"/>
-              <path d="M55 36V23h5a4 4 0 0 1 0 8h-7m0 3h7" stroke-width="2"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-      <ul class="sc-search-others" aria-hidden="true">
-{others}
-      </ul>
-    </div>
-  </figure>
+  <div class="sc-search-preview">
+    <video muted loop playsinline preload="none" data-wait-for-view aria-label="{label}"
+           width="{width}" height="{height}" poster="{poster}" src="{film}"></video>
+  </div>
 </div>

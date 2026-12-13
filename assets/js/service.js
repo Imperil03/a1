@@ -8,7 +8,7 @@
   function initMedia() {
     const players = new Map();
     // На телефоне завязка сюжета не должна пройти, пока виден только верх ролика.
-    const heroThreshold = document.querySelector('.service-reel video[data-wait-for-view]') ? .85 : 0;
+    const filmThreshold = .85;
     const observer = canObserve && new IntersectionObserver(entries => {
       for (const entry of entries) {
         const state = players.get(entry.target);
@@ -16,7 +16,7 @@
         state.ready = entry.intersectionRatio >= state.threshold;
         state.sync();
       }
-    }, {threshold: heroThreshold ? [0, exampleThreshold, heroThreshold] : [0, exampleThreshold]});
+    }, {threshold: [0, exampleThreshold, filmThreshold]});
 
     function register(container, example) {
       if (!container) return;
@@ -24,7 +24,8 @@
       const control = example ? container : container.querySelector('.showreel-control');
       const title = control?.dataset.filmLabel || 'видео';
       const summaryStart = Number(film.dataset.summaryStart);
-      const threshold = example || container.querySelector('.sc-playback') ? exampleThreshold : heroThreshold;
+      const threshold = film.hasAttribute('data-wait-for-view') ? filmThreshold
+        : (example || container.querySelector('.sc-playback') ? exampleThreshold : 0);
       const state = { visible: !canObserve, ready: false, threshold, sync };
       // Автопауза при уходе с экрана не отменяет выбор зрителя.
       let manualPause = false;
@@ -81,7 +82,7 @@
       update();
     }
 
-    register(document.querySelector('.service-reel'), false);
+    document.querySelectorAll('.service-reel, .sc-search-preview').forEach(player => register(player, false));
     register(document.querySelector('.demand-film'), true);
     document.addEventListener('visibilitychange', () => players.forEach(state => state.sync()));
     reduced.addEventListener('change', () => {

@@ -75,89 +75,6 @@
     layout();
   }
 
-  // Один показ трёх запросов. После ручного выбора остаёмся на выбранной странице.
-  function searchStory(story) {
-    const chooser = story.querySelector('.sc-search-options');
-    const options = [...chooser.querySelectorAll('button')];
-    const pages = [...story.querySelectorAll('.sc-search-pages > div')];
-    const field = story.querySelector('.sc-search-field span');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0;
-    let visible = false;
-    let automatic = true;
-    let timer;
-
-    function render() {
-      clearTimeout(timer);
-      const query = options[index].getAttribute('aria-label');
-      const playing = automatic && !reduced.matches && visible && !document.hidden;
-      options.forEach((button, i) => {
-        button.setAttribute('aria-pressed', String(i === index));
-        pages[i].setAttribute('aria-hidden', String(i !== index));
-      });
-      story.classList.remove('is-revealing');
-      story.classList.toggle('is-typing', playing);
-      if (!playing) {
-        field.textContent = query;
-        return;
-      }
-      let length = 0;
-      function type() {
-        field.textContent = query.slice(0, ++length);
-        if (length < query.length) {
-          timer = setTimeout(type, 35);
-          return;
-        }
-        story.classList.remove('is-typing');
-        story.classList.add('is-revealing');
-        if (index === options.length - 1) {
-          automatic = false;
-          return;
-        }
-        timer = setTimeout(() => {
-          index++;
-          render();
-        }, 3800);
-      }
-      type();
-    }
-
-    function choose(i) {
-      index = i;
-      automatic = false;
-      render();
-    }
-    options.forEach((button, i) => {
-      button.addEventListener('click', () => choose(i));
-      button.addEventListener('focus', () => {
-        if (automatic && button.matches(':focus-visible')) choose(index);
-      });
-      button.addEventListener('keydown', event => {
-        const next = {
-          ArrowLeft: (i + options.length - 1) % options.length,
-          ArrowRight: (i + 1) % options.length,
-          Home: 0, End: options.length - 1
-        }[event.key];
-        if (next === undefined) return;
-        event.preventDefault();
-        choose(next);
-        options[next].focus();
-      });
-    });
-    chooser.hidden = false;
-    if (!('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      const inView = entry.intersectionRatio >= .5;
-      if (inView === visible) return;
-      visible = inView;
-      render();
-    }, {threshold: .5});
-    observer.observe(story.querySelector('.sc-search-window'));
-    reduced.addEventListener('change', render);
-    document.addEventListener('visibilitychange', render);
-    render();
-  }
-
   // Примеры полностью читаются без движения. Анимация один раз при входе в экран.
   function initExamples() {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -171,7 +88,6 @@
     document.querySelectorAll('[data-seo-reveal]').forEach(el => observer.observe(el));
   }
 
-  document.querySelectorAll('.sc-search-story').forEach(searchStory);
   initExamples();
   document.querySelectorAll('[data-needs]').forEach(solutions);
 })();

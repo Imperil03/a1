@@ -1,5 +1,5 @@
 // node tools/seo-film/render.cjs, нужны Playwright с Chromium и ffmpeg с libx264.
-// Без параметра --encode рендерятся только контрольные кадры в .tmp/seo-frames/.
+// Для блока «Как работает SEO» укажите --process. Без --encode сохраняются только контрольные кадры.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -8,7 +8,28 @@ const { once } = require('node:events');
 
 const root = path.resolve(__dirname, '../..');
 const assets = path.join(root, 'assets/service-seo');
-const frames = path.join(root, '.tmp/seo-frames');
+const processFilm = process.argv.includes('--process');
+const film = processFilm
+  ? {
+      name: 'search-process',
+      script: 'process.js',
+      width: 1080,
+      height: 900,
+      poster: 5.55,
+      frames: [
+        0, 1.3, 2.6, 3.25, 4.2, 5.55, 6.55, 7.7, 8.55, 9.85, 10.6, 11.8, 13.64, 14.55, 15.26, 16.08, 16.75,
+        17.65, 18.8, 19.85, 20.7, 21.85, 23.45,
+      ],
+    }
+  : {
+      name: 'hero-search',
+      script: 'scene.js',
+      width: 960,
+      height: 1200,
+      poster: 9.7,
+      frames: [0.35, 1.9, 3.85, 5.7, 7.5, 8.55, 10.7, 12.5, 14.45, 16.3, 18.2, 19.75, 21.15, 22.7],
+    };
+const frames = path.join(root, processFilm ? '.tmp/seo-process' : '.tmp/seo-frames');
 const data = (file) => fs.readFileSync(path.join(root, file)).toString('base64');
 
 async function render() {
@@ -18,12 +39,14 @@ async function render() {
     await page.setContent(
       '<style>@font-face{font-family:Onest;font-weight:100 900;src:url(data:font/woff2;base64,' +
         data('assets/onest-variable.woff2') +
-        ')}</style><canvas width="960" height="1200"></canvas>' +
+        ')}</style>' +
+        `<canvas width="${film.width}" height="${film.height}"></canvas>` +
         '<img src="data:image/webp;base64,' +
         data('assets/service-seo/kitchen.webp') +
         '">'
     );
-    await page.addScriptTag({ path: path.join(__dirname, 'scene.js') });
+    await page.addScriptTag({ path: path.join(__dirname, 'drawing.js') });
+    await page.addScriptTag({ path: path.join(__dirname, film.script) });
     const seconds = await page.evaluate(async () => {
       await document.fonts.load('600 44px Onest');
       await img.decode();
@@ -34,12 +57,12 @@ async function render() {
       return Buffer.from(url.split(',')[1], 'base64');
     }
     fs.mkdirSync(frames, { recursive: true });
-    for (const t of [0.35, 1.9, 3.85, 5.7, 7.5, 8.55, 10.7, 12.5, 14.45, 16.3, 18.2, 19.75, 21.15, 22.7]) {
+    for (const t of film.frames) {
       fs.writeFileSync(path.join(frames, t + '.jpg'), await frame(t));
     }
     if (!process.argv.includes('--encode')) return;
     const fps = 30;
-    const tmp = path.join(frames, 'hero-search.mp4');
+    const tmp = path.join(frames, film.name + '.mp4');
     const encoder = spawn(
       process.env.FFMPEG || 'ffmpeg',
       [
@@ -55,7 +78,7 @@ async function render() {
         '-i',
         '-',
         '-vf',
-        'scale=960:1200:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709',
+        `scale=${film.width}:${film.height}:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709`,
         '-pix_fmt',
         'yuv420p',
         '-c:v',
@@ -87,8 +110,8 @@ async function render() {
     encoder.stdin.end();
     const [code] = await done;
     if (code) throw Error('Ошибка кодирования');
-    fs.copyFileSync(tmp, path.join(assets, 'hero-search.mp4'));
-    fs.writeFileSync(path.join(assets, 'hero-search.webp'), await frame(9.7, 'image/webp'));
+    fs.copyFileSync(tmp, path.join(assets, film.name + '.mp4'));
+    fs.writeFileSync(path.join(assets, film.name + '.webp'), await frame(film.poster, 'image/webp'));
     console.log(seconds + ' с, ' + fs.statSync(tmp).size + ' байт');
   } finally {
     await browser.close();

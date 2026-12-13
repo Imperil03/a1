@@ -57,22 +57,10 @@ def image_url(path, root):
 
 
 def journey(section, heading_id, root):
-    example = section['example']
-    queries, results = [], []
-    for i, item in enumerate(section['items']):
-        query = esc(item['query'])
-        queries.append(f'<button type="button" aria-pressed="{str(i == 0).lower()}" '
-                       f'aria-controls="seo-search-preview" aria-label="{query}" title="{query}"></button>')
-        results.append(f'''<div aria-hidden="{str(i != 0).lower()}" data-view="{esc(item['view'])}">
-  <strong>{esc(item['title'])}</strong>
-  <p>{esc(item['snippet'])}</p>
-</div>''')
-    others = [f'<li>{esc(title)}</li>' for title in example['others']]
-    return component('service-search', intro=heading(section, heading_id), queries=lines(queries, 8),
-                     caption=esc(example['caption']), query=esc(section['items'][0]['query']),
-                     brand=esc(example['brand']), badge=esc(example['badge']),
-                     image=image_url(example['image'], root), results=lines(results, 10),
-                     others=lines(others, 8))
+    movie = section['video']
+    return component('service-search', intro=heading(section, heading_id),
+                     label=esc(movie['label']), width=movie['width'], height=movie['height'],
+                     poster=image_url(movie['poster'], root), film=image_url(movie['mp4'], root))
 
 
 def models(section, heading_id, root):
