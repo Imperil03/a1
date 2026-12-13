@@ -31,9 +31,8 @@ def platform_html(item, prefix):
     return f'<li>{start}{logo}<span>{escape(item["name"])}</span>{rating}{end}</li>'
 
 
-def card_html(item, platform, prefix, direct, index):
+def card_html(item, platform, prefix, direct):
     author = escape(item['author'])
-    initials = escape(''.join(part[0] for part in item['author'].split()[:2]))
     stars = image(prefix, 'stars-five.svg', (108, 20), '5 из 5')
     stamp = f'<time datetime="{escape(item["date"])}">{escape(item["display_date"])}</time>'
     logo = image(prefix, platform['icon'], (18, 18))
@@ -49,10 +48,7 @@ def card_html(item, platform, prefix, direct, index):
     href = cite if direct else escape(platform['url'])
     label = escape(platform['direct_label'] if direct else platform['source_label'])
     return f'''          <li class="review-card">
-            <header class="review-author">
-              <span class="review-initials" data-tone="{index % 3}" aria-hidden="true">{initials}</span>
-              <div class="review-meta"><strong>{author}</strong>{stars}{stamp}</div>
-            </header>
+            <header class="review-meta"><strong>{author}</strong>{stars}{stamp}</header>
             <blockquote class="review-excerpt" cite="{cite}">{quote}</blockquote>
             <div class="review-actions">
               <a class="review-source" href="{href}">{logo}{label}{ARROW}</a>{disclosure}
@@ -65,8 +61,8 @@ def render_reviews(page, data):
     platforms = data['platforms']
     sources = '\n'.join('            ' + platform_html(p, prefix) for p in platforms.values())
     direct = set(page.get('direct_sources', []))
-    cards = '\n'.join(card_html(item, platforms[item['platform']], prefix, item['cite'] in direct, index)
-                      for index, item in enumerate(data['reviews']))
+    cards = '\n'.join(card_html(item, platforms[item['platform']], prefix, item['cite'] in direct)
+                      for item in data['reviews'])
     more = ''
     if page.get('all_reviews'):
         more = f'\n      <a class="text-link service-all-reviews" href="{prefix}prototype/company/reviews/">Все отзывы</a>'

@@ -138,6 +138,7 @@
 }
 
 #reviews .review-card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--review-gap);
@@ -154,34 +155,10 @@
 
 #reviews .review-card[hidden], #reviews .review-navigation[hidden] { display: none; }
 
-#reviews .review-author {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, .88vw, 18px);
-}
-
-#reviews .review-initials {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: clamp(40px, 3.18vw, 54px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ede6f6;
-  color: #533665;
-  font-size: clamp(15px, 1.11vw, 20px);
-  font-weight: 550;
-  letter-spacing: -.03em;
-}
-
-#reviews .review-initials[data-tone="1"] { background: #ffeadb; color: #913206; }
-#reviews .review-initials[data-tone="2"] { background: #e1f0eb; color: #235847; }
-
 #reviews .review-meta {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 8px;
-  flex: 1;
   min-width: 0;
 }
 
@@ -326,16 +303,11 @@
 }
 
 /* Переносим дату к звёздам, когда имя и дата перестают помещаться рядом. */
-@media (max-width: 500px), (min-width: 701px) and (max-width: 880px), (min-width: 1151px) and (max-width: 1320px) {
+@container (max-width: 285px) {
   #reviews .review-meta { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   #reviews .review-meta strong { grid-column: 1 / -1; }
   #reviews .review-meta img { width: 68px; }
-  #reviews .review-meta time { grid-row: 2; align-self: center; justify-self: start; margin: 0; font-size: 13px; line-height: 1.15; }
-}
-
-@media (max-width: 365px) {
-  #reviews .review-meta time { grid-column: 1 / -1; grid-row: 3; }
-  #reviews .review-initials { width: 36px; }
+  #reviews .review-meta time { grid-row: 2; align-self: center; justify-self: end; margin: 0; font-size: 13px; line-height: 1.15; }
 }
 
 @media (max-width: 389px) {

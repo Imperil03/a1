@@ -293,8 +293,10 @@
       draw(path, path.phase);
     });
 
+    // Перед первым номером нет дорожки. Он проявляется при входе в область чтения.
+    const first = reduced.matches ? 1 : clamp((.96 - rects[0].top / innerHeight) / .16);
     steps.forEach((step, index) => {
-      const arrival = index ? clamp((paths[index - 1].phase - .65) / .35) : 1;
+      const arrival = index ? clamp((paths[index - 1].phase - .65) / .35) : first;
       step.style.setProperty('--arrival', arrival.toFixed(3));
     });
     list.classList.toggle('is-tracing', !reduced.matches);

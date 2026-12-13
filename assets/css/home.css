@@ -2060,6 +2060,19 @@ main>.system-demo>.system-inner {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Импульс сначала проявляет заголовок, затем описание. Текст остаётся на месте. */
+  .project-process.is-tracing {
+    --process-waiting: #757275;
+  }
+
+  .project-process.is-tracing .process-step h3 {
+    color: color-mix(in srgb, var(--ink) min(100%, var(--arrival) * 150%), var(--process-waiting));
+  }
+
+  .project-process.is-tracing .process-step p {
+    color: color-mix(in srgb, var(--text-body) max(0%, var(--arrival) * 140% - 40%), var(--process-waiting));
+  }
+
   .project-process.is-tracing .process-step::before {
     --port-color: color-mix(in srgb, var(--orange) calc(var(--arrival) * 100%), var(--surface-line));
   }
