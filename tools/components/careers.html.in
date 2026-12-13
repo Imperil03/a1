@@ -302,8 +302,8 @@
             <label>Телефон или Telegram <span aria-hidden="true">*</span>
               <input type="text" name="contact" autocomplete="tel" pattern=".*\S.*" required>
             </label>
-            <label>Электронная почта <span aria-hidden="true">*</span>
-              <input type="email" name="email" autocomplete="email" required>
+            <label>Электронная почта
+              <input type="email" name="email" autocomplete="email">
             </label>
           </div>
           <label>Ссылка на резюме или портфолио

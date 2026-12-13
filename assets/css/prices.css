@@ -2,7 +2,7 @@
 .prices-page .site-navigation > a[aria-current] { color: var(--action); }
 .prices-page #footer.a1-footer a[aria-current] { color: var(--footer-accent); }
 .prices-page main ::selection { background: #763c54; color: white; }
-.prices-page main :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+.prices-page main :focus-visible:not(select) { outline: 2px solid var(--action); outline-offset: 3px; }
 .prices-intro {
   padding-block: clamp(8px, 1 * var(--layout-vw), 22px) clamp(24px, 2 * var(--layout-vw), 40px);
   background: var(--hero-surface);
@@ -285,7 +285,6 @@ div.price-line .price-name { grid-column: 1 / 3; }
     border-width: 0 1.6px 1.6px 0;
     transform: rotate(45deg);
   }
-  .price-picker:focus-within { outline: 2px solid var(--action); outline-offset: 2px; }
   .price-picker select {
     position: absolute;
     inset: 0;

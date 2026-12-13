@@ -496,6 +496,9 @@ class ServiceTests(TestCase):
         self.assertIn('application', page.ids)
         self.assertIn('action="mailto:hr@a1-reklama.ru"', source)
         self.assertNotIn('type="file"', source)
+        self.assertRegex(source, r'<label>Электронная почта\s*<input type="email" name="email" autocomplete="email">')
+        for field in ('name', 'contact'):
+            self.assertRegex(source, rf'<input [^>]*name="{field}"[^>]*\brequired\b')
         self.assertEqual(source.count('href="./" aria-current="page">Вакансии'), 2)
         traits = source.split('id="fit-intro"', 1)[1].split('</ul>', 1)[0]
         self.assertEqual(traits.count('<li>'), 9)

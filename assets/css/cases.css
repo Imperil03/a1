@@ -17,7 +17,7 @@
   margin-inline: auto;
 }
 
-#cases :focus-visible {
+#cases :focus-visible:not(select) {
   outline: 3px solid var(--action);
   outline-offset: 4px;
 }
@@ -511,10 +511,12 @@
     padding: 0 28px 0 30px;
     color: var(--ink);
     border: 0;
+    border-radius: 6px;
     background: transparent;
     font: 500 16px/1.4 Onest, sans-serif;
     cursor: pointer;
   }
+  .cases-select select:focus { outline-offset: 2px; }
 }
 
 @media (hover: hover) {

@@ -361,6 +361,13 @@
   background: rgb(255 255 255 / 10%);
 }
 
+.letter-dialog__close:focus-visible,
+.letter-dialog__nav:focus-visible {
+  border-color: transparent;
+  outline: 2px solid var(--paper);
+  outline-offset: -2px;
+}
+
 .letter-dialog__body {
   display: grid;
   min-height: 0;
@@ -476,7 +483,7 @@
   }
 
   .letter-dialog {
-    width: 100vw;
+    width: 100%;
     height: 100dvh;
     max-height: none;
     border-radius: 0;

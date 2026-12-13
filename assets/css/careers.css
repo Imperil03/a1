@@ -14,7 +14,7 @@
   line-height: 1.5;
 }
 .careers-page main ::selection { background: #763c54; color: white; }
-.careers-page main :focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
+.careers-page main :focus-visible:not(:where(input, textarea, select)) { outline: 3px solid var(--action); outline-offset: 4px; }
 .careers-page main :where(p, li, dd) { text-wrap: pretty; }
 .careers-page main :where(h2, h3, h4, dt) {
   text-wrap: balance;
@@ -503,7 +503,7 @@ html:has(#career-dialog[open]) { overflow: hidden; }
 }
 .career-form textarea { resize: vertical; min-height: 88px; }
 .career-form input::placeholder { color: var(--muted); }
-.career-form :is(input, textarea):user-invalid { border-color: var(--career-link); }
+.career-form :is(input, textarea):user-invalid:not(:focus) { border-color: var(--career-link); }
 .career-form .career-actions { margin-top: 3px; gap: 10px 24px; }
 .career-form .button { min-height: 54px; font-size: 17px; padding: 14px 20px; }
 .mail-feedback:empty { display: none; }

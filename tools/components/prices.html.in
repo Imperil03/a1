@@ -30,7 +30,7 @@
             <div class="price-nav__links">
               {links}
             </div>
-            <div class="price-picker" hidden>
+            <div class="price-picker field-shell" hidden>
               <span aria-hidden="true"></span>
               <select aria-labelledby="price-nav-title"></select>
             </div>

@@ -69,6 +69,21 @@ button {
   cursor: pointer;
 }
 
+/* Фокус заменяет границу поля, сохраняя его размер. У составного поля рамку рисует обёртка. */
+.type-study input:where(:not([type]), [type="text"], [type="tel"], [type="email"],
+    [type="url"], [type="search"], [type="password"], [type="number"]):focus,
+.type-study :is(textarea, select):focus,
+.type-study .field-shell:focus-within {
+  border-color: transparent;
+  outline: 2px solid var(--action);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .type-study :is(input, textarea, select):focus,
+  .type-study .field-shell:focus-within { outline-color: Highlight; }
+}
+
 ul {
   margin: 0;
   padding: 0;
