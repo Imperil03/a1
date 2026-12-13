@@ -399,6 +399,9 @@ class ServiceTests(TestCase):
             with self.subTest(path=path):
                 source = read(path)
                 block = source.split('id="cases"', 1)[1].split('</section>', 1)[0]
+                if path != CASES:
+                    heading = 'Наши кейсы' if path == HOME else 'Избранные кейсы'
+                    self.assertIn(f'>{heading}</h2>', block)
                 page = Page(path)
                 order = []
                 selected = projects if path == CASES else projects[:6]

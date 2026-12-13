@@ -1,7 +1,7 @@
 <section{case_section} class="home-section cases-section" id="cases">
   <div class="section-inner">
     <header class="section-heading">
-      <h2{case_heading}>Избранные кейсы</h2>
+      <h2{case_heading}>{case_title}</h2>
     </header>
     <div class="case-grid">
       {cards}

@@ -88,8 +88,10 @@
 }
 
 /* Настройки общих компонентов только на главной. */
-/* На главной подборка выходит за пределы 1800 px, сохраняя боковые поля страницы. */
-.type-study.project-led #cases > .section-inner { max-width: none; }
+/* Подборка шире основной сетки. Боковые поля не входят в её 2400 px. */
+.type-study.project-led #cases > .section-inner {
+  max-width: calc(2400px + 2 * var(--type-gutter));
+}
 .type-study.project-led #cases .case-grid {
   gap: clamp(40px, 3.7 * var(--layout-vw), 68px) clamp(22px, 1.65 * var(--layout-vw), 32px);
 }
@@ -1697,7 +1699,7 @@ body.type-study #credentials > .section-inner {
 .system-map {
   --assembled: 1;
   width: 100%;
-  max-width: 700px;
+  max-width: 620px;
   margin: 0;
   justify-self: center;
 }
@@ -1717,8 +1719,8 @@ body.type-study #credentials > .section-inner {
   }
   .system-map {
     /* На небольших экранах оставляем достаточно места для подписей каналов. */
-    width: 85%;
-    min-width: min(520px, 100%);
+    width: 75%;
+    min-width: min(480px, 100%);
     justify-self: end;
   }
 }

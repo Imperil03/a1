@@ -141,6 +141,7 @@ def layout(page, name, spec=None):
         anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
             cards=indent(cases.render_projects(page), '      ').lstrip(),
+            case_title='Наши кейсы' if page == HOME else 'Избранные кейсы',
             case_section=f' aria-labelledby="{anchor}" data-source-section="{anchor}"' if anchor else '',
             case_heading=f' id="{anchor}"' if anchor else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)

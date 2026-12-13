@@ -6,7 +6,7 @@ import re
 from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW,
                       MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, version)
 
-# «Избранные кейсы» на главной и в услугах сохраняют согласованный объём.
+# Подборки на главной и в услугах сохраняют согласованный объём.
 FEATURED_LIMIT = 6
 TOPICS = {
     'seo': (SEO_URL, 'SEO-продвижение'),
