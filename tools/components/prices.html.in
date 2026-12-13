@@ -25,22 +25,19 @@
         </div>
       </header>
 
-      <section class="price-directory" aria-labelledby="price-filter-title">
+      <section class="price-directory" id="price-catalog" aria-labelledby="price-nav-title">
         <div class="container price-directory__layout">
-          <aside class="price-filter" data-price-filter>
-            <h2 id="price-filter-title">{filter_heading}</h2>
-            <div class="price-filter__controls" role="group" aria-labelledby="price-filter-title">
-              {filters}
+          <nav class="price-nav" aria-labelledby="price-nav-title">
+            <h2 id="price-nav-title">{nav_heading}</h2>
+            <div class="price-nav__links">
+              {links}
             </div>
-          </aside>
-          <div class="price-catalog" id="price-catalog" data-price-catalog>
-            <div class="price-tools" hidden>
-              <div class="price-picker">
-                <span aria-hidden="true"></span>
-                <select class="price-select" aria-labelledby="price-filter-title" aria-controls="price-catalog"></select>
-              </div>
-              <label class="price-density">Только цены<input type="checkbox" role="switch" aria-controls="price-catalog" autocomplete="off" checked></label>
+            <div class="price-picker" hidden>
+              <span aria-hidden="true"></span>
+              <select aria-labelledby="price-nav-title"></select>
             </div>
+          </nav>
+          <div class="price-catalog">
             {sections}
           </div>
         </div>
@@ -53,7 +50,7 @@
             {factors}
           </div>
           <div class="price-factors__note">
-            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 3.5h13L26 10v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 27V5a1.5 1.5 0 0 1 1-1.5ZM19 4v7h6M11 12h4m-4 5h6m-6 5h3"/><path d="m17.5 22 2 2 4-5"/></svg>
+            <h3>{note_heading}</h3>
             <p>{note}</p>
           </div>
         </div>

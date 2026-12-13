@@ -2,6 +2,7 @@
 from copy import deepcopy
 from runpy import run_path
 from unittest import TestCase, main
+from urllib.parse import parse_qs, urlsplit
 
 import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
@@ -93,15 +94,24 @@ class ServiceTests(TestCase):
     def test_prices(self):
         source = read(PRICES)
         page = Page(PRICES, source)
-        sections = data('prices')['sections']
-        rows = sum(len(section['items']) if 'items' in section else 1 for section in sections)
-        self.assertEqual(source.count('class="price-item__price"'), rows)
-        self.assertEqual(source.count('class="button price-item__order"'), rows)
-        self.assertEqual(source.count('href="' + data('prices')['telegram'] + '"'), rows)
+        spec = data('prices')
+        sections = spec['sections']
+        rows = [[item for group in section.get('groups', [section]) for item in group['items']]
+                for section in sections]
+        self.assertEqual([len(items) for items in rows], [13, 11, 4, 3, 2, 1, 6, 1, 1])
+        self.assertEqual(source.count('class="price-item__price"'), 42)
+        self.assertEqual(source.count('class="price-group"'), 8)
+        self.assertEqual(source.count('class="price-description"'), 39)
+        self.assertEqual(source.count('<summary class="price-line"'), 39)
+        self.assertEqual(source.count('class="price-more"'), 4)
+        self.assertNotIn('Только цены', source)
+        self.assertNotIn('Уточнить стоимость', source)
         self.assertNotIn('Найти услугу', source)
         self.assertNotIn('price-closing', source)
-        self.assertIn('role="switch" aria-controls="price-catalog" autocomplete="off" checked', source)
-        self.assertLess(source.index('class="price-tools"'), source.index('class="price-section"'))
+        requests = [urlsplit(link) for link in page.links if link.startswith(spec['telegram'] + '?')]
+        self.assertEqual(len(requests), len(sections))
+        for link, section in zip(requests, sections):
+            self.assertEqual(parse_qs(link.query), {'text': [spec['draft'].format(title=section['title'])]})
         self.assertLess(source.index('id="price-factors-title"'), source.index('id="contact-title"'))
         self.assertIn('data-contact-layout="dialogue"', source)
         for asset in ('css/contact.css', 'js/contact-stroke.js'):
@@ -109,11 +119,11 @@ class ServiceTests(TestCase):
         self.assertNotIn('Рассчитать стоимость проекта', source)
         self.assertEqual([s['id'] for s in sections[:3]], ['development', 'seo', 'ads'])
         self.assertEqual(sections[-1]['id'], 'complex')
-        self.assertEqual(source.count('data-price-filter-value='), len(sections) + 1)
-        self.assertEqual(source.count('class="price-section__heading"'), len(sections))
+        self.assertEqual(source.count('class="price-section"'), len(sections))
+        self.assertIn('href="#price-catalog"', source)
         for section in sections:
             self.assertIn('price-' + section['id'], page.ids)
-            self.assertIn(f'data-price-filter-value="{section["id"]}"', source)
+            self.assertIn(f'href="#price-{section["id"]}"', source)
         for path in (HOME, ABOUT, PRICES, *dict(services())):
             with self.subTest(path=path):
                 self.assertGreaterEqual(Page(path).links.count(BASE + PRICES_URL), 2)

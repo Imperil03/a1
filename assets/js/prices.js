@@ -1,87 +1,78 @@
 (() => {
   'use strict';
-  const filter = document.querySelector('[data-price-filter]');
-  const catalog = document.querySelector('[data-price-catalog]');
-  if (!filter || !catalog) return;
+  const directory = document.querySelector('.price-directory');
+  if (!directory) return;
 
-  const tools = catalog.querySelector('.price-tools');
-  const select = tools.querySelector('.price-select');
-  const selection = tools.querySelector('.price-picker span');
-  const density = tools.querySelector('.price-density input');
-  const sections = [...catalog.querySelectorAll('[data-price-section]')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = directory.querySelector('.price-nav');
+  const picker = nav.querySelector('.price-picker');
+  const select = picker.querySelector('select');
+  const label = picker.querySelector('span');
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = [...directory.querySelectorAll('.price-section')];
+  let active = -1;
+  let frame = 0;
 
-  // Без сценария остаются ссылки на все направления и полный текст прайса.
-  const buttons = Array.from(filter.querySelectorAll('a[data-price-filter-value]'), link => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.priceFilterValue = link.dataset.priceFilterValue;
-    button.textContent = link.textContent;
-    button.setAttribute('aria-controls', catalog.id);
-    select.add(new Option(link.textContent, button.dataset.priceFilterValue));
-    link.replaceWith(button);
-    return button;
+  // Оба меню используют одни и те же адреса, порядок и подписи.
+  for (const link of links) select.add(new Option(link.textContent, link.hash));
+  picker.hidden = false;
+  nav.classList.add('is-ready');
+  select.addEventListener('change', () => {
+    if (location.hash === select.value) {
+      document.getElementById(select.value.slice(1)).scrollIntoView();
+    } else {
+      location.hash = select.value;
+    }
   });
 
-  function render(category) {
-    select.value = category;
-    selection.textContent = select.selectedOptions[0].textContent;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.priceFilterValue === category));
-    }
+  function updateNavigation() {
+    frame = 0;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const offset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0;
+    // Первый пункт «Все услуги» относится к началу прайса над первой секцией.
+    let next = 0;
     for (const section of sections) {
-      section.hidden = category !== 'all' && section.dataset.priceSection !== category;
+      const threshold = next === 0 ? padding + 2 : Math.min(innerHeight * .2, 180);
+      if (section.getBoundingClientRect().top > offset + threshold) break;
+      next++;
+    }
+    if (next === active) return;
+    if (active >= 0) links[active].removeAttribute('aria-current');
+    active = next;
+    const current = links[active];
+    current.setAttribute('aria-current', 'location');
+    select.selectedIndex = active;
+    label.textContent = current.textContent;
+
+    // На низком экране прокручиваем только список направлений.
+    if (nav.scrollHeight > nav.clientHeight) {
+      const item = current.getBoundingClientRect();
+      const box = nav.getBoundingClientRect();
+      if (item.top < box.top) nav.scrollTop += item.top - box.top;
+      else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
     }
   }
 
-  function choose(category) {
-    render(category);
-    const nearby = Math.abs(catalog.getBoundingClientRect().top) < innerHeight;
-    catalog.scrollIntoView({ block: 'start', behavior: nearby && !reduced.matches ? 'smooth' : 'instant' });
-  }
-  buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.priceFilterValue)));
-  select.addEventListener('change', () => choose(select.value));
-
-  function readingPosition() {
-    if (catalog.getBoundingClientRect().top >= 0) return null;
-    const top = tools.getBoundingClientRect().bottom;
-    const visible = (element, start) => {
-      const y = element.getBoundingClientRect().top;
-      return y >= start - 1 && y < innerHeight - 24;
-    };
-    // Сначала сохраняем позицию открытого якоря, затем первой видимой строки.
-    const target = catalog.querySelector('.price-section:target, li:target');
-    if (target && visible(target, top)) return target;
-    for (const section of sections) {
-      if (section.hidden || section.getBoundingClientRect().bottom <= top) continue;
-      if (visible(section, top)) return section;
-      const start = Math.max(top, section.querySelector('h2').getBoundingClientRect().bottom);
-      const row = [...section.querySelectorAll('li, .price-summary')].find(item => visible(item, start));
-      if (row) return row;
-    }
-    return null;
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateNavigation);
   }
 
-  density.addEventListener('change', () => {
-    const current = readingPosition();
-    const before = current?.getBoundingClientRect().top;
-    catalog.classList.toggle('prices-only', density.checked);
-    if (current) window.scrollBy(0, current.getBoundingClientRect().top - before);
-  });
-
-  function revealTarget(hash) {
-    const target = document.getElementById(hash.slice(1));
-    if (!target || !catalog.contains(target) || !target.closest('[hidden]')) return;
-    render('all');
-    target.scrollIntoView({ block: 'start' });
+  // Нативные details работают без сценария, включая Enter и пробел.
+  for (const details of directory.querySelectorAll('.price-row details')) {
+    const summary = details.querySelector('summary');
+    const sync = () => summary.setAttribute('aria-expanded', String(details.open));
+    sync();
+    details.addEventListener('toggle', () => {
+      sync();
+      scheduleUpdate();
+    });
+    summary.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && details.open) details.open = false;
+    });
   }
-  document.querySelectorAll('#footer a[href*="#price-"]').forEach(link => {
-    link.addEventListener('click', () => revealTarget(link.hash));
-  });
-  window.addEventListener('hashchange', () => revealTarget(location.hash));
 
-  filter.classList.add('is-ready');
-  catalog.classList.toggle('prices-only', density.checked);
-  tools.hidden = false;
-  render('all');
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(directory);
+  updateNavigation();
 })();
