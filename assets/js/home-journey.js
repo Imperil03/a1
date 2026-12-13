@@ -9,6 +9,7 @@
   const form = find('#journey-form-view');
   const cost = find('#journey-cost-view');
   const control = find('.journey-playback');
+  const controlLabel = control.querySelector('span');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const labels = {
     playing: ['Пауза', 'Пауза в показе пути клиента'],
@@ -119,11 +120,13 @@
   }
 
   function playback(state) {
+    if (figure.dataset.playback === state) return;
     const [label, description] = labels[state];
     figure.dataset.playback = state;
-    control.querySelector('span').textContent = label;
+    controlLabel.textContent = label;
     control.setAttribute('aria-label', description);
     control.title = description;
+    control.hidden = false;
   }
 
   function show(chapter, index = 0) {
@@ -147,7 +150,15 @@
       else playback('finished');
     };
     frame.draw();
-    sync();
+    syncAnimations();
+  }
+
+  function syncAnimations() {
+    const running = visible && !document.hidden && figure.dataset.playback === 'playing';
+    for (const animation of animations) {
+      if (running && animation.playState === 'paused') animation.play();
+      if (!running && animation.playState === 'running') animation.pause();
+    }
   }
 
   function sync() {
@@ -157,17 +168,11 @@
       control.hidden = true;
       return;
     }
-    const ready = visible && !document.hidden;
-    if (ready && !figure.dataset.playback) {
+    if (visible && !document.hidden && !figure.dataset.playback) {
       single = false;
       show(keys.findIndex(key => key.checked));
-      return;
-    }
-    control.hidden = !figure.dataset.playback;
-    const running = ready && figure.dataset.playback === 'playing';
-    for (const animation of animations) {
-      if (running && animation.playState === 'paused') animation.play();
-      if (!running && animation.playState === 'running') animation.pause();
+    } else {
+      syncAnimations();
     }
   }
 
@@ -187,7 +192,7 @@
       show(0);
     } else {
       playback(figure.dataset.playback === 'playing' ? 'paused' : 'playing');
-      sync();
+      syncAnimations();
     }
   });
 

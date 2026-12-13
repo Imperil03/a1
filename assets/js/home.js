@@ -12,7 +12,7 @@
   const data = navigator.connection;
   const compactSource = video.querySelector('source[media]');
   const compact = compactSource && matchMedia(compactSource.media);
-  // Matches the breakpoint where the hero gains its second column.
+  // Начиная с этого размера шоурил раскрывается при прокрутке.
   const desktopLayout = matchMedia('(min-width: 1000px)');
   let geometry;
   let frame = 0;
@@ -22,13 +22,11 @@
   let intention = 'auto';
   let resumeAt = 0;
 
-  // The same player stays in normal flow on compact screens and expands on desktop.
   video.controls = false;
   video.tabIndex = 0;
   video.setAttribute('role', 'button');
 
   function paint() {
-    frame = 0;
     if (!geometry || !desktopLayout.matches) return;
     const g = geometry;
     const p = reduced.matches ? 0 : Math.min(1, Math.max(0, (scrollY - g.start) / Math.max(1, g.end - g.start)));
@@ -51,51 +49,71 @@
     stage.toggleAttribute('data-expanded', p >= .44);
     stage.toggleAttribute('data-settled', p === 0 || p === 1 || reduced.matches);
   }
-  function queue() { if (geometry && !frame) frame = requestAnimationFrame(paint); }
+  function queue() {
+    if (!geometry || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      paint();
+    });
+  }
+
+  function resetLayout() {
+    if (!geometry) return;
+    geometry = null;
+    stage.removeAttribute('data-enhanced');
+    stage.removeAttribute('data-expanded');
+    stage.removeAttribute('data-settled');
+    delete stage.dataset.reelProgress;
+    for (const name of ['x', 'y', 'scale', 'inverse', 'radius']) {
+      player.style.removeProperty('--reel-' + name);
+    }
+    for (const name of ['width', 'height', 'hold', 'proof-opacity']) {
+      stage.style.removeProperty('--reel-' + name);
+    }
+    origin.append(player);
+  }
+
   function measure() {
     stage.toggleAttribute('data-reduced', reduced.matches);
     if (!desktopLayout.matches) {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      geometry = null;
-      lastProgress = -1;
-      stage.removeAttribute('data-enhanced');
-      stage.removeAttribute('data-expanded');
-      stage.removeAttribute('data-settled');
-      delete stage.dataset.reelProgress;
-      stage.style.removeProperty('--reel-proof-opacity');
-      ['--reel-x', '--reel-y', '--reel-scale', '--reel-inverse', '--reel-radius'].forEach(name => player.style.removeProperty(name));
-      ['--reel-width', '--reel-height', '--reel-hold'].forEach(name => stage.style.removeProperty(name));
-      if (player.parentElement !== origin) origin.append(player);
+      resetLayout();
       playback();
       return;
     }
-    if (player.parentElement !== stage) stage.append(player);
-    stage.dataset.enhanced = '';
+    if (!geometry) {
+      stage.append(player);
+      stage.dataset.enhanced = '';
+    }
     const base = stage.getBoundingClientRect();
     const rect = origin.getBoundingClientRect();
     const availableHeight = Math.max(180, innerHeight - 24);
     const width = reduced.matches ? rect.width : Math.min(layout.getBoundingClientRect().width, availableHeight * 16 / 9);
     const height = width * 9 / 16;
     const hold = reduced.matches ? 0 : Math.min(360, Math.max(180, innerHeight * .26));
-    stage.style.setProperty('--reel-hold', `${hold}px`);
-    stage.style.setProperty('--reel-width', `${width}px`);
-    stage.style.setProperty('--reel-height', `${height}px`);
+    // Загрузка шрифта, resize и ResizeObserver могут сообщить одни и те же размеры.
+    if (geometry?.hold !== hold) stage.style.setProperty('--reel-hold', `${hold}px`);
+    if (geometry?.width !== width) {
+      stage.style.setProperty('--reel-width', `${width}px`);
+      stage.style.setProperty('--reel-height', `${height}px`);
+    }
     const destination = runway.getBoundingClientRect();
     const originalPageY = rect.top + scrollY;
     const destinationPageY = destination.top + scrollY + 40;
     const viewportTop = Math.max(12, (innerHeight - height) / 2);
     const start = Math.max(0, originalPageY - innerHeight * .7);
-    geometry = {
+    const next = {
       ox: rect.left - base.left,
       oy: rect.top - base.top,
       tx: (base.width - width) / 2,
       ty: reduced.matches ? rect.top - base.top : destination.top - base.top + 40,
-      start, hold,
+      start, hold, width,
       end: Math.max(start + Math.min(460, innerHeight * .4), destinationPageY - viewportTop),
       startScale: rect.width / width
     };
-    lastProgress = -1;
+    if (!geometry || Object.keys(next).some(key => geometry[key] !== next[key])) {
+      geometry = next;
+      lastProgress = -1;
+    }
     paint();
     playback();
   }
@@ -209,10 +227,10 @@
     return true;
   }
 
-  // Match the existing A1 arrow path without affecting the other link icons.
-  root.querySelectorAll('a').forEach(link => {
-    const path = link.querySelector(':scope > svg > path');
-    if (path?.getAttribute('d')?.replace(/\s/g, '') !== 'M519195M65h13v13') return;
+  // У кнопок с эффектом набора своя стрелка внутри cta-motion__arrow.
+  const arrows = 'a:is(.case-more, .text-link, .review-source, .button-light) > svg > path';
+  root.querySelectorAll(arrows).forEach(path => {
+    const link = path.closest('a');
     link.dataset.a1Launch = '';
 
     function launch() {

@@ -530,8 +530,8 @@
 .credentials-group, .clients-group { margin-top: var(--section-heading-gap); }
 .proof-group__header {
   margin: 0 0 clamp(16px, 1.55 * var(--layout-vw), 36px);
-  font-size: var(--type-item-title);
-  font-weight: 510;
+  font-size: clamp(25px, 2vw, 42px);
+  font-weight: 500;
   letter-spacing: -.02em;
 }
 .credentials-section .marquee {

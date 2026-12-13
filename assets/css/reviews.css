@@ -22,7 +22,6 @@
   grid-area: 1 / 2;
   align-items: center;
   justify-self: start;
-  margin: 0;
   gap: clamp(16px, 2.2 * var(--layout-vw), 42px);
 }
 #reviews .reviews-platforms li { min-width: 0; border: 0; }
@@ -186,13 +185,12 @@
   padding: 0;
   font-size: var(--review-small);
   line-height: 1.33;
-  font-weight: 460;
   letter-spacing: -.005em;
-  color: var(--muted);
   text-decoration: none;
   cursor: pointer;
 }
 
+#reviews .review-source { font-weight: 460; color: var(--muted); }
 #reviews .review-source img { flex: none; width: 1.15em; height: 1.15em; object-fit: contain; }
 #reviews .review-source svg { flex: none; width: 1.02em; height: 1.02em; }
 #reviews .review-disclosure summary { font-weight: 540; color: #b03f0a; list-style: none; }

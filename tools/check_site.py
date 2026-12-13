@@ -90,9 +90,14 @@ class Page(HTMLParser):
         if 'srcset' in attrs:
             for source in attrs['srcset'].split(','):
                 self.links.append(urljoin(self.base, source.split()[0]))
-        if (tag == 'script' and attrs.get('src')) or (tag == 'link' and attrs.get('rel') == 'stylesheet'):
-            asset = attrs.get('src') or attrs['href']
-            self.resources[urlsplit(urljoin(self.base, asset)).path] += 1
+        # Считаем непосредственно подключённые ресурсы, без preload и версии в URL.
+        if tag == 'script' and attrs.get('src'):
+            asset = attrs['src']
+        elif tag == 'link' and 'stylesheet' in (attrs.get('rel') or '').lower().split():
+            asset = attrs['href']
+        else:
+            return
+        self.resources[unquote(urlsplit(urljoin(self.base, asset)).path)] += 1
 
     def handle_endtag(self, tag):
         if tag == 'div':

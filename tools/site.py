@@ -87,7 +87,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     elif page not in (PRICES, CONTACTS, CAREERS):
         css.append('reviews')
         js.append('galleries')
-    css += ['cta-motion', 'heading-reveal']
+    css += ['cta-motion', 'heading-reveal', 'mobile-menu']
     if with_contact:
         js.append('contact-stroke')
     js.append('cta-motion')
@@ -98,9 +98,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
               f'<link rel="preload" href="{root}assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>']
     for name in css:
         path = f'assets/css/{name}.css'
-        result.append(f'<link rel="stylesheet" href="{root}{path}?v={version(path)}">')
-    mobile_menu = 'assets/css/mobile-menu.css'
-    result.append(f'<link rel="stylesheet" href="{root}{mobile_menu}?v={version(mobile_menu)}" media="(max-width: 759px)">')
+        media = ' media="(max-width: 759px)"' if name == 'mobile-menu' else ''
+        result.append(f'<link rel="stylesheet" href="{root}{path}?v={version(path)}"{media}>')
     for name in js:
         path = f'assets/js/{name}.js'
         result.append(f'<script defer src="{root}{path}?v={version(path)}"></script>')

@@ -209,6 +209,30 @@ class ServiceTests(TestCase):
                 self.assertNotIn('contact-conversation', contact)
                 self.assertEqual(contact.count('<a '), 3)
 
+    def test_home_assets(self):
+        """Вне общего блока ресурсов у главной нет дополнительных подключений."""
+        source = read(HOME)
+        resources = Page(HOME, source).resources
+        expected = Page(HOME, site_builder['styles_and_scripts'](HOME)).resources
+        self.assertEqual(resources, expected)
+        self.assertEqual(set(resources.values()), {1})
+        self.assertEqual(source.count('as="font"'), 1)
+        root = urlsplit(BASE).path + 'assets/'
+        for asset in ('css/home.css', 'css/mobile-menu.css', 'css/heading-reveal.css',
+                      'js/home.js', 'js/home-process.js', 'js/home-journey.js',
+                      'js/heading-reveal.js', 'footer-critter/load.js'):
+            self.assertEqual(resources[root + asset], 1, asset)
+
+    def test_repeated_assets_ignore_url_versions(self):
+        source = '''<link rel="preload" as="style" href="assets/css/home.css">
+          <link rel="stylesheet" href="assets/css/home.css?v=1">
+          <link rel="StyleSheet" href="./assets/css/home.css?v=2">
+          <script src="assets/js/home.js"></script>
+          <script src="./assets/js/%68ome.js?v=2"></script>'''
+        root = urlsplit(BASE).path + 'assets/'
+        self.assertEqual(Page(HOME, source).resources,
+                         {root + 'css/home.css': 2, root + 'js/home.js': 2})
+
     def test_home_system_and_process(self):
         """Кадры пути покупателя и оглавление этапов доступны до запуска сценариев."""
         source = read(HOME)
@@ -217,7 +241,6 @@ class ServiceTests(TestCase):
             path = f'assets/home/{name}.webp'
             self.assertIn(f'{path}?v={version(path)}', source)
         block = source.split('id="system"', 1)[1].split('</section', 1)[0]
-        self.assertEqual(source.count('assets/js/home-journey.js?v='), 1)
         self.assertEqual(block.count('name="journey"'), 3)
         self.assertNotIn('карты', block.lower())
         for stage in ('promotion', 'site', 'analytics'):
