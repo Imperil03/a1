@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="assets/css/showcase.css?v=ec3f6c4d0c">
     <link rel="stylesheet" href="assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="assets/css/team.css?v=04b3b63de3">
-    <link rel="stylesheet" href="assets/css/home.css?v=7692aa0255">
+    <link rel="stylesheet" href="assets/css/home.css?v=c2f509d9bb">
     <link rel="stylesheet" href="assets/css/proof.css?v=c47432bd9f">
     <link rel="stylesheet" href="assets/css/reviews.css?v=a1f8dda216">
     <link rel="stylesheet" href="assets/css/cta-motion.css?v=555e5899a8">
@@ -28,7 +28,7 @@
     <script defer src="assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="assets/js/home.js?v=d2489090e5"></script>
     <script defer src="assets/js/home-journey.js?v=79c9d1dac0"></script>
-    <script defer src="assets/js/home-process.js?v=a40b98ae01"></script>
+    <script defer src="assets/js/home-process.js?v=18a2bb9651"></script>
     <script defer src="assets/js/marquee.js?v=b2c537a209"></script>
     <script defer src="assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -654,31 +654,132 @@
             <nav class="process-book" aria-label="Перейти к этапу проекта">
               <img src="assets/home/notebook.webp?v=0c9d8352f5" width="1080" height="900" loading="lazy" decoding="async" alt="">
               <span class="studio-eyes" aria-hidden="true"></span>
-              <div class="book-pages">
-                <a href="#process-board-step-1" aria-label="Этап 1. Задача">
+              <button class="book-switch" type="button" aria-controls="book-pages" aria-expanded="false" aria-label="Показать все этапы" title="Показать все этапы" hidden></button>
+              <svg class="book-notes" viewBox="0 0 360 136" aria-hidden="true">
+                <defs>
+                  <g id="book-envelope">
+                    <rect x="1" y="1" width="30" height="21" rx="4" class="note-paper"/>
+                    <path d="M2 4l14 10L30 4M2 21l9-10m19 10-9-10"/>
+                    <path d="M2 4l14 10L30 4l-2-3H5z" class="note-fill"/>
+                  </g>
+                </defs>
+                <g data-note="1">
+                  <g class="note-question">
+                    <path class="note-paper" d="M36 7h222a20 20 0 0 1 20 20v8a20 20 0 0 1-20 20H75L47 70l4-15H36a20 20 0 0 1-20-20v-8A20 20 0 0 1 36 7Z"/>
+                    <text x="147" y="38" text-anchor="middle">Что для вас результат?</text>
+                  </g>
+                  <g class="note-answer">
+                    <path class="note-fill" d="M85 69h239a20 20 0 0 1 20 20v8a20 20 0 0 1-20 20h-19l5 14-29-14H85a20 20 0 0 1-20-20v-8a20 20 0 0 1 20-20Z"/>
+                    <text x="204" y="100" text-anchor="middle">Заявки на консультацию</text>
+                  </g>
+                  <path class="note-ink note-rays" d="m293 45-3-14m17 19 10-15m-1 24 17-3"/>
+                </g>
+                <g data-note="2">
+                  <path class="note-paper" d="M21 100V69h20v31m11 0V43h20v57m11 0V57h20v43m11 0V28h20v72"/>
+                  <path d="M13 101h131"/>
+                  <g class="note-lens">
+                    <path class="note-fill" d="m103 83 9-9 39 37a7 7 0 0 1-10 10z"/>
+                    <circle class="note-paper" cx="83" cy="54" r="41"/>
+                    <circle cx="83" cy="54" r="32"/>
+                    <path class="note-ink" d="m60 66 15-14 11 7 18-21m-13 1 13-1v13"/>
+                  </g>
+                  <g class="note-list">
+                    <text x="174" y="38">Спрос</text>
+                    <text x="174" y="76">Конкуренты</text>
+                    <text x="174" y="114">Сайт и реклама</text>
+                  </g>
+                  <path d="M174 47q37-3 62 0" pathLength="1" class="note-ink note-draw"/>
+                </g>
+                <g data-note="3">
+                  <g class="note-guides">
+                    <path d="M151 9v118m48-118v118m48-118v118m48-118v118m48-118v118"/>
+                  </g>
+                  <text x="12" y="35">Страница</text>
+                  <text x="12" y="76">Аналитика</text>
+                  <text x="12" y="117">Реклама</text>
+                  <g class="note-schedule">
+                    <rect class="note-fill" x="151" y="17" width="96" height="22" rx="6"/>
+                    <rect class="note-paper" x="199" y="58" width="96" height="22" rx="6"/>
+                    <rect class="note-fill" x="247" y="99" width="96" height="22" rx="6"/>
+                  </g>
+                </g>
+                <g data-note="4">
+                  <rect class="note-fill" x="38" y="4" width="284" height="39" rx="12"/>
+                  <text x="180" y="31" text-anchor="middle">Руководитель проекта</text>
+                  <path class="note-draw" pathLength="1" d="M180 43v26m0-12H58q-5 0-5 5v7m127-12h122q5 0 5 5v7"/>
+                  <g class="note-team">
+                    <g>
+                      <rect class="note-paper" x="21" y="80" width="64" height="40" rx="5"/>
+                      <path d="M53 120v9m-14 0h28"/>
+                      <path class="note-ink" d="m44 93-8 7 8 7m18-14 8 7-8 7m-6-17-6 20"/>
+                    </g>
+                    <g>
+                      <path class="note-paper" d="M151 94h16l29-14v39l-29-13h-16Z"/>
+                      <path class="note-fill" d="M166 94v12l-15 .5V94zm-11 12h10l6 20h-10z"/>
+                      <path class="note-ink" d="m203 88 6-5m-5 16h11m-12 11 7 5"/>
+                    </g>
+                    <g>
+                      <path class="note-paper" d="M281 124v-21h12v21m8 0V94h12v30"/>
+                      <path class="note-fill" d="M321 124V81h12v43z"/>
+                      <path d="M275 125h64"/>
+                      <path class="note-ink" d="m278 94 12-11 8 3 12-12m-9 0h9v9"/>
+                    </g>
+                  </g>
+                </g>
+                <g data-note="5">
+                  <text x="180" y="25" text-anchor="middle">Пример отчёта</text>
+                  <g class="note-mail">
+                    <use href="#book-envelope" x="15" y="51"/><use href="#book-envelope" x="56" y="51"/>
+                    <use href="#book-envelope" x="97" y="51"/><use href="#book-envelope" x="138" y="51"/>
+                    <use href="#book-envelope" x="15" y="88"/><use href="#book-envelope" x="56" y="88"/>
+                    <use href="#book-envelope" x="97" y="88"/><use href="#book-envelope" x="138" y="88"/>
+                  </g>
+                  <text x="187" y="70" class="note-value">8 заявок</text>
+                  <text x="187" y="103" class="note-rate">1 500 ₽ за заявку</text>
+                  <path class="note-ink note-draw" d="M187 113q68-4 152 0" pathLength="1"/>
+                </g>
+                <g data-note="6">
+                  <text x="180" y="26" text-anchor="middle">А если сократить форму?</text>
+                  <rect class="note-paper" x="15" y="41" width="134" height="90" rx="9"/>
+                  <rect class="note-paper" x="211" y="41" width="134" height="90" rx="9"/>
+                  <g class="note-form">
+                    <text x="30" y="64">Имя</text>
+                    <text x="30" y="88">Телефон</text>
+                    <text x="226" y="76">Телефон</text>
+                  </g>
+                  <path class="note-fill" d="M31 101h101v14H31zm195-11h103v14H226z"/>
+                  <path class="note-ink note-draw" pathLength="1" d="M162 86h36m-10-11 11 11-11 11"/>
+                  <path class="note-ink note-tick" pathLength="1" d="m315 53 8 8 16-20"/>
+                </g>
+              </svg>
+              <div class="book-pages" id="book-pages">
+                <a href="#process-board-step-1" aria-description="Цель проекта — заявки на консультацию." aria-label="Этап 1. Задача">
                   <svg aria-hidden="true" viewBox="0 0 240 130"><use href="assets/home/work.svg#step-1"/></svg>
                   <span>Задача</span>
                 </a>
-                <a href="#process-board-step-2" aria-label="Этап 2. Анализ">
+                <a href="#process-board-step-2" aria-description="Изучаем спрос, конкурентов, сайт и рекламу." aria-label="Этап 2. Анализ">
                   <svg aria-hidden="true" viewBox="0 0 240 130"><use href="assets/home/work.svg#step-2"/></svg>
                   <span>Анализ</span>
                 </a>
-                <a href="#process-board-step-3" aria-label="Этап 3. План">
+                <a href="#process-board-step-3" aria-description="Планируем подготовку страницы, аналитику и рекламу." aria-label="Этап 3. План">
                   <svg aria-hidden="true" viewBox="0 0 240 130"><use href="assets/home/work.svg#step-3"/></svg>
                   <span>План</span>
                 </a>
-                <a href="#process-board-step-4" aria-label="Этап 4. Запуск">
+                <a href="#process-board-step-4" aria-description="Руководитель координирует работу специалистов." aria-label="Этап 4. Запуск">
                   <svg aria-hidden="true" viewBox="0 0 240 130"><use href="assets/home/work.svg#step-4"/></svg>
                   <span>Запуск</span>
                 </a>
-                <a href="#process-board-step-5" aria-label="Этап 5. Отчёт">
+                <a href="#process-board-step-5" aria-description="Пример отчёта. Восемь заявок по 1 500 рублей." aria-label="Этап 5. Отчёт">
                   <svg aria-hidden="true" viewBox="0 0 240 130"><use href="assets/home/work.svg#step-5"/></svg>
                   <span>Отчёт</span>
                 </a>
-                <a href="#process-board-step-6" aria-label="Этап 6. Развитие">
+                <a href="#process-board-step-6" aria-description="Пример гипотезы. Проверить более короткую форму." aria-label="Этап 6. Развитие">
                   <svg aria-hidden="true" viewBox="0 0 240 130"><use href="assets/home/work.svg#step-6"/></svg>
                   <span>Развитие</span>
                 </a>
+                <svg class="page-mark" viewBox="0 0 74 52" aria-hidden="true">
+                  <path pathLength="1" d="M53 10C36 2 4 11 5 28c1 14 19 19 36 17 18-2 29-11 27-22C66 11 49 4 29 9"/>
+                </svg>
               </div>
             </nav>
             <ol class="project-process" role="list">

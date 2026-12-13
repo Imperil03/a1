@@ -1086,6 +1086,20 @@
   container-type: inline-size;
 }
 .process-book img { width: 100%; height: auto; filter: drop-shadow(0 12px 12px #412c421a); }
+.book-switch {
+  position: absolute;
+  top: 9%;
+  left: 52%;
+  width: 34%;
+  height: 23%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.book-switch:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .process-book .studio-eyes {
   --eye-width: 21%;
   top: 19.5%;
@@ -1159,45 +1173,109 @@
     position: sticky;
     top: max(36px, 50svh - min(32.5svh, 275px, 15.92vw));
   }
-  .process-step { scroll-margin-top: calc(42vh - 48px); }
+  .process-step { scroll-margin-top: calc(min(42vh, clamp(280px, 24vw, 460px)) - 48px); }
 }
+/* На листе один рабочий пример. Внизу — шесть постоянных ссылок. */
+.book-notes { display: none; }
+.process-book[data-reading] .book-notes {
+  position: absolute;
+  display: block;
+  top: 40.5%;
+  left: 4%;
+  width: 86%;
+  height: calc(55% - max(44px, 10cqw));
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.book-notes [data-note] { display: none; }
+.book-notes [data-note][data-active] { display: inline; }
+.book-notes text {
+  font-family: Onest, sans-serif;
+  font-size: 21px;
+  letter-spacing: -.025em;
+  font-weight: 550;
+  fill: var(--ink);
+  stroke: none;
+}
+.book-notes .note-form text { font-size: 18px; }
+.book-notes .note-value { font-size: 27px; fill: #a1380b; }
+.book-notes .note-rate { font-size: 19px; }
+.note-paper { fill: #fffaf1; }
+.note-fill { fill: #ffbb83; }
+.note-ink { stroke: var(--action); stroke-width: 3.5; }
+.note-guides { stroke: #c7afa1; stroke-width: 1.4; stroke-dasharray: 3 4; }
+.note-mail { stroke-width: 2.2; }
+
 .process-book[data-reading] .book-pages {
+  inset: auto 9% 4.6% 3%;
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: 1fr;
-  align-items: end;
-  inset: 42% 11% 7% 5%;
 }
-.process-book[data-reading] a { min-height: 44px; height: 11cqw; }
+.process-book[data-reading] a {
+  position: relative;
+  min-height: 44px;
+  height: 10cqw;
+  font-size: clamp(16px, 4.35cqw, 24px);
+}
 .process-book[data-reading] a span { display: none; }
 .process-book[data-reading] a::after {
   content: counter(page, decimal-leading-zero);
   font-variant-numeric: tabular-nums;
   font-weight: 550;
-  padding: 4px;
-  border-bottom: 2px solid transparent;
+  line-height: 1;
 }
-.process-book[data-reading] a:is([aria-current], :hover, :focus-visible)::after { border-color: currentColor; }
-.process-book[data-reading] a svg {
+.process-book[data-reading] a:not([aria-current]):is(:hover,:focus-visible)::after {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.book-pages .page-mark { display: none; }
+.process-book[data-reading] .book-pages > a > svg { display: none; }
+.process-book[data-reading] .page-mark {
+  display: block;
   position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: calc(100% - max(44px, 11cqw));
+  left: 0;
+  top: 0;
+  width: calc(100% / 6);
+  height: 100%;
   pointer-events: none;
-  visibility: hidden;
-}
-.process-book[data-reading] a[aria-current] svg { visibility: visible; }
-@media (prefers-reduced-motion: no-preference) {
-  .process-book[data-reading] a[aria-current] svg { animation: turn-page 320ms cubic-bezier(.16, 1, .3, 1); }
-  .process-book .studio-eyes { transition: translate 110ms ease-out; }
-  .process-label { transition: color 180ms; }
-  @keyframes turn-page {
-    from { transform: translateY(7%); opacity: .25; }
-  }
+  stroke: var(--action);
+  stroke-width: 2.8;
+  transform: translateX(calc(var(--page-index, 0) * 100%));
 }
 @media (max-width: 959px) {
   .process-layout { grid-template-columns: minmax(0, 1fr); }
   .process-book, .project-process { grid-area: auto; }
   .process-book { max-width: 438px; }
+}
+@media (max-width: 959px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .process-layout {
+    --pad-width: min(calc(100vw - 2 * var(--type-gutter) + 24px), 41svh, 410px);
+  }
+  .process-book[data-pinned] {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: var(--pad-width);
+    isolation: isolate;
+  }
+  .process-book[data-pinned]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: -14px;
+    left: 50%;
+    width: calc(100vw - 2 * var(--type-gutter));
+    transform: translateX(-50%);
+    background: var(--surface-panel);
+  }
+  .process-book[data-pinned] + .project-process .process-step {
+    scroll-margin-top: calc(var(--pad-width) * 5 / 6);
+  }
 }
 @media (max-width: 700px) {
   .process-step { padding-left: 0; }
@@ -1208,6 +1286,56 @@
   }
   .process-number { position: static; font-size: 1em; line-height: inherit; }
   .process-step p { font-size: 16px; }
+}
+
+/* Короткие движения привязаны к действию на листе, текст этапов всегда открыт. */
+@media (prefers-reduced-motion: no-preference) {
+  .process-book .studio-eyes { transition: translate 110ms ease-out; }
+  .process-book:has(.book-switch[aria-expanded="true"]) .studio-eyes::after {
+    animation: book-wink 480ms ease-out;
+  }
+  @keyframes book-wink {
+    22%, 48% { transform: scaleY(.14); }
+  }
+  .process-label { transition: color 180ms; }
+  .book-notes .note-answer, .book-notes .note-schedule rect,
+  .book-notes .note-mail use, .book-notes .note-team g, .book-notes .note-rays {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .book-notes .note-schedule rect { transform-origin: left; }
+  .process-book[data-drawing] [data-active] .note-question,
+  .process-book[data-drawing] [data-active] .note-answer,
+  .process-book[data-drawing] [data-active] .note-team g,
+  .process-book[data-drawing] [data-active] .note-mail use {
+    animation: book-add .32s cubic-bezier(.16, 1, .3, 1) var(--wait, 0s) backwards;
+  }
+  .note-answer { --wait: .25s; }
+  .process-book[data-drawing] [data-active] .note-rays { animation: book-mark .33s .45s ease-out backwards; }
+  .process-book[data-drawing] [data-active] .note-lens { animation: book-scan 1.05s ease-in-out; }
+  .process-book[data-drawing] [data-active] .note-schedule rect { animation: book-mark .43s ease-out backwards; }
+  .process-book[data-drawing] [data-active] .note-schedule rect:nth-child(2) { animation-delay: .18s; }
+  .process-book[data-drawing] [data-active] .note-schedule rect:nth-child(3) { animation-delay: .36s; }
+  .process-book[data-drawing] .page-mark path { stroke-dasharray: 1; }
+  .process-book[data-drawing] [data-active] .note-draw, .process-book[data-drawing] [data-active] .note-tick {
+    stroke-dasharray: 1;
+    animation: book-line .45s ease-in-out backwards;
+  }
+  .process-book[data-drawing] [data-active] .note-tick,
+  .process-book[data-drawing] [data-active] .note-mail ~ .note-draw { animation-delay: .62s; }
+  .note-team g:first-child { --wait: .28s; }
+  .note-team g:nth-child(2) { --wait: .4s; }
+  .note-team g:nth-child(3) { --wait: .52s; }
+  .note-mail use { --wait: calc(var(--mail-index, 0) * 75ms); }
+  @keyframes book-add {
+    from { transform: translateY(10px); opacity: 0; }
+  }
+  @keyframes book-scan {
+    0% { transform: translate(-21px, 5px); }
+    58% { transform: translate(14px, -5px); }
+  }
+  @keyframes book-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes book-mark { from { transform: scaleX(.05); opacity: .3; } }
 }
 
 /* Эффекты ссылок на главной. */

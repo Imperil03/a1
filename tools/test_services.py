@@ -237,11 +237,19 @@ class ServiceTests(TestCase):
         spend, leads, price = amounts
         self.assertEqual((spend, leads), (12000, 8))
         self.assertEqual(price * leads, spend)
+
+        process = source.split('id="process"', 1)[1].split('</section', 1)[0]
+        self.assertEqual(process.count('class="process-step"'), 6)
+        self.assertEqual(process.count('data-note="'), 6)
+        self.assertIn('aria-controls="book-pages"', process)
+        self.assertEqual(process.count('href="#book-envelope"'), leads)
+        self.assertIn(f'{price:,} ₽ за заявку'.replace(',', ' '), process.replace('\u00a0', ' '))
         for number in range(1, 7):
             anchor = f'process-board-step-{number}'
             self.assertEqual(page.ids[anchor], 1)
             self.assertIn(page.base + '#' + anchor, page.links)
-            self.assertIn(f'assets/home/work.svg#step-{number}', source)
+            self.assertIn(f'assets/home/work.svg#step-{number}', process)
+            self.assertIn(f'data-note="{number}"', process)
 
     def test_prices_components_and_assets(self):
         """В прайсе по одному общему блоку и только нужные ресурсы."""
