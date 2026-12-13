@@ -11,12 +11,12 @@
     <link rel="preload" href="../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/base.css?v=311f67c236">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=a1f8dda216">
-    <link rel="stylesheet" href="../assets/css/reviews-page.css?v=6012959aa7">
+    <link rel="stylesheet" href="../assets/css/reviews-page.css?v=194c0e9f4e">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../assets/js/navigation.js?v=40544b2ce8"></script>
     <script defer src="../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
-    <script defer src="../assets/js/reviews-page.js?v=377073ad53"></script>
+    <script defer src="../assets/js/reviews-page.js?v=16cb2c62be"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../assets/footer-critter/load.js?v=4086066624"></script>
   </head>
@@ -410,16 +410,25 @@
 
       <dialog class="letter-dialog" aria-labelledby="letter-title">
         <div class="letter-reader">
-          <header>
-            <strong id="letter-title" aria-live="polite" aria-atomic="true"></strong>
+          <strong id="letter-title" aria-live="polite" aria-atomic="true"></strong>
+          <div class="letter-actions">
+            <button type="button" class="letter-magnify" aria-label="Увеличение письма" aria-controls="letter-document" aria-pressed="false" title="Увеличить">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6"/><path class="zoom-plus" d="M10.5 7.5v6"/></svg>
+            </button>
             <button type="button" class="letter-close" aria-label="Закрыть письмо" autofocus>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
             </button>
-          </header>
-          <div class="letter-document" tabindex="0" role="region" aria-labelledby="letter-title"></div>
+          </div>
+          <div class="letter-document" id="letter-document" tabindex="0" role="region" aria-labelledby="letter-title"></div>
           <div class="letter-controls" role="group" aria-label="Просмотр писем">
             <button type="button" class="letter-prev" aria-label="Предыдущее письмо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
-            <button type="button" class="letter-toggle">Читать текст</button>
+            <button type="button" class="letter-toggle" aria-controls="letter-document">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="show-text" d="M3 5h18M3 10h13M3 15h18M3 20h10"/>
+                <path class="show-scan" d="M5 2h9l5 5v15H5zM14 2v5h5M8 12h8M8 16h5"/>
+              </svg>
+              <span>Читать текст</span>
+            </button>
             <button type="button" class="letter-next" aria-label="Следующее письмо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></button>
           </div>
         </div>
