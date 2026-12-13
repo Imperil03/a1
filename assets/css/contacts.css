@@ -63,9 +63,14 @@
 .contacts-path a { min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
 .contacts-path li + li::before { content: "/"; margin-right: .7em; }
 .contacts-hero {
+  --portrait-inset: clamp(14px, 1.2vw, 26px);
   display: grid;
   grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
   gap: var(--contacts-columns);
+}
+/* Отступы текста совпадают с рамкой фото от H1 до нижнего края кнопок. */
+@media (min-width: 760px) {
+  .contacts-hero #channels { margin-block: var(--portrait-inset); }
 }
 .contacts-page h1 {
   font-size: clamp(48px, 4.2vw, 64px);
@@ -121,7 +126,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--contacts-inset);
-  padding: clamp(14px, 1.2vw, 26px);
+  padding: var(--portrait-inset);
   background: var(--surface-panel);
   border-radius: var(--contacts-radius);
 }
@@ -156,6 +161,17 @@
   line-height: 1.4;
   max-width: 18ch;
   text-wrap: balance;
+}
+@media (min-width: 1800px) {
+  .contacts-person {
+    grid-template-columns: minmax(0, 355px) minmax(0, 1fr);
+    gap: clamp(46px, 3.6vw, 90px);
+    width: 100%;
+    max-width: 1060px;
+    justify-self: center;
+  }
+  .contacts-person img { transform: none; object-position: 51% 24%; }
+  .contacts-person :is(strong, figcaption span) { max-width: none; }
 }
 
 /* Вся карточка выбирает карту. Телефон и копирование работают независимо. */
@@ -428,10 +444,10 @@
 }
 @media (min-width: 760px) and (max-width: 920px) {
   .contacts-hero { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
-  .contacts-person { grid-template-columns: 100%; grid-template-rows: 1fr auto; gap: 12px; }
-  .contacts-person strong { font-size: 24px; max-width: none; }
-  .contacts-person figcaption span { font-size: 15px; max-width: none; margin-top: 4px; }
-  .contacts-person picture img { object-position: 50% 18%; transform: scale(1.08); }
+  .contacts-person { gap: 12px; }
+  .contacts-person strong { font-size: 24px; }
+  .contacts-person figcaption span { font-size: 15px; margin-top: 10px; }
+  .contacts-person img { transform: none; }
   .channel-actions .button { padding-inline: 10px; font-size: 15px; }
   .office-layout { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); }
   .office-select { font-size: 14px; gap: 5px; }

@@ -1,9 +1,12 @@
 """Проверки шаблона без создания тестовых страниц на диске."""
+from base64 import b64decode, urlsafe_b64decode
 from copy import deepcopy
 from html import escape
 from runpy import run_path
 from unittest import TestCase, main
 from urllib.parse import parse_qs, urlsplit
+import json
+import zlib
 
 import prototype
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL, DEVELOPMENT,
@@ -300,8 +303,22 @@ class ServiceTests(TestCase):
             block = source.split(f'id="map-{slug}"', 1)[1].split('</figure>', 1)[0]
             self.assertIn('loading="lazy"', block)
             self.assertNotIn('<a ', block)
-            point = office['point']
-            self.assertIn(f'https://yandex.ru/map-widget/v1/?ll={point}&amp;pt={point},', block)
+            address = office['address'].replace('улица ', 'ул. ', 1)
+            if office.get('details'):
+                address += ', ' + office['details']
+            self.assertIn(f"<figcaption>{office['city']} · {address}", block)
+            self.assertIn('https://platform.2gis.ru/api/map-constructor/widget?data=', block)
+            encoded = block.split('widget?data=', 1)[1].split('"', 1)[0]
+            config = json.loads(zlib.decompress(urlsafe_b64decode(encoded + '===')))
+            lon, lat = map(float, office['point'].split(','))
+            self.assertEqual(config['mapPosition'], {'lat': lat, 'lon': lon, 'zoom': 16})
+            self.assertFalse(config['scrollWheelZoom'])
+            marker, = config['orderedGeometries']
+            self.assertEqual(marker['geometry'], {'type': 'Point', 'coordinates': [lon, lat]})
+            self.assertEqual(b64decode(marker['properties']['title']), b'A1')
+            popup = b64decode(marker['properties']['description']).decode()
+            self.assertIn(office['city'], popup)
+            self.assertIn(address, popup)
         self.assertEqual(source.count('<iframe '), len(info['offices']))
         self.assertEqual(source.count('class="office-select"'), len(info['offices']))
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):

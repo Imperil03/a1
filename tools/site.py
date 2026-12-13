@@ -1,6 +1,9 @@
 """Собрать статические страницы A1. Для проверки результата без записи — --check."""
+from base64 import b64encode, urlsafe_b64encode
 from html import escape
 from textwrap import indent
+import json
+import zlib
 
 import cases
 import prices
@@ -196,6 +199,28 @@ def build_service(path, spec):
                           shared=shared, video_control=video_control('Воспроизвести видео'))
 
 
+def map_widget_data(point, city, address):
+    """Конструктор 2ГИС передаёт настройки карты и метку GeoJSON в параметре data."""
+    lon, lat = map(float, point.split(','))
+    description = f'<p><strong>A1-Интернет Эксперт</strong></p><p>{city}, {address}</p>'
+    marker = {
+        'type': 'Feature',
+        'properties': {
+            'title': b64encode(b'A1').decode('ascii'),
+            'description': b64encode(description.encode()).decode('ascii'),
+            'color': '#d34309', 'zIndex': 1000000000,
+        },
+        'geometry': {'type': 'Point', 'coordinates': [lon, lat]},
+    }
+    options = {
+        'orderedGeometries': [marker],
+        'mapPosition': {'lat': lat, 'lon': lon, 'zoom': 16},
+        'scrollWheelZoom': False,
+    }
+    payload = json.dumps(options, separators=(',', ':')).encode()
+    return urlsafe_b64encode(zlib.compress(payload)).decode('ascii').rstrip('=')
+
+
 def build_contacts():
     root = prefix(CONTACTS)
     info = data('components/offices')
@@ -210,9 +235,8 @@ def build_contacts():
             slug=slug, city=city, address=address,
             phone=escape(office.get('phone', info['phone'])),
             phone_label=escape(office.get('phone_label', info['phone_label']))))
-        maps.append(widget.format(
-            slug=slug, city=city, address=address, point=escape(office['point']),
-            caption=escape(office['caption']) if 'caption' in office else address))
+        maps.append(widget.format(slug=slug, city=city, address=address,
+                                  map_data=map_widget_data(office['point'], city, address)))
     return read('tools/components/contacts.html.in').format(
         **fields, root=root,
         header=indent(layout(CONTACTS, 'header'), '    ').lstrip(),
