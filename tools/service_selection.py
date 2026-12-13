@@ -45,6 +45,9 @@ def heading(section, heading_id):
             parts.append(f'<div class="sc-intro-copy">{paragraphs(intro)}</div>')
         else:
             parts.append(f'<p class="sc-intro-copy">{esc(intro)}</p>')
+    if note := section.get('plan_note'):
+        parts.append(f'<div class="sc-plan-note"><h3>{esc(note["heading"])}</h3>'
+                     f'<p>{esc(note["copy"])}</p></div>')
     return f'<header class="sc-service-section-intro">\n{lines(parts)}\n</header>'
 
 

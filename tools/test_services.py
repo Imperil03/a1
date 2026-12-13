@@ -439,7 +439,7 @@ class ServiceTests(TestCase):
         self.assertNotIn(' controls', opening)
         self.assertNotIn('showreel-control', opening)
         self.assertIn('href="#seo-formats-title"', opening)
-        self.assertEqual(page.stage_details, 9)
+        self.assertEqual(page.stage_details, 8)
         self.assertEqual(page.menu[:3], ['seo-growth-title', 'seo-formats-title', 'seo-assessment-title'])
         self.assertEqual(page.menu[-1], 'service-faq-title')
         self.assertNotIn('seo-pricing-title', page.menu)
@@ -463,8 +463,17 @@ class ServiceTests(TestCase):
         self.assertNotIn('class="benefit-proof-year"', source)
         self.assertIn('type="radio" name="example" value="after" checked', source)
         self.assertEqual(source.count('assets/js/service-selection.js?v='), 1)
-        for n in range(1, 10):
+        process = dict(services())[SEO]['process']
+        intro = source.split('id="service-process-title"', 1)[1].split('</header>', 1)[0]
+        self.assertIn('<div class="sc-intro-copy">' + ''.join(f'<p>{escape(p)}</p>' for p in process['intro']) +
+                      '</div>', intro)
+        self.assertIn('<h3>Для каждого сайта — свой план продвижения</h3>', intro)
+        self.assertIn(f'<p>{escape(process["plan_note"]["copy"])}</p>', intro)
+        self.assertLess(intro.index('sc-intro-copy'), intro.index('sc-plan-note'))
+        for n, item in enumerate(process['items'], 1):
             fold = source.split(f'id="service-stage-{n}"', 1)[1].split('</details>', 1)[0]
+            self.assertIn(f'>{n:02}.</span>', fold)
+            self.assertIn(f'<span class="sc-work-title">{escape(item["heading"])}</span>', fold)
             self.assertNotIn('Результат:', fold)
             self.assertEqual(fold.split('sc-work-body', 1)[1].count('<p>'), 2)
         for item in dict(services())[SEO]['models']['items']:

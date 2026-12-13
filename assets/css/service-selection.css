@@ -620,7 +620,25 @@
 .sc-choice-scope { background: var(--surface-canvas); }
 .sc-choice-scope .sc-service-section-intro { margin: 0; }
 .sc-choice-scope .sc-container { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); }
-@media (min-width: 1100px) and (min-height: 740px) {
+.sc-plan-note {
+  max-width: 69ch;
+  margin-top: .45em;
+  padding-top: var(--section-lead-gap);
+  border-top: 1px solid var(--choice-line);
+}
+.sc-plan-note h3 {
+  color: var(--choice-accent);
+  font-size: var(--type-card-title);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+.sc-plan-note p {
+  margin-top: .7em;
+  font-size: var(--type-card-copy);
+  line-height: 1.5;
+}
+@media (min-width: 1100px) and (min-height: 820px) {
   .sc-choice-scope .sc-service-section-intro {
     position: sticky;
     top: calc(var(--service-anchor-gap) + 22px);
