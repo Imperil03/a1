@@ -283,7 +283,7 @@
 }
 
 .hunt-ending .button {
-  min-width: min(100%, 16em);
+  width: min(100%, 19em);
   min-height: 62px;
   font-size: var(--type-card-copy);
   -webkit-tap-highlight-color: transparent;
@@ -389,6 +389,6 @@
 }
 
 @media (max-width: 530px) {
-  .hunt-ending .button { width: 100%; }
+  .hunt-ending .button { width: 100%; padding-inline: 12px; gap: 10px; }
   .case-hunt[data-stage] .hunt-header { margin-bottom: 14px; }
 }
