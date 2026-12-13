@@ -180,6 +180,32 @@ def article(page, slug, item):
                      arrow=LINK_ARROW, catalog=url(page), cards=cards(page, item['related']))
 
 
+def author_navigation(page, slug):
+    """Обычные ссылки между профилями работают и без сценариев."""
+    people = authors()
+    if len(people) < 2:
+        return ''
+    keys = list(people)
+    index = keys.index(slug)
+
+    def neighbor(step, label):
+        other = keys[(index + step) % len(keys)]
+        name = escape(people[other]['name'])
+        return (f'<a class="author-step" href="{url(page, author_path(other))}" aria-label="{label} — {name}">'
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>')
+
+    items = []
+    for key, person in people.items():
+        label = f'<span class="author-label">{escape(person["name"])}</span>'
+        content = portrait(page, person) + label
+        if key == slug:
+            items.append(f'<li><span aria-current="page">{content}</span></li>')
+        else:
+            items.append(f'<li><a href="{url(page, author_path(key))}">{content}</a></li>')
+    return component('blog-author-nav', previous=neighbor(-1, 'Предыдущий автор'),
+                     following=neighbor(1, 'Следующий автор'), profiles='\n'.join(items))
+
+
 def render(page, **shared):
     info = data('blog')
     parent = (BLOG_URL, 'Блог')
@@ -193,8 +219,10 @@ def render(page, **shared):
         title, description = author['name'], author['profile']['description']
         crumbs = breadcrumbs(page, title, parent=parent)
         articles = [key for key, item in info['articles'].items() if item['author'] == slug]
+        art = component('blog-author-portrait', portrait=portrait(page, author), sprite=sprite_url(page))
         content = component('blog-author', author_name=escape(title), role=escape(author['role']),
-                            portrait=portrait(page, author), specialty=escape(description),
+                            art=art, specialty=escape(description), count=len(articles),
+                            navigation=author_navigation(page, slug),
                             catalog=url(page), arrow=LINK_ARROW, cards=cards(page, articles))
     else:
         slug = PurePosixPath(page).parent.name

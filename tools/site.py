@@ -69,7 +69,10 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
     if page.startswith(BLOG_URL):
         css.append('blog')
         js.append('blog')
-        if page != BLOG and not page.startswith(blog.AUTHORS_URL):
+        if page.startswith(blog.AUTHORS_URL):
+            css.append('blog-author')
+            js.append('blog-author')
+        elif page != BLOG:
             css.append('blog-article')
     elif is_case:
         css.append('cases')

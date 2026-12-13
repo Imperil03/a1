@@ -11,12 +11,14 @@
     <link rel="preload" href="../../../assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../../assets/css/base.css?v=311f67c236">
     <link rel="stylesheet" href="../../../assets/css/contact.css?v=52a68f9bf6">
-    <link rel="stylesheet" href="../../../assets/css/blog.css?v=a9eae4d61f">
+    <link rel="stylesheet" href="../../../assets/css/blog.css?v=49cdfe29c0">
+    <link rel="stylesheet" href="../../../assets/css/blog-author.css?v=43625cff5c">
     <link rel="stylesheet" href="../../../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../../../assets/css/heading-reveal.css?v=7f6dc65512">
     <script defer src="../../../assets/js/navigation.js?v=40544b2ce8"></script>
     <script defer src="../../../assets/js/heading-reveal.js?v=bb866c8c7e"></script>
     <script defer src="../../../assets/js/blog.js?v=603f32320d"></script>
+    <script defer src="../../../assets/js/blog-author.js?v=f75e89956d"></script>
     <script defer src="../../../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../../../assets/js/cta-motion.js?v=dfec27fa1e"></script>
     <script type="module" src="../../../assets/footer-critter/load.js?v=4086066624"></script>
@@ -173,19 +175,62 @@
           <ol class="breadcrumb-list"><li><a href="../../../">Главная</a></li><li><a href="../../../blog/">Блог</a></li><li aria-current="page">Анастасия Плаксина</li></ol>
         </nav>
         <header class="author-intro">
-          <span class="author-photo photo-plaxina"><img src="../../../assets/onest/plaxina.jpg?v=9a255ef99c" alt="" width="1200" height="899" decoding="async"></span>
-          <div>
+          <div class="author-copy">
             <h1>Анастасия Плаксина</h1>
             <p class="author-role">Специалист по Яндекс Директу</p>
-            <p>Ведёт рекламные кампании, анализирует их эффективность и помогает увеличивать количество целевых обращений в рамках бюджета.</p>
+            <p class="author-description">Ведёт рекламные кампании, анализирует их эффективность и помогает увеличивать количество целевых обращений в рамках бюджета.</p>
+            <nav class="author-nav" aria-label="Авторы блога">
+              <a class="author-step" href="../../../blog/authors/viktoriya-kostetskaya/" aria-label="Предыдущий автор — Виктория Костецкая"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+              <ul>
+                <li><a href="../../../blog/authors/ilya-kirillov/"><span class="author-photo photo-kirillov"><img src="../../../assets/onest/kirillov.jpg?v=b5568623c8" alt="" width="900" height="1350" decoding="async"></span><span class="author-label">Илья Кириллов</span></a></li>
+                <li><a href="../../../blog/authors/konstantin-ivachev/"><span class="author-photo photo-ivachev-2026"><img src="../../../assets/onest/ivachev-2026.webp?v=3aefadb4a2" alt="" width="640" height="640" decoding="async"></span><span class="author-label">Константин Ивачев</span></a></li>
+                <li><a href="../../../blog/authors/viktoriya-kostetskaya/"><span class="author-photo photo-kostetskaya"><img src="../../../assets/onest/kostetskaya.jpg?v=47985cee87" alt="" width="900" height="1350" decoding="async"></span><span class="author-label">Виктория Костецкая</span></a></li>
+                <li><span aria-current="page"><span class="author-photo photo-plaxina"><img src="../../../assets/onest/plaxina.jpg?v=9a255ef99c" alt="" width="1200" height="899" decoding="async"></span><span class="author-label">Анастасия Плаксина</span></span></li>
+                <li><a href="../../../blog/authors/anatoliy-davydov/"><span class="author-photo photo-davidov"><img src="../../../assets/onest/davidov-color.webp?v=fa6a5f5a80" alt="" width="649" height="965" decoding="async"></span><span class="author-label">Анатолий Давыдов</span></a></li>
+              </ul>
+              <a class="author-step" href="../../../blog/authors/anatoliy-davydov/" aria-label="Следующий автор — Анатолий Давыдов"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </nav>
+          </div>
+          <div class="author-art">
+            <svg class="portrait-frame" viewBox="0 0 112 104" aria-hidden="true" shape-rendering="crispEdges">
+              <defs>
+                <pattern id="author-pixels" width="2" height="2" patternUnits="userSpaceOnUse">
+                  <path fill="currentColor" d="M0 0h1v1H0zM1 1h1v1H1z"/>
+                </pattern>
+              </defs>
+              <path fill="url(#author-pixels)" d="M26 8h64v1h2v2h1v88h-1v2h-2v1H26v-1h-2v-2h-1V11h1V9h2z"/>
+              <path fill="currentColor" d="M22 2h64v1h2v2h1v92h-1v2h-2v1H22v-1h-2v-2h-1V5h1V3h2z"/>
+              <path class="frame-color" d="M22 3.25h64V5h1.75v6.75h-67.5V5H22z"/>
+              <path fill="currentColor" d="M23 6h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3z"/>
+              <path class="frame-dots" fill="url(#author-pixels)" opacity=".55" d="M40 6h18v3H40z"/>
+              <g class="portrait-spark">
+                <use href="../../../assets/blog/covers.svg?v=e30a77e304#glint" x="2" y="24" fill="var(--orange)"/>
+                <use href="../../../assets/blog/covers.svg?v=e30a77e304#plus" x="9" y="77" fill="currentColor"/>
+                <use href="../../../assets/blog/covers.svg?v=e30a77e304#glint" x="95" y="49" fill="var(--orange)"/>
+                <use href="../../../assets/blog/covers.svg?v=e30a77e304#plus" x="100" y="9" fill="currentColor"/>
+                <path fill="var(--orange)" d="M8 16h2v2H8zm87 13h3v3h-3zM4 64h2v2H4z"/>
+                <path fill="currentColor" d="M13 42h2v2h-2zm94-2h2v2h-2z"/>
+              </g>
+            </svg>
+            <span class="author-photo photo-plaxina"><img src="../../../assets/onest/plaxina.jpg?v=9a255ef99c" alt="" width="1200" height="899" decoding="async"></span>
+            <button type="button" class="portrait-mode" aria-pressed="false" aria-label="8 бит — пиксельный портрет" hidden>
+              <span class="portrait-bar">8 бит<span class="pixel-switch" aria-hidden="true"></span></span>
+            </button>
+            <svg class="portrait-pointer" viewBox="0 0 30 40" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="var(--orange)" d="M5 1h2v5H5zM0 8h4v2H0zm12-5h2v2h-2v2h-2V5h2z"/>
+              <use href="../../../assets/blog/covers.svg?v=e30a77e304#cursor" x="7" y="8"/>
+            </svg>
           </div>
         </header>
-        <section class="post-selection" aria-labelledby="author-articles-title">
+        <section class="post-selection author-articles" aria-labelledby="author-articles-title">
           <div class="post-selection-head">
-            <h2 id="author-articles-title">Статьи автора</h2>
+            <div class="author-articles-heading">
+              <h2 id="author-articles-title">Статьи автора</h2>
+              <span>2</span>
+            </div>
             <a class="journal-link" href="../../../blog/">Все материалы блога <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
-          <div class="post-grid">
+          <div class="post-grid" data-count="2">
             <article class="post-card" data-post="poisk-i-rsya" data-category="ads">
               <svg class="post-cover cover-speaker" viewBox="0 0 160 96" aria-hidden="true" shape-rendering="crispEdges">
                 <use href="../../../assets/blog/covers.svg?v=e30a77e304#speaker"/>

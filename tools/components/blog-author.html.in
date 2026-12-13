@@ -1,17 +1,21 @@
 <header class="author-intro">
-  {portrait}
-  <div>
+  <div class="author-copy">
     <h1>{author_name}</h1>
     <p class="author-role">{role}</p>
-    <p>{specialty}</p>
+    <p class="author-description">{specialty}</p>
+    {navigation}
   </div>
+  {art}
 </header>
-<section class="post-selection" aria-labelledby="author-articles-title">
+<section class="post-selection author-articles" aria-labelledby="author-articles-title">
   <div class="post-selection-head">
-    <h2 id="author-articles-title">Статьи автора</h2>
+    <div class="author-articles-heading">
+      <h2 id="author-articles-title">Статьи автора</h2>
+      <span>{count}</span>
+    </div>
     <a class="journal-link" href="{catalog}">Все материалы блога {arrow}</a>
   </div>
-  <div class="post-grid">
+  <div class="post-grid" data-count="{count}">
     {cards}
   </div>
 </section>

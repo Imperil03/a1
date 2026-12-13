@@ -464,6 +464,8 @@ class ServiceTests(TestCase):
         people = {person['name']: person for person in data('team')['people']}
         articles = data('blog')['articles']
         self.assertEqual(set(blog.authors()), {item['author'] for item in articles.values()})
+        keys = list(blog.authors())
+        self.assertNotIn('blog-author.', read(BLOG))
         for key, name in data('blog')['authors'].items():
             with self.subTest(author=key):
                 person = people[name]
@@ -475,6 +477,22 @@ class ServiceTests(TestCase):
                 self.assertIn(escape(person['profile']['description']), html)
                 self.assertNotIn('blog-article.css', html)
                 self.assertIn('assets/onest/' + person['portrait'], html)
+                for ext in ('css', 'js'):
+                    self.assertEqual(html.count(f'assets/{ext}/blog-author.{ext}?v='), 1)
+                self.assertEqual(html.count('class="portrait-mode"'), 1)
+                selection = [slug for slug, item in articles.items() if item['author'] == key]
+                self.assertIn(f'class="post-grid" data-count="{len(selection)}"', html)
+                self.assertEqual(html.count('class="post-card"'), len(selection))
+                nav = html.split('<nav class="author-nav"', 1)[1].split('</nav>', 1)[0]
+                self.assertEqual(nav.count('aria-current="page"'), 1)
+                self.assertEqual(nav.count('class="author-label"'), len(keys))
+                for other in keys:
+                    target = BASE + blog.author_path(other).removesuffix('index.html')
+                    self.assertEqual(target in profile.links, key != other)
+                index = keys.index(key)
+                for other in (keys[index - 1], keys[(index + 1) % len(keys)]):
+                    href = blog.url(path, blog.author_path(other))
+                    self.assertIn(f'class="author-step" href="{href}"', nav)
                 for slug, item in articles.items():
                     address = BASE + blog.article_path(slug).removesuffix('index.html')
                     self.assertEqual(address in profile.links, item['author'] == key)
@@ -495,6 +513,7 @@ class ServiceTests(TestCase):
                 self.assertEqual(html.count('assets/onest/' + author['portrait']), 2)
                 self.assertNotIn('Анна Иванова', html)
                 self.assertIn('<h1>' + escape(item['title']) + '</h1>', html.replace('\u00a0', ' '))
+                self.assertNotIn('blog-author.', html)
                 self.assertEqual(html.count('class="post-card"'), 3)
                 chapters = html.count('class="chapter"')
                 self.assertGreater(chapters, 0)

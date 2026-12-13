@@ -1,0 +1,268 @@
+/* Профили. Фотографии и обложки берутся из общих коллекций. */
+.author-intro {
+  --profile-gap: clamp(28px, 2.8 * var(--layout-vw), 58px);
+  --profile-frame: #ff973c;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  gap: var(--journal-gap);
+  align-items: center;
+  margin-top: clamp(12px, 1.05 * var(--layout-vw), 22px);
+}
+.author-copy { min-width: 0; }
+.author-intro h1 {
+  width: min-content;
+  overflow-wrap: normal;
+}
+.author-role {
+  margin-top: var(--section-lead-gap);
+  color: var(--journal-link);
+  font-size: var(--type-emphasis);
+  font-weight: 530;
+  line-height: 1.28;
+  text-wrap: balance;
+  letter-spacing: -.018em;
+}
+.author-description {
+  max-width: 50ch;
+  font-size: clamp(18px, 1.37 * var(--layout-vw), 25px);
+  line-height: 1.5;
+  margin-top: .88em;
+  text-wrap: pretty;
+}
+
+/* Кадр 112 × 104. Рамка и курсор масштабируются вместе с фотографией. */
+.author-art {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 112 / 104;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.author-art:has(.photo-ivachev-2026),
+.author-art:has(.photo-davidov) { --profile-frame: #dfc4ef; }
+.author-art:has(.photo-plaxina) { --profile-frame: #ffb340; }
+.author-art:has(.photo-kostetskaya) { --profile-frame: #ffc4a1; }
+.journal .author-art svg {
+  position: absolute;
+  margin: 0;
+  stroke: none;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.frame-color { fill: var(--profile-frame); }
+.author-art .author-photo {
+  position: absolute;
+  inset: 12.5% 21.65% 5.5% 18.08%;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  --zoom: 1;
+  font-size: var(--page-title-size);
+}
+.author-art .photo-kirillov { --zoom: 1.54; }
+.author-art .photo-kostetskaya { --zoom: 1.08; }
+.author-art .photo-davidov { --focus: 44% 32%; }
+.author-art .author-photo > * { grid-area: 1 / 1; }
+.author-art canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, center);
+  transform: scale(var(--zoom));
+  transform-origin: var(--focus, center);
+  image-rendering: pixelated;
+  clip-path: inset(0 0 100%);
+}
+.author-art.is-pixelated canvas { clip-path: inset(0); }
+.journal .author-art .portrait-pointer {
+  width: 23%;
+  height: auto;
+  inset: auto 8% 1% auto;
+  transform-origin: 25% 25%;
+}
+.portrait-mode[hidden] + .portrait-pointer { display: none; }
+.journal .author-art .portrait-mode {
+  position: absolute;
+  inset: 3.1% 21.65% 5.5% 18.08%;
+  display: grid;
+  grid-template-rows: 9% 1fr;
+  font-size: clamp(13px, 3.2cqw, 20px);
+  font-weight: 650;
+  line-height: 1;
+}
+.portrait-bar {
+  display: flex;
+  gap: .63em;
+  justify-content: end;
+  align-items: center;
+  padding-right: 2.4cqw;
+}
+.journal .author-art .portrait-mode:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 1.8cqw;
+}
+.pixel-switch {
+  display: flex;
+  align-items: center;
+  width: 2.28em;
+  height: 1.2em;
+  padding: .12em;
+  border: max(2px, .12em) solid var(--ink);
+  background: var(--paper);
+}
+.pixel-switch::before {
+  content: "";
+  height: 100%;
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+.portrait-mode[aria-pressed="true"] .pixel-switch { background: var(--ink); justify-content: end; }
+.portrait-mode[aria-pressed="true"] .pixel-switch::before { background: var(--paper); }
+
+/* Одна строка настоящих ссылок. Доступные имена сохраняются и без подсказок. */
+.author-nav {
+  --thumb: clamp(52px, 4.2 * var(--layout-vw), 78px);
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: clamp(14px, 1.45 * var(--layout-vw), 30px);
+  margin-top: var(--profile-gap);
+}
+.author-nav ul {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(13px, 1.1 * var(--layout-vw), 22px);
+}
+.author-nav li { position: relative; }
+.author-nav li > * {
+  display: block;
+  position: relative;
+  border-radius: 12px;
+}
+.author-nav .author-photo { width: var(--thumb); border-radius: inherit; font-size: 1.2em; }
+.author-nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 16px;
+  border: 2px solid var(--action);
+}
+.author-label {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 14px);
+  left: 50%;
+  padding: 9px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.author-nav a:focus-visible .author-label { opacity: 1; }
+.author-step {
+  width: clamp(44px, 3.55 * var(--layout-vw), 60px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--surface-panel);
+  border-radius: 50%;
+  font-size: var(--type-copy);
+}
+.author-step:first-child svg { transform: rotate(180deg); }
+.author-step:is(:hover,:focus-visible) { background: var(--ink); color: var(--paper); }
+@media (hover:hover) {
+  .author-nav li:hover .author-label { opacity: 1; }
+}
+
+/* Работы одного человека. Отдельная раскладка для одной и двух публикаций. */
+.author-intro + .author-articles { margin-top: var(--section-pad); }
+.author-articles-heading {
+  display: flex;
+  gap: .18em;
+  font-size: var(--type-heading);
+}
+.author-articles-heading span {
+  color: var(--journal-link);
+  font-size: max(16px, .4em);
+  line-height: 1;
+  margin-top: .3em;
+  font-weight: 530;
+}
+@media (min-width: 701px) {
+  .author-articles [data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .author-articles [data-count="2"] .post-title { font-size: var(--type-subheading); }
+  .author-articles [data-count="2"] .post-card > p { max-width: 57ch; font-size: var(--type-copy); }
+  .author-articles [data-count="1"] { grid-template-columns: 1fr; }
+  .author-articles [data-count="1"] .post-card {
+    display: grid;
+    align-content: center;
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(28px, 4.5 * var(--layout-vw), 96px);
+  }
+  .author-articles [data-count="1"] .post-cover { grid-row: 1 / -1; align-self: center; }
+  .author-articles [data-count="1"] .post-title { font-size: clamp(25px, 2.6 * var(--layout-vw), 50px); }
+  .author-articles [data-count="1"] .post-info { align-self: end; margin-top: 0; }
+  .author-articles [data-count="1"] .post-date { align-self: start; margin-top: 0; }
+  .author-articles [data-count="1"] .post-card > p { max-width: 56ch; font-size: var(--type-copy); }
+}
+
+@media (max-width: 1120px) {
+  .author-intro { grid-template-columns: minmax(0, 1fr) 43%; }
+  .author-nav { --thumb: 46px; gap: 14px; }
+}
+@media (max-width: 900px) {
+  .author-nav .author-step { display: none; }
+  .author-nav { margin-left: 5px; }
+  .author-nav li:first-child .author-label { left: 0; transform: none; }
+  .author-intro h1 { max-width: 100%; }
+  .author-intro .author-description { font-size: var(--type-copy); }
+}
+@media (max-width: 700px) {
+  .author-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .author-art { grid-row: 1; width: min(100%, 350px); }
+  .author-intro h1 { width: auto; overflow-wrap: anywhere; }
+  .author-role { margin-top: 12px; font-size: 19px; }
+  .author-intro .author-description { margin-top: .72em; }
+  .author-nav {
+    --thumb: clamp(44px, (100vw - 110px) / 5, 56px);
+    margin-top: 24px;
+    gap: 10px;
+  }
+  .author-nav ul { gap: 12px; }
+  .author-nav li:nth-last-child(-n+2) .author-label { left: auto; right: 0; transform: none; }
+  .author-articles .post-selection-head { gap: 4px; margin-bottom: var(--journal-gap); }
+}
+@container (max-width: 330px) {
+  .frame-dots { display: none; }
+}
+@media (min-width: 981px) and (max-height: 800px) {
+  .author-art { max-width: max(445px, 60vh); }
+  .author-intro { margin-top: 4px; }
+  .author-intro + .author-articles { margin-top: var(--section-heading-gap); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .author-nav a { transition: color .2s, background-color .2s, transform .26s var(--journal-ease); }
+  .author-nav li a:is(:hover,:focus-visible) { transform: translateY(-4px); }
+  .author-label { transition: opacity .16s; }
+  .portrait-mode:is(:hover,:focus-visible) + .portrait-pointer { animation: pixel-tap .54s steps(5); }
+  .author-art canvas { transition: clip-path .42s steps(16); }
+  .author-art.is-pixelated .portrait-spark { animation: portrait-spark .55s steps(4); transform-origin: center; }
+  @keyframes pixel-tap { 45% { transform: translate(-6%, -6%) scale(.84); } }
+  @keyframes portrait-spark { 50% { transform: scale(1.06); } }
+}

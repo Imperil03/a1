@@ -1,0 +1,7 @@
+<nav class="author-nav" aria-label="Авторы блога">
+  {previous}
+  <ul>
+    {profiles}
+  </ul>
+  {following}
+</nav>

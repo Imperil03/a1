@@ -315,35 +315,6 @@
 .photo-ivachev-2026 { --focus: 52% 19%; --zoom: 1.2; }
 .photo-plaxina { --focus: 55% 42%; --zoom: 1.16; }
 .photo-davidov { --focus: 42% 34%; --zoom: 1.2; }
-.author-intro {
-  display: grid;
-  grid-template-columns: minmax(250px, 25%) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--section-pad);
-  margin-top: var(--journal-gap);
-}
-.author-intro .author-photo {
-  width: 100%;
-  --zoom: 1;
-  border-radius: 16px;
-  aspect-ratio: 4/5;
-  font-size: calc(8 * var(--layout-vw));
-}
-.author-intro .photo-kirillov { --zoom: 1.48; }
-.author-intro p {
-  margin-top: var(--section-lead-gap);
-  font-size: var(--type-copy);
-  line-height: 1.5;
-  max-width: 59ch;
-  text-wrap: pretty;
-}
-.author-intro .author-role {
-  color: var(--journal-link);
-  font-size: var(--type-emphasis);
-  font-weight: 500;
-  line-height: 1.32;
-  margin-top: .36em;
-}
 .blog-notice:not(:empty) {
   position: fixed;
   z-index: 15;
@@ -416,7 +387,4 @@
   .journal-pages { gap: 4px; font-size: 16px; }
   .journal-pages [rel] { margin-inline: 3px; }
   .journal-pages > * { min-width: 44px; }
-  .author-intro { grid-template-columns: 1fr; gap: 24px; }
-  .author-intro .author-photo { width: 156px; font-size: 42px; }
-  .author-intro + .post-selection { margin-top: var(--section-heading-gap); }
 }

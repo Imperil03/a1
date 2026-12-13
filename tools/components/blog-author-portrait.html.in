@@ -1,0 +1,30 @@
+<div class="author-art">
+  <svg class="portrait-frame" viewBox="0 0 112 104" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <pattern id="author-pixels" width="2" height="2" patternUnits="userSpaceOnUse">
+        <path fill="currentColor" d="M0 0h1v1H0zM1 1h1v1H1z"/>
+      </pattern>
+    </defs>
+    <path fill="url(#author-pixels)" d="M26 8h64v1h2v2h1v88h-1v2h-2v1H26v-1h-2v-2h-1V11h1V9h2z"/>
+    <path fill="currentColor" d="M22 2h64v1h2v2h1v92h-1v2h-2v1H22v-1h-2v-2h-1V5h1V3h2z"/>
+    <path class="frame-color" d="M22 3.25h64V5h1.75v6.75h-67.5V5H22z"/>
+    <path fill="currentColor" d="M23 6h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3z"/>
+    <path class="frame-dots" fill="url(#author-pixels)" opacity=".55" d="M40 6h18v3H40z"/>
+    <g class="portrait-spark">
+      <use href="{sprite}#glint" x="2" y="24" fill="var(--orange)"/>
+      <use href="{sprite}#plus" x="9" y="77" fill="currentColor"/>
+      <use href="{sprite}#glint" x="95" y="49" fill="var(--orange)"/>
+      <use href="{sprite}#plus" x="100" y="9" fill="currentColor"/>
+      <path fill="var(--orange)" d="M8 16h2v2H8zm87 13h3v3h-3zM4 64h2v2H4z"/>
+      <path fill="currentColor" d="M13 42h2v2h-2zm94-2h2v2h-2z"/>
+    </g>
+  </svg>
+  {portrait}
+  <button type="button" class="portrait-mode" aria-pressed="false" aria-label="8 бит — пиксельный портрет" hidden>
+    <span class="portrait-bar">8 бит<span class="pixel-switch" aria-hidden="true"></span></span>
+  </button>
+  <svg class="portrait-pointer" viewBox="0 0 30 40" aria-hidden="true" shape-rendering="crispEdges">
+    <path fill="var(--orange)" d="M5 1h2v5H5zM0 8h4v2H0zm12-5h2v2h-2v2h-2V5h2z"/>
+    <use href="{sprite}#cursor" x="7" y="8"/>
+  </svg>
+</div>
