@@ -77,7 +77,6 @@
       if (!desktop.matches || !pop.open) continue;
       const bounds = panel.getBoundingClientRect();
       panel.style.setProperty('--menu-available', Math.max(180, innerHeight - bounds.top - 16) + 'px');
-      if (pop === services) moveCursor();
       if (!hover.matches) continue;
 
       // Оставляем проход от кнопки к панели за пределами прокручиваемой области.
@@ -137,7 +136,6 @@
       } else {
         state.byHover = false;
         if (pop === services) {
-          clearTimeout(switchTimer);
           cancelAnimationFrame(frame);
           if (catalog.hasAttribute('data-deep')) goBack(false);
         }
@@ -199,19 +197,9 @@
   });
   const rows = [...list.querySelectorAll('.catalog-tab, .catalog-direct, .catalog-pending')];
   const actions = rows.filter(row => row.matches('button, a'));
-  const cursor = document.createElement('span');
-  cursor.className = 'catalog-cursor';
-  cursor.setAttribute('aria-hidden', 'true');
   list.style.setProperty('--rows', rows.length);
-  list.append(cursor);
   let selected = 0;
   let savedScroll = 0;
-  let switchTimer;
-
-  function moveCursor() {
-    const tab = tabs[selected];
-    cursor.style.setProperty('--cursor-y', (tab.offsetTop + tab.offsetHeight / 2) + 'px');
-  }
 
   function showPanel(index) {
     tabs.forEach((tab, i) => {
@@ -222,7 +210,6 @@
   }
 
   function select(index) {
-    clearTimeout(switchTimer);
     if (desktop.matches && selected === index) return;
     selected = index;
     if (!desktop.matches) {
@@ -232,7 +219,6 @@
       back.focus({ preventScroll: true });
     }
     showPanel(index);
-    if (desktop.matches) moveCursor();
     paint(index, true);
   }
 
@@ -247,18 +233,23 @@
   }
 
   back.addEventListener('click', () => goBack());
-  let previousX = 0;
-  list.addEventListener('pointermove', event => { previousX = event.clientX; });
+  // Через свободное место справа от названий можно вести мышь к ссылкам
+  // по диагонали. При движении вдоль списка переключаем сразу, без таймера.
+  let toPanel = false;
+  list.addEventListener('pointerleave', () => { toPanel = false; });
   tabs.forEach((tab, index) => {
     const panel = panels[index];
-    tab.addEventListener('pointerenter', event => {
-      if (!hover.matches || event.pointerType === 'touch' || panels[selected].querySelector(':focus-visible')) return;
-      // При движении по диагонали к ссылкам не подменяем панель под курсором.
-      const toPanel = event.clientX > previousX + 3;
-      clearTimeout(switchTimer);
-      switchTimer = setTimeout(() => select(index), toPanel ? 240 : 85);
+    function preview(event) {
+      if (index === selected || !hover.matches || event.pointerType === 'touch') return;
+      if (toPanel && event.offsetX > tab.clientWidth * .6) return;
+      if (panels[selected].querySelector(':focus-visible')) return;
+      select(index);
+    }
+    tab.addEventListener('pointerenter', preview);
+    tab.addEventListener('pointermove', event => {
+      toPanel = event.movementX > Math.abs(event.movementY);
+      if (!toPanel) preview(event);
     });
-    tab.addEventListener('pointerleave', () => clearTimeout(switchTimer));
     tab.addEventListener('focus', () => { if (desktop.matches) select(index); });
     tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', event => {
@@ -429,7 +420,6 @@
   }
 
   function adapt() {
-    clearTimeout(switchTimer);
     catalog.removeAttribute('data-deep');
     showPanel(desktop.matches ? selected : -1);
     catalog.dataset.enhanced = '';
