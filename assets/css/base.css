@@ -38,7 +38,6 @@
   --content-inset: max(var(--type-gutter), (100% - var(--content-max)) / 2);
   /* Аналог 1vw для набора и интервалов, которые растут вместе с колонками. */
   --layout-vw: min(1vw, var(--content-max) / (100 - 2 * var(--gutter-rate)));
-  --section-heading-gap: clamp(40px, 3.8 * var(--layout-vw), 84px);
 }
 
 *, *::before, *::after {
@@ -411,7 +410,13 @@ svg {
 }
 
 .type-study {
+  /* Секция со своим фоном получает поля сверху и снизу. На общем фоне
+     соседние блоки делят один интервал между собой. */
+  --section-pad: clamp(60px, 5.6 * var(--layout-vw), 108px);
   --type-section-gap: clamp(80px, 8.5 * var(--layout-vw), 192px);
+  --section-join-pad: calc(var(--type-section-gap) / 2);
+  --section-heading-gap: clamp(40px, 3.8 * var(--layout-vw), 84px);
+  --section-lead-gap: clamp(18px, 1.6 * var(--layout-vw), 28px);
   --type-heading: clamp(clamp(28px, 6vw + 9px, 40px), 4.2 * var(--layout-vw), 80px);
   --type-copy: clamp(18px, 1.16 * var(--layout-vw), 21px);
   --type-item-title: clamp(22px, 1.72 * var(--layout-vw), 32px);
@@ -428,7 +433,6 @@ svg {
   --type-project-copy: clamp(16px, .97 * var(--layout-vw), 18px);
   --type-project-result: clamp(30px, 1.9 * var(--layout-vw), 36px);
   --type-metric-large: clamp(46px, 4.2 * var(--layout-vw), 80px);
-  --section-pad: clamp(60px, 5.6 * var(--layout-vw), 108px);
   /* В точке перестроения первого экрана на планшете размер остаётся 46px. */
   --page-title-size: clamp(clamp(28px, 9.9vw - 5px, 46px), 5.57 * var(--layout-vw), 106px);
 }
@@ -457,7 +461,15 @@ svg {
 }
 
 .type-study .home-section > .section-inner {
-  padding-block: var(--type-section-gap);
+  padding-block: var(--section-pad);
+}
+
+/* Команда и отзывы идут подряд только в части услуг. */
+.type-study .team-section:has(+ .reviews-section) > .section-inner {
+  padding-block-end: var(--section-join-pad);
+}
+.type-study .team-section + .reviews-section > .section-inner {
+  padding-block-start: var(--section-join-pad);
 }
 
 .type-study .site-header-inner {
@@ -797,6 +809,7 @@ svg {
     --type-emphasis: 20px;
     --type-subheading: clamp(24px, 6vw, 30px);
     --section-pad: 56px;
+    --section-heading-gap: 32px;
   }
 }
 

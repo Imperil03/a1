@@ -504,7 +504,6 @@
     --contacts-columns: 16px;
     --contacts-inset: 20px;
   }
-  .contacts-page main { --section-heading-gap: 18px; }
   .contacts-hero, .office-layout, .contacts-documents { grid-template-columns: 100%; }
   .contacts-intro { padding-top: 0; }
   .contacts-path { margin-bottom: 8px; }

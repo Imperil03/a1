@@ -82,7 +82,6 @@
   --handover-space: clamp(40px, 4.6 * var(--layout-vw), 96px);
   --handover-head: var(--type-item-title);
   --handover-text: var(--type-copy);
-  padding-block: var(--section-pad);
   background: var(--ink);
   color: var(--paper);
 }
@@ -97,7 +96,7 @@
 }
 .delivery-handover__intro p {
   max-width: 74ch;
-  margin-top: clamp(20px, 1.8 * var(--layout-vw), 36px);
+  margin-top: var(--section-lead-gap);
   color: #f3eaf5;
   font-size: var(--type-copy);
   line-height: 1.5;
@@ -249,7 +248,6 @@
   .delivery-handover__intro .service-content__title {text-wrap: balance}
 }
 @media (max-width: 620px) {
-  .service-content > .delivery-handover {padding-block: 48px}
   .delivery-handover h3 {font-size: 25px}
   .delivery-warranty {padding:clamp(20px,6 * var(--layout-vw),31px);grid-template-columns:minmax(0,1fr) 29%;row-gap:20px}
   .delivery-warranty h3 {font-size:clamp(18px,6.9cqi,25px)}
@@ -261,10 +259,6 @@
 }
 
 /* Форматы и цены */
-.delivery-formats .delivery-intro {
-  gap: clamp(14px, 1.25 * var(--layout-vw), 24px);
-}
-
 .delivery-formats .sc-intro-copy {
   line-height: 1.5;
 }
@@ -423,7 +417,6 @@ html:has(.process-dialog[open]){overflow:hidden}
   --surface-line: #4b414f;
   --text-body: var(--paper);
   --muted: #d8cedd;
-  padding-block: var(--section-pad);
   background: #110e16;
   color: var(--paper);
 }
@@ -533,6 +526,5 @@ html:has(.process-dialog[open]){overflow:hidden}
 }
 
 @media (max-width: 599px) {
-  .service-content > .demand-section { padding-block: 42px; }
   .service-content .demand-decision h3 { font-size: var(--type-emphasis); }
 }

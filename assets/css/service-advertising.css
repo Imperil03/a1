@@ -2,7 +2,6 @@
   --sc-accent: #ff9b6d;
   --surface-line: #624b6c;
   --text-body: #e8dfeb;
-  padding-block: var(--section-pad);
   background: var(--ink);
   color: var(--paper);
 }
@@ -12,7 +11,7 @@
 .service-landing .delivery-intro,
 .service-quality__heading {
   display: grid;
-  gap: clamp(18px, 1.6 * var(--layout-vw), 30px);
+  gap: var(--section-lead-gap);
   grid-template-columns: minmax(0, 1fr);
   margin-bottom: var(--section-heading-gap);
 }
@@ -306,7 +305,7 @@
 }
 
 /* Сравнение посадочных страниц. Оба изображения доступны и без сценариев. */
-.service-landing .delivery-intro { margin-bottom: 1.3em; }
+.service-landing .delivery-intro { margin-bottom: var(--section-lead-gap); }
 .landing-copy { max-width: 74ch; }
 .landing-examples { margin-top: var(--section-heading-gap); }
 .landing-examples article { border-top: 1px solid var(--surface-line); }
@@ -511,7 +510,6 @@
 }
 .service-conclusion p { max-width: 66ch; font-size: var(--sc-lead); line-height: 1.45; }
 .service-conclusion .sc-button { flex-shrink: 0; }
-.service-content > .service-formats { padding-bottom: 0; }
 .service-channels {
   display: grid;
   grid-template-columns: repeat(4, minmax(0,1fr));
@@ -745,8 +743,6 @@
   .service-tasks__list img { width: 86px; margin-bottom: .7em; }
   .service-tasks__list h3 { font-size: 22px; }
   .service-rates strong { grid-area: auto; }
-  .service-tasks .delivery-intro, .service-landing .delivery-intro, .service-quality__heading, .service-lead { gap: 16px; }
-  .service-content .service-landing .delivery-intro { margin-bottom: 1.1em; }
   .service-expenses { padding: clamp(18px, 5 * var(--layout-vw), 28px); }
   .service-expenses h3 { font-size: 23px; }
   .service-conclusion .sc-button, .service-expenses .sc-button { text-align: left; }

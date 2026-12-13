@@ -3,9 +3,7 @@
   --sc-accent: var(--action);
   --sc-pad: clamp(24px, 2.6 * var(--layout-vw), 56px);
   --sc-radius: 16px;
-  padding-block: var(--section-pad);
 }
-.sc-block .sc-service-section-intro { gap: clamp(18px, 1.6 * var(--layout-vw), 28px); }
 .sc-block .service-content__title { max-width: 26ch; }
 .sc-block .sc-intro-copy {
   margin: 0;
@@ -279,7 +277,6 @@
 }
 
 /* Направления работы. Якорь ведёт к конкретному раскрытию. */
-.service-content > .sc-scope { padding-bottom: 0; }
 .sc-directions {
   --sc-accent: #b83c09;
   --symbol: clamp(26px, 2.13 * var(--layout-vw), 43px);
@@ -322,7 +319,7 @@
 /* Один рассказ о взаимодействии, затем обязанности и состав команды. */
 .sc-team-context { font-size: var(--type-copy); }
 .type-study #team .sc-team-context > p {
-  margin: clamp(18px, 1.6 * var(--layout-vw), 28px) 0 var(--section-heading-gap);
+  margin: var(--section-lead-gap) 0 var(--section-heading-gap);
   font-size: var(--type-item-title);
   line-height: 1.3;
   letter-spacing: -.022em;
@@ -586,7 +583,6 @@
   .sc-report-body { grid-template-columns: 1fr; }
 }
 @media (max-width: 759px) {
-  .sc-block .sc-service-section-intro { margin-bottom: var(--section-heading-gap); }
   .sc-budget, .sc-budget .sc-list { grid-template-columns: minmax(0, 1fr); }
   .sc-report-focus { padding: 22px; }
   .sc-director { grid-template-columns: 80px 1fr; gap: 22px 18px; }

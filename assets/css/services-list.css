@@ -64,8 +64,8 @@
 .type-study .svc-heading { display: block; }
 
 /* Единое оформление предложений на главной и в услугах. */
-#services[data-services-layout="list"] > .svc-root {
-  padding-block: clamp(56px, 5vw, 100px);
+.services-lab > .svc-root {
+  padding-block: var(--section-pad);
 }
 
 .services-list {

@@ -239,7 +239,7 @@
 .faq-section > .section-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 80px clamp(64px, 6 * var(--layout-vw), 116px);
+  gap: var(--section-heading-gap) clamp(64px, 6 * var(--layout-vw), 116px);
   background: #fff;
 }
 @media (min-width: 1000px) {
@@ -303,11 +303,9 @@
 @media (max-width: 999px) {
   .type-study #faq > .section-inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
   }
 }
 @media (max-width: 700px) {
-  .type-study #faq > .section-inner { gap: 28px; }
   .type-study #faq .faq-list summary {
     min-height: 68px;
     padding-block: 22px;
@@ -324,9 +322,6 @@
 .cases-section {
   --frame-max: calc(2400px + 2 * var(--type-gutter));
   background: #fff;
-}
-.type-study .cases-section > .section-inner {
-  padding-block-end: clamp(40px, 3.5vw, 90px);
 }
 .cases-section .section-heading { display: block; }
 .cases-section .case-grid {

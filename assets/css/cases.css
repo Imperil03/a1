@@ -12,7 +12,7 @@
 .cases-page ::selection { color: var(--paper); background: var(--ink); }
 
 #cases {
-  padding: clamp(4px, .7 * var(--layout-vw), 20px) var(--type-gutter) var(--type-section-gap);
+  padding: clamp(4px, .7 * var(--layout-vw), 20px) var(--type-gutter) var(--section-pad);
   max-width: var(--frame-max);
   margin-inline: auto;
 }

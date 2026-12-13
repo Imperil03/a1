@@ -56,11 +56,9 @@
   --choice-space: clamp(24px, 2.3 * var(--layout-vw), 48px);
   --choice-line: var(--surface-line);
   --choice-size: var(--type-copy);
-  padding-block: var(--section-pad);
   font-size: var(--choice-size);
   line-height: 1.5;
 }
-.sc-choice .sc-service-section-intro { gap: clamp(18px, 1.65 * var(--layout-vw), 34px); }
 .sc-choice .service-content__title { max-width: 27ch; }
 .sc-choice .sc-term { display: inline-block; max-width: 100%; }
 .sc-choice .service-content__title em { font-style: normal; color: var(--choice-accent); }
@@ -688,7 +686,7 @@
   .sc-models .services-list .offer-link { padding-inline: 0; }
 }
 @media (max-width: 960px) {
-  .sc-assessment .sc-service-section-intro, .sc-analysis__note > div { grid-template-columns: 1fr; gap: 18px; }
+  .sc-assessment .sc-service-section-intro, .sc-analysis__note > div { grid-template-columns: 1fr; gap: var(--section-lead-gap); }
   .sc-benefits .benefit-layout { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
   .sc-reading .sc-container { display: block; }
   .sc-reading .sc-service-section-intro { margin-bottom: var(--section-heading-gap); }
@@ -696,7 +694,6 @@
   .sc-analysis > svg { display: none; }
   .sc-analysis__plan { margin: 0 4px 0 0; padding: 26px; }
   .sc-assessment .sc-button { gap: 12px; }
-  .sc-choice-scenarios .sc-service-section-intro { margin-bottom: var(--section-heading-gap); }
   .sc-implementation .sc-pair { grid-template-columns: minmax(0, 1fr); }
   .sc-example { max-width: 680px; }
   .sc-implementation__note { gap: .9em; }
@@ -723,11 +720,9 @@
 @media (max-width: 620px) {
   .service-content > .sc-choice {
     --choice-space: 20px;
-    --section-heading-gap: 32px;
     --choice-icon: 40px;
     --choice-size: 17px;
     --choice-lead: 17px;
-    padding-block: 54px;
   }
   .sc-journey__copy h3 { font-size: clamp(26px, 7.5 * var(--layout-vw), 34px); }
   .sc-journey__steps { --step-gap: 24px; }

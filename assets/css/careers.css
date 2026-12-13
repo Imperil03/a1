@@ -2,7 +2,6 @@
 .careers-page {
   --career-link: #b83c09;
   --career-gap: clamp(24px, 4.2 * var(--layout-vw), 84px);
-  --career-edge: calc(var(--type-section-gap) / 1.55);
   --career-radius: 16px;
   --career-ease: cubic-bezier(.16, 1, .3, 1);
   --career-night: #2c163c;
@@ -25,8 +24,8 @@
 .careers-page main :is(h3, dt) { font-size: var(--type-item-title); }
 .careers-page :where(p + p, h3 + p, dt + dd, .career-lead + p) { margin-top: .72em; }
 .careers-page :where(h2 + p) { margin-top: 1.35em; }
-.career-inner, .careers-page #team > .section-inner {
-  padding-block: var(--career-edge);
+.career-inner {
+  padding-block: var(--section-pad);
 }
 .career-band { background: var(--surface-panel); }
 .career-split {
@@ -194,7 +193,7 @@
 
 /* Сравнение должностей */
 .jobs-heading, .career-fit header { margin-bottom: var(--section-heading-gap); }
-.jobs-heading .career-lead, .career-fit .fit-note { margin-top: clamp(18px, 1.6 * var(--layout-vw), 30px); }
+.jobs-heading .career-lead, .career-fit .fit-note { margin-top: var(--section-lead-gap); }
 .jobs-heading p + p { max-width: 76ch; margin-top: .55em; }
 .vacancies { border-top: 1px solid var(--surface-control); }
 .vacancy { border-bottom: 1px solid var(--surface-control); }
@@ -277,9 +276,9 @@
 }
 .career-trio dd { color: var(--text-body); }
 .career-perks {
-  margin-top: var(--career-edge);
+  margin-top: var(--section-pad);
   border-top: 1px solid var(--surface-line);
-  padding-top: var(--career-edge);
+  padding-top: var(--section-pad);
 }
 .career-break { width: 94%; margin-inline: auto; }
 .career-break .career-eyes { left: 52.8%; top: 31%; width: 12%; height: 7.4%; }
@@ -291,7 +290,6 @@
 }
 .career-dark { background: var(--career-night); color: var(--paper); }
 .career-dark p:not(.career-lead) { color: #e2d9e6; }
-.career-dark .career-inner { padding-block: var(--type-section-gap); }
 .career-dark .career-link { text-decoration-color: #c2afce; }
 .career-dark .career-link:is(:hover, :focus-visible) { color: #ffab7e; }
 .career-dark a:focus-visible { outline-color: #ffab7e; }
@@ -329,7 +327,6 @@
   --people-visible: 4;
   --people-gap: clamp(16px, 2 * var(--layout-vw), 40px);
 }
-.careers-page #team .section-heading { margin-bottom: var(--section-heading-gap); }
 .careers-page #team .section-heading > .project-team-intro {
   margin-top: clamp(10px, .9 * var(--layout-vw), 18px);
 }
@@ -597,7 +594,6 @@ html:has(#career-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 680px) {
   .careers-page #team { --people-visible: 1; }
-  .careers-page #team .section-heading { margin-bottom: 26px; }
   .careers-page #team .project-team-intro { row-gap: 12px; }
   .career-trio { row-gap: 32px; }
   .career-work article { display: block; }

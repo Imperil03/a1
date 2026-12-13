@@ -5,12 +5,8 @@
   --people-accent: #b83c09;
   background: var(--surface-canvas);
 }
-.type-study #team > .section-inner {
-  padding-block: clamp(72px, 7.7 * var(--layout-vw), 148px) clamp(64px, 6.9 * var(--layout-vw), 132px);
-}
 .type-study #team .section-heading {
   display: block;
-  margin-bottom: clamp(36px, 4.2 * var(--layout-vw), 80px);
 }
 .type-study #team .section-heading h2 { max-width: none; }
 .type-study #team .section-heading > .project-team-intro {
@@ -18,7 +14,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px clamp(26px, 4 * var(--layout-vw), 92px);
-  margin: clamp(24px, 2 * var(--layout-vw), 38px) 0 0;
+  margin: var(--section-lead-gap) 0 0;
   max-width: none;
 }
 .type-study #team .project-team-intro > p {

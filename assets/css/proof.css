@@ -4,14 +4,10 @@
   background: #fff;
 }
 
-.credentials-section>.section-inner>h2 {
-  margin-bottom: 56px;
-}
-
 .credentials-section>.section-inner>h3 {
   font-size: 25px;
   font-weight: 550;
-  margin: 56px 0 28px;
+  margin: var(--section-heading-gap) 0 var(--section-lead-gap);
 }
 
 .credential-grid {
@@ -155,7 +151,6 @@
 }
 
 .type-study #credentials > .section-inner {
-  padding-block-start: 0;
   padding-inline: 0;
   max-width: none;
 }

@@ -27,7 +27,7 @@
   --price-surface: #fff;
   --row-icon: 20px;
   --row-space: 12px;
-  padding-block: clamp(28px, 2.6 * var(--layout-vw), 58px) clamp(60px, 6 * var(--layout-vw), 120px);
+  padding-block: clamp(28px, 2.6 * var(--layout-vw), 58px) var(--section-join-pad);
   background: var(--surface-panel);
 }
 .price-directory__layout {
@@ -187,7 +187,7 @@ div.price-line .price-name { grid-column: 1 / 3; }
 .price-action svg { width: 20px; height: 20px; }
 
 /* Пояснения к смете и общий контактный блок. */
-.price-factors { padding-block: var(--type-section-gap); }
+.price-factors { padding-block: var(--section-join-pad) var(--section-pad); }
 .price-factors__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -226,9 +226,6 @@ div.price-line .price-name { grid-column: 1 / 3; }
 }
 
 @media (min-width: 960px) {
-  /* Один межсекционный интервал делится между двумя фонами. */
-  .price-directory { padding-bottom: calc(var(--type-section-gap) / 2); }
-  .price-factors { padding-top: calc(var(--type-section-gap) / 2); }
   .price-row:is(:hover, :has(:focus-visible)) { background: #fff2e9; }
 }
 @media (min-width: 1440px) {

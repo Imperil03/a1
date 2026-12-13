@@ -11,7 +11,6 @@
 }
 
 .about-page {
-  --section-space: var(--type-section-gap);
   --font-body: Onest, sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -147,7 +146,7 @@
 .has-scenes .about-hero { position: absolute; inset: 0; pointer-events: auto; }
 .has-scenes .scene-next { pointer-events: auto; }
 .has-scenes .about-story { margin-top: -100svh; }
-.about-page main .section { padding-block: var(--section-space); }
+.about-page main .section { padding-block: var(--section-pad); }
 .about-page main .about-history { background: var(--paper); }
 .about-page main .section:not(.about-story) h2 {
   margin: 0;
@@ -593,7 +592,7 @@
 .about-insights .about-reading-column {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(20px, 1.8 * var(--layout-vw), 40px) 4vw;
+  gap: var(--section-lead-gap) 4vw;
   align-items: end;
 }
 .about-page #insights-title {
@@ -687,7 +686,7 @@
 }
 @media (max-width: 680px) {
   .about-insights .about-reading-column { display: block; }
-  .about-insights .about-reading-column p { margin: 1.25em 0; }
+  .about-insights .about-reading-column p { margin: var(--section-lead-gap) 0; }
   .about-insights__articles { grid-template-columns: minmax(0,1fr); }
   .blog-card + .blog-card { margin-top: 38px; }
   .blog-card h3 { font-size: clamp(1.42rem, 5.5 * var(--layout-vw), 2rem); }
