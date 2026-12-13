@@ -51,8 +51,9 @@
 
     function move(direction) {
       if (navigation.hidden) return;
-      // In the two-row grid advance one row. A phone advances one review.
-      show(start + direction * Math.min(2, count), direction);
+      // В сетке 2 × 2 листаем по строке, в ряду из трёх отзывов — по одному.
+      const step = count === 3 ? 1 : Math.min(2, count);
+      show(start + direction * step, direction);
     }
 
     navigation.querySelector('[data-track-prev]').addEventListener('click', () => move(-1));

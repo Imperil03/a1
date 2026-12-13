@@ -103,6 +103,17 @@ class ServiceTests(TestCase):
         self.assertEqual(prototype.navigation(path, 'header').count(href), 2)
         self.assertEqual(prototype.navigation(path, 'footer').count(href), 1)
 
+    def test_home_contact_and_clients(self):
+        source = read(HOME)
+        self.assertIn('class="client-grid clients-marquee__list" aria-label="Клиенты"', source)
+        self.assertNotIn('<h3 id="clients-title">', source)
+        for page in (HOME, ABOUT, PRICES, *dict(services())):
+            with self.subTest(page=page):
+                contact = read(page).partition('id="contact"')[2].partition('</section>')[0]
+                self.assertIn('class="contact-portrait"', contact)
+                self.assertIn('class="contact-actions"', contact)
+                self.assertEqual('contact-dialogue-01.webp' in contact, page != HOME)
+
     def test_prices_components_and_assets(self):
         """В прайсе по одному общему блоку и только нужные ресурсы."""
         source = read(PRICES)

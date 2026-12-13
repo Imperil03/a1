@@ -17,6 +17,7 @@
   let geometry;
   let frame = 0;
   let lastProgress = -1;
+  let lastOffset = 0;
   let inView = false;
   let intention = 'auto';
   let resumeAt = 0;
@@ -30,12 +31,15 @@
     frame = 0;
     if (!geometry || !desktopLayout.matches) return;
     const g = geometry;
-    let p = reduced.matches ? 0 : Math.min(1, Math.max(0, (scrollY - g.start) / Math.max(1, g.end - g.start)));
-    if (p === lastProgress) return;
+    const p = reduced.matches ? 0 : Math.min(1, Math.max(0, (scrollY - g.start) / Math.max(1, g.end - g.start)));
+    // После раскрытия плеер ненадолго остаётся по центру. Прокрутка страницы свободная.
+    const offset = Math.min(g.hold, Math.max(0, scrollY - g.end));
+    if (p === lastProgress && offset === lastOffset) return;
     lastProgress = p;
+    lastOffset = offset;
     const eased = p * p * (3 - 2 * p);
     const x = g.ox + (g.tx - g.ox) * eased;
-    const y = g.oy + (g.ty - g.oy) * eased;
+    const y = g.oy + (g.ty - g.oy) * eased + offset;
     const s = g.startScale + (1 - g.startScale) * eased;
     player.style.setProperty('--reel-x', `${x.toFixed(2)}px`);
     player.style.setProperty('--reel-y', `${y.toFixed(2)}px`);
@@ -61,7 +65,7 @@
       delete stage.dataset.reelProgress;
       stage.style.removeProperty('--reel-proof-opacity');
       ['--reel-x', '--reel-y', '--reel-scale', '--reel-inverse', '--reel-radius'].forEach(name => player.style.removeProperty(name));
-      ['--reel-width', '--reel-height'].forEach(name => stage.style.removeProperty(name));
+      ['--reel-width', '--reel-height', '--reel-hold'].forEach(name => stage.style.removeProperty(name));
       if (player.parentElement !== origin) origin.append(player);
       playback();
       return;
@@ -73,6 +77,8 @@
     const availableHeight = Math.max(180, innerHeight - 24);
     const width = reduced.matches ? rect.width : Math.min(layout.getBoundingClientRect().width, availableHeight * 16 / 9);
     const height = width * 9 / 16;
+    const hold = reduced.matches ? 0 : Math.min(360, Math.max(180, innerHeight * .26));
+    stage.style.setProperty('--reel-hold', `${hold}px`);
     stage.style.setProperty('--reel-width', `${width}px`);
     stage.style.setProperty('--reel-height', `${height}px`);
     const destination = runway.getBoundingClientRect();
@@ -85,8 +91,8 @@
       oy: rect.top - base.top,
       tx: (base.width - width) / 2,
       ty: reduced.matches ? rect.top - base.top : destination.top - base.top + 40,
-      start,
-      end: Math.max(start + innerHeight * .45, destinationPageY - viewportTop),
+      start, hold,
+      end: Math.max(start + Math.min(460, innerHeight * .4), destinationPageY - viewportTop),
       startScale: rect.width / width
     };
     lastProgress = -1;

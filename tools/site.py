@@ -132,6 +132,7 @@ def layout(page, name, spec=None):
             copy = f'<div class="contact-paragraphs">{copy}</div>'
         slots.update(
             source=' data-source-section="contact-title"' if spec is not None else '',
+            conversation='' if page == HOME else read('tools/components/contact-art.html.in').format(root=root),
             contact_heading=escape(content.get('heading', 'Обсудим ваш проект?')),
             copy=copy,
             response=f'<p class="response-time">{escape(response)}</p>' if response else '',
@@ -152,7 +153,7 @@ def proof_list(page, name):
     clients = name == 'clients'
     if clients:
         attrs = ('class="marquee__list clients-grid"' if about else
-                 'class="client-grid clients-marquee__list" aria-labelledby="clients-title"')
+                 'class="client-grid clients-marquee__list" aria-label="Клиенты"')
     else:
         attrs = 'class="marquee__list credentials-list"' if about else 'class="credential-grid"'
     result = [f'<ul {attrs}>']

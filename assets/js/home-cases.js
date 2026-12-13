@@ -4,7 +4,10 @@
   const videos = document.querySelectorAll('#cases video[data-case-video-src]');
   if (!videos.length || !('IntersectionObserver' in window)) return;
 
-  const reel = document.querySelector('.showreel-player video');
+  // При прокрутке главной обложка уже видна, хотя шоурил ещё не ушёл целиком.
+  const home = Boolean(document.querySelector('.showreel-runway'));
+  const reel = home ? null : document.querySelector('.showreel-player video');
+  const threshold = home ? .52 : .65;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
   const covers = new Map();
@@ -14,6 +17,10 @@
     const still = reduced.matches || connection?.saveData;
     for (const state of covers.values()) {
       const {video, visible, finished} = state;
+      if (state.near && !still && !document.hidden && !video.hasAttribute('src')) {
+        video.preload = 'auto';
+        video.src = video.dataset.caseVideoSrc;
+      }
       clearTimeout(state.timer);
       if (still || !visible || document.hidden || reelInView) {
         video.pause();
@@ -23,7 +30,7 @@
         state.timer = setTimeout(() => {
           if (!video.hasAttribute('src')) video.src = video.dataset.caseVideoSrc;
           video.play().catch(() => video.classList.remove('is-ready'));
-        }, 480);
+        }, home ? 90 : 480);
       }
     }
   }
@@ -34,15 +41,20 @@
         reelInView = entry.isIntersecting;
       } else {
         const state = covers.get(entry.target);
-        state.visible = entry.intersectionRatio >= .65;
+        state.visible = entry.intersectionRatio >= threshold;
         if (!entry.isIntersecting) state.finished = false;
       }
     }
     sync();
-  }, {threshold: [0, .65]});
+  }, {threshold: [0, threshold]});
+
+  const preload = home ? new IntersectionObserver(entries => {
+    for (const entry of entries) covers.get(entry.target).near = entry.isIntersecting;
+    sync();
+  }, {rootMargin: '0px 0px 240px'}) : null;
 
   for (const video of videos) {
-    const state = {video, visible: false, finished: false, timer: 0};
+    const state = {video, visible: false, near: false, finished: false, timer: 0};
     covers.set(video.parentElement, state);
     video.muted = true;
     video.addEventListener('playing', () => video.classList.add('is-ready'));
@@ -51,6 +63,7 @@
       video.classList.remove('is-ready');
     });
     video.addEventListener('error', () => video.classList.remove('is-ready'));
+    preload?.observe(video.parentElement);
     observer.observe(video.parentElement);
   }
   if (reel) observer.observe(reel);
@@ -76,11 +89,15 @@
   const compact = matchMedia('(max-width: 759px), (max-height: 360px)');
   const soft = document.body?.dataset.motionTempo === 'soft';
   if (reduced.matches || compact.matches) return;
+  const home = Boolean(document.querySelector('.showreel-runway'));
 
-  const records = [...section.querySelectorAll('.project-case')].map(card => {
-    const cover = card.querySelector('.project-cover');
-    return { card, cover, image: cover?.querySelector('img'), target: soft ? card : cover, done: false };
-  }).filter(record => record.cover && record.image);
+  // Маска входа уменьшает видимую площадь видео. Оставляем переход от постера к ролику.
+  const records = [...section.querySelectorAll('.project-case')]
+    .filter(card => !home || !card.querySelector('[data-case-video-src]'))
+    .map(card => {
+      const cover = card.querySelector('.project-cover');
+      return { card, cover, image: cover?.querySelector('img'), target: soft ? card : cover, done: false };
+    }).filter(record => record.cover && record.image);
   if (!records.length) return;
   section.dataset.resonanceCases = 'ready';
   const byTarget = new Map(records.map(record => [record.target, record]));

@@ -20,6 +20,32 @@
     [30,1,1,14,1,1,30], [2,6,10,18,31,2,2], [31,16,16,30,1,1,30], [14,16,16,30,17,17,14],
     [31,1,1,2,4,8,8], [14,17,17,14,17,17,14], [14,17,17,15,1,1,14]
   ];
+  // Показатели первого экрана собираются из той же сетки. Исходный текст остаётся доступным.
+  function drawFact(number) {
+    const glyphs = [...number.textContent].map(value => value === '+' ? [0,4,4,31,4,4,0] : digits[value]);
+    if (!glyphs.length || glyphs.some(glyph => !glyph)) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${glyphs.length * 6 - 1} 7`);
+    svg.setAttribute('aria-hidden', 'true');
+    glyphs.forEach((glyph, i) => glyph.forEach((bits, y) => {
+      for (let col = 0; col < 5; col++) {
+        if (!(bits & (16 >> col))) continue;
+        const x = i * 6 + col;
+        const pixel = document.createElementNS(ns, 'path');
+        pixel.setAttribute('d', `M${x} ${y}h.89v.89h-.89Z`);
+        pixel.style.setProperty('--at', `${(x * 7 + y * 11) % 19 * 17}ms`);
+        pixel.style.setProperty('--dx', `${((y * 7 + x) % 9 - 4) * .47}px`);
+        pixel.style.setProperty('--dy', `${((y * 3 + x) % 7 - 3) * .6}px`);
+        svg.append(pixel);
+      }
+    }));
+    const label = document.createElement('span');
+    label.textContent = number.textContent;
+    number.replaceChildren(label, svg);
+  }
+  document.querySelectorAll('#hero .hero-facts b').forEach(drawFact);
+
   function drawNumber(number) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 13 7');
@@ -64,7 +90,7 @@
   function prepareSignal(path) {
     const { width, height } = path.canvas;
     const desktop = wide.matches;
-    const unit = desktop ? Math.max(1.6, width / 124) : Math.max(1.2, width / 60);
+    const unit = desktop ? Math.max(1.4, width / 145) : Math.max(1.2, width / 60);
     const group = document.getElementById(desktop ? 'signal-wide' : 'signal-narrow');
     path.traces = [...group.children].map(({ points }, i) => {
       const trace = makeLine(points, width, height, unit * (desktop ? 3.5 : 4));
@@ -72,7 +98,7 @@
       const stop = i ? .66 : .34;
       return {
         ...trace, unit, main,
-        weight: unit * (main ? 4.1 : desktop ? 1.36 : 2),
+        weight: unit * (main ? 3.55 : desktop ? 1.12 : 1.75),
         delay: main ? 0 : i ? .2 : .1,
         stop, pin: !main && trace.line.getPointAtLength(trace.length * stop)
       };
@@ -123,7 +149,7 @@
       pen.stroke(shape);
       pen.setLineDash([]);
       pen.lineDashOffset = 0;
-      const r = unit * (main ? 5.8 : 4.2);
+      const r = unit * (main ? 4.85 : 3.65);
       circle(head, r * 1.85, 'rgba(244, 91, 22, .15)');
       circle(head, r, '#f45b16');
       circle(head, r * .58, '#fff0c9');

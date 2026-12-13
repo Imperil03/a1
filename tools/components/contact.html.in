@@ -19,10 +19,7 @@
           <a class="button button-light" href="tel:{phone}">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
         </div>
       </div>
-      <div class="contact-conversation">
-        <div aria-hidden="true" class="contact-dialogue-art"><img alt="" decoding="async" height="1024" loading="lazy" src="{root}assets/contact-dialogue-01.webp" width="1536"/>
-        </div>
-      </div>
+{conversation}
     </div>
   </div>
 </section>
