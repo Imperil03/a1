@@ -10,10 +10,10 @@
 | [Вакансии](careers/index.html) | [Открытые позиции](tools/careers.json), [шаблон](tools/components/careers.html.in), [профили команды](tools/team.json) и [особенности отклика](docs/pages/careers.md). HTML собирается через `tools/site.py`. |
 | [Кейсы](cases/index.html) | [Проекты](tools/components/cases.json), [каталог](tools/components/cases-page.html.in), [страница проекта](tools/components/case-detail.html.in) и [правила](docs/pages/cases.md). Данные общие для каталога, главной и услуг. |
 | [Блог](blog/index.html) | [Рубрики и карточки](tools/blog.json), [сотрудники](tools/team.json), [тексты статей](tools/blog/), [шаблоны](tools/components/blog.html.in) и [правила раздела](docs/pages/blog.md). Каталог, статьи и профили авторов собирает `tools/site.py`. |
-| [Разработка сайтов](https://imperil03.github.io/a1/preview/razrabotka-sajtov/) | [Данные услуги](tools/services/razrabotka-sajtov.json) и [единый шаблон](docs/pages/service-template.md). HTML страницы целиком генерируется. |
-| [SEO-продвижение](https://imperil03.github.io/a1/preview/seo/) | [Данные услуги](tools/services/seo.json) и [особенности страницы](docs/pages/seo-promotion.md). Стоимость каждого формата указана в его карточке. |
-| [Контекстная реклама](https://imperil03.github.io/a1/preview/kontekstnaya-reklama/) | [Данные услуги](tools/services/kontekstnaya-reklama.json) и [особенности страницы](docs/pages/contextual-advertising.md). HTML собирается тем же шаблоном. |
-| [Комплексный интернет-маркетинг](https://imperil03.github.io/a1/preview/complex-marketing/) | [Данные услуги](tools/services/complex-marketing.json) и [состав страницы](docs/pages/complex-marketing.md). HTML собирается общим шаблоном. |
+| [Разработка сайтов](https://imperil03.github.io/a1/razrabotka-sajtov/) | [Данные услуги](tools/services/razrabotka-sajtov.json) и [единый шаблон](docs/pages/service-template.md). HTML страницы целиком генерируется. |
+| [SEO-продвижение](https://imperil03.github.io/a1/seo/) | [Данные услуги](tools/services/seo.json) и [особенности страницы](docs/pages/seo-promotion.md). Стоимость каждого формата указана в его карточке. |
+| [Контекстная реклама](https://imperil03.github.io/a1/kontekstnaya-reklama/) | [Данные услуги](tools/services/kontekstnaya-reklama.json) и [особенности страницы](docs/pages/contextual-advertising.md). HTML собирается тем же шаблоном. |
+| [Комплексный интернет-маркетинг](https://imperil03.github.io/a1/complex-marketing/) | [Данные услуги](tools/services/complex-marketing.json) и [состав страницы](docs/pages/complex-marketing.md). HTML собирается общим шаблоном. |
 | [Цены](https://imperil03.github.io/a1/prices/) | [Тексты и цены](tools/prices.json), [шаблон](tools/components/prices.html.in) и [правила каталога](docs/pages/prices.md). HTML собирается через `tools/site.py`. |
 | [Контакты](kontakty/index.html) | [Офисы и каналы связи](tools/components/offices.json), [шаблон и реквизиты](tools/components/contacts.html.in) и [порядок офисов](docs/pages/contacts.md). HTML собирается через `tools/site.py`. |
 | Остальные действующие разделы | `prototype/` до поэтапного переноса. Разделы используют прежнюю тему. |
@@ -53,9 +53,13 @@ python -B tools/test_services.py
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Откройте [главную](http://127.0.0.1:4173/), [разработку сайтов](http://127.0.0.1:4173/preview/razrabotka-sajtov/), [SEO-продвижение](http://127.0.0.1:4173/preview/seo/), [контекстную рекламу](http://127.0.0.1:4173/preview/kontekstnaya-reklama/) и [о компании](http://127.0.0.1:4173/about_us/). Для загрузки внешних символов SVG, модулей и видео используйте HTTP. Если порт занят, выберите свободный.
+Откройте [главную](http://127.0.0.1:4173/), [разработку сайтов](http://127.0.0.1:4173/razrabotka-sajtov/), [SEO-продвижение](http://127.0.0.1:4173/seo/), [контекстную рекламу](http://127.0.0.1:4173/kontekstnaya-reklama/) и [о компании](http://127.0.0.1:4173/about_us/). Для загрузки внешних символов SVG, модулей и видео используйте HTTP. Если порт занят, выберите свободный.
 
 ## Устройство проекта
+
+Адрес услуги совпадает с путём её JSON относительно `tools/services/` без расширения. На GitHub Pages это, например, `/a1/seo/`. Старые адреса четырёх услуг в `preview/` сохраняются как перенаправления. Параметры и якоря переносит [redirect.js](assets/js/redirect.js).
+
+В [tools/assembly.py](tools/assembly.py) список `SERVICE_LINKS` задаёт четыре пункта «Услуг» в обеих темах. Для возврата [полного каталога](tools/components/services-full.html.in) установите `FULL_SERVICE_MENU = True` и пересоберите сайт.
 
 - [tools/site.py](tools/site.py) — единая точка сборки. [tools/assembly.py](tools/assembly.py) отвечает за пути, данные и версии, [tools/service.py](tools/service.py) за разделы услуг. Новые JSON в [tools/services/](tools/services/) подхватываются автоматически.
 - [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. Для главной и страницы компании границы общих фрагментов в HTML отмечены комментариями. Ручные правки внутри границ сотрутся при сборке.

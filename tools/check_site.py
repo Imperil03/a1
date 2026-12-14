@@ -16,8 +16,8 @@ BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
 CASE_DETAILS = {page for page, _, _ in cases.detail_pages()}
 DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, REVIEWS, *SERVICES, cases.DEMO_PAGE, *CASE_DETAILS, *blog.pages()}
-FOLDERS = ('assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL,
-           CAREERS_URL, BLOG_URL, REVIEWS_URL)
+FOLDERS = {'assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL,
+           CAREERS_URL, BLOG_URL, REVIEWS_URL, *(path.split('/')[0] for path in SERVICES)}
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
@@ -31,6 +31,7 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.links = []
         self.anchors = []
+        self.new_tabs = set()
         self.controls = set()
         self.resources = Counter()
         self.company = []
@@ -75,7 +76,10 @@ class Page(HTMLParser):
         if tag == 'div' and attrs.get('id') == 'service-index-links':
             self.in_menu = True
         if tag == 'a' and attrs.get('href'):
-            self.anchors.append(urljoin(self.base, attrs['href']))
+            destination = urljoin(self.base, attrs['href'])
+            self.anchors.append(destination)
+            if attrs.get('target') == '_blank':
+                self.new_tabs.add(destination)
         if tag == 'a' and self.in_menu:
             self.menu.append(attrs['href'].removeprefix('#'))
         for name in ('hero-category', 'hero-statement'):
@@ -121,7 +125,7 @@ def inspect(pages):
         for key, count in (page.ids | page.resources).items():
             if count > 1:
                 yield f'{name} — повтор {key}'
-        if name.startswith('preview/') and page.is_service != (name in SERVICES):
+        if not name.startswith('prototype/') and page.is_service != (name in SERVICES):
             yield f'{name} — страница услуги и файл в tools/services не соответствуют друг другу'
         if name in DESIGNED:
             if page.company != [(BASE + 'about_us/', '_self')]:
@@ -179,6 +183,10 @@ def inspect(pages):
             yield f'{name} — не найдена иллюстрация {path}#{parts.fragment}'
         elif path in pages and parts.fragment and unquote(parts.fragment) not in pages[path].ids:
             yield f'{name} — не найден {path}#{parts.fragment}'
+        elif path in DESIGNED and name in pages and link in pages[name].new_tabs:
+            yield f'{name} — внутренняя страница открывается в новой вкладке {path}'
+        elif path.startswith('preview/') and path.removeprefix('preview/') in SERVICES:
+            yield f'{name} — ссылка на старый адрес услуги {path}'
         elif path.startswith('prototype/blog/'):
             yield f'{name} — ссылка на прежнюю версию блога'
         elif path == 'prototype/complex-marketing/index.html':

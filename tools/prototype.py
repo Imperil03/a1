@@ -3,8 +3,9 @@ from functools import lru_cache
 from textwrap import indent
 import re
 
-from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL, MARKETING_URL,
-                      PRICES_URL, REVIEWS_URL, ROOT, SEO_URL, data, read, replace, services, stamp)
+from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL,
+                      FULL_SERVICE_MENU, MARKETING_URL, PRICES_URL, REVIEWS_URL, ROOT, SEO_URL,
+                      component, data, read, replace, service_menu_links, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -20,8 +21,8 @@ def available(target):
                   '../' + CONTACTS_URL, '../' + BLOG_URL, '../' + REVIEWS_URL):
         return True
     # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
-    if target.startswith('../preview/'):
-        return any(page == target[3:] + 'index.html' for page, _ in services())
+    if target.startswith('../') and any(page == target[3:] + 'index.html' for page, _ in services()):
+        return True
     return (ROOT / 'prototype' / target / 'index.html').is_file()
 
 
@@ -32,7 +33,7 @@ def planned_link(match):
     return f'data-planned-href="{target}" aria-disabled="true"'
 
 
-def navigation(page, name):
+def navigation(page, name, *, full_menu=FULL_SERVICE_MENU):
     route = page.removeprefix('prototype/').removesuffix('index.html')
     if route.startswith(('blog/', 'cases/')):
         route = route.split('/')[0] + '/'
@@ -40,8 +41,7 @@ def navigation(page, name):
     motion = route == 'razrabotka-sajtov/'
     slots = data('components/prototype-contacts')['contacts' if contacts else 'default']
     label = '<span class="cta-motion__label">{}</span>' if motion else '{}'
-    template = read(f'tools/components/prototype-{name}.html.in').rstrip()
-    html = template.format(
+    fields = dict(
         **slots, contacts='../' + CONTACTS_URL, careers='../' + CAREERS_URL,
         reviews='../' + REVIEWS_URL,
         marketing='../' + MARKETING_URL,
@@ -53,6 +53,18 @@ def navigation(page, name):
         consult=label.format('Получить консультацию'),
         arrow_start='<span class="cta-motion__arrow" aria-hidden="true">' if motion else '',
         arrow_end='</span>' if motion else '')
+    if name == 'header':
+        fields.update(compact_wrap='', compact_catalog='', desktop_catalog='')
+        if full_menu:
+            fields['desktop_catalog'] = component('prototype-services-full', **fields)
+            fields['mobile_catalog'] = component('prototype-mobile-services-full', **fields)
+        else:
+            fields.update(
+                compact_wrap=' company-trigger-wrap',
+                compact_catalog=component('prototype-services-compact', links=service_menu_links('../', page)),
+                mobile_catalog=component('prototype-mobile-services-compact',
+                                         links=service_menu_links('../', page, list_items=True)))
+    html = '\n'.join(line.rstrip() for line in component(f'prototype-{name}', **fields).splitlines())
 
     def link(match):
         target = match[1]
@@ -65,7 +77,7 @@ def navigation(page, name):
         return planned_link(match)
 
     html = re.sub(r'href="([\w./-]+/)"', link, html)
-    if route in PANEL:
+    if full_menu and route in PANEL:
         html = html.replace('data-service-panel="web-development">', 'data-service-panel="web-development" hidden>')
         panel = f'data-service-panel="{PANEL[route]}"'
         html = html.replace(panel + ' hidden>', panel + '>')

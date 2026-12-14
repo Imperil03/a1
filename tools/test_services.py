@@ -14,7 +14,7 @@ import cases
 import prototype
 import reviews
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
-                      CONTACTS, CONTACTS_URL, DEVELOPMENT, HOME, MARKETING, MARKETING_URL, PRICES,
+                      CONTACTS, CONTACTS_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
 from check_site import BASE, CASE_DETAILS, DESIGNED, SERVICES, Page
 from service import sections_for
@@ -74,12 +74,12 @@ class ServiceTests(TestCase):
         # На новом адресе сочетание блоков определяет зависимости независимо от названия услуги.
         spec = self.spec
         spec['tasks'] = dict(services())[ADVERTISING]['tasks']
-        source = build_service('preview/mixed/index.html', spec)
+        source = build_service('mixed/index.html', spec)
         for name in ('delivery', 'advertising', 'selection'):
             self.assertEqual(source.count(f'assets/css/service-{name}.css?'), 1)
 
     def test_another_service_at_a_different_depth(self):
-        path = 'preview/group/example/index.html'
+        path = 'group/example/index.html'
         spec = self.spec
         spec['hero']['heading'] = 'A & B'
         spec['hero']['slogan'] = ['Первая строка', 'Вторая строка']
@@ -96,10 +96,10 @@ class ServiceTests(TestCase):
         page = Page(path, source)
         self.assertIn('id="service-hero-title">A &amp; B</h1>', source)
         self.assertIn('A &lt; B', source)
-        self.assertIn('src="../../../assets/js/service.js?v=', source)
-        self.assertIn('href="../../../preview/razrabotka-sajtov/"', source)
-        self.assertIn('href="../../../preview/razrabotka-sajtov/#site-types-title"', source)
-        self.assertIn('href="../../../preview/razrabotka-sajtov/#service-stage-5"', source)
+        self.assertIn('src="../../assets/js/service.js?v=', source)
+        self.assertIn('href="../../razrabotka-sajtov/"', source)
+        self.assertIn('href="../../razrabotka-sajtov/#site-types-title"', source)
+        self.assertIn('href="../../razrabotka-sajtov/#service-stage-5"', source)
         self.assertIn('ролик «Другой пример»', source)
         self.assertNotIn('data-summary-start=', source)
         self.assertEqual(source.count('class="offer-price"'), 2)
@@ -180,12 +180,12 @@ class ServiceTests(TestCase):
         del steps[4:]
         self.spec['hero']['facts'][0]['value'] = 'A & B'
         steps[2]['scene']['facts'][0][1] = 'Залы A & B'
-        source = build_service('preview/group/example/index.html', self.spec)
+        source = build_service('group/example/index.html', self.spec)
         self.assertEqual(source.count('>A &amp; B<'), 1)
         self.assertIn('Залы A &amp; B', source)
-        self.assertIn('src="../../../assets/service-development/projector.webp?v=', source)
+        self.assertIn('src="../../assets/service-development/projector.webp?v=', source)
         self.assertNotIn('href="#service-stage-5"', source)
-        self.assertIn('href="../../../assets/blog/covers.svg#cursor"', source)
+        self.assertIn('href="../../assets/blog/covers.svg#cursor"', source)
         for item in steps:
             del item['scene']
         plain = build_service(DEVELOPMENT, self.spec)
@@ -194,14 +194,25 @@ class ServiceTests(TestCase):
         self.assertEqual(Page(DEVELOPMENT, plain).stage_art, 4)
 
     def test_header_dropdowns(self):
+        expected = [BASE + path for path in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL)]
         for path in DESIGNED:
             with self.subTest(path=path):
-                source = site_builder['layout'](path, 'header')
+                source = site_builder['layout'](path, 'header', full_menu=False)
                 company = source.split('id="company-menu">', 1)[1].split('</details>', 1)[0]
                 self.assertEqual(Page(path, company).links, [
                     BASE + 'about_us/', BASE + REVIEWS_URL, BASE + CAREERS_URL])
                 self.assertIn('>Компания</summary>', source)
+                compact = source.split('id="services-catalog">', 1)[1].split('</details>', 1)[0]
+                self.assertEqual(Page(path, compact).anchors, expected)
+                self.assertNotIn('target=', compact)
+                self.assertNotIn('catalog-panel', compact)
+                self.assertEqual(compact.count('aria-current="page"'), int(path in (DEVELOPMENT, SEO, ADVERTISING, MARKETING)))
+                self.assertEqual(Page(path, source).links.count(BASE + PRICES_URL), 1)
+
+                # Полная версия остаётся готова к включению после заполнения подразделов.
+                source = site_builder['layout'](path, 'header', full_menu=True)
                 catalog = source.split('id="services-catalog">', 1)[1].split('</details>', 1)[0]
+                self.assertNotIn('target=', catalog)
                 self.assertEqual(catalog.count('catalog-destination'), 48)
                 self.assertEqual(catalog.count('data-catalog-panel=')
                                  + catalog.count('class="catalog-direct ')
@@ -214,6 +225,30 @@ class ServiceTests(TestCase):
                 self.assertFalse(any(href.startswith(BASE + PRICES_URL)
                                      for href in Page(path, company + catalog).links))
                 self.assertEqual(Page(path, source).links.count(BASE + PRICES_URL), 1)
+
+        old = 'prototype/seo/index.html'
+        header = prototype.navigation(old, 'header', full_menu=False)
+        desktop = header.split('id="services-menu"', 1)[1].split('</div>', 1)[0]
+        mobile = header.split('class="mobile-services"', 1)[1].split('</nav>', 1)[0]
+        for menu in (desktop, mobile):
+            self.assertEqual(Page('prototype/index.html', menu).anchors, expected)
+            self.assertNotIn('target=', menu)
+        self.assertIn('data-service-tab=', prototype.navigation(old, 'header', full_menu=True))
+
+    def test_service_urls_and_old_bookmarks(self):
+        for slug in ('razrabotka-sajtov', 'seo', 'kontekstnaya-reklama', 'complex-marketing'):
+            with self.subTest(slug=slug):
+                path = slug + '/index.html'
+                self.assertIn(path, SERVICES)
+                old = 'preview/' + path
+                self.assertEqual(Page(old).anchors, [BASE + slug + '/'])
+                self.assertIn(f'rel="canonical" href="../../{slug}/"', read(old))
+                self.assertIn('assets/js/redirect.js?v=', read(old))
+                self.assertIn('noindex, nofollow', read(old))
+        offers = read(HOME).split('id="services"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('target="_blank"', offers)
+        self.assertEqual(Page(HOME, offers).anchors, [BASE + path for path in
+                         (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL)])
 
     def test_wave_navigation(self):
         phone = data('components/offices')['phone']
@@ -252,14 +287,14 @@ class ServiceTests(TestCase):
         for path in (HOME, ABOUT, *dict(services())):
             with self.subTest(path=path):
                 page = Page(path)
-                target = BASE + 'preview/razrabotka-sajtov/'
+                target = BASE + DEVELOPMENT_URL
                 self.assertGreaterEqual(page.links.count(target), 3 if path == HOME else 2)
                 section = BASE + path if path == DEVELOPMENT else target
                 self.assertIn(section + '#site-types-title', page.links)
                 self.assertIn(section + '#service-stage-5', page.links)
         # Меню старой темы на компьютере и телефоне используют разные ссылки.
         path = 'prototype/seo/index.html'
-        href = 'href="../preview/razrabotka-sajtov/"'
+        href = f'href="../{DEVELOPMENT_URL}"'
         self.assertEqual(prototype.navigation(path, 'header').count(href), 2)
         self.assertEqual(prototype.navigation(path, 'footer').count(href), 1)
 
@@ -466,9 +501,11 @@ class ServiceTests(TestCase):
             links = Page(path).links
             with self.subTest(path=path):
                 self.assertGreaterEqual(links.count(BASE + ADVERTISING_URL), 3 if path == HOME else 2)
-                for anchor in ('audit-direct', 'retargeting', 'reklama-v-rsya', 'tovarnaya-reklama'):
-                    self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, links)
-                    self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+        full = site_builder['layout'](HOME, 'header', full_menu=True)
+        for anchor in ('audit-direct', 'retargeting', 'reklama-v-rsya', 'tovarnaya-reklama'):
+            self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, Page(HOME, full).anchors)
+            self.assertIn(anchor, page.ids)
+            self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
 
     def test_advertising_evolution(self):
         section = dict(services())[ADVERTISING]['evolution']
@@ -730,8 +767,10 @@ class ServiceTests(TestCase):
             page = Page(path)
             url = BASE + SEO_URL
             self.assertGreaterEqual(page.links.count(url), 3 if path == HOME else 2)
+            full = Page(path, site_builder['layout'](path, 'header', full_menu=True))
             for model in ('positions', 'traffic', 'leads', 'geo'):
-                self.assertIn((BASE + SEO if path == SEO else url) + '#model-' + model, page.links)
+                self.assertIn((BASE + SEO if path == SEO else url) + '#model-' + model, full.anchors)
+                self.assertIn('model-' + model, Page(SEO).ids)
         old = 'prototype/kontakty/index.html'
         self.assertEqual(prototype.navigation(old, 'header').count(f'href="../{SEO_URL}"'), 2)
         self.assertIn(f'href="../{SEO_URL}"', prototype.navigation(old, 'footer'))

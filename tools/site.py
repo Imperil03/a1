@@ -15,9 +15,9 @@ import reviews
 import service
 import team
 from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
-                      DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
+                      DEVELOPMENT, DEVELOPMENT_URL, FULL_SERVICE_MENU, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
                       REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, breadcrumbs, component, data, prefix, read, replace,
-                      run, services, stamp, version)
+                      run, service_menu_links, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
@@ -132,7 +132,7 @@ def city_illustration(root, slug):
     return f'{root}{path}?v={version(path)}'
 
 
-def layout(page, name, spec=None):
+def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     seo = '' if page == SEO else root + SEO_URL
@@ -159,6 +159,8 @@ def layout(page, name, spec=None):
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'header':
+        slots['services_menu'] = (component('services-full', **slots) if full_menu else
+                                  component('services-compact', links=service_menu_links(root, page)))
         for key, filename in (('scene', 'scene.js'), ('cube', 'cube.webp'), ('triangle', 'triangle.webp')):
             path = 'assets/menu-wave/' + filename
             slots['wave_' + key] = f'{root}{path}?v={version(path)}'
@@ -362,6 +364,10 @@ def build_pages():
         result[old] = redirect(old, BLOG_URL, 'Блог', 'Все материалы блога')
     for path, spec in services():
         result[path] = build_service(path, spec)
+    # Сохраняем старые закладки на четыре ранее опубликованные услуги.
+    for url in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL):
+        old = 'preview/' + url + 'index.html'
+        result[old] = redirect(old, url, 'Услуги A1-Интернет Эксперт', 'Перейти на страницу услуги')
     for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
         result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
     old_process = 'preview/process/index.html'

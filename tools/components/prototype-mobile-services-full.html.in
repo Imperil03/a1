@@ -1,0 +1,84 @@
+<ul class="mobile-services">
+  <li>
+    <details>
+      <summary>Разработка сайтов</summary>
+      <ul>
+        <li><a class="mobile-service-hub" href="{development}">Разработка сайтов</a></li>
+        <li><a href="razrabotka-sajtov/1c-bitrix/">Сайты на 1С-Битрикс</a></li>
+        <li><a href="razrabotka-sajtov/wordpress/">Сайты на WordPress</a></li>
+        <li><a href="razrabotka-sajtov/tilda/">Сайты на Tilda</a></li>
+        <li><a href="razrabotka-sajtov/internet-magaziny/">Интернет-магазины</a></li>
+        <li><a href="razrabotka-sajtov/korporativnye-sajty/">Корпоративные сайты</a></li>
+        <li><a href="razrabotka-sajtov/landing-page/">Лендинги</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary>SEO-продвижение</summary>
+      <ul>
+        <li><a class="mobile-service-hub" href="{seo}">SEO-продвижение</a></li>
+        <li><a href="{seo}#model-positions">Продвижение по позициям</a></li>
+        <li><a href="{seo}#model-traffic">Продвижение по трафику</a></li>
+        <li><a href="{seo}#model-leads">Продвижение по лидам</a></li>
+        <li><a href="{seo}#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
+        <li><a href="seo/audit/">SEO-аудит</a></li>
+        <li><a href="seo/yandex/">Продвижение в Яндексе</a></li>
+        <li><a href="seo/google/">Продвижение в Google</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary>Контекстная реклама</summary>
+      <ul>
+        <li><a class="mobile-service-hub" href="{advertising}">Контекстная реклама</a></li>
+        <li><a href="kontekstnaya-reklama/audit-direct/">Аудит Яндекс Директа</a></li>
+        <li><a href="kontekstnaya-reklama/reklama-v-rsya/">Реклама в РСЯ</a></li>
+        <li><a href="kontekstnaya-reklama/retargeting/">Ретаргетинг</a></li>
+        <li><a href="kontekstnaya-reklama/tovarnaya-reklama/">Товарная реклама</a></li>
+      </ul>
+    </details>
+  </li>
+  <li><a class="mobile-service-hub" href="{marketing}">Комплексный интернет-маркетинг</a></li>
+  <li>
+    <details>
+      <summary>Внедрение CRM</summary>
+      <ul>
+        <li><a href="vnedrenie-crm/amo-crm/">amoCRM</a></li>
+        <li><a href="vnedrenie-crm/bitrix-24/">Битрикс24</a></li>
+        <li><a href="vnedrenie-crm/tekhpodderzhka/">Техподдержка CRM</a></li>
+      </ul>
+    </details>
+  </li>
+  <li><span class="mobile-service-label">Мобильные приложения</span></li>
+  <li>
+    <details>
+      <summary>Веб-дизайн</summary>
+      <ul>
+        <li><a href="veb-dizajn/sajtov/">Дизайн сайтов</a></li>
+        <li><a href="veb-dizajn/redizajn/">Редизайн сайта</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary>Отраслевая экспертиза</summary>
+      <ul>
+        <li><a href="otraslevaya-ekspertiza/stomatologii/">Для стоматологий</a></li>
+        <li><a href="otraslevaya-ekspertiza/avtosalony/">Для автосалонов</a></li>
+        <li><a href="otraslevaya-ekspertiza/medicinskie-kliniki/">Для медицинских клиник</a></li>
+        <li><a href="otraslevaya-ekspertiza/kosmetologiya/">Для косметологии</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary>Техподдержка сайтов</summary>
+      <ul>
+        <li><a href="tekhpodderzhka/dorabotka/">Доработка сайта</a></li>
+      </ul>
+    </details>
+  </li>
+  <li><span class="mobile-service-label">Геомаркетинг</span></li>
+</ul>

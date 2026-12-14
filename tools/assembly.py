@@ -23,14 +23,23 @@ PRICES_URL = 'prices/'
 PRICES = PRICES_URL + 'index.html'
 CONTACTS_URL = 'kontakty/'
 CONTACTS = CONTACTS_URL + 'index.html'
-DEVELOPMENT_URL = 'preview/razrabotka-sajtov/'
+DEVELOPMENT_URL = 'razrabotka-sajtov/'
 DEVELOPMENT = DEVELOPMENT_URL + 'index.html'
-ADVERTISING_URL = 'preview/kontekstnaya-reklama/'
+ADVERTISING_URL = 'kontekstnaya-reklama/'
 ADVERTISING = ADVERTISING_URL + 'index.html'
-MARKETING_URL = 'preview/complex-marketing/'
+MARKETING_URL = 'complex-marketing/'
 MARKETING = MARKETING_URL + 'index.html'
-SEO_URL = 'preview/seo/'
+SEO_URL = 'seo/'
 SEO = SEO_URL + 'index.html'
+
+# Общий переключатель для обеих тем. Полный каталог хранится в tools/components/.
+FULL_SERVICE_MENU = False
+SERVICE_LINKS = (
+    (DEVELOPMENT_URL, 'Разработка сайтов'),
+    (SEO_URL, 'SEO-продвижение'),
+    (ADVERTISING_URL, 'Контекстная реклама'),
+    (MARKETING_URL, 'Комплексный маркетинг'),
+)
 LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 
 
@@ -67,13 +76,24 @@ def data(path):
 
 
 def services():
-    """Один JSON на услугу, вложенные каталоги повторяют адрес внутри preview/."""
+    """Путь JSON относительно tools/services задаёт адрес от корня сайта."""
     directory = ROOT / 'tools/services'
+    reserved = {'assets', 'tools', 'docs', 'prototype', 'preview', 'company',
+                *(url.rstrip('/') for url in (CASES_URL, BLOG_URL, CAREERS_URL, CONTACTS_URL, PRICES_URL, REVIEWS_URL))}
     for path in sorted(directory.rglob('*.json')):
         slug = path.relative_to(directory).with_suffix('').as_posix()
-        if not re.fullmatch(r'[a-z0-9]+(?:[-/][a-z0-9]+)*', slug) or slug == 'company/about':
+        if not re.fullmatch(r'[a-z0-9]+(?:[-/][a-z0-9]+)*', slug) or slug.split('/')[0] in reserved:
             raise ValueError(f'Недопустимый адрес услуги {slug}')
-        yield f'preview/{slug}/index.html', data('services/' + slug)
+        yield f'{slug}/index.html', data('services/' + slug)
+
+
+def service_menu_links(root, page, *, list_items=False):
+    links = []
+    for url, title in SERVICE_LINKS:
+        current = ' aria-current="page"' if page == url + 'index.html' else ''
+        link = f'<a href="{root}{url}"{current}>{escape(title)}</a>'
+        links.append(f'<li>{link}</li>' if list_items else link)
+    return '\n'.join(links)
 
 
 def prefix(page):

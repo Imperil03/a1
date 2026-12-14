@@ -1,0 +1,105 @@
+<div class="services-drop catalog-menu" id="services-catalog">
+  <div class="catalog-list">
+    <button class="catalog-back" type="button">Все услуги</button>
+    <section class="catalog-panel" id="catalog-panel-web-development" data-catalog-panel="web-development" aria-labelledby="catalog-title-web-development">
+      <a class="catalog-title catalog-destination" id="catalog-title-web-development" href="{development}">Разработка сайтов</a>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">Интернет-магазины</span></li>
+          <li><span class="catalog-destination">Корпоративные сайты</span></li>
+          <li><span class="catalog-destination">Сайты под SEO</span></li>
+          <li><span class="catalog-destination">Сайты-визитки</span></li>
+          <li><span class="catalog-destination">Лендинги</span></li>
+          <li><span class="catalog-destination">Личные кабинеты</span></li>
+          <li><span class="catalog-destination">Интеграция с 1С</span></li>
+        </ul>
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">Сайты на 1С-Битрикс</span></li>
+          <li><span class="catalog-destination">Сайты на WordPress</span></li>
+          <li><span class="catalog-destination">Сайты на Tilda</span></li>
+          <li><span class="catalog-destination">Разработка на Laravel</span></li>
+          <li><span class="catalog-destination">Сайты на Joomla</span></li>
+          <li><span class="catalog-destination">Сайты на MODX</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="catalog-panel" id="catalog-panel-seo" data-catalog-panel="seo" aria-labelledby="catalog-title-seo">
+      <a class="catalog-title catalog-destination" id="catalog-title-seo" href="{seo}">SEO-продвижение</a>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><a class="catalog-destination" href="{seo_models}#model-positions">Продвижение по позициям</a></li>
+          <li><a class="catalog-destination" href="{seo_models}#model-traffic">Продвижение по трафику</a></li>
+          <li><a class="catalog-destination" href="{seo_models}#model-leads">Продвижение по лидам</a></li>
+          <li><a class="catalog-destination" href="{seo_models}#model-geo">Продвижение в нейропоиске и ИИ-ответах — GEO</a></li>
+          <li><span class="catalog-destination">SEO-аудит</span></li>
+        </ul>
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">SEO для 1С-Битрикс</span></li>
+          <li><span class="catalog-destination">SEO для Tilda</span></li>
+          <li><span class="catalog-destination">SEO для WordPress</span></li>
+          <li><span class="catalog-destination">Продвижение в Яндексе</span></li>
+          <li><span class="catalog-destination">Продвижение в Google</span></li>
+          <li><span class="catalog-destination">Продвижение новых сайтов</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="catalog-panel" id="catalog-panel-ads" data-catalog-panel="ads" aria-labelledby="catalog-title-ads">
+      <a class="catalog-title catalog-destination" id="catalog-title-ads" href="{advertising}">Контекстная реклама</a>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><a class="catalog-destination" href="{advertising}#reklama-v-rsya">Реклама в РСЯ</a></li>
+          <li><a class="catalog-destination" href="{advertising}#audit-direct">Аудит Яндекс Директа</a></li>
+          <li><a class="catalog-destination" href="{advertising}#retargeting">Ретаргетинг</a></li>
+          <li><a class="catalog-destination" href="{advertising}#tovarnaya-reklama">Товарная реклама</a></li>
+        </ul>
+      </div>
+    </section>
+    <a class="catalog-direct catalog-destination" href="{marketing}">Комплексный интернет-маркетинг</a>
+    <section class="catalog-panel" id="catalog-panel-crm" data-catalog-panel="crm" aria-labelledby="catalog-title-crm">
+      <strong class="catalog-title" id="catalog-title-crm">Внедрение CRM</strong>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">amoCRM</span></li>
+          <li><span class="catalog-destination">Битрикс24</span></li>
+          <li><span class="catalog-destination">Техподдержка CRM</span></li>
+        </ul>
+      </div>
+    </section>
+    <span class="catalog-pending">Мобильные приложения</span>
+    <section class="catalog-panel" id="catalog-panel-design" data-catalog-panel="design" aria-labelledby="catalog-title-design">
+      <strong class="catalog-title" id="catalog-title-design">Веб-дизайн</strong>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">Дизайн сайтов</span></li>
+          <li><span class="catalog-destination">Редизайн сайта</span></li>
+          <li><span class="catalog-destination">Дизайн мобильных приложений</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="catalog-panel" id="catalog-panel-industries" data-catalog-panel="industries" aria-labelledby="catalog-title-industries">
+      <strong class="catalog-title" id="catalog-title-industries">Отраслевая экспертиза</strong>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">Для стоматологий</span></li>
+          <li><span class="catalog-destination">Для автосалонов</span></li>
+          <li><a class="catalog-destination" href="{root}prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Для медицинских клиник</a></li>
+          <li><span class="catalog-destination">Для косметологии</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="catalog-panel" id="catalog-panel-support" data-catalog-panel="support" aria-labelledby="catalog-title-support">
+      <strong class="catalog-title" id="catalog-title-support">Техподдержка сайтов</strong>
+      <div class="catalog-columns">
+        <ul class="catalog-links">
+          <li><span class="catalog-destination">Доработка сайта</span></li>
+          <li><span class="catalog-destination">Обновление CMS</span></li>
+          <li><span class="catalog-destination">Перенос на Битрикс</span></li>
+          <li><span class="catalog-destination">Лицензия Битрикс</span></li>
+          <li><span class="catalog-destination">Лечение от вирусов</span></li>
+          <li><span class="catalog-destination">Наполнение сайтов</span></li>
+        </ul>
+      </div>
+    </section>
+    <span class="catalog-pending">Геомаркетинг</span>
+  </div>
+</div>

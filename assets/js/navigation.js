@@ -16,7 +16,8 @@
   const mobileOpen = () => menu.classList.contains('is-open');
 
   function syncWave() {
-    const visible = mobileOpen() && ['main', 'company'].includes(menu.dataset.level);
+    const visible = mobileOpen() && (['main', 'company'].includes(menu.dataset.level) ||
+      (!catalog && menu.dataset.level === 'services'));
     if (!visible) {
       wave?.hide();
     } else if (wave) {
@@ -70,7 +71,7 @@
       shell.removeAttribute('aria-modal');
       shell.removeAttribute('aria-label');
       delete menu.dataset.level;
-      if (catalog.hasAttribute('data-deep')) goBack(false);
+      if (catalog?.hasAttribute('data-deep')) goBack(false);
     }
     syncWave();
   }
@@ -97,7 +98,7 @@
   const storageKey = 'a1:city';
   // Корень сайта может быть подпапкой GitHub Pages. У городской ветки приоритет.
   const rootPath = new URL('../../', document.currentScript.src).pathname;
-  const branch = location.pathname.slice(rootPath.length).replace(/^preview\//, '').split('/')[0];
+  const branch = location.pathname.slice(rootPath.length).split('/')[0];
   const known = slug => cities.some(button => button.value === slug);
   function savedCity() {
     try { return localStorage.getItem(storageKey); } catch { return null; }
@@ -149,7 +150,7 @@
   const canHover = pop => hover.matches && (desktop.matches || pop === chooser);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pops = [...header.querySelectorAll('.nav-pop, .city-choice')];
-  const services = catalog.closest('details');
+  const services = header.querySelector('.services-pop');
   const states = new Map(pops.map(pop => {
     const summary = pop.querySelector('summary');
     const panel = pop.querySelector(':scope > div');
@@ -198,6 +199,10 @@
 
   for (const [pop, state] of states) {
     const { summary } = state;
+    if (pop === services && !catalog) {
+      const links = [...state.panel.querySelectorAll('a')];
+      state.panel.addEventListener('keydown', event => moveFocus(event, links));
+    }
     function scheduleClose() {
       if (!desktop.matches && pop !== chooser) return;
       clearTimeout(state.timer);
@@ -222,7 +227,7 @@
       if (pop === chooser && mobileOpen()) menu.inert = chooser.open;
       if (pop.open) {
         open(pop);
-        if (pop === services && desktop.matches) paint(selected, true);
+        if (pop === services && catalog && desktop.matches) paint(selected, true);
         if (mobileOpen() && pop !== chooser) {
           branchName.textContent = summary.textContent;
           level(pop === services ? 'services' : 'company');
@@ -230,7 +235,7 @@
         }
       } else {
         state.byHover = false;
-        if (pop === services) {
+        if (pop === services && catalog) {
           cancelAnimationFrame(frame);
           if (catalog.hasAttribute('data-deep')) goBack(false);
         }
@@ -253,7 +258,7 @@
         (current || (event.key === 'ArrowUp' ? cities.at(-1) : cities[0])).focus();
         return;
       }
-      const first = pop.querySelector('.catalog-tab[aria-expanded=true]') || pop.querySelector('.catalog-tab, .company-drop a');
+      const first = pop.querySelector('.catalog-tab[aria-expanded=true]') || state.panel.querySelector('button:not(.catalog-back), a');
       first.focus();
     });
   }
@@ -270,7 +275,7 @@
     }
     if (event.key !== 'Escape') return;
     const pop = chooser.open ? chooser : pops.find(item => item.open);
-    if (pop === services && catalog.hasAttribute('data-deep')) {
+    if (pop === services && catalog?.hasAttribute('data-deep')) {
       goBack();
     } else if (pop && pop !== chooser && mobileOpen()) {
       mainLevel();
@@ -288,6 +293,13 @@
     event.preventDefault();
   });
 
+  desktop.addEventListener('change', () => setMenu(false));
+  hover.addEventListener('change', fitMenu);
+  window.addEventListener('resize', fitMenu, { passive: true });
+  document.fonts?.ready.then(fitMenu);
+
+  // Полный каталог подключается только при включённом FULL_SERVICE_MENU.
+  if (!catalog) return;
   // Статическая разметка содержит все названия и ссылки. Кнопки добавляем
   // только для групп с подпунктами, сохраняя естественный порядок Tab.
   const list = catalog.querySelector('.catalog-list');
@@ -523,10 +535,7 @@
     catalog.dataset.enhanced = '';
     fitMenu();
   }
-  desktop.addEventListener('change', () => { setMenu(false); adapt(); });
-  hover.addEventListener('change', fitMenu);
-  window.addEventListener('resize', fitMenu, { passive: true });
-  document.fonts?.ready.then(fitMenu);
+  desktop.addEventListener('change', adapt);
   adapt();
 })();
 

@@ -268,11 +268,11 @@
         "links": [
           {
             "label": "SEO-продвижение",
-            "path": "preview/seo/"
+            "path": "seo/"
           },
           {
             "label": "Контекстная реклама",
-            "path": "preview/kontekstnaya-reklama/"
+            "path": "kontekstnaya-reklama/"
           }
         ]
       }

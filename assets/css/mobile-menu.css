@@ -144,19 +144,24 @@ html.mobile-menu-open, .mobile-menu-open body {
   font: 500 clamp(23px, 7.25vw, 31px)/1.09 Onest, sans-serif;
   letter-spacing: -.034em;
 }
-#site-nav.is-open :is(.catalog-menu, .company-drop) {
+#site-nav.is-open :is(.catalog-menu, .company-drop, .service-links) {
   margin: 0;
   padding: 0;
   background: transparent;
 }
-#site-nav.is-open .company-drop a {
+#site-nav.is-open :is(.company-drop, .service-links) a {
   min-height: 64px;
   font-size: clamp(23px, 6.65vw, 29px);
   letter-spacing: -.025em;
   border-top: 0;
   border-bottom: var(--mobile-rule);
 }
-#site-nav.is-open .company-drop a::after { font-size: 20px; color: var(--menu-accent); }
+#site-nav.is-open :is(.company-drop, .service-links) a::after { font-size: 20px; color: var(--menu-accent); }
+#site-nav.is-open .service-links a {
+  min-height: 56px;
+  font-size: clamp(17px, 5.2vw, 22px);
+  line-height: 1.22;
+}
 #site-nav.is-open .catalog-list > :is(.catalog-tab, .catalog-pending, .catalog-direct) {
   min-height: 44px;
   padding: 8px 0;
@@ -189,7 +194,8 @@ html.mobile-menu-open, .mobile-menu-open body {
 #site-nav.is-open .catalog-links span.catalog-destination { color: var(--muted); }
 
 /* Сцена не перекрывает ссылки и нижние кнопки. */
-#site-nav:is([data-level=main], [data-level=company]) .menu-wave {
+#site-nav:is([data-level=main], [data-level=company]) .menu-wave,
+#site-nav[data-level=services]:has(.service-links) .menu-wave {
   display: block;
   position: relative;
   flex: 1 0 115px;

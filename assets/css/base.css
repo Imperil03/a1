@@ -582,7 +582,8 @@ svg {
 }
 
 @media (min-width: 760px) {
-  .type-study .company-nav { position: relative; }
+  .type-study .company-nav,
+  .type-study .services-pop:has(.service-links) { position: relative; }
 }
 
 @media (min-width: 760px) and (max-width: 1199px) {
@@ -781,7 +782,7 @@ svg {
   border-radius: 4px;
 }
 
-.company-drop, .catalog-menu {
+.company-drop, .service-links, .catalog-menu {
   color: var(--ink);
   background: white;
   white-space: normal;
@@ -790,7 +791,7 @@ svg {
   scrollbar-color: var(--surface-control) transparent;
 }
 
-.company-drop a,
+:is(.company-drop, .service-links) a,
 .catalog-list > :is(.catalog-tab, .catalog-direct, .catalog-pending),
 .catalog-back, .catalog-title, .catalog-links .catalog-destination {
   display: flex;
@@ -799,7 +800,7 @@ svg {
   min-width: 0;
 }
 
-.company-drop a::after,
+:is(.company-drop, .service-links) a::after,
 .catalog-menu a::after, .catalog-back::before {
   content: "";
   width: 1.12em;
@@ -809,7 +810,7 @@ svg {
   mask: var(--menu-arrow) center / contain no-repeat;
 }
 
-.company-drop a {
+:is(.company-drop, .service-links) a {
   justify-content: space-between;
   min-height: 48px;
   padding-block: 10px;
@@ -817,9 +818,9 @@ svg {
   letter-spacing: -.02em;
 }
 
-.company-drop a + a { border-top: 1px solid var(--surface-line); }
-.company-drop .company-link, .company-drop a:is(:hover, :focus-visible),
-.company-nav:has([aria-current]) > summary { color: var(--menu-accent); }
+:is(.company-drop, .service-links) a + a { border-top: 1px solid var(--surface-line); }
+.company-drop .company-link, :is(.company-drop, .service-links) a:is(:hover, :focus-visible),
+.service-links a[aria-current], .nav-pop:has([aria-current]) > summary { color: var(--menu-accent); }
 
 .catalog-tab, .catalog-back {
   border: 0;
@@ -882,7 +883,7 @@ svg {
   pointer-events: none;
 }
 @media (min-width: 760px) {
-  .company-drop, .catalog-menu {
+  .company-drop, .service-links, .catalog-menu {
     position: absolute;
     z-index: 2;
     overflow: auto;
@@ -890,12 +891,13 @@ svg {
     border-radius: 16px;
     box-shadow: var(--menu-shadow);
   }
-  .company-drop {
+  .company-drop, .service-links {
     left: -24px;
     top: calc(100% + 10px);
     width: clamp(224px, 15vw, 264px);
     padding: 8px 24px;
   }
+  .service-links { width: clamp(302px, 21vw, 358px); }
   .catalog-menu {
     --rail: 35%;
     --inset: clamp(22px, 2.1vw, 34px);
@@ -976,7 +978,7 @@ svg {
     white-space: normal;
   }
   .type-study .nav-pop > summary { justify-content: space-between; padding-right: 6px; }
-  .company-drop { margin: 0 4px 8px 12px; }
+  .company-drop, .service-links { margin: 0 4px 8px 12px; }
   .catalog-menu { padding-bottom: 8px; }
   .catalog-list > :is(.catalog-tab, .catalog-direct, .catalog-pending) {
     width: 100%;
