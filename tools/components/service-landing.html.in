@@ -5,6 +5,5 @@
   </div>
   <div class="service-note">
     <p><strong>{team}</strong> {note}</p>
-    <a href="#faq-site-work">{link} {arrow}</a>
   </div>
 </div>

@@ -311,7 +311,7 @@
   align-items: center;
   gap: 0 1.55em;
 }
-.task-picker .sc-solution a, .channel-copy a, .service-landing .service-note a {
+.task-picker .sc-solution a, .channel-copy a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -322,8 +322,7 @@
 }
 .task-picker .task-links a { gap: .38em; font-weight: 560; }
 .task-links svg { flex: none; width: 1em; height: 1em; }
-.task-picker a:is(:focus-visible,:hover), .channel-copy a:is(:hover,:focus-visible),
-.service-landing .service-note a:is(:hover,:focus-visible) { text-decoration: underline; }
+.task-picker a:is(:focus-visible,:hover), .channel-copy a:is(:hover,:focus-visible) { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .task-picker [role="tab"] img { transition: transform .32s ease-out; }
   .task-picker [aria-selected="true"] img { transform: rotate(-7deg) scale(1.08); }
@@ -758,8 +757,6 @@
   margin-bottom: .5em;
   font-weight: 550;
 }
-.service-landing .service-note a { margin-top: .42em; }
-.service-landing .service-note a svg { flex: none; width: 1.12em; height: 1.12em; transform: rotate(90deg); }
 @media (min-width:961px) {
   .landing-examples [role="tablist"] { align-self: start; }
   .landing-examples .sc-solution[role="tabpanel"] { grid-template-rows: auto 1fr; }
@@ -869,7 +866,6 @@
   font-weight: 490;
 }
 .assessment-action .service-action { flex: none; text-align: left; }
-.service-content > .service-formats { padding-bottom: 0; }
 .service-channels {
   --channel-icon: var(--choice-icon);
   --channel-gap: clamp(18px, 2.3 * var(--layout-vw), 44px);

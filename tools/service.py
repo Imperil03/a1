@@ -329,8 +329,7 @@ def landing(section, heading_id, root):
                                   view=esc(view), before=before, after=after, caption=caption,
                                   change_from=esc(item['before']), change_to=esc(item['after'])))
     return component('service-landing', intro=selection.heading(section, heading_id), id=heading_id,
-                     items='\n'.join(examples), team=esc(section['team']), note=esc(section['note']),
-                     link=esc(section['link']), arrow=selection.ARROW)
+                     items='\n'.join(examples), team=esc(section['team']), note=esc(section['note']))
 
 
 def assessment(section, heading_id, root):
