@@ -16,6 +16,17 @@ def media(root, path):
     return f'{root}{path}?v={version(path)}'
 
 
+def hero_character(hero, root):
+    name = hero.get('character')
+    if not name:
+        return ''
+    if not re.fullmatch('[a-z0-9-]+', name):
+        raise ValueError('Проверьте имя персонажа услуги')
+    src = media(root, f'assets/service-characters/{name}.webp')
+    return (f'<div class="service-listener service-listener--{name}" aria-hidden="true" '
+            f'style="background-image: url(\'{src}\')"><span></span></div>')
+
+
 def hero_title(hero):
     accent, continuation = map(esc, hero['slogan'])
     statement = (f'<span class="type-line type-line--accent">{accent}</span> '
@@ -677,15 +688,19 @@ def render(page, spec, *, plan, assets, shared, video_control):
         price_anchor = next(anchor for key, anchor, *_ in plan if key in ('models', 'formats', 'pricing', 'retainer'))
         price_link = (f' <a class="sc-price-jump" href="#{price_anchor}">'
                       f'{esc(hero["price_link"])} {selection.ARROW}</a>')
+    hero_variant = ' service-opening--compact' if hero.get('compact') else ''
+    if hero.get('wide_title'):
+        hero_variant += ' service-opening--wide-title'
     return component('service', assets=assets, header=shared['header'], footer=shared['footer'],
                      breadcrumbs=breadcrumbs(page, short_name),
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
-                     hero_variant=' service-opening--compact' if hero.get('compact') else '',
+                     hero_variant=hero_variant,
                      short_name=esc(short_name), hero_title=hero_title(hero),
                      controls=' controls' if controls else '',
                      price_link=price_link, lead=esc(hero['lead']),
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
+                     listener=hero_character(hero, root),
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
                      film_width=int(movie['width']), film_height=int(movie['height']),
                      video_control='\n' + indent(video_control, '                  ') if controls else '',

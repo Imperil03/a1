@@ -71,6 +71,24 @@ class ServiceTests(TestCase):
                 self.assertIn('class="hero-reel-slot"', opening)
         self.assertIn('class="hero-facts', read(HOME))
 
+    def test_service_hero_characters(self):
+        pages = dict(services())
+        for path, character in ((SEO, 'lens'), (ADVERTISING, 'headphones'),
+                                (DEVELOPMENT, 'code'), (MARKETING, 'megaphone')):
+            with self.subTest(path=path):
+                opening = read(path).split('class="service-opening', 1)[1].split('</section>', 1)[0]
+                asset = f'assets/service-characters/{character}.webp'
+                self.assertEqual(pages[path]['hero']['character'], character)
+                self.assertEqual(opening.count('assets/service-characters/'), 1)
+                self.assertIn(f'../{asset}?v={version(asset)}', opening)
+                self.assertIn(f'service-listener--{character}" aria-hidden="true"', opening)
+                self.assertNotIn('career-faces', opening)
+        self.spec['hero'].pop('character')
+        self.assertNotIn('service-listener', build_service(DEVELOPMENT, self.spec))
+        self.spec['hero']['character'] = '../example'
+        with self.assertRaisesRegex(ValueError, 'персонажа'):
+            build_service(DEVELOPMENT, self.spec)
+
     def test_service_resources_follow_sections(self):
         for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
                               (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation'})):

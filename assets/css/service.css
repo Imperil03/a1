@@ -11,11 +11,10 @@
 /* Первый экран услуги с вертикальным роликом 4:5. */
 .service-page .service-opening .hero-inner { padding-top: clamp(20px, 2.15 * var(--layout-vw), 46px); }
 .service-breadcrumbs ol { margin-bottom: clamp(22px, 2 * var(--layout-vw), 42px); }
-/* Ограничиваем кегль шириной текста, чтобы длинные строки не сужали ролик. */
+/* Общий кегль внутренних страниц из base.css, как на «Вакансиях». */
 .service-page .service-opening .hero-title .hero-statement {
   margin: 0;
   color: var(--ink);
-  font-size: min(var(--page-title-size), 8cqi);
 }
 .service-page .service-opening .hero-title .type-line { white-space: normal; }
 .service-page .service-opening .hero-title .type-line--accent {
@@ -26,7 +25,6 @@
   grid-column: 1;
   grid-row: 1;
   min-width: 0;
-  container-type: inline-size;
 }
 .service-page .service-opening .hero-copy { margin-top: var(--section-lead-gap); }
 .service-opening .service-action { margin-top: var(--service-action-gap); }
@@ -60,40 +58,123 @@
   background: var(--ink);
 }
 .service-opening .service-reel video { object-fit: contain; cursor: default; }
+.service-listener { display: none; }
 
 @media (min-width: 1000px) {
-  .service-opening { --service-action-gap: clamp(28px, 2.4 * var(--layout-vw), 46px); }
-  /* Минимальная высота учитывает шапку. Длинный текст может растянуть блок. */
-  .service-page .service-opening .hero-inner {
-    min-height: min(100svh - var(--service-header-height, 120px) - 20px, 1120px);
+  .service-opening {
+    --service-action-gap: clamp(28px, 2.55 * var(--layout-vw), 52px);
+    --opening-height: min(100svh - var(--service-header-height, 120px) - var(--service-index-height, 72px), 1120px);
+    --opening-top: clamp(8px, var(--layout-vw), 22px);
+    --opening-bottom: clamp(26px, 15svh - 88px, 90px);
+    --opening-path-gap: clamp(16px, 1.5 * var(--layout-vw), 32px);
+    --opening-gap: clamp(24px, 3 * var(--layout-vw), 56px);
+    --title-space: calc(10 * var(--page-title-size));
+    --listener-size: clamp(92px, 19.8svh - 55px, 174px);
+    --opening-above: max(var(--opening-top) + var(--opening-path-gap) + 24px, .68 * var(--listener-size) + 4px);
   }
+  /* Длинной строке даём больше ширины, сохраняя размер заголовка. */
+  .service-opening--wide-title {
+    --opening-gap: clamp(24px, 2.08 * var(--layout-vw), 40px);
+    --title-space: calc(11.07 * var(--page-title-size));
+  }
+  .service-opening--wide-title .type-line + .type-line { letter-spacing: -.053em; }
+  .service-page .service-opening .hero-inner {
+    min-height: var(--opening-height);
+    padding-top: var(--opening-top);
+  }
+  .service-breadcrumbs { min-height: calc(var(--opening-above) - var(--opening-top)); }
+  .service-breadcrumbs ol { margin-bottom: var(--opening-path-gap); }
   .service-page .service-opening .hero-layout {
+    /* Сохраняем формат 4:5 и место для навигации. На низких экранах разрешаем прокрутку. */
+    --reel-height: calc(var(--opening-height) - var(--opening-above) - var(--opening-bottom));
+    --reel-width: clamp(340px, .8 * var(--reel-height), 560px);
     flex: 1 0 auto;
-    grid-template-columns: minmax(0, 1fr) min(35.55556%, 56svh, 560px);
-    grid-template-rows: .85fr auto 1.15fr;
-    column-gap: 4%;
-    padding-bottom: clamp(32px, 20svh - 120px, 112px);
+    grid-template-columns: minmax(0, 1fr) min(35.55556%, 56svh, var(--reel-width), 100% - var(--opening-gap) - var(--title-space));
+    grid-template-rows: .72fr auto 1.28fr;
+    column-gap: var(--opening-gap);
+    padding-bottom: var(--opening-bottom);
   }
   /* Делим свободное место так, чтобы текст был чуть выше центра ролика. */
   .service-opening .service-hero-lead { grid-row: 2; }
   .service-page .service-opening .hero-title { grid-column: 1; }
-  .service-page .service-opening .hero-title .hero-statement {
-    font-size: min(var(--page-title-size), 8.05cqi, 98px);
-  }
-  .service-page .service-opening .hero-copy { margin-top: clamp(22px, 1.85 * var(--layout-vw), 36px); }
+  .service-page .service-opening .hero-copy { margin-top: clamp(24px, 2.2 * var(--layout-vw), 46px); }
   .service-page .service-opening .hero-reel-slot {
     grid-column: 2;
     grid-row: 1 / 4;
     align-self: center;
+    position: relative;
+    isolation: isolate;
     width: 100%;
     margin: 0;
   }
+  /* Нижний край персонажа скрыт за плеером. Кадр и управление остаются свободны. */
+  .service-listener {
+    display: block;
+    position: absolute;
+    right: 8%;
+    bottom: 100%;
+    width: var(--listener-size);
+    aspect-ratio: 528 / 423;
+    background: center / contain no-repeat;
+    transform: translateY(31%) rotate(8deg);
+    transform-origin: bottom;
+    pointer-events: none;
+  }
+  .service-listener--lens {
+    width: calc(1.08 * var(--listener-size));
+    transform: translateY(21%) rotate(5deg);
+  }
+  .service-listener--code {
+    width: calc(1.09 * var(--listener-size));
+    transform: translateY(28%) rotate(-6deg);
+  }
+  .service-listener--megaphone {
+    width: calc(1.24 * var(--listener-size));
+    transform: translateY(20%) rotate(5deg);
+  }
+  .service-listener span {
+    position: absolute;
+    left: 37.5%;
+    top: 40%;
+    width: 20%;
+    height: 16%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    translate: calc(var(--gaze-x, 0) * var(--gaze-range, 50%)) calc(var(--gaze-y, 0) * 40%);
+  }
+  .service-listener--code span { left: 35%; top: 39%; width: 18%; }
+  .service-listener--megaphone span { left: 48%; top: 43%; width: 16%; height: 14%; }
+  .service-listener--lens span { left: 35%; top: 38%; width: 30%; --gaze-range: 16%; }
+  .service-listener span::before, .service-listener span::after {
+    content: "";
+    width: 32%;
+    height: 100%;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 1px 3px #2915373b;
+  }
+  /* Один глаз виден через лупу. */
+  .service-listener--lens span::before { width: 27%; height: 124%; }
+  .service-listener--lens span::after { width: 18%; height: 88%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-listener span { translate: none; }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .service-listener span { transition: translate .16s ease-out; }
+  .hero-reel-slot:hover .service-listener span { animation: listener-blink .28s ease; }
+  @keyframes listener-blink {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(.08); }
+  }
+}
+@media (max-width: 999px) {
+  .service-page .service-opening .hero-title .type-line { letter-spacing: -.045em; }
+  .service-opening--wide-title .hero-title .hero-statement .type-line { display: inline; }
 }
 @media (max-width: 600px) {
   .service-page { --service-action-height: 56px; }
-  .service-page .service-opening .hero-title .hero-statement {
-    font-size: min(var(--page-title-size), 8.7cqi);
-  }
   .service-page .service-opening .hero-description { font-size: 17px; }
   .service-action {
     padding: 14px 24px;

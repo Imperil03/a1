@@ -116,6 +116,29 @@
     }
   }
 
+  function initListener() {
+    const head = document.querySelector('.service-listener');
+    if (!head) return;
+    const eyes = head.querySelector('span');
+    const area = head.closest('.service-opening');
+    const active = matchMedia('(min-width: 1000px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+    function rest() {
+      eyes.style.removeProperty('--gaze-x');
+      eyes.style.removeProperty('--gaze-y');
+    }
+    area.addEventListener('pointermove', event => {
+      if (!active.matches || event.pointerType === 'touch') return;
+      const box = head.getBoundingClientRect();
+      const x = event.clientX - box.left - box.width / 2;
+      const y = event.clientY - box.top - box.height / 2;
+      const distance = Math.max(140, Math.hypot(x, y));
+      eyes.style.setProperty('--gaze-x', x / distance);
+      eyes.style.setProperty('--gaze-y', y / distance);
+    }, {passive: true});
+    area.addEventListener('pointerleave', rest);
+    active.addEventListener('change', rest);
+  }
+
   function initIndex() {
     const index = document.querySelector('[data-section-index]');
     if (!index) return;
@@ -131,6 +154,7 @@
     const sections = headings.map(heading => heading.closest('[data-source-section]'));
     let offsets = [];
     let headerHeight = 0;
+    let indexHeight = 0;
     let guide = 0;
     let current = -1;
     let destination = null;
@@ -160,7 +184,11 @@
         headerHeight = header.offsetHeight;
         opening.style.setProperty('--service-header-height', headerHeight + 'px');
       }
-      guide = index.offsetHeight + Math.min(150, innerHeight * .22);
+      if (opening && index.offsetHeight !== indexHeight) {
+        indexHeight = index.offsetHeight;
+        opening.style.setProperty('--service-index-height', indexHeight + 'px');
+      }
+      guide = indexHeight + Math.min(150, innerHeight * .22);
       offsets = sections.map(section => {
         const rect = section.getBoundingClientRect();
         return {top: rect.top + scrollY, bottom: rect.bottom + scrollY};
@@ -268,5 +296,6 @@
     initMedia();
   }
   initEntrance();
+  initListener();
   initIndex();
 })();
