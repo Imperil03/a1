@@ -33,6 +33,12 @@ def hero_title(hero):
             f'<p class="hero-statement">{statement}</p>')
 
 
+def hero_lead(text):
+    # Пробел перед продолжением остаётся в тексте для строчного набора на телефоне.
+    parts = re.split(r'(?<=[.!?…])(?=\s+\S)', text, maxsplit=1)
+    return ''.join(f'<span>{esc(part)}</span>' for part in parts)
+
+
 def intro(section, heading_id):
     return f'''<div class="sc-service-section-intro">
   <h2 class="service-content__title" id="{heading_id}">{esc(section["heading"])}</h2>
@@ -691,7 +697,7 @@ def render(page, spec, *, plan, assets, shared, video_control):
                      short_name=esc(short_name), hero_title=hero_title(hero),
                      controls=' controls' if controls else '',
                      facts_variant=' hero-facts--long' if hero.get('long_facts') else '',
-                     price_link=price_link, lead=esc(hero['lead']),
+                     price_link=price_link, lead=hero_lead(hero['lead']),
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',

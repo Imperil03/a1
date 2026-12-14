@@ -62,22 +62,40 @@
 .service-opening .service-reel video { object-fit: contain; cursor: default; }
 
 @media (min-width: 1000px) {
+  .service-opening { --service-action-gap: clamp(28px, 2.4 * var(--layout-vw), 46px); }
   .service-page .service-opening .hero-inner { min-height: 0; }
+  /* Правая колонка равна ширине ролика. Остаток доступен заголовку. */
   .service-page .service-opening .hero-layout {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) min(35.55556%, 56svh, 560px);
+    grid-template-rows: max-content 1fr;
     column-gap: 4%;
   }
-  /* Высокий ролик не должен отодвигать преимущества от кнопок. */
-  .service-page .service-opening:not(.service-opening--compact) .hero-layout {
-    grid-template-rows: max-content 1fr;
-  }
   .service-page .service-opening .hero-title { grid-column: 1; }
+  .service-page .service-opening .hero-title .hero-statement {
+    font-size: min(var(--page-title-size), 8.05cqi, 98px);
+  }
+  .service-page .service-opening .hero-copy { margin-top: clamp(22px, 1.85 * var(--layout-vw), 36px); }
+  .service-page .service-opening .hero-description { max-width: none; }
+  .service-opening .hero-description > span:first-child {
+    display: block;
+    max-width: 40em;
+    color: var(--ink);
+    font-size: clamp(21px, 1.55 * var(--layout-vw), 29px);
+    font-weight: 525;
+    line-height: 1.24;
+    letter-spacing: -.022em;
+    text-wrap: balance;
+  }
+  .service-opening .hero-description > span + span {
+    display: block;
+    max-width: 65ch;
+    margin-top: .72em;
+  }
   .service-page .service-opening .hero-reel-slot {
     grid-column: 2;
     grid-row: 1 / 3;
     align-self: center;
-    width: min(100%, 56svh);
-    max-width: 512px;
+    width: 100%;
     margin: 0;
   }
   .service-page .service-opening .hero-facts { grid-row: 2; margin-top: clamp(30px, 4 * var(--layout-vw), 68px); }
@@ -87,6 +105,9 @@
 }
 @media (max-width: 600px) {
   .service-page { --service-action-height: 56px; }
+  .service-page .service-opening .hero-title .hero-statement {
+    font-size: min(var(--page-title-size), 8.7cqi);
+  }
   .service-page .service-opening .hero-description { font-size: 17px; }
   .service-action {
     padding: 14px 24px;

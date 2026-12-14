@@ -18,7 +18,7 @@ from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREE
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
 from check_site import BASE, CASE_DETAILS, DESIGNED, SERVICES, Page
-from service import sections_for
+from service import hero_lead, sections_for
 
 # site — также имя встроенного модуля Python.
 site_builder = run_path(str(ROOT / 'tools/site.py'))
@@ -60,6 +60,20 @@ class ServiceTests(TestCase):
                 self.assertEqual(max(page.ids.values()), 1)
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
+
+    def test_hero_lead(self):
+        for path, spec in services():
+            with self.subTest(path=path):
+                lead = spec['hero']['lead']
+                markup = read(path).split('<p class="hero-description">', 1)[1].split('</p>', 1)[0]
+                parts = re.findall(r'<span>(.*?)</span>', markup)
+                self.assertEqual(''.join(parts), escape(lead))
+                self.assertIn(len(parts), (1, 2))
+                self.assertEqual(markup, hero_lead(lead))
+        self.assertEqual(hero_lead('Одно. Два. Три.'), '<span>Одно.</span><span> Два. Три.</span>')
+        self.assertEqual(hero_lead('A & B'), '<span>A &amp; B</span>')
+        self.assertEqual(hero_lead('Что в Яндекс.Директе? Заявки < 100 ₽. Дальше.'),
+                         '<span>Что в Яндекс.Директе?</span><span> Заявки &lt; 100 ₽. Дальше.</span>')
 
     def test_service_resources_follow_sections(self):
         for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
