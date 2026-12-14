@@ -443,7 +443,7 @@
   color: var(--paper);
 }
 
-/* Передняя стенка закрывает шарики при попадании в воронку. */
+/* Звонок, письмо и сообщение проходят между двумя стенками воронки. */
 .lead-flow {
   position: relative;
   width: min(100%, clamp(300px, 23 * var(--layout-vw), 455px));
@@ -453,72 +453,123 @@
 .lead-flow img {
   position: absolute;
   top: -11%;
-  left: 0;
-  width: 100%;
+  left: 3%;
+  width: 94%;
   height: auto;
 }
 .lead-ball {
+  display: grid;
+  place-items: center;
   position: absolute;
+  top: 7%;
+  width: 13%;
+  color: var(--ink);
   translate: -50% -50%;
   aspect-ratio: 1;
   border-radius: 50%;
+  --fall: 298%;
 }
+.lead-ball svg { width: 56%; height: auto; stroke-width: 2.2; }
 .lead-ball:nth-of-type(1) {
-  --lag: .15s;
-  left: 34%;
-  top: 4%;
-  width: 10%;
-  background: radial-gradient(circle at 28% 24%, white, #dfd4ef 25%, #9874ba 75%, #71557f);
+  --inward: 176%;
+  left: 25%;
+  background: radial-gradient(circle at 31% 23%, white, #e5d5ff 32%, #b994db 67%, #71557f);
 }
 .lead-ball:nth-of-type(2) {
-  --lag: .42s;
-  left: 53%;
-  top: 9%;
-  width: 13%;
-  background: radial-gradient(circle at 28% 24%, #ffecd4, #ff984f 28%, #e74c14 76%, #ab330c);
+  --inward: 0%;
+  --fall: 264%;
+  --lag: .1;
+  left: 50%;
+  top: 5%;
+  width: 15.5%;
+  background: radial-gradient(circle at 31% 23%, #fff0dc, #ffab67 30%, #ff742e 66%, #bb390d);
 }
 .lead-ball:nth-of-type(3) {
-  --lag: .7s;
-  left: 69%;
-  top: 1%;
-  width: 8%;
+  --inward: -176%;
+  --lag: .2;
+  left: 75%;
   background: radial-gradient(circle at 28% 24%, white, #e9d1ba 58%, #ad9384);
 }
+.lead-ticket {
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  translate: -50% 0;
+  width: 29%;
+  border-radius: 15% / 27%;
+  background: linear-gradient(155deg, #fffdf9 15%, #ffe5d6 74%, #ffc49e);
+}
+.lead-ticket > svg { width: 100%; height: auto; fill: var(--ink); stroke: none; }
 .flow-check {
   display: grid;
   place-items: center;
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-  width: 10%;
+  right: -11%;
+  bottom: -15%;
+  width: 35%;
   aspect-ratio: 1;
   border-radius: 50%;
   color: var(--ink);
-  background: var(--sc-accent);
+  background: radial-gradient(circle at 35% 23%, #ffcf9f, var(--sc-accent) 46%, #ff6825 85%);
 }
-.flow-check svg { width: 66%; height: auto; stroke-width: 3; }
-@media (prefers-reduced-motion: no-preference) {
+.flow-check svg { width: 74%; height: auto; stroke-width: 3; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* У всех фаз один период. Новые обращения приходят, пока видна готовая заявка. */
+  .lead-flow[data-animated] { --cycle: 3.6s; }
   .lead-flow[data-animated] .lead-ball {
-    animation: lead-arrival 1.9s var(--lag) cubic-bezier(.52,.02,.9,.51) 2 both;
+    animation: lead-arrival var(--cycle) ease-in-out calc(var(--cycle) * var(--lag, 0)) infinite both;
+  }
+  .lead-flow[data-animated]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 36%;
+    translate: -50% 0;
+    width: 59%;
+    height: 14%;
+    opacity: 0;
+    background: radial-gradient(ellipse closest-side, #fff4bb, #ffbf53ab 46%, transparent);
+    animation: lead-through var(--cycle) linear infinite;
+  }
+  .lead-flow[data-animated] .lead-ticket {
+    animation: lead-ticket var(--cycle) ease-in-out infinite;
   }
   .lead-flow[data-animated] .flow-check {
-    animation: lead-approved 1.9s .42s 2 both;
+    animation: lead-approved var(--cycle) ease-out infinite;
   }
-  .lead-flow[data-animated]:not([data-visible]) :is(.lead-ball, .flow-check) {
+  .lead-flow[data-animated]:not([data-visible])::after,
+  .lead-flow[data-animated]:not([data-visible]) :is(.lead-ball, .lead-ticket, .flow-check) {
     animation-play-state: paused;
   }
   @keyframes lead-arrival {
-    0%, 16%, 100% { opacity: 1; transform: none; }
-    54%, 65% { opacity: 1; transform: translateY(320%) scale(.8); }
-    66%, 75% { opacity: 0; transform: translateY(320%) scale(.8); }
-    76% { opacity: 0; transform: translateY(-75%) scale(.6); }
+    0%, 100% { opacity: 1; transform: none; }
+    7% { transform: translateY(-8%); animation-timing-function: cubic-bezier(.48,0,.77,.44); }
+    23% {
+      transform: translate(calc(var(--inward) * .26), calc(var(--fall) * .55)) scale(.95);
+      animation-timing-function: cubic-bezier(.22,.48,.55,1);
+    }
+    34% { opacity: 1; transform: translate(var(--inward), var(--fall)) scale(.6); }
+    36%, 51% { opacity: 0; transform: translate(var(--inward), var(--fall)) scale(.55); }
+    52% { opacity: 0; transform: translateY(-43%) scale(.65); }
+    69% { opacity: 1; transform: translateY(6%); }
+  }
+  @keyframes lead-through {
+    0%, 29%, 71%, 100% { opacity: 0; }
+    29% { transform: scale(1, .7); }
+    41% { opacity: .8; transform: translateY(43%) scale(.58, .9); }
+    49% { transform: translateY(88%) scale(.34, 1); }
+    56% { opacity: .94; transform: translateY(128%) scale(.295, 1.1); }
+    67%, 71% { transform: translateY(202%) scale(.3, 1); }
+  }
+  @keyframes lead-ticket {
+    0%, 36%, 77%, 100% { opacity: 1; transform: none; }
+    46% { opacity: 0; transform: translateY(20%) scale(.8); }
+    47%, 60% { opacity: 0; transform: translateY(-132%) scale(.48); }
+    64% { opacity: 1; transform: translateY(-95%) scale(.59); animation-timing-function: cubic-bezier(.18,.68,.26,1); }
   }
   @keyframes lead-approved {
-    0%, 40%, 100% { opacity: 1; transform: none; }
-    52% { opacity: 0; transform: translateY(35%) scale(.6); }
-    53% { opacity: 0; transform: translateY(-180%); }
-    68% { opacity: 1; transform: none; }
+    0%, 46%, 83%, 100% { opacity: 1; transform: none; }
+    47%, 74% { opacity: 0; transform: scale(.3); }
   }
 }
 @media (max-width: 960px) {
@@ -539,7 +590,7 @@
   .quality-result figcaption { font-size: 19px; line-height: 1.34; letter-spacing: -.018em; }
   .quality-closing { padding-top: 20px; }
   .quality-closing p { font-size: 17px; line-height: 1.44; }
-  .flow-check { width: 14%; }
+  .lead-ticket { width: 34%; }
 }
 @media (max-width: 360px) {
   .quality-table { font-size: 14px; }
