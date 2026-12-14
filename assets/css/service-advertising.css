@@ -315,7 +315,7 @@
 
 /* Пример расчёта. Числа в таблице доступны и без оформления точек. */
 .service-quality .service-content__title { max-width: none; }
-.quality-intro { max-width: 88ch; }
+.quality-intro { max-width: 80ch; }
 .quality-intro p + p { margin-top: .56em; }
 .service-quality__body {
   display: grid;
@@ -336,7 +336,20 @@
   line-height: 1.36;
   font-size: clamp(16px, 1.11 * var(--layout-vw), 20px);
 }
-.quality-table caption strong { color: var(--paper); font-weight: 590; }
+.quality-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42em 1.1em;
+  align-items: center;
+}
+.quality-example strong {
+  display: inline-flex;
+  gap: .45em;
+  align-items: center;
+  font-weight: 590;
+  color: var(--sc-accent);
+}
+.quality-example svg { width: 1.3em; height: 1.3em; }
 .quality-table :is(th, td) {
   padding: clamp(13px, 1.2 * var(--layout-vw), 26px) 0;
   text-align: right;
@@ -394,7 +407,7 @@
   text-align: center;
 }
 .quality-result figcaption {
-  max-width: 29ch;
+  max-width: 28ch;
   font-size: clamp(26px, 2.1 * var(--layout-vw), 42px);
   line-height: 1.25;
   letter-spacing: -.03em;
@@ -407,7 +420,7 @@
   border-top: 1px solid var(--surface-line);
 }
 .quality-closing p {
-  max-width: 86ch;
+  max-width: 88ch;
   font-size: clamp(20px, 1.45 * var(--layout-vw), 28px);
   line-height: 1.39;
   font-weight: 480;
@@ -418,9 +431,9 @@
 /* Звонок, письмо и сообщение проходят между двумя стенками воронки. */
 .lead-flow {
   position: relative;
-  width: min(100%, clamp(300px, 23 * var(--layout-vw), 455px));
+  width: min(100%, clamp(236px, 19.35 * var(--layout-vw), 375px));
   aspect-ratio: 1.06;
-  margin-block: -.88em .64em;
+  margin-block: 0 .75em;
 }
 .lead-flow img {
   position: absolute;
@@ -546,8 +559,8 @@
 }
 @media (max-width: 960px) {
   .service-quality__body { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .quality-result { grid-template-columns: 31% minmax(0,1fr); gap: 18px; text-align: left; }
-  .quality-result figcaption { max-width: none; font-size: clamp(20px, 3.7vw, 28px); text-wrap: pretty; }
+  .quality-result { grid-template-columns: 31% minmax(0,1fr); gap: 18px; justify-items: start; text-align: left; }
+  .quality-result figcaption { max-width: 33ch; font-size: clamp(22px, 3.8vw, 29px); text-wrap: pretty; }
   .lead-flow { margin: 0; width: 100%; }
 }
 @media (max-width: 600px) {
@@ -558,10 +571,10 @@
   .quality-table td { font-size: 17px; }
   .quality-table tbody tr:last-child td { font-size: clamp(18px, 5.1vw, 25px); }
   .quality-dots { width: clamp(64px, 21vw, 110px); gap: 2px; }
-  .quality-result { grid-template-columns: 28% minmax(0, 1fr); gap: 10px; }
-  .quality-result figcaption { font-size: 19px; line-height: 1.34; letter-spacing: -.018em; }
-  .quality-closing { padding-top: 20px; }
-  .quality-closing p { font-size: 17px; line-height: 1.44; }
+  .quality-result { grid-template-columns: 28% minmax(0, 1fr); gap: 15px; }
+  .quality-result figcaption { font-size: clamp(18px, 4.95vw, 22px); line-height: 1.3; letter-spacing: -.018em; }
+  .quality-closing { margin-top: 28px; padding-top: 20px; }
+  .quality-closing p { font-size: 17px; line-height: 1.45; }
   .lead-ticket { width: 34%; }
 }
 @media (max-width: 360px) {
@@ -569,6 +582,7 @@
   .quality-table thead th { font-size: 13px; padding-left: 8px; }
   .quality-table td { font-size: 16px; }
   .quality-table tbody tr:last-child td, .quality-result figcaption { font-size: 17px; }
+  .quality-result { gap: 10px; }
   .quality-dots { width: 66px; }
 }
 

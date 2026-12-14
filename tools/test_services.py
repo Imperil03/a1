@@ -803,9 +803,13 @@ class ServiceTests(TestCase):
         spec = deepcopy(dict(services())[ADVERTISING])
         section = spec['quality']
         block = read(ADVERTISING).split('data-source-section="service-quality-title"', 1)[1].split('</section>', 1)[0]
+        self.assertLess(block.index('class="quality-intro"'), block.index('<table'))
+        self.assertEqual(len(section['intro']), 1)
         self.assertIn('<table class="quality-table">', block)
         self.assertIn('<th scope="col">Кампания А</th><th scope="col">Кампания Б</th>', block)
-        self.assertIn('На каждую кампанию потратили 10 000 ₽.', block.replace('\u00a0', ' '))
+        table_caption = block.split('<caption>')[1].split('</caption>')[0]
+        self.assertIn('Условный пример', table_caption)
+        self.assertIn('На каждую кампанию потратили 10 000 ₽.', table_caption.replace('\u00a0', ' '))
         rows = re.findall(r'<tr>(.*?)</tr>', block.split('<tbody>')[1])
         self.assertEqual(len(rows), 4)
         expected = [('20', '10'), ('500 ₽', '1 000 ₽'), ('4 (20%)', '8 (80%)'), ('2 500 ₽', '1 250 ₽')]
@@ -815,7 +819,10 @@ class ServiceTests(TestCase):
         dots = re.findall(r'<span class="quality-dots" aria-hidden="true">(.*?)</span>', rows[2])
         self.assertEqual([(s.count('</i>'), s.count('is-qualified')) for s in dots], [(20, 4), (10, 8)])
         caption = block.split('<figcaption>')[1].split('</figcaption>')[0]
-        self.assertEqual(re.findall(r'<em>(.*?)</em>', caption), ['вдвое больше целевых заявок', 'вдвое ниже'])
+        a, b = section['items']
+        self.assertEqual(re.findall(r'<em>(.*?)</em>', caption.replace('\u00a0', ' ')),
+                         [f"{b['qualified']} целевых заявок вместо {a['qualified']}"])
+        self.assertEqual(b['qualified'], a['qualified'] * 2)
         self.assertEqual(re.sub(r'</?em>', '', caption), escape(section['result']))
         for line in [*section['intro'], section['note']]:
             self.assertIn(f'<p>{escape(line)}</p>', block)
