@@ -13,6 +13,7 @@ import zlib
 
 import blog
 import cases
+import case_previews
 import prototype
 import reviews
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
@@ -138,6 +139,29 @@ class ServiceTests(TestCase):
         old = read('preview/hero/index.html')
         self.assertIn('rel="canonical" href="../../"', old)
         self.assertIn('assets/js/redirect.js?v=', old)
+
+    def test_case_previews_share_home(self):
+        home = read(HOME)
+        self.assertNotIn('case-preview', home)
+        for path, variant in case_previews.PAGES.items():
+            with self.subTest(path=path):
+                source = read(path)
+                expected = case_previews.rebase(home, path)
+                without_preview = source
+                # За пределами этих двух вставок обе страницы повторяют главную.
+                for name in ('assets', 'cases'):
+                    expected = site_builder['insert'](expected, name, '')
+                    without_preview = site_builder['insert'](without_preview, name, '')
+                self.assertTrue(expected == without_preview, 'Вне блока кейсов есть отличия от главной')
+                project_block = source.split('<!-- shared:cases -->')[1].split('<!-- /shared:cases -->')[0]
+                self.assertIn(f'data-view="{variant}"', project_block)
+                self.assertEqual(project_block.count('data-case-video-src='), 5)
+                self.assert_fast_start(project_block, 5)
+                self.assertIn(f'href="../{cases.DEMO_URL}"', project_block)
+                for asset in ('css/case-preview.css', 'js/case-preview.js', 'js/heading-reveal.js'):
+                    self.assertEqual(source.count(f'../assets/{asset}?v='), 1)
+                self.assertNotIn('home-cases.js', source)
+                self.assertNotIn('.tmp/', source)
 
     def test_home_service_characters_and_stack(self):
         source = read(HOME)

@@ -1,0 +1,5 @@
+<a class="strip{active}" data-key="{key}" href="{href}" aria-label="{title}">
+  {scene}
+  <span class="spine">{short}</span>
+  <span class="strip-arrow">{arrow}</span>
+</a>

@@ -1,0 +1,4 @@
+<span class="scene" aria-hidden="true">
+  <img src="{poster}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+  <video data-case-video-src="{movie}" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+</span>

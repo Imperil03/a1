@@ -1,0 +1,8 @@
+<div class="case-preview">
+  <div class="panels" style="--total:{count}">
+    {stories}
+  </div>
+  <div aria-live="polite">
+    {labels}
+  </div>
+</div>

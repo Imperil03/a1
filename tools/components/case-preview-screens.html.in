@@ -1,0 +1,12 @@
+<div class="case-preview presentation">
+  <div class="spread" aria-live="polite">
+    {stories}
+  </div>
+  <div class="navigation" hidden>
+    <button type="button" class="prior" aria-label="Предыдущий проект">{forward}</button>
+    <div class="chapters" role="group" aria-label="Выбрать проект">
+      {labels}
+    </div>
+    <button type="button" class="after" aria-label="Следующий проект">{forward}</button>
+  </div>
+</div>
