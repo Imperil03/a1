@@ -99,7 +99,7 @@ class ServiceTests(TestCase):
         self.assertNotIn('Обсудить проект', offers)
         self.assertNotIn('Посмотреть ориентировочные цены', offers)
         rows = offers.split('<article class="offer">')[1:]
-        names = ('code', 'lens', 'headphones', 'megaphone')
+        names = ('code', 'lens', 'loudspeaker', 'puzzle')
         self.assertEqual(len(rows), len(names))
         for row, name in zip(rows, names, strict=True):
             image = f'assets/service-characters/{name}-264.webp'
@@ -112,8 +112,8 @@ class ServiceTests(TestCase):
 
     def test_service_hero_characters(self):
         pages = dict(services())
-        for path, character in ((SEO, 'lens'), (ADVERTISING, 'headphones'),
-                                (DEVELOPMENT, 'code'), (MARKETING, 'megaphone')):
+        for path, character in ((SEO, 'lens'), (ADVERTISING, 'loudspeaker'),
+                                (DEVELOPMENT, 'code'), (MARKETING, 'puzzle')):
             with self.subTest(path=path):
                 opening = read(path).split('class="service-opening', 1)[1].split('</section>', 1)[0]
                 asset = f'assets/service-characters/{character}.webp'

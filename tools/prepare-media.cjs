@@ -55,7 +55,7 @@ async function main() {
   // В карточке на главной персонаж занимает не более 116 CSS-пикселей.
   // Полноразмерные иллюстрации остаются у первого экрана услуг.
   const characters = path.join(assets, 'service-characters');
-  for (const name of ['code', 'lens', 'headphones', 'megaphone']) {
+  for (const name of ['code', 'lens', 'loudspeaker', 'puzzle']) {
     await sharp(path.join(characters, name + '.webp'))
       .resize({width: 264})
       .webp({quality: 90, alphaQuality: 95, effort: 6})

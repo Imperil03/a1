@@ -353,7 +353,7 @@ def build_pages():
             source = stamp(source, poster, url=f'poster="{poster}')
             for image in ('director', 'monitor', 'notebook'):
                 source = stamp(source, f'assets/home/{image}.webp')
-            for image in ('code', 'lens', 'headphones', 'megaphone'):
+            for image in ('code', 'lens', 'loudspeaker', 'puzzle'):
                 source = stamp(source, f'assets/service-characters/{image}-264.webp')
         if path == ABOUT:
             for image in ('northern-lights', 'photographer'):

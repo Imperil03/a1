@@ -128,9 +128,13 @@
     width: calc(1.09 * var(--listener-size));
     transform: translateY(28%) rotate(-6deg);
   }
-  .service-listener--megaphone {
-    width: calc(1.24 * var(--listener-size));
-    transform: translateY(20%) rotate(5deg);
+  .service-listener--loudspeaker {
+    width: calc(1.09 * var(--listener-size));
+    transform: translateY(23%) rotate(4deg);
+  }
+  .service-listener--puzzle {
+    width: calc(1.13 * var(--listener-size));
+    transform: translateY(25%) rotate(5deg);
   }
   .service-listener span {
     position: absolute;
@@ -144,7 +148,8 @@
     translate: calc(var(--gaze-x, 0) * var(--gaze-range, 50%)) calc(var(--gaze-y, 0) * 40%);
   }
   .service-listener--code span { left: 35%; top: 39%; width: 18%; }
-  .service-listener--megaphone span { left: 48%; top: 43%; width: 16%; height: 14%; }
+  .service-listener--loudspeaker span { left: 49%; top: 41.5%; width: 18%; --gaze-range: 28%; }
+  .service-listener--puzzle span { left: 51%; top: 43%; width: 17%; height: 15%; --gaze-range: 28%; }
   .service-listener--lens span { left: 35%; top: 38%; width: 30%; --gaze-range: 16%; }
   .service-listener span::before, .service-listener span::after {
     content: "";

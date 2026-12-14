@@ -269,7 +269,8 @@
 .offer-actor span::before, .offer-actor span::after { width: 32%; box-shadow: 0 1px 3px #2915373b; }
 .offer-actor--lens span { left: 35%; top: 38%; width: 30%; }
 .offer-actor--code span { left: 35%; top: 39%; width: 18%; }
-.offer-actor--megaphone span { left: 48%; top: 43%; width: 16%; height: 14%; }
+.offer-actor--loudspeaker span { left: 49%; top: 41.5%; width: 18%; }
+.offer-actor--puzzle span { left: 51%; top: 43%; width: 17%; height: 15%; }
 .offer-actor--lens span::before { width: 27%; height: 124%; }
 .offer-actor--lens span::after { width: 18%; height: 88%; }
 
