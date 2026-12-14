@@ -55,7 +55,7 @@ class ServiceTests(TestCase):
                 variant = spec['process'].get('variant')
                 folded = variant == 'accordion'
                 self.assertEqual(page.stage_details, page.stage_count if folded else 0)
-                self.assertEqual(page.stage_art, 0 if variant in ('accordion', 'timeline') else page.stage_count)
+                self.assertEqual(page.stage_art, 0 if variant in ('accordion', 'timeline', 'rows') else page.stage_count)
                 self.assertEqual(max(page.resources.values()), 1)
                 self.assertEqual(max(page.ids.values()), 1)
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
@@ -697,14 +697,14 @@ class ServiceTests(TestCase):
         self.assertNotIn(' controls', opening)
         self.assertNotIn('showreel-control', opening)
         self.assertIn('href="#service-pricing-title"', opening)
-        self.assertEqual(page.stage_details, 5)
+        self.assertEqual(page.stage_details, 0)
         self.assertEqual(page.menu[:7], [
             'service-pricing-title', 'ads-evolution-title', 'service-tasks-title', 'service-quality-title',
             'service-landing-title', 'service-assessment-title', 'service-channels-title',
         ])
-        self.assertEqual(source.count('data-service-sheets'), 2)
+        self.assertEqual(source.count('data-service-sheets'), 1)
         self.assertEqual(source.count('class="offer-link"'), 4)
-        self.assertIn('service-steps services-list offers-grid', source)
+        self.assertIn('<ol class="process-rows" role="list">', source)
         self.assertEqual(source.count('class="landing-view '), 4)
         self.assertEqual(source.count('class="sample-before"'), 4)
         self.assertEqual(source.count('class="sample-after"'), 4)
@@ -830,10 +830,33 @@ class ServiceTests(TestCase):
         self.assertGreater(landing.index('class="service-note"'), landing.rindex('</details>'))
         self.assertIn('id="faq-site-work"', source)
 
+    def test_advertising_process_and_contact(self):
+        spec = dict(services())[ADVERTISING]['process']
+        source = read(ADVERTISING)
+        process = source.split('data-source-section="service-process-title"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(spec['variant'], 'rows')
+        self.assertIn('Как запускаем и ведём <em>рекламу</em>', process.replace('\u00a0', ' '))
+        self.assertIn('href="#faq-participation"', process)
+        self.assertIn('<details id="faq-participation">', source)
+        for old in ('<details', 'step-result', 'sc-intro-copy', 'data-service-sheets'):
+            self.assertNotIn(old, process)
+        rows = re.findall(r'<li class="beat" id="service-stage-(\d+)">(.*?)</li>', process, re.S)
+        self.assertEqual(len(rows), 5)
+        for i, ((anchor, row), item) in enumerate(zip(rows, spec['items'], strict=True), 1):
+            self.assertEqual(anchor, str(i))
+            self.assertIn(f'<span aria-hidden="true">{i:02}</span>', row)
+            self.assertIn(f'<h3>{escape(item["heading"])}</h3>', row)
+            self.assertIn(f'<p>{escape(item["work"])}</p>', row)
+        contact = source.split('id="contact-title"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Обсудим рекламу вашего бизнеса?', contact)
+        self.assertEqual(re.findall(r'<p class="contact-copy">(.*?)</p>', contact), [
+            'Обсудим ваши задачи, оценим возможности рекламы и сориентируем по бюджету.'
+        ])
+        self.assertIn('aria-label="Обсудить рекламу в Telegram"', contact)
+
     def test_advertising_report(self):
         spec = deepcopy(dict(services())[ADVERTISING])
         source = read(ADVERTISING)
-        self.assertEqual(source.count('class="step-result"'), 5)
         report = source.split('data-source-section="service-reporting-title"', 1)[1].split('</section>', 1)[0]
         visible, extra = report.split('<details', 1)
         self.assertEqual(visible.count('class="monthly-campaign"'), 2)
@@ -846,8 +869,6 @@ class ServiceTests(TestCase):
         self.assertEqual(visible.split('class="monthly-findings"')[1].count('<h3>'), 3)
         self.assertEqual(extra.count('class="sc-list"'), 3)
         self.assertEqual(extra.count('<li>'), 12)
-        self.assertIn('Обсудим рекламу вашего бизнеса?', source)
-        self.assertIn('aria-label="Обсудить рекламу в Telegram"', source)
         # Пример в отчёте и исходная таблица должны использовать один бюджет.
         spec['quality']['budget'] = 16000
         updated = build_service(ADVERTISING, spec).split('class="monthly-example"', 1)[1].split('</figure>', 1)[0]

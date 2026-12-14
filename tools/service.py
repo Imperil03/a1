@@ -103,6 +103,18 @@ def approach(section, heading_id, root):
                      mp4=media(root, movie['mp4']), poster=media(root, movie['poster']), sources='\n'.join(sources))
 
 
+def process_rows(section, heading_id, root):
+    participation = section['participation']
+    stages = [f'''<li class="beat" id="service-stage-{n}">
+  <span aria-hidden="true">{n:02}</span>
+  <h3>{esc(item["heading"])}</h3>
+  <p>{esc(item["work"])}</p>
+</li>''' for n, item in enumerate(section['items'], 1)]
+    return component('service-process-rows', title=section_heading(section, heading_id),
+                     target=esc(participation['target']), label=esc(participation['label']),
+                     arrow=LINK_ARROW, stages='\n'.join(stages))
+
+
 def folded_steps(section, heading_id, root):
     stages = [component('service-step', n=n, order=n-1, heading=esc(item['heading']),
                         label=esc(section['label']), result=esc(item['result']), work=paragraphs(item['work']))
@@ -552,6 +564,8 @@ def sections_for(spec):
         key, anchor, classes, _ = by_key['process']
         if steps.get('variant') == 'timeline':
             by_key[key] = (key, anchor, 'sc-block sc-workflow', timeline)
+        elif steps.get('variant') == 'rows':
+            by_key[key] = (key, anchor, classes, process_rows)
         elif steps.get('variant') == 'accordion':
             by_key[key] = ((key, anchor, 'sc-choice sc-choice-scope', selection.scope)
                            if steps.get('layout') == 'scope' or 'result_label' in steps
@@ -597,7 +611,7 @@ def asset_groups(spec, sections):
         if renderer in (selection.journey, selection.assessment, selection.scope,
                         selection.implementation, selection.report):
             groups.add('service-seo.css')
-        if renderer in (tasks, quality, landing, assessment, channels, folded_steps, reporting, evolution):
+        if renderer in (tasks, quality, landing, assessment, channels, process_rows, folded_steps, reporting, evolution):
             groups.add('service-advertising')
         if renderer is landing:
             groups.add('service-landing')

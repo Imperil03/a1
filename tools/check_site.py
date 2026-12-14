@@ -141,7 +141,7 @@ def inspect(pages):
                 stages = len(spec['process']['items'])
                 if (page.stage_count != stages or not stages or
                         any(f'service-stage-{i}' not in page.ids for i in range(1, stages + 1)) or
-                        page.stage_art != (0 if variant in ('accordion', 'timeline') else stages) or
+                        page.stage_art != (0 if variant in ('accordion', 'timeline', 'rows') else stages) or
                         page.stage_details != (stages if folded else 0)):
                     yield f'{name} — проверьте раскрытия или подписи иллюстраций этапов'
                 if set(page.menu) - page.h2:

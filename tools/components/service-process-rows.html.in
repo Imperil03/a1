@@ -1,0 +1,7 @@
+<header class="process-overview">
+  {title}
+  <a class="process-participation" href="#{target}">{label}{arrow}</a>
+</header>
+<ol class="process-rows" role="list">
+  {stages}
+</ol>
