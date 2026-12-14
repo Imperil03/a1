@@ -1,9 +1,5 @@
-{intro}
 <div class="assessment">
-  <div class="assessment-inputs">
-    <h3>{criteria}</h3>
-    {inputs}
-  </div>
+  {title}
   <div class="assessment-outcomes">
     <h3>{heading}</h3>
     {outcomes}
@@ -12,4 +8,8 @@
     {closing}
     {action}
   </div>
+  <details class="assessment-inputs" id="service-assessment-checks">
+    <summary><span>{criteria}</span>{plus}</summary>
+    {inputs}
+  </details>
 </div>

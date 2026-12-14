@@ -708,9 +708,6 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('class="landing-view '), 4)
         self.assertEqual(source.count('class="sample-before"'), 4)
         self.assertEqual(source.count('class="sample-after"'), 4)
-        assessment = spec['assessment']
-        self.assertEqual(len(assessment['criteria']['items']), 5)
-        self.assertEqual(len(assessment['outcomes']['items']), 5)
         self.assertNotIn('data-service-map', source)
         self.assertEqual(len(spec['faq']['items']), 9)
         self.assertNotIn('Отчёт без воды', opening)
@@ -725,6 +722,26 @@ class ServiceTests(TestCase):
             self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, Page(HOME, full).anchors)
             self.assertIn(anchor, page.ids)
             self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+
+    def test_advertising_assessment(self):
+        section = dict(services())[ADVERTISING]['assessment']
+        source = read(ADVERTISING)
+        block = source.split('data-source-section="service-assessment-title"', 1)[1].split('</section>', 1)[0]
+        visible, checks = block.split('<details class="assessment-inputs" id="service-assessment-checks">')
+        self.assertIn('Оценим, стоит ли <em>запускать рекламу</em>', visible.replace('\u00a0', ' '))
+        self.assertNotIn('sc-intro-copy', block)
+        self.assertIn('Что вы узнаете', visible)
+        self.assertIn('данных для прогноза достаточно', visible)
+        self.assertIn('href="#contact-title"', visible)
+        self.assertIn('Запросить оценку', visible)
+        self.assertIn(escape(section['closing'][0]), visible)
+        self.assertIn('href="#service-assessment-checks"', source)
+        self.assertIn('<summary><span>Что проверим до запуска</span>', checks.replace('\u00a0', ' '))
+        for part, key, amount in ((visible, 'outcomes', 4), (checks, 'criteria', 5)):
+            self.assertEqual(part.count('<li>'), amount)
+            self.assertEqual(len(section[key]['items']), amount)
+            for text in section[key]['items']:
+                self.assertIn(escape(text), part)
 
     def test_advertising_pricing(self):
         pricing = dict(services())[ADVERTISING]['pricing']

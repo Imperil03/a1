@@ -331,7 +331,7 @@ def assessment(section, heading_id, root):
     icons = data('components/service-icons')
     inputs = [f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{icons[key]}</svg><span>{esc(item)}</span></li>'
               for key, item in zip(criteria['icons'], criteria['items'], strict=True)]
-    return component('service-comparison', intro=selection.heading(section, heading_id),
+    return component('service-comparison', title=section_heading(section, heading_id), plus=selection.PLUS,
                      criteria=esc(criteria['heading']), inputs='<ul class="sc-checklist">' + ''.join(inputs) + '</ul>',
                      heading=esc(outcomes['heading']), outcomes=selection.checklist(outcomes['items']),
                      closing=paragraphs(section['closing']),
