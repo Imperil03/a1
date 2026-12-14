@@ -6,6 +6,7 @@ from runpy import run_path
 from unittest import TestCase, main
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
+from xml.etree import ElementTree
 import json
 import re
 import zlib
@@ -61,14 +62,46 @@ class ServiceTests(TestCase):
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
 
-    def test_service_opening_without_facts(self):
+    def test_service_opening(self):
         for path, spec in services():
             with self.subTest(path=path):
                 opening = read(path).split('class="service-opening', 1)[1].split('</section>', 1)[0]
-                self.assertIn(f'<p class="hero-description">{escape(spec["hero"]["lead"])}</p>', opening)
-                self.assertNotIn('hero-facts', opening)
-                self.assertNotIn('Ключевые показатели', opening)
+                hero = spec['hero']
+                self.assertIn(f'<p class="hero-description">{escape(hero["lead"])}</p>', opening)
                 self.assertIn('class="hero-reel-slot"', opening)
+                if path == MARKETING:
+                    self.assertNotIn('service-opening--facts', opening)
+                    self.assertNotIn('service-facts', opening)
+                if path not in (DEVELOPMENT, SEO, ADVERTISING):
+                    continue
+                self.assertIn('service-opening--facts', opening)
+                self.assertEqual(opening.count('aria-label="Преимущества"'), 1)
+                self.assertLess(opening.index('class="service-action '), opening.index('<dl'))
+                facts = re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', opening)
+                self.assertEqual(len(facts), 3)
+                self.assertEqual(facts, [(escape(f['value']), escape(f['description'])) for f in hero['facts']])
+                title = ElementTree.fromstring(re.search(r'<h1\b.*?</h1>', opening, re.S).group())
+                accent = [node.text for node in title.iter('span') if 'type-line--accent' in node.get('class', '').split()]
+                self.assertEqual(' '.join(accent), hero['slogan'][0])
+                self.assertEqual(''.join(title.itertext()), ' '.join(hero['slogan']))
+                lines = [''.join(line.itertext()) for line in title]
+                if path == DEVELOPMENT:
+                    self.assertEqual(lines, ['Разрабатываем', 'сайты с учётом', 'SEO и рекламы'])
+                else:
+                    self.assertEqual(lines, hero['slogan'])
+
+    def test_service_facts_and_title_data(self):
+        hero = self.spec['hero']
+        hero['facts'][0] = {'value': 'A & B', 'description': 'A < B'}
+        self.assertIn('<dt>A &amp; B</dt><dd>A &lt; B</dd>', build_service(DEVELOPMENT, self.spec))
+        hero['facts'].pop()
+        with self.assertRaisesRegex(ValueError, 'hero.facts'):
+            build_service(DEVELOPMENT, self.spec)
+        hero.pop('facts_layout')
+        self.assertNotIn('service-facts', build_service(DEVELOPMENT, self.spec))
+        hero['slogan_breaks'] = [4, 1]
+        with self.assertRaisesRegex(ValueError, 'hero.slogan_breaks'):
+            build_service(DEVELOPMENT, self.spec)
 
     def test_home_opening_with_facts(self):
         opening = read(HOME).split('id="hero"', 1)[1].split('</section>', 1)[0]
@@ -209,6 +242,7 @@ class ServiceTests(TestCase):
         path = 'group/example/index.html'
         spec = self.spec
         spec['hero'].pop('statement_as_h1', None)
+        spec['hero'].pop('slogan_breaks', None)
         spec['hero']['heading'] = 'A & B'
         spec['hero']['slogan'] = ['Первая строка', 'Вторая строка']
         spec['formats']['intro'] = 'Варианты A & B'
@@ -852,7 +886,7 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('class="sample-after"'), 4)
         self.assertNotIn('data-service-map', source)
         self.assertEqual(len(spec['faq']['items']), 9)
-        self.assertNotIn('Отчёт без воды', opening)
+        self.assertIn('<dt>Отчёт без воды</dt><dd>Какая реклама дала заявки</dd>', opening)
         for i in range(1, 6):
             self.assertIn('service-stage-' + str(i), page.ids)
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):

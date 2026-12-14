@@ -1,5 +1,3 @@
-.service-opening .hero-statement .type-line + .type-line { color: #000; }
-
 /* Блоки на тёмном фоне. */
 .service-content > :is(.sc-journey, .sc-implementation) {
   --choice-accent: #ff9665;

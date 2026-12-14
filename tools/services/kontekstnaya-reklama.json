@@ -5,7 +5,7 @@
     "character": "loudspeaker",
     "heading": "Контекстная реклама",
     "short_name": "Контекстная реклама",
-    "long_facts": true,
+    "facts_layout": "labels",
     "slogan": [
       "Контекстная реклама",
       "в Яндекс.Директе"

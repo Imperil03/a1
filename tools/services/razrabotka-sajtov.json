@@ -5,7 +5,8 @@
     "character": "code",
     "inspect_label": "Включить режим разработчика",
     "heading": "Разработка сайтов",
-    "wide_title": true,
+    "facts_layout": "metrics",
+    "slogan_breaks": [1, 4],
     "statement_as_h1": true,
     "slogan": [
       "Разрабатываем сайты",
@@ -31,8 +32,7 @@
       },
       {
         "value": "6 месяцев",
-        "description": "Гарантии после запуска сайта",
-        "nowrap": true
+        "description": "Гарантии после запуска сайта"
       }
     ]
   },

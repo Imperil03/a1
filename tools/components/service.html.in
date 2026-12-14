@@ -28,7 +28,7 @@
                   <p class="hero-description">{lead}</p>
                   {action}{price_link}
                 </div>
-              </div>
+              </div>{hero_facts}
               <div class="hero-reel-slot">
                 {listener}
                 <div class="showreel-player service-reel">

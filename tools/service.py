@@ -1,6 +1,6 @@
 """Общий шаблон услуг. Данные каждой страницы находятся в tools/services/."""
 from html import escape as esc
-from itertools import groupby
+from itertools import groupby, pairwise
 from textwrap import indent
 import re
 
@@ -38,13 +38,42 @@ def hero_character(hero, root):
 
 
 def hero_title(hero):
-    accent, continuation = map(esc, hero['slogan'])
-    statement = (f'<span class="type-line type-line--accent">{accent}</span> '
-                 f'<span class="type-line">{continuation}</span>')
+    # Строки анимируются по отдельности. Цвет может меняться и внутри строки.
+    accent, continuation = hero['slogan']
+    words = esc(accent + ' ' + continuation).split(' ')
+    boundary = len(accent.split(' '))
+    breaks = hero.get('slogan_breaks', [boundary])
+    lines = []
+    for start, end in pairwise([0, *breaks, len(words)]):
+        if type(end) is not int or end <= start or end > len(words):
+            raise ValueError('Проверьте позиции переносов в hero.slogan_breaks')
+        classes = 'type-line'
+        text = ' '.join(words[start:end])
+        if end <= boundary:
+            classes += ' type-line--accent'
+        elif start < boundary:
+            text = (f'<span class="type-line--accent">{" ".join(words[start:boundary])}</span> '
+                    f'{" ".join(words[boundary:end])}')
+        lines.append(f'<span class="{classes}">{text}</span>')
+    statement = ' '.join(lines)
     if hero.get('statement_as_h1'):
         return f'<h1 class="hero-statement" id="service-hero-title">{statement}</h1>'
     return (f'<h1 class="hero-category" id="service-hero-title">{esc(hero["heading"])}</h1>\n'
             f'<p class="hero-statement">{statement}</p>')
+
+
+def hero_facts(hero):
+    layout = hero.get('facts_layout')
+    if not layout:
+        return ''
+    if layout not in ('metrics', 'labels', 'wide-last'):
+        raise ValueError('Неизвестная раскладка hero.facts_layout')
+    if len(hero.get('facts', [])) != 3:
+        raise ValueError('Для первого экрана нужны три преимущества в hero.facts')
+    rows = [f'<div><dt>{esc(item["value"])}</dt><dd>{esc(item["description"])}</dd></div>'
+            for item in hero['facts']]
+    return (f'<dl class="service-facts service-facts--{layout}" aria-label="Преимущества">\n'
+            + indent('\n'.join(rows), '  ') + '\n</dl>')
 
 
 def intro(section, heading_id):
@@ -745,12 +774,15 @@ def render(page, spec, *, plan, assets, shared, video_control):
         price_link = (f' <a class="sc-price-jump" href="#{price_anchor}">'
                       f'{esc(hero["price_link"])} {selection.ARROW}</a>')
     hero_variant = ' service-opening--compact' if hero.get('compact') else ''
-    if hero.get('wide_title'):
-        hero_variant += ' service-opening--wide-title'
+    facts = hero_facts(hero)
+    if facts:
+        hero_variant += ' service-opening--facts'
+        if len(hero.get('slogan_breaks', [])) == 2:
+            hero_variant += ' service-opening--three-lines'
     return component('service', assets=assets, header=shared['header'], footer=shared['footer'],
                      breadcrumbs=breadcrumbs(page, short_name),
                      contact=shared['contact'], title=esc(spec['title']), description=esc(spec['description']),
-                     hero_variant=hero_variant,
+                     hero_variant=hero_variant, hero_facts='\n' + indent(facts, '              ') if facts else '',
                      short_name=esc(short_name), hero_title=hero_title(hero),
                      controls=' controls' if controls else '',
                      price_link=price_link, lead=esc(hero['lead']),
