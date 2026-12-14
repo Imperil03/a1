@@ -12,7 +12,7 @@
 | [О компании](https://imperil03.github.io/a1/about_us/) | [about_us/index.html](about_us/index.html) вне границ общих блоков и [about-scenes.css](assets/css/about-scenes.css) |
 | [Отзывы](reviews/index.html) | [Письма](tools/review-letters.json), [площадки и отзывы](tools/reviews.json), [шаблон](tools/components/reviews-page.html.in) и [правила раздела](docs/pages/reviews.md). HTML собирается через `tools/site.py`. |
 | [Вакансии](careers/index.html) | [Открытые позиции](tools/careers.json), [шаблон](tools/components/careers.html.in), [профили команды](tools/team.json) и [особенности отклика](docs/pages/careers.md). HTML собирается через `tools/site.py`. |
-| [Кейсы](cases/index.html) | [Проекты](tools/components/cases.json), [каталог](tools/components/cases-page.html.in), [страница проекта](tools/components/case-detail.html.in) и [правила](docs/pages/cases.md). Данные общие для каталога, главной и услуг. |
+| [Кейсы](cases/index.html) | [Проекты каталога и услуг](tools/components/cases.json), [порядок и подписи киноленты главной](tools/components/case-gallery.json), [каталог](tools/components/cases-page.html.in), [страница проекта](tools/components/case-detail.html.in) и [правила](docs/pages/cases.md). |
 | [Блог](blog/index.html) | [Рубрики и карточки](tools/blog.json), [сотрудники](tools/team.json), [тексты статей](tools/blog/), [шаблоны](tools/components/blog.html.in) и [правила раздела](docs/pages/blog.md). Каталог, статьи и профили авторов собирает `tools/site.py`. |
 | [Разработка сайтов](https://imperil03.github.io/a1/razrabotka-sajtov/) | [Данные услуги](tools/services/razrabotka-sajtov.json) и [единый шаблон](docs/pages/service-template.md). HTML страницы целиком генерируется. |
 | [SEO-продвижение](https://imperil03.github.io/a1/seo/) | [Данные услуги](tools/services/seo.json) и [особенности страницы](docs/pages/seo-promotion.md). Стоимость каждого формата указана в его карточке. |
@@ -66,6 +66,7 @@ python -B tools/site.py --check
 python -B tools/check_site.py
 python -B tools/test_services.py
 git diff --check
+git diff --cached --check
 ```
 
 1. Сборщик обновляет HTML, общие компоненты, версии ресурсов и палитру старой темы. В Git входят и исходные данные, и результат сборки. GitHub Pages отдаёт готовые файлы.
@@ -92,7 +93,7 @@ python -m http.server 4173 --bind 127.0.0.1
 - [offices.json](tools/components/offices.json) — общие контакты для обеих тем. Из него [office_data()](tools/assembly.py) получает адреса, телефон, почту и ссылки на MAX и Telegram. Основной канал для заявки — MAX Эдуарда Буторина. [contact.json](tools/components/contact.json) задаёт текст для каждого варианта блока обсуждения. Изменение текста одной кнопки не требует замены адреса мессенджера.
 - [tools/team.json](tools/team.json) и [tools/reviews.json](tools/reviews.json) — сотрудники, профили, площадки и отзывы. Вывод формируют `tools/team.py` и `tools/reviews.py`. Пересобирайте всё через `tools/site.py`. Логотипы и сертификаты берутся из `tools/components/proof.json`.
 - В [assets/css/](assets/css/) общие переменные и сетка находятся в `base.css`. Главная и услуги используют один [шаблон «Наши кейсы»](tools/components/cases.html.in) и `showcase.css`. На главной [киноленту](tools/case_gallery.py) оформляют `case-gallery.css` и `case-filmstrip.css`. В услугах, каталоге и на страницах проектов за обложки отвечает `project-cover.css`.
-- Общие стили и сценарии услуг находятся в `service.css` и `service.js`. По составу разделов сборщик добавляет нужные модули. Правила описаны в [шаблоне услуг](docs/pages/service-template.md).
+- Общие стили и сценарии услуг находятся в [service.css](assets/css/service.css) и [service.js](assets/js/service.js). По составу разделов сборщик добавляет нужные модули. [Как устроен первый экран и что проверить на разных размерах окна](docs/pages/service-template.md#первый-экран-с-преимуществами).
 - [tools/prototype.py](tools/prototype.py) обслуживает прежнюю тему и её навигацию. `prototype/index.html` и `preview/hero/` ведут к главной, `preview/process/` — к `#process`, `prototype/company/about/` и `preview/company/about/` — к `about_us/`, а `prototype/company/careers/` — к [вакансиям](careers/). Сами перенаправления собирает [tools/site.py](tools/site.py).
 - [docs/](docs/) — инструкции, согласованные решения и брифы для будущих страниц. Для городских версий действует [SEO-архитектура](docs/seo-architecture.md).
 
@@ -124,4 +125,7 @@ python -B tools/site.py
 2. Просмотрите `git status -sb`, `git diff --check`, `git diff --cached --check` и `git diff --cached --stat`. Включите исходники и связанные результаты сборки. Исключите локальные сравнения, временные проверки, мастер-файлы видео и журналы.
 3. Перед публикацией по запросу пользователя снова получите `origin/main`. Если в ветке появились параллельные правки, сохраните их и повторите сборку. Для публикации из рабочей ветки сверьте весь список `git log --oneline origin/main..HEAD` и `git diff --stat origin/main...HEAD`. Каждый отправляемый коммит должен относиться к согласованным изменениям.
 4. После отправки сверьте `git rev-parse HEAD` и `git ls-remote origin refs/heads/main`. Если ветка уже ушла вперёд, проверьте, что она содержит отправленный коммит. Дождитесь успешного запуска [pages build and deployment](https://github.com/Imperil03/a1/actions) для нужной версии.
-5. Откройте [опубликованный сайт](https://imperil03.github.io/a1/) и проверьте затронутые адреса, ссылки, версии CSS, JS, SVG и медиа по фактическому HTML. В отчёте разделите локальные проверки и результат на Pages.
+5. Откройте затронутые страницы на [GitHub Pages](https://imperil03.github.io/a1/) по обычным адресам без параметров. Сверьте HTML с отправленным коммитом, проверьте ссылки, версии CSS, JS, SVG и медиа. Для услуг повторите [проверку первого экрана](docs/pages/service-template.md#первый-экран-с-преимуществами) на опубликованных страницах.
+6. Если видна старая версия, сравните `?v=` в ссылке на изменённый ресурс с версией в собранном HTML. [Сборщик](tools/assembly.py) берёт первые десять знаков SHA-256 содержимого, предварительно заменяя CRLF на LF в CSS, JS и SVG. Для диагностики можно открыть страницу с `?v=<короткий SHA коммита>`. Затем проверьте обычный адрес ещё раз.
+
+В отчёте отделяйте локальную сборку от публикации. После выпуска дайте ссылки на изменённые страницы и успешный запуск GitHub Pages для отправленного коммита. Если правки остались локально, укажите это и дайте ссылки на локальный просмотр.
