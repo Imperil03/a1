@@ -211,15 +211,38 @@ class ServiceTests(TestCase):
         self.assertEqual(Page(DEVELOPMENT).hero, {'hero-statement': ('h1', None)})
         self.assertEqual(' '.join(self.spec['hero']['slogan']), 'Разрабатываем сайты с учётом SEO и рекламы')
 
+    def test_service_price_rows_and_home_links(self):
+        for path, key, count in ((DEVELOPMENT, 'formats', 6), (SEO, 'models', 5), (ADVERTISING, 'pricing', 4)):
+            with self.subTest(path=path):
+                source = read(path)
+                spec = dict(services())[path][key]
+                rows = source.split('<div class="offer-row">')[1:]
+                self.assertEqual(len(rows), count)
+                self.assertNotIn('class="offer-link"', source)
+                self.assertNotIn('class="offer-arrow"', source)
+                for row, item in zip(rows, spec['items'], strict=True):
+                    card = row.split('</li>', 1)[0]
+                    self.assertNotRegex(card, r'<(?:a|button|summary)\b|\b(?:tabindex|onclick)=')
+                    self.assertIn(f'<strong>{escape(item["price"])}</strong>', card)
+                    self.assertIn('class="offer-symbol"', card)
+                estimate = rows[-1].split('</li>', 1)[1].split('</section>', 1)[0]
+                self.assertIn('href="#contact-title"', estimate)
+                self.assertIn(f'>{escape(spec["action"])}<', estimate)
+        home = read(HOME)
+        self.assertEqual(home.count('class="offer-link"'), 4)
+        self.assertEqual(home.count('class="offer-arrow"'), 4)
+        for target in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL):
+            self.assertRegex(home, rf'class="offer-link"\s+href="{re.escape(target)}"')
+
     def test_development_formats(self):
         source = read(DEVELOPMENT).split('id="site-types-title"', 1)[1].split('</section>', 1)[0]
         self.assertNotIn('sc-intro-copy', source)
         self.assertNotIn('Возможное наполнение', source)
         self.assertNotIn('Стоимость и сроки по согласованию', source)
-        cards = source.split('class="offer-link"')[1:]
+        cards = source.split('class="offer-row"')[1:]
         self.assertEqual(len(cards), 6)
         for card, item in zip(cards, self.spec['formats']['items'], strict=True):
-            card = card.split('</a>', 1)[0]
+            card = card.split('</li>', 1)[0]
             self.assertIn(escape(item['title']), card)
             self.assertEqual(re.findall(r'<p>(.*?)</p>', card), [escape(item['audience']), escape(item['features'])])
             self.assertIn(f'<strong>{escape(item["price"])}</strong>', card)
@@ -703,7 +726,7 @@ class ServiceTests(TestCase):
             'service-landing-title', 'service-assessment-title', 'service-channels-title',
         ])
         self.assertEqual(source.count('data-service-sheets'), 1)
-        self.assertEqual(source.count('class="offer-link"'), 4)
+        self.assertEqual(source.count('class="offer-row"'), 4)
         self.assertIn('<ol class="process-rows" role="list">', source)
         self.assertEqual(source.count('class="landing-view '), 4)
         self.assertEqual(source.count('class="sample-before"'), 4)
@@ -721,7 +744,10 @@ class ServiceTests(TestCase):
         for anchor in ('audit-direct', 'retargeting', 'reklama-v-rsya', 'tovarnaya-reklama'):
             self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, Page(HOME, full).anchors)
             self.assertIn(anchor, page.ids)
-            self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+            if anchor == 'audit-direct':
+                self.assertNotIn(BASE + PRICES_URL + '#price-audit-direct', page.links)
+            else:
+                self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
 
     def test_advertising_assessment(self):
         section = dict(services())[ADVERTISING]['assessment']
@@ -1104,7 +1130,8 @@ class ServiceTests(TestCase):
             card = source.split(f'<li id="model-{item["id"]}"', 1)[1].split('</li>', 1)[0]
             self.assertIn(f'<strong>{item["price"]}</strong>', card)
             self.assertIn(f'<p>{escape(item["copy"])}</p>', card)
-            self.assertIn('href="#contact-title"', card)
+            self.assertIn(f'id="rate-{item["id"]}"', card)
+            self.assertNotIn('href=', card)
         self.assertEqual(source.count('<details id="faq-'), 11)
         self.assertIn('faq-monthly', page.ids)
         self.assertIn('faq-ongoing', page.ids)

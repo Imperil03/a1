@@ -20,25 +20,18 @@
   border: none;
   background: var(--surface-panel);
 }
-.sc-models .sc-models__extra .offer-link {
+.sc-models .sc-models__extra .offer-row {
   border-radius: inherit;
   padding-inline: clamp(18px, 1.5 * var(--layout-vw), 32px);
 }
-.sc-models .sc-models__extra .offer-link:hover { background: #f9eadd; }
-.sc-models__extra .offer-arrow { border-color: var(--surface-control); }
 .sc-models .sc-models__extra .offer, .sc-models .sc-models__extra .offer-price {
   scroll-margin-top: calc(var(--service-anchor-gap) + 4.25em);
 }
 @media (max-width: 759px) {
   .sc-models__extra .offer-price { font-size: clamp(21px, 6.3vw, 30px); }
-  .sc-models__extra .offer-arrow { grid-area: 3 / 3; }
-  .sc-models .sc-models__extra .offer-link {
-    grid-template-areas: "symbol title title" "copy copy copy" "price price arrow";
-    grid-template-columns: 36px minmax(0, 1fr) 36px;
-  }
 }
 @media (max-width: 360px) {
-  .sc-models .sc-models__extra .offer-link { padding-inline: 12px; }
+  .sc-models .sc-models__extra .offer-row { padding-inline: 12px; }
   .sc-models__extra .offer-price { font-size: 20px; }
 }
 

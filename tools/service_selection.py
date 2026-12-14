@@ -76,14 +76,10 @@ def models(section, heading_id, root):
     items, extras = [], []
     for item in section['items']:
         key = esc(item['id'])
-        label = esc(f'{item["title"]} — {item.get("action", section["action"])}')
         extra = item.get('additional')
         anchor = esc(item.get('anchor', 'model-' + item['id']))
-        target = root + item['path'] if 'path' in item else '#contact-title'
-        planned = f' data-planned-href="{esc(item["planned"])}"' if 'planned' in item else ''
         row = component('service-offer', anchor=f' id="{anchor}"', order=0 if extra else len(items),
-                        target=esc(target), planned=planned, label=label, terms=f'rate-{key}',
-                        icon=icons[item['icon']], title=title_html(item['title']),
+                        terms=f'rate-{key}', icon=icons[item['icon']], title=title_html(item['title']),
                         copy=paragraphs([item['copy']]), price=esc(item['price']), timing='')
         if extra:
             extras.append(f'''<div class="sc-models__extra">

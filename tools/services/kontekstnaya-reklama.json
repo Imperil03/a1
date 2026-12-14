@@ -61,10 +61,7 @@
         "copy": "Проверяем действующую рекламу, аналитику и сайт. Находим ошибки и возможности для улучшения результатов.",
         "price": "от 25 000 ₽",
         "id": "audit-direct",
-        "path": "prices/#price-audit-direct",
-        "planned": "kontekstnaya-reklama/audit-direct/",
         "title": "Аудит Яндекс Директа",
-        "action": "Перейти к позиции в прайсе",
         "icon": "find",
         "anchor": "audit-direct"
       },

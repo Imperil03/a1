@@ -82,7 +82,6 @@
   --svc-accent: var(--choice-accent);
   --line: var(--choice-line);
 }
-.sc-models .offer-price { min-inline-size: 0; }
 .sc-models .offer:is(:target, :has(.offer-price:target)) .offer-title { color: var(--choice-accent); }
 .sc-models #seo-pricing-title, .sc-models .offer-price { scroll-margin-top: var(--service-anchor-gap); }
 @media (min-width: 1100px) {
@@ -150,12 +149,11 @@
 
 @media (max-width: 1099px) {
   .sc-choice .service-content__title { max-width: none; }
-  .sc-models .sc-models__list .offer-link { padding-inline: 0; }
+  .sc-models .sc-models__list .offer-row { padding-inline: 0; }
 }
 @media (max-width: 759px) {
-  .sc-choice .services-list .offer-link { gap: 16px; padding-block: var(--choice-space); }
+  .sc-choice .services-list .offer-row { gap: 16px; padding-block: var(--choice-space); }
   .sc-choice .services-list .offer-title { text-wrap: pretty; }
-  .sc-choice .services-list .offer-arrow { align-self: center; }
   .sc-models__estimate { grid-template-columns: minmax(0, 1fr); }
   .sc-models__estimate .service-action { justify-self: start; }
   .sc-models .offer-price strong { white-space: normal; }
@@ -168,7 +166,7 @@
     --choice-lead: 17px;
   }
   .sc-choice h3 { text-wrap: pretty; }
-  .sc-models .services-list .offer-link { column-gap: 11px; }
+  .sc-models .services-list .offer-row { column-gap: 11px; }
   .sc-models .services-list .offer-title { font-size: clamp(19px, 5.1 * var(--layout-vw), 24px); }
 }
 @media print {

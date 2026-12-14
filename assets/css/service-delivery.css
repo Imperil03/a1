@@ -193,7 +193,7 @@
 }
 .format-rows .offer-price strong { white-space: normal; }
 @media (min-width: 760px) {
-  .format-rows .offer-price { inline-size: 9.3em; min-inline-size: 0; }
+  .format-rows .offer-price { inline-size: 9.3em; }
 }
 @media (min-width: 1100px) {
   .delivery-formats .format-rows {

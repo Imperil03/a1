@@ -1,11 +1,4 @@
 /* Текст и графика разделов Директа. Основные заголовки, вкладки, цены и кнопки общие с SEO. */
-/* Резерв под самую длинную цену с периодом удерживает описания на одной оси. */
-@media (min-width: 760px) {
-  .sc-models[data-source-section="service-pricing-title"] .offer-price {
-    min-inline-size: 9em;
-    text-align: end;
-  }
-}
 .service-content > .service-dark {
   --sc-accent: #ff9b6d;
   --surface-line: #624b6c;
