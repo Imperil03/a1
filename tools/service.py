@@ -54,11 +54,10 @@ def formats(section, heading_id, root):
         action = item.get('action', section['action'])
         title = esc(item['title'])
         label = f'{title} — {esc(action)}'
-        copy = (f'<p>{esc(item["audience"])}</p>'
-                f'<p><strong>{esc(section["includes"])}</strong> {esc(item["features"])}</p>')
+        copy = selection.paragraphs([item['audience'], item['features']])
+        timing = f'<span class="format-timing">{esc(item["timing"])}</span>' if item.get('timing') else ''
         rows.append(component('service-offer', anchor='', planned='', order=order, target=esc(target), label=label,
-                              terms=terms, icon=icons[icon], title=title, copy=copy, price=esc(item['price']),
-                              timing=f'<span class="format-timing">{esc(item["timing"])}</span>'))
+                              terms=terms, icon=icons[icon], title=title, copy=copy, price=esc(item['price']), timing=timing))
     answers = ''.join(f'<p>{esc(p)}</p>' for p in section['answer'])
     offers = indent('\n'.join(rows), '    ')
     return f'''{selection.heading(section, heading_id)}

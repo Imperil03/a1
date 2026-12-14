@@ -167,13 +167,19 @@ class ServiceTests(TestCase):
     def test_development_formats(self):
         source = read(DEVELOPMENT).split('id="site-types-title"', 1)[1].split('</section>', 1)[0]
         self.assertNotIn('sc-intro-copy', source)
+        self.assertNotIn('Возможное наполнение', source)
+        self.assertNotIn('Стоимость и сроки по согласованию', source)
         cards = source.split('class="offer-link"')[1:]
         self.assertEqual(len(cards), 6)
         for card, item in zip(cards, self.spec['formats']['items'], strict=True):
             card = card.split('</a>', 1)[0]
-            self.assertIn('<strong>Возможное наполнение</strong>', card)
-            for field in ('title', 'audience', 'features', 'price', 'timing'):
-                self.assertIn(escape(item[field]), card)
+            self.assertIn(escape(item['title']), card)
+            self.assertEqual(re.findall(r'<p>(.*?)</p>', card), [escape(item['audience']), escape(item['features'])])
+            self.assertIn(f'<strong>{escape(item["price"])}</strong>', card)
+            if item['icon'] == 'portal':
+                self.assertNotIn('format-timing', card)
+            else:
+                self.assertIn(f'<span class="format-timing">{escape(item["timing"])}</span>', card)
 
     def test_development_estimate_approach_and_stages(self):
         source = read(DEVELOPMENT)
