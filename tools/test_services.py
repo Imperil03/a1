@@ -129,6 +129,7 @@ class ServiceTests(TestCase):
         spec['hero'].pop('statement_as_h1', None)
         spec['hero']['heading'] = 'A & B'
         spec['hero']['slogan'] = ['Первая строка', 'Вторая строка']
+        spec['formats']['intro'] = 'Варианты A & B'
         spec['formats']['items'] = spec['formats']['items'][:2]
         spec['formats']['items'][0]['price'] = 'A < B'
         spec['process']['items'] = spec['process']['items'][:3]
@@ -141,6 +142,7 @@ class ServiceTests(TestCase):
         source = build_service(path, spec)
         page = Page(path, source)
         self.assertIn('id="service-hero-title">A &amp; B</h1>', source)
+        self.assertIn('<p class="sc-intro-copy">Варианты A &amp; B</p>', source)
         self.assertIn('A &lt; B', source)
         self.assertIn('src="../../assets/js/service.js?v=', source)
         self.assertIn('href="../../razrabotka-sajtov/"', source)
@@ -161,6 +163,17 @@ class ServiceTests(TestCase):
     def test_development_hero(self):
         self.assertEqual(Page(DEVELOPMENT).hero, {'hero-statement': ('h1', None)})
         self.assertEqual(' '.join(self.spec['hero']['slogan']), 'Разрабатываем сайты с учётом SEO и рекламы')
+
+    def test_development_formats(self):
+        source = read(DEVELOPMENT).split('id="site-types-title"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('sc-intro-copy', source)
+        cards = source.split('class="offer-link"')[1:]
+        self.assertEqual(len(cards), 6)
+        for card, item in zip(cards, self.spec['formats']['items'], strict=True):
+            card = card.split('</a>', 1)[0]
+            self.assertIn('<strong>Возможное наполнение</strong>', card)
+            for field in ('title', 'audience', 'features', 'price', 'timing'):
+                self.assertIn(escape(item[field]), card)
 
     def test_development_estimate_approach_and_stages(self):
         source = read(DEVELOPMENT)

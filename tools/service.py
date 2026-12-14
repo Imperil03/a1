@@ -61,7 +61,7 @@ def formats(section, heading_id, root):
                               timing=f'<span class="format-timing">{esc(item["timing"])}</span>'))
     answers = ''.join(f'<p>{esc(p)}</p>' for p in section['answer'])
     offers = indent('\n'.join(rows), '    ')
-    return f'''{intro(section, heading_id)}
+    return f'''{selection.heading(section, heading_id)}
 <div class="services-lab" data-service-sheets>
   <ul class="offers-grid services-list format-rows">
 {offers}

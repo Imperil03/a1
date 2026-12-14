@@ -248,7 +248,13 @@
 
 /* Список форматов наследует раскладку услуг на главной. */
 .delivery-formats .services-lab { background: transparent; }
-.format-rows .offer-copy strong { color: var(--ink); font-weight: 600; }
+.format-rows .offer-copy strong {
+  display: block;
+  color: var(--ink);
+  font-size: var(--type-caption);
+  font-weight: 550;
+  line-height: 1.35;
+}
 .format-rows .format-timing {
   color: var(--muted);
   font-size: clamp(15px, .95 * var(--layout-vw), 18px);
