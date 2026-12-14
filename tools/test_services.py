@@ -95,6 +95,7 @@ class ServiceTests(TestCase):
     def test_another_service_at_a_different_depth(self):
         path = 'group/example/index.html'
         spec = self.spec
+        spec['hero'].pop('statement_as_h1', None)
         spec['hero']['heading'] = 'A & B'
         spec['hero']['slogan'] = ['Первая строка', 'Вторая строка']
         spec['formats']['items'] = spec['formats']['items'][:2]
@@ -125,6 +126,10 @@ class ServiceTests(TestCase):
         self.assertNotIn('service-after-launch-title', source)
         self.assertEqual(page.menu, page.sections[1:-1])
         self.assertEqual(page.controls - page.ids.keys(), set())
+
+    def test_development_hero(self):
+        self.assertEqual(Page(DEVELOPMENT).hero, {'hero-statement': ('h1', None)})
+        self.assertEqual(' '.join(self.spec['hero']['slogan']), 'Разрабатываем сайты с учётом SEO и рекламы')
 
     def test_development_estimate_approach_and_stages(self):
         source = read(DEVELOPMENT)
