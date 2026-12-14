@@ -153,6 +153,14 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .service-index a::after, .service-action svg { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .service-index [data-sliding] a::after { transition: none; }
+  .service-index [data-sliding] a[aria-current]::after {
+    animation: index-slide .48s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes index-slide {
+    from { transform: var(--index-from); }
+    to { transform: scaleX(1); }
+  }
   .service-action:is(:hover,:focus-visible) svg { transform: translateX(4px); }
 }
 @media print {

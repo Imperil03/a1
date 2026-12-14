@@ -60,7 +60,8 @@
     event.preventDefault();
     if (link.hash !== location.hash) history.pushState(null, '', link.hash);
     if (matchMedia('(max-width: 759px)').matches) {
-      panel.scrollIntoView({ block: 'nearest' });
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' });
     }
   });
 

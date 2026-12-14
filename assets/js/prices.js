@@ -12,6 +12,7 @@
   const sections = links.slice(1).map(link => document.getElementById(link.hash.slice(1)));
   const last = sections[sections.length - 1];
   let active = -1;
+  let destination = null;
   let frame = 0;
   let thresholds;
   let lastOffset = 0;
@@ -19,12 +20,12 @@
   for (const link of links) select.add(new Option(link.textContent, link.hash));
   picker.hidden = false;
   nav.classList.add('is-ready');
-  select.addEventListener('change', () => {
-    if (location.hash === select.value) {
-      document.getElementById(select.value.slice(1)).scrollIntoView();
-    } else {
-      location.hash = select.value;
-    }
+  select.addEventListener('change', () => links[select.selectedIndex].click());
+  document.addEventListener('a1:anchor', ({detail: target}) => {
+    if (!target) destination = null;
+    else if (directory.contains(target)) destination = sections.indexOf(target.closest('.price-section')) + 1;
+    else destination = active;
+    scheduleUpdate();
   });
 
   // Измеряем разделы только при изменении вёрстки. Прокрутке достаточно scrollY.
@@ -58,9 +59,11 @@
     frame = 0;
     const resized = !thresholds;
     if (resized) thresholds = measure();
-    let next = 0;
-    const y = window.scrollY;
-    while (next < thresholds.length && y >= thresholds[next]) next++;
+    let next = destination ?? 0;
+    if (destination === null) {
+      const y = window.scrollY;
+      while (next < thresholds.length && y >= thresholds[next]) next++;
+    }
 
     if (next === active && !resized) return;
     const current = links[next];

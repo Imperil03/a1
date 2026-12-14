@@ -180,7 +180,7 @@
       render();
       if (scroll) {
         library.focus({preventScroll: true});
-        library.scrollIntoView();
+        library.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
       }
     }
 

@@ -51,17 +51,20 @@
   const picker = article.querySelector('.case-picker');
   const select = picker.querySelector('select');
   for (const link of links) select.add(new Option(link.textContent, link.hash));
-  select.addEventListener('change', () => {
-    if (location.hash === select.value) document.querySelector(select.value).scrollIntoView();
-    else location.hash = select.value;
-  });
+  select.addEventListener('change', () => links[select.selectedIndex].click());
   picker.hidden = false;
   let current;
+  let destination = null;
   let frame = 0;
+  document.addEventListener('a1:anchor', ({detail: target}) => {
+    destination = target ? sections.indexOf(target) : null;
+    queue();
+  });
   function sync() {
     frame = 0;
-    const passed = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .32);
-    const index = Math.max(0, passed.length - 1);
+    if (destination === -1) return;
+    const index = destination ?? Math.max(0,
+      sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .32).length - 1);
     const active = links[index];
     if (current === active) return;
     current?.removeAttribute('aria-current');

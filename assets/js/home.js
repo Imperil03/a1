@@ -197,8 +197,6 @@
   const fine = matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)');
   const ease = 'cubic-bezier(.16, 1, .3, 1)';
   const running = new Map();
-  let pendingArrival = null;
-  let arrivalMark = null;
 
   function stop(target) {
     const animation = running.get(target);
@@ -207,24 +205,22 @@
     animation.cancel();
   }
 
-  function play(target, frames, duration, finish) {
-    if (typeof target.animate !== 'function' || document.hidden) return false;
+  function play(target, frames, duration) {
+    if (typeof target.animate !== 'function' || document.hidden) return;
     stop(target);
 
     let animation;
     try {
       animation = target.animate(frames, { duration, easing: ease });
     } catch {
-      return false;
+      return;
     }
     running.set(target, animation);
     const cleanup = () => {
       if (running.get(target) === animation) running.delete(target);
-      finish?.();
     };
     animation.addEventListener('finish', cleanup, { once: true });
     animation.addEventListener('cancel', cleanup, { once: true });
-    return true;
   }
 
   // У кнопок с эффектом набора своя стрелка внутри cta-motion__arrow.
@@ -251,68 +247,7 @@
     link.addEventListener('blur', () => stop(path));
   });
 
-  function removeArrivalMark(mark) {
-    const heading = mark.parentElement;
-    mark.remove();
-    if (!heading?.querySelector('.a1-arrival-rule')) heading?.classList.remove('a1-arrival-heading');
-    if (arrivalMark === mark) arrivalMark = null;
-  }
-
-  function clearArrival() {
-    arrivalObserver?.disconnect();
-    pendingArrival = null;
-    if (!arrivalMark) return;
-    const mark = arrivalMark;
-    stop(mark);
-    removeArrivalMark(mark);
-  }
-
-  function markArrival(heading) {
-    clearArrival();
-    if (document.hidden) return;
-    const mark = document.createElement('span');
-    mark.className = 'a1-arrival-rule';
-    mark.setAttribute('aria-hidden', 'true');
-    heading.classList.add('a1-arrival-heading');
-    heading.append(mark);
-    arrivalMark = mark;
-
-    const frames = reduced.matches
-      ? [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .8 }, { opacity: 0 }]
-      : [{ transform: 'scaleX(0)', opacity: 0 },
-        { transform: 'scaleX(1)', opacity: 1, offset: .35 },
-        { transform: 'scaleX(1)', opacity: 1, offset: .75 },
-        { transform: 'scaleX(1)', opacity: 0 }];
-    if (!play(mark, frames, reduced.matches ? 600 : 1000, () => removeArrivalMark(mark))) {
-      removeArrivalMark(mark);
-    }
-  }
-
-  const arrivalObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver(entries => {
-      const entry = entries.find(item => item.target === pendingArrival && item.isIntersecting);
-      if (entry) markArrival(entry.target);
-    }, { threshold: .55 })
-    : null;
-
-  if (arrivalObserver) root.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href]');
-    if (!link || link.target === '_blank') return;
-    const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
-    let id;
-    try { id = decodeURIComponent(url.hash.slice(1)); } catch { return; }
-    const target = document.getElementById(id === 'top' ? 'hero' : id);
-    const heading = target?.querySelector('h2') || target?.querySelector('h1');
-    if (!heading) return;
-    clearArrival();
-    pendingArrival = heading;
-    arrivalObserver.observe(heading);
-  });
-
   function cancelAll() {
-    clearArrival();
     for (const target of running.keys()) stop(target);
   }
 

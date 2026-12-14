@@ -1257,19 +1257,3 @@
   transform-box: view-box;
   transform-origin: center;
 }
-
-.type-study[data-a1-delight] .a1-arrival-heading {
-  position: relative;
-}
-
-.type-study[data-a1-delight] .a1-arrival-rule {
-  display: block;
-  position: absolute;
-  left: 0;
-  bottom: -.16em;
-  width: clamp(64px, 7vw, 124px);
-  height: 2px;
-  background: var(--action, #d34309);
-  transform-origin: left;
-  pointer-events: none;
-}

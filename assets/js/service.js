@@ -130,12 +130,13 @@
     let offsets = [];
     let guide = 0;
     let current = -1;
+    let destination = null;
     let frame = 0;
 
     function update() {
       frame = 0;
       const line = scrollY + guide;
-      const active = offsets.findIndex(bounds => bounds.top <= line && line < bounds.bottom);
+      const active = destination ?? offsets.findIndex(bounds => bounds.top <= line && line < bounds.bottom);
       if (active === current) return;
       if (current >= 0) links[current].removeAttribute('aria-current');
       current = active;
@@ -178,7 +179,8 @@
     button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
     track.addEventListener('click', event => {
       const link = event.target.closest('a');
-      if (!link || !compact.matches) return;
+      if (!link || !compact.matches || event.defaultPrevented || event.button ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       setMenu(false);
       const target = document.getElementById(link.hash.slice(1));
       target.setAttribute('tabindex', '-1');
@@ -192,6 +194,23 @@
     document.addEventListener('pointerdown', event => {
       if (!index.contains(event.target)) setMenu(false);
     }, {passive:true});
+    // Пока страница движется, в меню виден выбранный пункт без перебора остальных.
+    document.addEventListener('a1:anchor', ({detail: target}) => {
+      destination = target ? sections.indexOf(target.closest('[data-source-section]')) : null;
+      if (target?.matches(':target')) revealTarget();
+      const from = links[current];
+      const to = links[destination];
+      const slide = !compact.matches && from && to && from !== to;
+      if (slide) {
+        const shift = from.offsetLeft - to.offsetLeft;
+        const scale = from.offsetWidth / to.offsetWidth;
+        track.style.setProperty('--index-from', `translateX(${shift}px) scaleX(${scale})`);
+      } else {
+        track.style.removeProperty('--index-from');
+      }
+      track.toggleAttribute('data-sliding', Boolean(slide));
+      update();
+    });
     index.addEventListener('focusout', event => { if (!index.contains(event.relatedTarget)) setMenu(false); });
     compact.addEventListener('change', layout);
     layout();

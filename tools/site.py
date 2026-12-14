@@ -31,7 +31,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     is_service = service_groups is not None
     showcase = page == HOME or is_service
     css = ['base']
-    js = ['navigation', 'heading-reveal']
+    js = ['navigation', 'anchor-scroll', 'heading-reveal']
     with_contact = page not in (CONTACTS, CAREERS, REVIEWS)
     if with_contact:
         css.append('contact')

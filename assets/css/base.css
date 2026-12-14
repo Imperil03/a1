@@ -48,6 +48,35 @@ html {
   scroll-padding-top: 32px;
 }
 
+/* Якоря используют отступы самой страницы и целевого блока. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-anchor-scroll] { scroll-behavior: smooth; }
+
+  /* Более конкретная позиция заголовка (например, sticky в блоге) сохраняется. */
+  :where(h2[data-anchor-arrival]) { position: relative; }
+  h2[data-anchor-arrival]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -.16em;
+    width: clamp(52px, 1.55em, 124px);
+    height: 2px;
+    background: var(--action);
+    pointer-events: none;
+    transform-origin: left;
+    animation: anchor-stroke 760ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes anchor-stroke {
+    from { transform: scaleX(0); }
+    42%, 62% { transform: scaleX(1); }
+    to { transform: translateX(100%) scaleX(0); }
+  }
+}
+
+@media screen and (scripting: none) and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   margin: 0;
 }

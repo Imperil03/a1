@@ -95,10 +95,17 @@
     } catch { finish(heading); }
   }
 
+  // Во время перехода не разбираем на слова пролетающие мимо заголовки.
+  // При ручной прокрутке и повторном входе наблюдатель работает как обычно.
+  let destination = null;
+  document.addEventListener('a1:anchor', ({detail: target}) => {
+    destination = target?.closest('section') || target;
+  });
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
-      if (isIntersecting) reveal(target);
-      else {
+      if (isIntersecting) {
+        if (!destination || destination.contains(target)) reveal(target);
+      } else {
         waiting.delete(target);
         finish(target);
         target.dataset.headingReveal = 'ready';

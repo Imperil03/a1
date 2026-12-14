@@ -273,6 +273,14 @@ class ServiceTests(TestCase):
         self.assertEqual(Page(HOME, offers).anchors, [BASE + path for path in
                          (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL)])
 
+    def test_anchor_navigation(self):
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                source = read(path)
+                for asset in ('css/base.css', 'js/anchor-scroll.js', 'js/heading-reveal.js'):
+                    resource = 'assets/' + asset
+                    self.assertEqual(source.count(f'{resource}?v={version(resource)}"'), 1)
+
     def test_wave_navigation(self):
         phone = data('components/offices')['phone']
         for path in DESIGNED:
@@ -499,7 +507,7 @@ class ServiceTests(TestCase):
         self.assertNotIn('data-price-section', source)
         resources = (
             'css/base.css', 'css/mobile-menu.css', 'css/contact.css', 'css/prices.css', 'css/cta-motion.css',
-            'css/heading-reveal.css', 'js/navigation.js', 'js/heading-reveal.js',
+            'css/heading-reveal.css', 'js/navigation.js', 'js/anchor-scroll.js', 'js/heading-reveal.js',
             'js/prices.js', 'js/contact-stroke.js', 'js/cta-motion.js', 'footer-critter/load.js',
         )
         root = urlsplit(BASE).path + 'assets/'
