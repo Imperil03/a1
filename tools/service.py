@@ -92,7 +92,7 @@ def approach(section, heading_id, root):
 
 def folded_steps(section, heading_id, root):
     stages = [component('service-step', n=n, order=n-1, heading=esc(item['heading']),
-                        result=esc(item['result']), work=paragraphs(item['work']))
+                        label=esc(section['label']), result=esc(item['result']), work=paragraphs(item['work']))
               for n, item in enumerate(section['items'], 1)]
     return (f'{intro(section, heading_id)}\n<div data-service-sheets>\n'
             '  <ol class="service-steps services-list offers-grid" role="list">\n'
@@ -259,15 +259,16 @@ def tasks(section, heading_id, root):
             + selection.lines(rows) + '\n</div>')
 
 
+def rubles(amount):
+    return f'{amount:,.0f}'.replace(',', '\u00a0') + '\u00a0₽'
+
+
 def quality(section, heading_id, root):
     # Цены, проценты и точки строятся из одних и тех же двух наборов данных.
     budget = section['budget']
     campaigns = section['items']
     if budget <= 0 or len(campaigns) != 2:
         raise ValueError('Для сравнения нужны две кампании с одинаковым положительным бюджетом')
-
-    def rubles(amount):
-        return f'{amount:,.0f}'.replace(',', '\u00a0') + '\u00a0₽'
 
     columns = []
     for campaign in campaigns:
@@ -302,15 +303,15 @@ def quality(section, heading_id, root):
 
 
 def sample_screen(layout, data, image):
-    title, text, action_label = map(esc, data)
+    title, text, action_label = data
     if layout == 'form':
-        content = ''.join(f'<span class="sample-field">{field}</span>' for field in text.split('|'))
+        content = ''.join(f'<span class="sample-field">{esc(field)}</span>' for field in text)
     else:
         content = f'<img width="720" height="720" alt="" src="{image}" loading="lazy" decoding="async">'
         if text:
-            content += f'<span class="sample-info">{text}</span>'
-    return (f'<div class="sample-screen" aria-hidden="true"><strong>{title}</strong>'
-            + content + f'<span class="sample-cta">{action_label}</span></div>')
+            content += f'<span class="sample-info">{esc(text)}</span>'
+    return (f'<div class="sample-screen"><strong>{esc(title)}</strong>'
+            + content + f'<span class="sample-cta">{esc(action_label)}</span></div>')
 
 
 def landing(section, heading_id, root):
@@ -319,39 +320,58 @@ def landing(section, heading_id, root):
     for index, item in enumerate(section['items']):
         view = item['view']
         before, after = (sample_screen(view, screen, image) for screen in item['screens'])
+        caption = f'{selection.symbol("search")}<span>{esc(section["example"])}</span>'
+        if finding := item.get('finding'):
+            caption = (f'{selection.symbol("tracking")}<span><strong>{esc(finding["heading"])}</strong>'
+                       f'{esc(finding["copy"])}</span>')
         examples.append(component('service-example', opened='' if index else ' open', number=index + 1,
                                   heading=esc(item['heading']), plus=selection.PLUS, copy=esc(item['copy']),
-                                  view=esc(view), before=before, after=after, caption=esc(section['example']),
+                                  view=esc(view), before=before, after=after, caption=caption,
                                   change_from=esc(item['before']), change_to=esc(item['after'])))
-    return component('service-landing', intro=intro(section, heading_id), copy=paragraphs(section['copy']),
-                     id=heading_id, items='\n'.join(examples), note=esc(section['note']))
+    return component('service-landing', intro=selection.heading(section, heading_id), id=heading_id,
+                     items='\n'.join(examples), team=esc(section['team']), note=esc(section['note']),
+                     link=esc(section['link']), arrow=selection.ARROW)
 
 
 def assessment(section, heading_id, root):
     criteria, outcomes = section['criteria'], section['outcomes']
+    icons = data('components/service-icons')
+    inputs = [f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{icons[key]}</svg><span>{esc(item)}</span></li>'
+              for key, item in zip(criteria['icons'], criteria['items'], strict=True)]
     return component('service-comparison', intro=selection.heading(section, heading_id),
-                     criteria=esc(criteria['heading']), inputs=selection.checklist(criteria['items']),
+                     criteria=esc(criteria['heading']), inputs='<ul class="sc-checklist">' + ''.join(inputs) + '</ul>',
                      heading=esc(outcomes['heading']), outcomes=selection.checklist(outcomes['items']),
-                     closing=paragraphs(section['closing']), plus=selection.PLUS,
+                     closing=paragraphs(section['closing']),
                      action=component('service-action', action=esc(section['action'])))
 
 
-def reporting(section, heading_id, root):
+def reporting(section, heading_id, root, comparison):
     summary = [f'<div><dt>{esc(row["question"])}</dt><dd>{esc(row["answer"])}</dd></div>'
                for row in section['summary']]
-    basic, crm = section['base'], section['crm']
+    groups = [f'<div><h3>{esc(group["heading"])}</h3>{selection.checklist(group["items"])}</div>'
+              for group in section['groups']]
+    # Одна и та же условная кампания в таблице выше и в пояснении к отчёту.
+    example = section['example']
+    campaign = comparison['items'][example['campaign']]
+    budget, qualified = comparison['budget'], campaign['qualified']
     return component('service-monthly', intro=selection.heading(section, heading_id),
                      summary='\n'.join(summary), image=media(root, section['image']),
-                     details=esc(section['details']), plus=selection.PLUS,
-                     basic=esc(basic['heading']), metrics=selection.checklist(basic['items']),
-                     crm=esc(crm['heading']), condition=esc(crm['intro']),
-                     sales=selection.checklist(crm['items']), closing=paragraphs(section['closing']))
+                     label=esc(example['label']), campaign=esc(campaign['name']), budget=rubles(budget),
+                     qualified=qualified, total_unit=esc(example['total_unit']),
+                     cost=rubles(budget / qualified), unit=esc(example['unit']),
+                     link=esc(example['link']), arrow=selection.ARROW, details=esc(section['details']),
+                     plus=selection.PLUS, groups='\n'.join(groups), closing=paragraphs(section['closing']))
 
 
 def channels(section, heading_id, root):
     rows = []
     for item in section['items']:
         title = esc(item['heading'])
+        example = item['example']
+        context_icon = {'search': 'search', 'return': 'transfer'}.get(example['kind'])
+        picture = ''
+        if 'image' in example:
+            picture = f'<img src="{media(root, example["image"])}" alt="" loading="lazy" decoding="async">'
         anchor = link = ''
         if 'path' in item:
             anchor = f' id="{esc(item["id"])}"'
@@ -359,7 +379,10 @@ def channels(section, heading_id, root):
                     f'aria-label="{title} — стоимость в прайсе">Смотреть в прайсе {LINK_ARROW}</a>')
         rows.append(component('service-channel', anchor=anchor, icon=selection.symbol(item['icon']),
                               heading=title, situation=esc(item['situation']), plus=selection.PLUS,
-                              copy=paragraphs(item['copy']), link=link))
+                              copy=paragraphs(item['copy']), link=link, kind=esc(example['kind']),
+                              context_icon=selection.symbol(context_icon) if context_icon else '',
+                              picture=picture, context=esc(example['context']),
+                              title=esc(example['heading']), text=esc(example['text'])))
     return (selection.heading(section, heading_id) + '\n<div class="service-channels">\n'
             + selection.lines(rows) + f'\n</div>\n<p class="service-note">{esc(section["note"])}</p>')
 
@@ -606,6 +629,8 @@ def render(page, spec, *, plan, assets, shared, video_control):
             content = reviews.render_reviews(dict(section, file=page), data('reviews'))
         elif renderer is process:
             content = process(section, heading_id, root, spec)
+        elif renderer is reporting:
+            content = reporting(section, heading_id, root, spec['quality'])
         else:
             content = renderer(section, heading_id, root)
         if 'director' in section:

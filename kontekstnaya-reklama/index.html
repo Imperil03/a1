@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=be480f8300">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=70d7f77a85">
-    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=8acc8bfa9f">
+    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=0fd2fb8bb0">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=5be85120f4">
     <link rel="stylesheet" href="../assets/css/service-variants.css?v=1234f924a0">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
@@ -423,113 +423,125 @@
         </section>
         <section class="sc-choice service-landing" data-source-section="service-landing-title" aria-labelledby="service-landing-title">
           <div class="sc-container">
-            <div class="sc-service-section-intro delivery-intro">
-              <h2 class="service-content__title" id="service-landing-title">Помогаем превращать переходы из рекламы в заявки</h2>
-              <p class="sc-intro-copy">Эффективность рекламы во многом зависит от того, что человек увидит после перехода на ваш сайт.</p>
+            <header class="sc-service-section-intro">
+              <h2 class="service-content__title" id="service-landing-title">Помогаем превращать переходы из рекламы <em>в заявки</em></h2>
+              <div class="sc-intro-copy"><p>Вы уже заплатили за привлечение потенциального клиента на сайт. Теперь важно, чтобы он нашёл нужный товар или услугу, получил ответы на свои вопросы и смог легко оформить заказ или оставить заявку.</p><p>Поэтому при ведении рекламы мы анализируем и сам сайт: определяем, что мешает посетителям обращаться в вашу компанию и какие изменения помогут получать больше заявок при том же рекламном бюджете.</p></div>
+            </header>
+            <div class="landing-layout">
+              <div class="landing-examples sc-needs" data-needs aria-labelledby="service-landing-title">
+                <details name="landing-example" open>
+                  <summary>Направляем на нужную страницу<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <div class="sc-solution" id="landing-solution-1">
+                    <p>Подбираем страницы, соответствующие рекламным объявлениям. Если человек ищет конкретный товар или услугу, он должен сразу увидеть нужное предложение, а не искать его повторно на сайте.</p>
+                    <figure class="landing-view sample-destination">
+                      <figcaption>
+                        <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span>Замена экрана ноутбука</span>
+                        <small>Условный пример</small>
+                      </figcaption>
+                      <div class="sample-before">
+                        <b>До</b>
+                        <div class="sample-screen"><strong>Сервисный центр</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Ремонт техники</span><span class="sample-cta">Все услуги</span></div>
+                        <span>Объявление ведёт на главную. Нужную услугу приходится искать заново.</span>
+                      </div>
+                      <div class="sample-after">
+                        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
+                        <div class="sample-screen"><strong>Замена экрана ноутбука</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-cta">Узнать стоимость</span></div>
+                        <span>Клиент сразу попадает на страницу замены экрана.</span>
+                      </div>
+                    </figure>
+                  </div>
+                </details>
+                <details name="landing-example">
+                  <summary>Проверяем содержание страниц<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <div class="sc-solution" id="landing-solution-2">
+                    <p>Оцениваем, достаточно ли информации для принятия решения: понятно ли предложение, указаны ли цены и условия, есть ли примеры работ и ответы на важные для покупателя вопросы.</p>
+                    <figure class="landing-view sample-content">
+                      <figcaption>
+                        <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span>Замена экрана ноутбука</span>
+                        <small>Условный пример</small>
+                      </figcaption>
+                      <div class="sample-before">
+                        <b>До</b>
+                        <div class="sample-screen"><strong>Ремонт ноутбуков</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Подробности у мастера</span><span class="sample-cta">Связаться</span></div>
+                        <span>Нет описания ремонта. За условиями придётся обращаться в сервис.</span>
+                      </div>
+                      <div class="sample-after">
+                        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
+                        <div class="sample-screen"><strong>Замена экрана</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Подберём матрицу, установим и проверим экран.</span><span class="sample-cta">Расчёт по модели</span></div>
+                        <span>Видно, что сделает мастер и как получить расчёт по модели ноутбука.</span>
+                      </div>
+                    </figure>
+                  </div>
+                </details>
+                <details name="landing-example">
+                  <summary>Проверяем удобство сайта<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <div class="sc-solution" id="landing-solution-3">
+                    <p>Проверяем, насколько удобно пользоваться сайтом со смартфона, находить нужную информацию, оформлять заказы, звонить и оставлять заявки.</p>
+                    <figure class="landing-view sample-phone">
+                      <figcaption>
+                        <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span>Замена экрана ноутбука</span>
+                        <small>Условный пример</small>
+                      </figcaption>
+                      <div class="sample-before">
+                        <b>До</b>
+                        <div class="sample-screen"><strong>Ремонт техники</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Наши услуги</span><span class="sample-cta">Контакты</span></div>
+                        <span>На телефоне приходится увеличивать страницу, чтобы найти контакты.</span>
+                      </div>
+                      <div class="sample-after">
+                        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
+                        <div class="sample-screen"><strong>Замена экрана</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-cta">Позвонить</span></div>
+                        <span>Услуга и кнопка звонка видны на одном экране.</span>
+                      </div>
+                    </figure>
+                  </div>
+                </details>
+                <details name="landing-example">
+                  <summary>Находим, где сайт теряет потенциальных клиентов<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <div class="sc-solution" id="landing-solution-4">
+                    <p>Изучаем поведение посетителей после перехода из рекламы. Выявляем, на каких этапах они уходят с сайта, и проверяем, что может мешать им обратиться в компанию.</p>
+                    <figure class="landing-view sample-form">
+                      <figcaption>
+                        <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M5 8h48v38H34l-11 8v-8H5zm0 10h48"/><path class="offer-symbol-accent" d="M13 32h8l4-8 6 15 4-7h10"/></svg><span><strong>Что обнаружили с помощью аналитики</strong>Посетители начинают заполнять форму, но часто уходят, не отправив заявку.</span>
+                        <small>Условный пример</small>
+                      </figcaption>
+                      <div class="sample-before">
+                        <b>До</b>
+                        <div class="sample-screen"><strong>Заявка на ремонт</strong><span class="sample-field">Имя</span><span class="sample-field">Телефон</span><span class="sample-field">Электронная почта</span><span class="sample-field">Модель ноутбука</span><span class="sample-field">Описание проблемы</span><span class="sample-cta">Отправить</span></div>
+                        <span>Возможная причина — пять обязательных полей. Чтобы узнать цену, нужно заполнить их все.</span>
+                      </div>
+                      <div class="sample-after">
+                        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
+                        <div class="sample-screen"><strong>Рассчитать стоимость ремонта</strong><span class="sample-field">Телефон</span><span class="sample-field">Модель ноутбука</span><span class="sample-cta">Узнать стоимость</span></div>
+                        <span>Оставили информацию, необходимую для предварительного расчёта стоимости и связи с клиентом.</span>
+                      </div>
+                    </figure>
+                  </div>
+                </details>
+              </div>
+              <div class="service-note">
+                <p><strong>В нашей команде есть дизайнеры, редакторы и разработчики.</strong> Если для повышения эффективности рекламы необходимо изменить содержание страницы, улучшить её оформление или создать новую страницу под конкретную услугу, мы можем самостоятельно выполнить эти работы, предварительно согласовав их с вами.</p>
+                <a href="#faq-site-work">Как оплачиваются доработки сайта? <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              </div>
             </div>
-            <div class="landing-copy">
-              <p>Даже хорошо настроенная реклама может приносить мало заявок, если на сайте сложно найти нужную услугу, узнать стоимость или разобраться в условиях покупки.</p>
-              <p>Человек уже заинтересовался вашим предложением и перешёл по объявлению. На этом этапе важно помочь ему получить всю необходимую информацию и принять решение об обращении.</p>
-              <p>Поэтому при работе с рекламой мы уделяем внимание и самому сайту.</p>
-            </div>
-            <div class="landing-examples sc-needs" data-needs aria-labelledby="service-landing-title">
-              <details open>
-                <summary>Направляем на нужную страницу<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-                <div class="sc-solution" id="landing-solution-1">
-                  <p>Подбираем страницы, которые соответствуют рекламным объявлениям. Если человек ищет конкретную услугу, он должен сразу попасть на страницу этой услуги.</p>
-                  <figure class="landing-view sample-destination">
-                    <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Замена экрана ноутбука</figcaption>
-                    <div class="sample-before">
-                      <b>Было</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Сервисный центр</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Ремонт техники</span><span class="sample-cta">Все услуги</span></div>
-                      <span>Объявление ведёт на главную. Нужную услугу приходится искать заново.</span>
-                    </div>
-                    <div class="sample-after">
-                      <b>Стало</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Замена экрана ноутбука</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-cta">Узнать стоимость</span></div>
-                      <span>Клиент сразу попадает на страницу замены экрана.</span>
-                    </div>
-                  </figure>
-                </div>
-              </details>
-              <details>
-                <summary>Проверяем содержание страниц<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-                <div class="sc-solution" id="landing-solution-2">
-                  <p>Оцениваем, достаточно ли информации для принятия решения: понятно ли предложение, указаны ли цены и условия, есть ли примеры работ, фотографии и ответы на важные вопросы.</p>
-                  <figure class="landing-view sample-content">
-                    <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Замена экрана ноутбука</figcaption>
-                    <div class="sample-before">
-                      <b>Было</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Ремонт ноутбуков</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Подробности у мастера</span><span class="sample-cta">Связаться</span></div>
-                      <span>Нет описания ремонта. За условиями придётся обращаться в сервис.</span>
-                    </div>
-                    <div class="sample-after">
-                      <b>Стало</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Замена экрана</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Подберём матрицу, установим и проверим экран.</span><span class="sample-cta">Расчёт по модели</span></div>
-                      <span>Видно, что сделает мастер и как получить расчёт по модели ноутбука.</span>
-                    </div>
-                  </figure>
-                </div>
-              </details>
-              <details>
-                <summary>Проверяем удобство сайта<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-                <div class="sc-solution" id="landing-solution-3">
-                  <p>Смотрим, насколько удобно пользоваться сайтом со смартфона, легко ли найти нужную информацию, позвонить, написать в мессенджер или отправить заявку.</p>
-                  <figure class="landing-view sample-phone">
-                    <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Замена экрана ноутбука</figcaption>
-                    <div class="sample-before">
-                      <b>Было</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Ремонт техники</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Наши услуги</span><span class="sample-cta">Контакты</span></div>
-                      <span>На телефоне приходится увеличивать страницу, чтобы найти контакты.</span>
-                    </div>
-                    <div class="sample-after">
-                      <b>Стало</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Замена экрана</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-cta">Позвонить</span></div>
-                      <span>Услуга и кнопка звонка видны на одном экране.</span>
-                    </div>
-                  </figure>
-                </div>
-              </details>
-              <details>
-                <summary>Находим причины, по которым уходят посетители<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-                <div class="sc-solution" id="landing-solution-4">
-                  <p>Изучаем поведение пользователей на сайте и выявляем проблемы, которые могут мешать получению обращений.</p>
-                  <figure class="landing-view sample-form">
-                    <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Замена экрана ноутбука</figcaption>
-                    <div class="sample-before">
-                      <b>Было</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Заявка</strong><span class="sample-field">Имя</span><span class="sample-field">Телефон</span><span class="sample-field">Почта</span><span class="sample-field">Модель</span><span class="sample-field">Проблема</span><span class="sample-cta">Отправить</span></div>
-                      <span>До отправки заявки нужно заполнить пять полей.</span>
-                    </div>
-                    <div class="sample-after">
-                      <b>Стало</b>
-                      <div class="sample-screen" aria-hidden="true"><strong>Заявка</strong><span class="sample-field">Телефон</span><span class="sample-cta">Заказать звонок</span></div>
-                      <span>Достаточно оставить телефон. Детали мастер уточнит при звонке.</span>
-                    </div>
-                  </figure>
-                </div>
-              </details>
-            </div>
-            <p class="service-note">В нашей команде есть дизайнеры, редакторы и разработчики. Если для улучшения результатов рекламы необходимо изменить страницу, доработать форму или создать новую посадочную страницу, мы можем выполнить эти работы самостоятельно, предварительно согласовав их с вами.</p>
           </div>
         </section>
         <section class="sc-choice service-assessment" data-source-section="service-assessment-title" aria-labelledby="service-assessment-title">
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="service-assessment-title">Оценим перспективы рекламы до запуска</h2>
-              <p class="sc-intro-copy">Прежде чем запускать рекламу, мы изучаем ваш бизнес, оцениваем спрос на товары и услуги, конкуренцию и готовность сайта. Это помогает заранее понять, на какие направления стоит сделать упор и какой бюджет потребуется для запуска.</p>
+              <p class="sc-intro-copy">Прежде чем предложить запуск рекламы, изучаем ваш бизнес, спрос, конкуренцию и готовность сайта. Это помогает определить перспективные направления для рекламы, оценить необходимый бюджет и понять, на какие результаты можно ориентироваться.</p>
             </header>
             <div class="assessment">
-              <div class="assessment-options">
-                <h3>Что предложим по итогам оценки</h3>
-                <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Запустить рекламу на существующий сайт.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Подготовить или доработать отдельные страницы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Начать с наиболее перспективных услуг или товаров.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Скорректировать бюджет или географию рекламы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Рассмотреть другие способы продвижения, если они лучше подходят для вашей задачи.</span></li></ul>
-                <details class="direct-work">
-                  <summary>Что оцениваем<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-                  <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Спрос на ваши товары и услуги.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Предложения и условия конкурентов.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Наиболее перспективные направления для рекламы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Готовность сайта к приёму посетителей.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Возможность отслеживать заявки и продажи.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Необходимый бюджет для тестирования рекламы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Допустимую стоимость привлечения клиента, если есть необходимые данные о продажах.</span></li></ul>
-                </details>
+              <div class="assessment-inputs">
+                <h3>Что оцениваем</h3>
+                <ul class="sc-checklist"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg><span>Спрос на ваши товары и услуги.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 11l2-2 2 2 2-3"/></svg><span>Предложения и условия конкурентов.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9l13 5-6 2-2 6zM4 4l1 1M9 2v3M2 9h3M14 4l-1 1M4 14l1-1"/></svg><span>Ориентировочную стоимость переходов из рекламы.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.1M9 6.5h.1M6 13h7M6 16h4"/></svg><span>Готовность сайта к приёму потенциальных клиентов.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8V6H5a2 2 0 0 1 0-4h12M3 4v14q0 2 2 2h15v-4M21 10h-5a3 3 0 0 0 0 6h5zM16 13h.1"/></svg><span>Экономику бизнеса и допустимую стоимость привлечения клиента — при наличии необходимых данных.</span></li></ul>
+              </div>
+              <div class="assessment-outcomes">
+                <h3>Что вы узнаете</h3>
+                <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Какие товары и услуги перспективнее рекламировать.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Какой бюджет потребуется для запуска рекламы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>На какое количество обращений можно ориентироваться — при наличии данных для прогноза.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Что необходимо подготовить или изменить на сайте.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>С каких направлений и форматов рекламы стоит начать.</span></li></ul>
               </div>
               <div class="assessment-action">
-                <p>Если увидим, что при текущих условиях реклама вряд ли принесёт ожидаемый результат, расскажем об этом заранее и предложим, что можно сделать.</p>
+                <p>Если увидим, что при текущих условиях вложения в контекстную рекламу могут оказаться неоправданными, расскажем об этом заранее, объясним причины и предложим альтернативные решения.</p>
                 <a class="service-action cta-motion" href="#contact-title"><span class="cta-motion__label">Получить предварительную оценку</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
               </div>
             </div>
@@ -539,7 +551,7 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="service-channels-title">Какие форматы рекламы используем</h2>
-              <p class="sc-intro-copy">Подбираем форматы рекламы с учётом особенностей вашего бизнеса, спроса и бюджета. Для одного проекта можем использовать сразу несколько форматов.</p>
+              <p class="sc-intro-copy">Подбираем рекламные форматы с учётом того, как ваши клиенты ищут товары и услуги, знакомятся с предложениями и принимают решение о покупке.</p>
             </header>
             <div class="service-channels">
               <details>
@@ -549,33 +561,57 @@
                   <span class="channel-when">Клиент уже ищет ваш товар или услугу.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
-                <div class="channel-copy">
-                  <p>Показываем объявления людям, которые прямо сейчас ищут в Яндексе ваши товары или услуги.</p>
-              <p>Такой формат особенно полезен, когда у человека уже возникла потребность и он выбирает, в какую компанию обратиться.</p>
+                <div class="channel-content">
+                  <div class="channel-copy">
+                    <p>Показываем объявления в результатах поиска Яндекса по запросам потенциальных покупателей. Помогаем вашему бизнесу попасть в число компаний, между которыми клиент выбирает.</p>
+              <p>Подходит для продвижения товаров и услуг, на которые уже сформирован поисковый спрос.</p>
+                  </div>
+                  <figure class="channel-example channel-example--search">
+                    <figcaption><span>замена экрана ноутбука</span><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg></figcaption>
+                    <div>
+                      <div><small>Пример объявления</small><strong>Замена экрана ноутбука</strong><span>Подберём матрицу под вашу модель</span></div>
+                    </div>
+                  </figure>
                 </div>
               </details>
               <details id="reklama-v-rsya">
                 <summary>
                   <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M6 38h13v13H6ZM41 38h13v13H41ZM12 37V28h36v9m-18-9V18"/><path class="offer-symbol-accent" d="M23 5h14v13H23Z"/></svg>
-                  <span class="channel-title">Реклама в Рекламной сети Яндекса (РСЯ)</span>
-                  <span class="channel-when">Покупатель ещё выбирает и может не знать о вас.</span>
+                  <span class="channel-title">Реклама в РСЯ</span>
+                  <span class="channel-when">Хотим привлечь дополнительную аудиторию.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
-                <div class="channel-copy">
-                  <p>Показываем объявления с изображениями, текстами и видео на сайтах, в приложениях и сервисах рекламной сети Яндекса.</p>
-              <p>РСЯ помогает знакомить потенциальных клиентов с вашим предложением и привлекать дополнительную аудиторию.</p><a href="../prices/#price-reklama-v-rsya" data-planned-href="kontekstnaya-reklama/reklama-v-rsya/" aria-label="Реклама в Рекламной сети Яндекса (РСЯ) — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <div class="channel-content">
+                  <div class="channel-copy">
+                    <p>Показываем объявления на сайтах, в приложениях и сервисах Рекламной сети Яндекса. Подбираем аудиторию с учётом интересов, поведения пользователей и задач рекламной кампании.</p>
+              <p>Помогает расширять охват, знакомить потенциальных покупателей с вашим предложением и привлекать дополнительных клиентов.</p><a href="../prices/#price-reklama-v-rsya" data-planned-href="kontekstnaya-reklama/reklama-v-rsya/" aria-label="Реклама в РСЯ — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  </div>
+                  <figure class="channel-example channel-example--network">
+                    <figcaption><span>Статья о ремонте техники</span></figcaption>
+                    <div><img src="../assets/service-advertising/phone-screen.webp?v=1dfe466ea0" alt="" loading="lazy" decoding="async">
+                      <div><small>Пример объявления</small><strong>Разбили экран телефона?</strong><span>Узнайте стоимость замены</span></div>
+                    </div>
+                  </figure>
                 </div>
               </details>
               <details id="retargeting">
                 <summary>
                   <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M7 25A23 23 0 0 1 49 17m0-10v12H37M53 35A23 23 0 0 1 11 43m0 10V41h12"/><path class="offer-symbol-accent" d="M22 30h16m-5-5 5 5-5 5"/></svg>
                   <span class="channel-title">Ретаргетинг</span>
-                  <span class="channel-when">Человек был на сайте, но пока не решился на покупку.</span>
+                  <span class="channel-when">Клиент заинтересовался, но ещё не совершил покупку.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
-                <div class="channel-copy">
-                  <p>Повторно показываем рекламу людям, которые уже посещали ваш сайт, изучали услуги или просматривали товары.</p>
-              <p>Помогает возвращать заинтересованных посетителей и особенно полезен, когда клиенту необходимо время для принятия решения о покупке.</p><a href="../prices/#price-retargeting" data-planned-href="kontekstnaya-reklama/retargeting/" aria-label="Ретаргетинг — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <div class="channel-content">
+                  <div class="channel-copy">
+                    <p>Повторно показываем рекламу людям, которые изучали ваши услуги, просматривали товары или не завершили оформление заказа.</p>
+              <p>Особенно полезен для товаров и услуг, при выборе которых покупателю требуется время на принятие решения.</p><a href="../prices/#price-retargeting" data-planned-href="kontekstnaya-reklama/retargeting/" aria-label="Ретаргетинг — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  </div>
+                  <figure class="channel-example channel-example--return">
+                    <figcaption><span>Смотрели услугу, но не оставили заявку</span><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M7 25A23 23 0 0 1 49 17m0-10v12H37M53 35A23 23 0 0 1 11 43m0 10V41h12"/><path class="offer-symbol-accent" d="M22 30h16m-5-5 5 5-5 5"/></svg></figcaption>
+                    <div>
+                      <div><small>Пример объявления</small><strong>Вернуться к расчёту</strong><span>Замена экрана ноутбука</span></div>
+                    </div>
+                  </figure>
                 </div>
               </details>
               <details id="tovarnaya-reklama">
@@ -585,13 +621,21 @@
                   <span class="channel-when">Покупателю важно сразу увидеть товар и цену.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
-                <div class="channel-copy">
-                  <p>Рекламируем конкретные товары из вашего ассортимента. В объявлениях могут отображаться фотографии, названия, цены и другая информация, важная для покупателя.</p>
-              <p>Подходит интернет-магазинам, производителям и компаниям с большим каталогом товаров.</p><a href="../prices/#price-tovarnaya-reklama" data-planned-href="kontekstnaya-reklama/tovarnaya-reklama/" aria-label="Товарная реклама — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <div class="channel-content">
+                  <div class="channel-copy">
+                    <p>Рекламируем конкретные товары из вашего ассортимента. Покупатель может увидеть фотографию, название и цену товара ещё до перехода на сайт.</p>
+              <p>Подходит интернет-магазинам, производителям и компаниям с каталогом товаров.</p><a href="../prices/#price-tovarnaya-reklama" data-planned-href="kontekstnaya-reklama/tovarnaya-reklama/" aria-label="Товарная реклама — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  </div>
+                  <figure class="channel-example channel-example--product">
+                    <figcaption><span>Запрос «купить ноутбук для работы»</span></figcaption>
+                    <div><img src="../assets/service-advertising/laptop.webp?v=008971d93c" alt="" loading="lazy" decoding="async">
+                      <div><small>Пример объявления</small><strong>Ноутбук для работы</strong><span>Цена из каталога</span></div>
+                    </div>
+                  </figure>
                 </div>
               </details>
             </div>
-            <p class="service-note">Стоимость ведения рассчитываем за проект в целом с учётом объёма работ и необходимых рекламных форматов.</p>
+            <p class="service-note">Подбираем и комбинируем рекламные форматы с учётом спроса, особенностей вашей аудитории, рекламного бюджета и задач бизнеса.</p>
           </div>
         </section>
       </div>
@@ -659,110 +703,73 @@
         <section class="sc-service-process delivery-process" data-source-section="service-process-title" aria-labelledby="service-process-title">
           <div class="sc-container">
             <div class="sc-service-section-intro delivery-intro">
-              <h2 class="service-content__title" id="service-process-title">Что входит в настройку и ведение рекламы</h2>
-              <p class="sc-intro-copy">Берём на себя подготовку, запуск и дальнейшее развитие рекламных кампаний. Состав работ определяем индивидуально с учётом вашего бизнеса и поставленных задач.</p>
+              <h2 class="service-content__title" id="service-process-title">Как организована работа над вашей рекламой</h2>
+              <p class="sc-intro-copy">Берём на себя подготовку, запуск и дальнейшее ведение рекламы. Согласовываем с вами ключевые решения, информируем о результатах и предлагаем дальнейшие шаги для развития рекламных кампаний.</p>
             </div>
             <div data-service-sheets>
               <ol class="service-steps services-list offers-grid" role="list">
                 <li class="beat offer" style="--offer-stack-order: 0">
                   <details id="service-stage-1">
                     <summary>
-                      <span class="step-number" aria-hidden="true">1.</span>
-                      <span class="step-heading">Изучаем ваш бизнес и определяем задачи рекламы</span>
-                      <strong>Результат: согласованный план запуска рекламы.</strong>
+                      <span class="step-number" aria-hidden="true">01</span>
+                      <span class="step-heading">Согласовываем план работы</span>
+                      <span class="step-result"><strong>Результат:</strong> согласованный план запуска, рекламный бюджет и критерии оценки эффективности.</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
                     </summary>
                     <div class="step-work">
-                      <p>Знакомимся с вашими товарами и услугами, изучаем особенности аудитории, спрос и предложения конкурентов.</p>
-                      <p>Определяем, какие направления будем рекламировать в первую очередь, в каких регионах показывать объявления и какие обращения считать целевыми.</p>
-                      <p>Согласовываем рекламный бюджет и задачи, на которые будем ориентироваться в процессе работы.</p>
+                      <p>Определяем, какие товары и услуги будем рекламировать, в каких регионах, с каким бюджетом и по каким показателям будем оценивать эффективность рекламы.</p>
                     </div>
                   </details>
                 </li>
                 <li class="beat offer" style="--offer-stack-order: 1">
                   <details id="service-stage-2">
                     <summary>
-                      <span class="step-number" aria-hidden="true">2.</span>
-                      <span class="step-heading">Проверяем сайт и готовим посадочные страницы</span>
-                      <strong>Результат: перечень необходимых доработок сайта.</strong>
+                      <span class="step-number" aria-hidden="true">02</span>
+                      <span class="step-heading">Готовим проект к запуску</span>
+                      <span class="step-result"><strong>Результат:</strong> подготовленные к запуску страницы и настроенная аналитика.</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
                     </summary>
                     <div class="step-work">
-                      <p>Подбираем страницы для рекламируемых товаров и услуг. Проверяем содержание, мобильную версию, удобство навигации и способы связи с компанией.</p>
-                      <p>Если каких-либо страниц не хватает или существующие требуют изменений, предлагаем конкретные доработки.</p>
+                      <p>Настраиваем аналитику, подбираем страницы для рекламы, определяем необходимые доработки сайта и согласовываем их с вами.</p>
                     </div>
                   </details>
                 </li>
                 <li class="beat offer" style="--offer-stack-order: 2">
                   <details id="service-stage-3">
                     <summary>
-                      <span class="step-number" aria-hidden="true">3.</span>
-                      <span class="step-heading">Настраиваем аналитику</span>
-                      <strong>Результат: возможность отслеживать обращения из рекламы.</strong>
+                      <span class="step-number" aria-hidden="true">03</span>
+                      <span class="step-heading">Создаём рекламные кампании</span>
+                      <span class="step-result"><strong>Результат:</strong> рекламные кампании, готовые к запуску.</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
                     </summary>
                     <div class="step-work">
-                      <p>До запуска рекламы подключаем или проверяем Яндекс Метрику, настраиваем отслеживание заявок с сайта, звонков, переходов в мессенджеры и других важных действий.</p>
-                      <p>Для интернет-магазинов настраиваем отслеживание покупок. При необходимости подключаем коллтрекинг — систему, которая помогает определить, из какой рекламы поступил звонок, — и передачу данных в CRM.</p>
+                      <p>Подбираем поисковые запросы и аудитории, готовим объявления, изображения и другие рекламные материалы. Настраиваем рекламные кампании и условия их работы.</p>
                     </div>
                   </details>
                 </li>
                 <li class="beat offer" style="--offer-stack-order: 3">
                   <details id="service-stage-4">
                     <summary>
-                      <span class="step-number" aria-hidden="true">4.</span>
-                      <span class="step-heading">Настраиваем рекламные кампании</span>
-                      <strong>Результат: подготовленные кампании под ваши товары, услуги и аудиторию.</strong>
+                      <span class="step-number" aria-hidden="true">04</span>
+                      <span class="step-heading">Запускаем рекламу и собираем статистику</span>
+                      <span class="step-result"><strong>Результат:</strong> работающие рекламные кампании и первые фактические данные об их эффективности.</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
                     </summary>
                     <div class="step-work">
-                      <p>Подбираем поисковые запросы, аудитории и рекламные форматы.</p>
-                      <p>Разделяем товары и услуги по направлениям, если они рассчитаны на разных клиентов или требуют отдельных условий продвижения.</p>
-                      <p>Настраиваем регионы показов, рекламные стратегии и ограничения бюджета.</p>
+                      <p>Контролируем первые показы, расходы и обращения. Проверяем корректность аналитики и собираем данные, необходимые для оценки эффективности рекламы.</p>
                     </div>
                   </details>
                 </li>
                 <li class="beat offer" style="--offer-stack-order: 4">
                   <details id="service-stage-5">
                     <summary>
-                      <span class="step-number" aria-hidden="true">5.</span>
-                      <span class="step-heading">Готовим объявления</span>
-                      <strong>Результат: рекламные объявления, готовые к запуску и тестированию.</strong>
+                      <span class="step-number" aria-hidden="true">05</span>
+                      <span class="step-heading">Ведём и развиваем рекламу</span>
+                      <span class="step-result"><strong>Результат:</strong> регулярный контроль расходов и системная работа над повышением эффективности рекламы.</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
                     </summary>
                     <div class="step-work">
-                      <p>Пишем заголовки и тексты объявлений, подбираем изображения и готовим несколько вариантов рекламы.</p>
-                      <p>В объявлениях раскрываем реальные преимущества вашей компании, особенности товаров и услуг, стоимость и условия покупки, если это уместно.</p>
-                    </div>
-                  </details>
-                </li>
-                <li class="beat offer" style="--offer-stack-order: 5">
-                  <details id="service-stage-6">
-                    <summary>
-                      <span class="step-number" aria-hidden="true">6.</span>
-                      <span class="step-heading">Запускаем рекламу</span>
-                      <strong>Результат: работающие рекламные кампании и первые данные для анализа.</strong>
-                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
-                    </summary>
-                    <div class="step-work">
-                      <p>Проверяем настройки, объявления, ссылки и корректность аналитики.</p>
-                      <p>После запуска контролируем расход бюджета, изучаем первые переходы и обращения. Собираем статистику, на основании которой сможем принимать дальнейшие решения.</p>
-                    </div>
-                  </details>
-                </li>
-                <li class="beat offer" style="--offer-stack-order: 6">
-                  <details id="service-stage-7">
-                    <summary>
-                      <span class="step-number" aria-hidden="true">7.</span>
-                      <span class="step-heading">Ведём и улучшаем рекламу</span>
-                      <strong>Результат: регулярный контроль и развитие рекламных кампаний.</strong>
-                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
-                    </summary>
-                    <div class="step-work">
-                      <p>Анализируем, какие запросы, объявления, аудитории и площадки приводят заинтересованных клиентов.</p>
-                      <p>Корректируем настройки, ограничиваем неэффективные показы, тестируем новые объявления и перераспределяем бюджет между рекламными кампаниями.</p>
-                      <p>При необходимости предлагаем изменения на сайте и новые возможности для продвижения.</p>
-                      <p>Задача ежемесячного ведения — постепенно улучшать результаты рекламы и повышать отдачу от вложенного бюджета.</p>
+                      <p>Регулярно анализируем результаты, тестируем новые решения, корректируем настройки и перераспределяем рекламный бюджет. Согласовываем необходимые изменения и дополнительные работы.</p>
                     </div>
                   </details>
                 </li>
@@ -774,32 +781,35 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="service-reporting-title">Что вы увидите <em>в отчёте за месяц</em></h2>
-              <p class="sc-intro-copy">Каждый месяц предоставляем отчёт, в котором показываем результаты рекламы, объясняем изменения и рассказываем, какие работы выполнили.</p>
+              <p class="sc-intro-copy">Каждый месяц предоставляем отчёт, в котором показываем результаты рекламы, объясняем изменения показателей, рассказываем о выполненных работах и предлагаем дальнейший план действий.</p>
             </header>
             <div class="monthly-report">
               <dl>
-                <div><dt>Сколько обращений получили?</dt><dd>Считаем заявки, звонки и сообщения. Показываем, какие услуги и объявления заинтересовали клиентов.</dd></div>
-                <div><dt>Сколько стоит обращение?</dt><dd>Сопоставляем расходы с числом обращений. Сравниваем стоимость по кампаниям и показываем, как она менялась.</dd></div>
-                <div><dt>Сколько заявок стали продажами?</dt><dd>Если есть данные из CRM, связываем обращения со сделками. Видно, какую выручку принесла реклама и окупились ли расходы.</dd></div>
+                <div><dt>Сколько потратили и сколько обращений получили?</dt><dd>Показываем рекламные расходы, количество заявок и звонков, стоимость обращений и результаты по отдельным рекламным кампаниям и направлениям бизнеса.</dd></div>
+                <div><dt>Сколько среди них целевых заявок?</dt><dd>При наличии данных CRM или обратной связи от ваших сотрудников показываем количество, долю и стоимость целевых обращений. Это помогает оценивать рекламу с учётом качества поступающих заявок.</dd></div>
+                <div><dt>Сколько заявок превратились в продажи?</dt><dd>Если доступны необходимые данные о продажах, показываем количество сделок, стоимость привлечения клиента и выручку, полученную от рекламы.</dd></div>
+                <div><dt>Что будем делать дальше?</dt><dd>Объясняем, какие кампании стоит развивать, где необходимо изменить настройки рекламы и какие дополнительные работы могут повысить её эффективность.</dd></div>
               </dl>
-              <img src="../assets/service-advertising/report.webp?v=9e94f75ac4" width="820" height="820" alt="" loading="lazy" decoding="async">
+              <figure class="monthly-example">
+                <img src="../assets/service-advertising/report.webp?v=9e94f75ac4" width="820" height="820" alt="" loading="lazy" decoding="async">
+                <figcaption>
+                  <span>Условный пример · Кампания Б</span>
+                  <span class="monthly-division">10 000 ₽ ÷ 8 целевых заявок</span>
+                  <strong><em>1 250 ₽</em> за целевую заявку</strong>
+                  <a href="#service-quality-title">Сравнить две кампании <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                </figcaption>
+              </figure>
             </div>
             <details class="direct-work">
               <summary>Все показатели отчёта<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
               <div class="report-details">
-                <div>
-                  <h3>Основные показатели</h3>
-                  <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Расход рекламного бюджета.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество заявок, звонков и других отслеживаемых обращений.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Средняя стоимость обращения.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Результаты по отдельным услугам и кампаниям.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Изменение основных показателей за отчётный период.</span></li></ul>
-                </div>
-                <div>
-                  <h3>Если подключена CRM или сквозная аналитика</h3>
-                  <p>При наличии необходимых данных дополнительно показываем:</p>
-                  <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество целевых обращений.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество заключённых сделок.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Выручку, полученную благодаря рекламе.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Стоимость привлечения клиента.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Окупаемость рекламных расходов.</span></li></ul>
-                </div>
+                <div><h3>Основные показатели</h3><ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Расход рекламного бюджета.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество заявок и звонков.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Средняя стоимость обращения.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Результаты по отдельным рекламным кампаниям и направлениям бизнеса.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Динамика показателей за отчётный период.</span></li></ul></div>
+                <div><h3>При наличии данных о качестве обращений</h3><ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество целевых заявок.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Доля целевых заявок.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Стоимость целевой заявки.</span></li></ul></div>
+                <div><h3>При наличии данных о продажах</h3><ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество продаж.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Стоимость привлечения клиента.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Выручка от рекламы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Соотношение выручки и рекламных расходов (ДРР или ROAS).</span></li></ul></div>
               </div>
             </details>
             <div class="report-access">
-              <p>У вас сохраняется доступ к рекламному кабинету и его статистике. Вы можете самостоятельно проверить расходы и результаты рекламных кампаний.</p>
+              <p>У вас сохраняется доступ к рекламному кабинету и его статистике. Вы можете в любой момент самостоятельно посмотреть результаты рекламных кампаний и проверить расходы.</p>
             </div>
           </div>
         </section>
@@ -988,11 +998,15 @@
             </details>
             <details id="faq-guarantees">
               <summary>Можете ли вы гарантировать определённое количество заявок?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
-              <div class="faq-answer"><p>До запуска мы можем подготовить предварительный прогноз. Точное количество и стоимость заявок зависят от спроса, конкуренции, вашего предложения и качества сайта.</p><p>После накопления статистики прогноз становится более точным. Мы анализируем фактические результаты и используем эти данные для дальнейшего развития рекламных кампаний.</p></div>
+              <div class="faq-answer"><p>Гарантировать точное количество и стоимость заявок до запуска рекламы невозможно. Эти показатели зависят от спроса, конкуренции, рекламного бюджета, вашего предложения и качества сайта.</p><p>Перед запуском мы можем подготовить предварительный прогноз, а после накопления статистики — уточнить его на основании фактических результатов.</p></div>
             </details>
             <details id="faq-website">
               <summary>Можно ли запустить контекстную рекламу без сайта?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
               <div class="faq-answer"><p>Да, для некоторых задач можно использовать рекламные форматы, позволяющие получать обращения без полноценного сайта.</p><p>Однако если покупателю необходимо подробно ознакомиться с услугами, сравнить товары, изучить цены и условия, отдельная посадочная страница или полноценный сайт могут быть более эффективным решением.</p><p>Поможем подобрать подходящий вариант для вашего бизнеса.</p></div>
+            </details>
+            <details id="faq-site-work">
+              <summary>Входят ли доработки сайта в стоимость ведения рекламы?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
+              <div class="faq-answer"><p>В рамках ведения рекламы анализируем сайт и определяем, какие изменения могут повысить его эффективность. Состав и стоимость работ по доработке сайта согласовываем отдельно с учётом их объёма и сложности.</p></div>
             </details>
             <details id="faq-switch">
               <summary>Нужно ли создавать новый рекламный кабинет при смене подрядчика?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
@@ -1004,7 +1018,7 @@
             </details>
             <details id="faq-crm">
               <summary>Обязательно ли подключать CRM?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
-              <div class="faq-answer"><p>Нет, контекстную рекламу можно запускать и без CRM. Для начала достаточно настроить отслеживание обращений и получать обратную связь от ваших сотрудников об их качестве.</p><p>CRM помогает более точно оценивать результаты: видеть, какие обращения заканчиваются продажами, сколько стоит привлечение клиента и какую выручку приносит реклама.</p></div>
+              <div class="faq-answer"><p>Нет, запускать и вести рекламу можно и без CRM. В этом случае мы настраиваем отслеживание обращений и можем получать обратную связь от ваших сотрудников об их качестве.</p><p>CRM помогает точнее оценивать результаты рекламы, связывать обращения с продажами и при наличии достаточного количества данных использовать эту информацию для обучения рекламных алгоритмов.</p></div>
             </details>
             <details id="faq-participation">
               <summary>Что потребуется от нашей компании?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path class="svc-plus-line" d="M12 4v16"/></svg></summary>
@@ -1017,8 +1031,8 @@
         <div class="section-inner">
           <div class="contact-panel contact-panel--personal">
             <div class="contact-intro">
-              <h2 data-contact-stroke-heading="" id="contact-title"><span class="contact-stroke-label">Обсудим ваш проект?</span></h2>
-              <p class="contact-copy">Расскажите о вашем бизнесе и задачах. Обсудим возможные решения, определим состав работ и подготовим предложение по сотрудничеству.</p>
+              <h2 data-contact-stroke-heading="" id="contact-title"><span class="contact-stroke-label">Обсудим рекламу вашего бизнеса?</span></h2>
+              <div class="contact-paragraphs"><p class="contact-copy">Расскажите, какие товары или услуги вы хотите рекламировать. Если реклама уже запущена, обсудим её текущие результаты и возможности для улучшения.</p><p class="contact-copy">Предложим подходящий вариант сотрудничества и сориентируем по стоимости.</p></div>
             </div>
             <div class="contact-person">
               <figure class="contact-director">
@@ -1029,7 +1043,7 @@
                 </figcaption>
               </figure>
               <div class="contact-actions">
-                <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="https://t.me/EduardButorin" rel="noopener" target="_blank"><span class="cta-motion__label">Написать в Telegram</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+                <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="https://t.me/EduardButorin" rel="noopener" target="_blank" aria-label="Обсудить рекламу в Telegram" title="Telegram"><span class="cta-motion__label">Обсудить рекламу</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
                 <a class="button button-light" href="https://max.ru/u/f9LHodD0cOKRUTzSdNXpvQHDa3FzXMbvRi0qsYGK_ezRVOx_RonOE35XunY" rel="noopener" target="_blank">Max<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
                 <a class="button button-light" href="tel:+79222534516">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
               </div>

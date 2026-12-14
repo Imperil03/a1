@@ -3,20 +3,20 @@
   <dl>
     {summary}
   </dl>
-  <img src="{image}" width="820" height="820" alt="" loading="lazy" decoding="async">
+  <figure class="monthly-example">
+    <img src="{image}" width="820" height="820" alt="" loading="lazy" decoding="async">
+    <figcaption>
+      <span>{label} · {campaign}</span>
+      <span class="monthly-division">{budget} ÷ {qualified} {total_unit}</span>
+      <strong><em>{cost}</em> {unit}</strong>
+      <a href="#service-quality-title">{link} {arrow}</a>
+    </figcaption>
+  </figure>
 </div>
 <details class="direct-work">
   <summary>{details}{plus}</summary>
   <div class="report-details">
-    <div>
-      <h3>{basic}</h3>
-      {metrics}
-    </div>
-    <div>
-      <h3>{crm}</h3>
-      <p>{condition}</p>
-      {sales}
-    </div>
+    {groups}
   </div>
 </details>
 <div class="report-access">

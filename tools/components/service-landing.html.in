@@ -1,8 +1,10 @@
 {intro}
-<div class="landing-copy">
-  {copy}
+<div class="landing-layout">
+  <div class="landing-examples sc-needs" data-needs aria-labelledby="{id}">
+    {items}
+  </div>
+  <div class="service-note">
+    <p><strong>{team}</strong> {note}</p>
+    <a href="#faq-site-work">{link} {arrow}</a>
+  </div>
 </div>
-<div class="landing-examples sc-needs" data-needs aria-labelledby="{id}">
-  {items}
-</div>
-<p class="service-note">{note}</p>

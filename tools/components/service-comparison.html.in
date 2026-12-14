@@ -1,12 +1,12 @@
 {intro}
 <div class="assessment">
-  <div class="assessment-options">
+  <div class="assessment-inputs">
+    <h3>{criteria}</h3>
+    {inputs}
+  </div>
+  <div class="assessment-outcomes">
     <h3>{heading}</h3>
     {outcomes}
-    <details class="direct-work">
-      <summary>{criteria}{plus}</summary>
-      {inputs}
-    </details>
   </div>
   <div class="assessment-action">
     {closing}

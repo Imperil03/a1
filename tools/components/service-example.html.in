@@ -1,16 +1,19 @@
-<details{opened}>
+<details name="landing-example"{opened}>
   <summary>{heading}{plus}</summary>
   <div class="sc-solution" id="landing-solution-{number}">
     <p>{copy}</p>
     <figure class="landing-view sample-{view}">
-      <figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{caption}</figcaption>
+      <figcaption>
+        {caption}
+        <small>Условный пример</small>
+      </figcaption>
       <div class="sample-before">
-        <b>Было</b>
+        <b>До</b>
         {before}
         <span>{change_from}</span>
       </div>
       <div class="sample-after">
-        <b>Стало</b>
+        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
         {after}
         <span>{change_to}</span>
       </div>

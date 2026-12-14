@@ -194,6 +194,7 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     if name == 'contact':
         variant = 'blog' if page.startswith(BLOG_URL) else (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]
+        telegram_action = escape(content.get('action', 'Написать в Telegram'))
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
         if len(content['copy']) > 1:
             # В сетке под заголовком для текста выделена одна строка.
@@ -201,6 +202,8 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
         slots.update(
             source=' data-source-section="contact-title"' if spec is not None else '',
             contact_heading=escape(content.get('heading', 'Обсудим ваш проект?')),
+            telegram_action=telegram_action,
+            telegram_label=f' aria-label="{telegram_action} в Telegram" title="Telegram"' if 'action' in content else '',
             copy=copy,
             messenger=escape(content['messenger']))
     if name == 'cases':

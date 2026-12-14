@@ -514,7 +514,7 @@ class ServiceTests(TestCase):
         self.assertNotIn(' controls', opening)
         self.assertNotIn('showreel-control', opening)
         self.assertIn('href="#service-pricing-title"', opening)
-        self.assertEqual(page.stage_details, 7)
+        self.assertEqual(page.stage_details, 5)
         self.assertEqual(page.menu[:7], [
             'service-pricing-title', 'ads-evolution-title', 'service-tasks-title', 'service-quality-title',
             'service-landing-title', 'service-assessment-title', 'service-channels-title',
@@ -526,14 +526,14 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('class="sample-before"'), 4)
         self.assertEqual(source.count('class="sample-after"'), 4)
         assessment = spec['assessment']
-        self.assertEqual(len(assessment['criteria']['items']), 7)
+        self.assertEqual(len(assessment['criteria']['items']), 5)
         self.assertEqual(len(assessment['outcomes']['items']), 5)
         self.assertNotIn('data-service-map', source)
-        self.assertEqual(len(spec['faq']['items']), 8)
+        self.assertEqual(len(spec['faq']['items']), 9)
         self.assertIn('<dt>Отчёт без воды</dt><dd>Какая реклама дала заявки</dd>', opening)
         self.assertEqual([row['price'] for row in spec['pricing']['items']],
                          ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽/мес.', 'От 30 000 ₽'])
-        for i in range(1, 8):
+        for i in range(1, 6):
             self.assertIn('service-stage-' + str(i), page.ids)
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
             links = Page(path).links
@@ -544,6 +544,36 @@ class ServiceTests(TestCase):
             self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, Page(HOME, full).anchors)
             self.assertIn(anchor, page.ids)
             self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+
+    def test_advertising_landing_and_report(self):
+        spec = deepcopy(dict(services())[ADVERTISING])
+        source = read(ADVERTISING)
+        landing = source.split('data-source-section="service-landing-title"', 1)[1].split('</section>', 1)[0]
+        example = landing.split('id="landing-solution-4"', 1)[1].split('</details>', 1)[0]
+        before, after = example.split('class="sample-after"')
+        self.assertIn('Что обнаружили с помощью аналитики', before)
+        self.assertEqual(re.findall(r'class="sample-field">([^<]+)', before),
+                         ['Имя', 'Телефон', 'Электронная почта', 'Модель ноутбука', 'Описание проблемы'])
+        self.assertEqual(re.findall(r'class="sample-field">([^<]+)', after), ['Телефон', 'Модель ноутбука'])
+        self.assertIn('Узнать стоимость', after)
+        self.assertNotIn('<input', example)
+        self.assertGreater(landing.index('href="#faq-site-work"'), landing.rindex('</details>'))
+        self.assertIn('id="faq-site-work"', source)
+        self.assertEqual(source.count('class="step-result"'), 5)
+        self.assertEqual(source.count('class="channel-example '), 4)
+        report = source.split('data-source-section="service-reporting-title"', 1)[1].split('</section>', 1)[0]
+        visible, extra = report.split('<details', 1)
+        self.assertEqual(visible.count('<dt>'), 4)
+        self.assertIn('href="#service-quality-title"', visible)
+        self.assertEqual(extra.count('class="sc-checklist"'), 3)
+        self.assertEqual(extra.count('<li>'), 12)
+        self.assertIn('Обсудим рекламу вашего бизнеса?', source)
+        self.assertIn('aria-label="Обсудить рекламу в Telegram"', source)
+        # Пример в отчёте и исходная таблица должны использовать один бюджет.
+        spec['quality']['budget'] = 16000
+        updated = build_service(ADVERTISING, spec).split('class="monthly-example"', 1)[1].split('</figure>', 1)[0]
+        self.assertIn('16 000 ₽ ÷ 8 целевых заявок', updated.replace('\u00a0', ' '))
+        self.assertIn('2 000 ₽', updated.replace('\u00a0', ' '))
 
     def test_advertising_tasks(self):
         spec = deepcopy(dict(services())[ADVERTISING])

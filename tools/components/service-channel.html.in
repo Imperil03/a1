@@ -5,7 +5,15 @@
     <span class="channel-when">{situation}</span>
     {plus}
   </summary>
-  <div class="channel-copy">
-    {copy}{link}
+  <div class="channel-content">
+    <div class="channel-copy">
+      {copy}{link}
+    </div>
+    <figure class="channel-example channel-example--{kind}">
+      <figcaption><span>{context}</span>{context_icon}</figcaption>
+      <div>{picture}
+        <div><small>Пример объявления</small><strong>{title}</strong><span>{text}</span></div>
+      </div>
+    </figure>
   </div>
 </details>
