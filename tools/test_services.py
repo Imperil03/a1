@@ -1009,16 +1009,18 @@ class ServiceTests(TestCase):
         example = report['example']
         block = read(SEO).split('data-source-section="seo-reporting-title"', 1)[1].split('</section>', 1)[0]
         self.assertIn('Вы видите, <em>за что платите</em>', block)
-        self.assertEqual(len(report['intro']), 2)
+        self.assertEqual(len(report['intro']), 3)
         for paragraph in report['intro']:
             self.assertIn(f'<p>{escape(paragraph)}</p>', block)
         self.assertIn('Пример отчёта', block)
         self.assertIn('<time datetime="2026-07">Июль 2026</time>', block)
-        for removed in ('Данные условные', 'Кожа', 'estee', 'Calltouch', 'Яндекс', 'Посмотреть кейс',
+        self.assertIn('Стоматология · Имплантация зубов', block)
+        self.assertIn('Условные данные', block.split('<table', 1)[0])
+        for removed in ('Кожа', 'estee', 'Calltouch', 'Яндекс', 'Посмотреть кейс',
                         'href=', 'evidence-', 'sc-rank', '<details', '<button'):
             self.assertNotIn(removed, block)
         self.assertEqual(re.findall(r'<th scope="col">([^<]+)</th>', block),
-                         ['Показатель', 'Июнь', 'Июль', 'Рост'])
+                         ['Показатель', 'Июнь', 'Июль', 'Динамика'])
         rows = re.findall(r'<tr>(.*?)</tr>', block.split('<tbody>')[1], re.S)
         expected = [('Обращения из поиска', '75', '96', '+28%'),
                     ('Переходы из поиска', '2 000', '2 400', '+20%'),
@@ -1027,13 +1029,17 @@ class ServiceTests(TestCase):
             self.assertIn(f'<th scope="row">{label}</th>', row)
             self.assertEqual(re.findall(r'<span [^>]*>([^<]*)</span>', row), [previous, current])
             self.assertIn(f'<td>{growth}</td>', row)
-        self.assertIn('Что сделали', block)
+        self.assertEqual(re.findall(r'<h4>(.*?)</h4>', block),
+                         ['Что сделали', 'Что изменилось', 'План на август'])
         self.assertEqual(block.count('<li>'), 3)
         for task in example['work']['items']:
             self.assertIn(f'<span>{escape(task)}</span>', block)
-        self.assertIn('План на август', block)
+        self.assertIn(escape(example['summary']['copy']), block)
+        leads, visits = example['metrics'][:2]
+        self.assertIn(f'на {leads["current"] - leads["previous"]} обращение из поиска больше', block)
+        self.assertGreater(leads['current'] / leads['previous'], visits['current'] / visits['previous'])
         self.assertIn(escape(example['plan']['copy']), block)
-        self.assertLess(block.index('sc-report-work'), block.index('sc-report-plan'))
+        self.assertIn('Проверим, стали ли посетители чаще отправлять форму записи с телефона.', block)
 
     def test_seo_report_calculates_months_and_growth(self):
         spec = deepcopy(dict(services())[SEO])

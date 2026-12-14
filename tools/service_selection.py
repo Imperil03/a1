@@ -248,7 +248,7 @@ def report_row(metric):
 
 def report(section, heading_id, root):
     example = section['example']
-    work, plan = example['work'], example['plan']
+    work, summary, plan = example['work'], example['summary'], example['plan']
     if not example['metrics'] or not work['items']:
         raise ValueError('Для примера отчёта нужны показатели и выполненные работы')
     months = ('Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
@@ -256,9 +256,11 @@ def report(section, heading_id, root):
     period = date.fromisoformat(example['period'] + '-01')
     return component('service-seo-report', intro=heading(section, heading_id),
                      title=esc(example['title']), period=period.strftime('%Y-%m'), year=period.year,
+                     subject=esc(example['subject']), note=esc(example['note']),
                      previous_month=months[period.month - 2], month=months[period.month - 1],
                      comparison=esc(example['comparison']), metric_heading=esc(example['metric_heading']),
                      growth_heading=esc(example['growth_heading']),
                      rows=lines([report_row(metric) for metric in example['metrics']], 8),
                      work_title=esc(work['title']), changes=checklist(work['items']),
+                     summary_title=esc(summary['title']), summary_copy=esc(summary['copy']),
                      plan_title=esc(plan['title']), plan_copy=esc(plan['copy']))

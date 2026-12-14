@@ -1,9 +1,13 @@
 {intro}
 <div class="sc-report-stack">
-  <article class="sc-report-sheet" aria-labelledby="seo-report-example">
+  <article class="sc-report-sheet" aria-labelledby="seo-report-example" aria-describedby="seo-report-context">
     <div class="sc-report-period">
       <h3 id="seo-report-example">{title}</h3>
       <time datetime="{period}">{month} {year}</time>
+    </div>
+    <div class="sc-report-context" id="seo-report-context">
+      <span>{subject}</span>
+      <span>{note}</span>
     </div>
     <table class="sc-report-table" aria-label="{comparison}" data-seo-reveal>
       <thead>
@@ -21,6 +25,10 @@
     <div class="sc-report-work">
       <h4>{work_title}</h4>
       {changes}
+    </div>
+    <div class="sc-report-summary">
+      <h4>{summary_title}</h4>
+      <p>{summary_copy}</p>
     </div>
     <div class="sc-report-plan">
       <h4>{plan_title}</h4>

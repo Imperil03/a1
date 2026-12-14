@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="../assets/css/service.css?v=2d7badbadb">
     <link rel="stylesheet" href="../assets/css/service-implementation.css?v=eb37b6bf81">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=acdba34f6d">
-    <link rel="stylesheet" href="../assets/css/service-seo.css?v=0baf9bd81c">
+    <link rel="stylesheet" href="../assets/css/service-seo.css?v=a0a25c1faa">
     <link rel="stylesheet" href="../assets/css/service-variants-extra.css?v=0cfe8b09fe">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
@@ -623,13 +623,17 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="seo-reporting-title">Вы видите, <em>за что платите</em></h2>
-              <div class="sc-intro-copy"><p>Каждый месяц показываем, что сделали и как изменились позиции сайта и посещаемость.</p><p>Обсуждаем результаты и вместе решаем, что делать дальше.</p></div>
+              <div class="sc-intro-copy"><p>Каждый месяц показываем, какие работы выполнили, зачем они были нужны и как изменились результаты продвижения.</p><p>В отчёте отражаем динамику позиций и посещаемости по отдельным направлениям вашего бизнеса, а при настроенной аналитике — количество звонков, заявок и заказов из поиска.</p><p>Предлагаем план работ на следующий месяц, объясняем, почему выбрали именно эти задачи, и согласовываем его с вами.</p></div>
             </header>
             <div class="sc-report-stack">
-              <article class="sc-report-sheet" aria-labelledby="seo-report-example">
+              <article class="sc-report-sheet" aria-labelledby="seo-report-example" aria-describedby="seo-report-context">
                 <div class="sc-report-period">
                   <h3 id="seo-report-example">Пример отчёта</h3>
                   <time datetime="2026-07">Июль 2026</time>
+                </div>
+                <div class="sc-report-context" id="seo-report-context">
+                  <span>Стоматология · Имплантация зубов</span>
+                  <span>Условные данные</span>
                 </div>
                 <table class="sc-report-table" aria-label="Изменение показателей за месяц" data-seo-reveal>
                   <thead>
@@ -637,7 +641,7 @@
                       <th scope="col">Показатель</th>
                       <th scope="col">Июнь</th>
                       <th scope="col">Июль</th>
-                      <th scope="col">Рост</th>
+                      <th scope="col">Динамика</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -663,11 +667,15 @@
                 </table>
                 <div class="sc-report-work">
                   <h4>Что сделали</h4>
-                  <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Уточнили заголовки страниц</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Сжали фотографии на сайте</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Упростили форму заявки</span></li></ul>
+                  <ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Указали стоимость имплантации и состав услуги</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Добавили примеры работ и ответы на частые вопросы</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Упростили форму записи на консультацию</span></li></ul>
+                </div>
+                <div class="sc-report-summary">
+                  <h4>Что изменилось</h4>
+                  <p>В июле клиника получила на 21 обращение из поиска больше. Количество обращений росло быстрее посещаемости сайта.</p>
                 </div>
                 <div class="sc-report-plan">
                   <h4>План на август</h4>
-                  <p>Проверим, стало ли больше заявок после упрощения формы.</p>
+                  <p>Проверим, стали ли посетители чаще отправлять форму записи с телефона. Если изменение окажется эффективным, внедрим короткую форму на других страницах услуг.</p>
                 </div>
               </article>
             </div>
