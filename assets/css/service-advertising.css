@@ -37,14 +37,22 @@
 .service-content .service-formats .service-content__title,
 .service-content .service-reporting .service-content__title { max-width: none; text-wrap: balance; }
 /* Два периода на одной шкале. На мобильном стрелка указывает вниз. */
-.service-evolution .sc-intro-copy p:first-child {
+.service-evolution .sc-intro-copy strong {
   color: var(--ink);
-  font-weight: 560;
+  font-weight: 600;
+  font-size: var(--type-item-title);
+  letter-spacing: -.023em;
+}
+.service-evolution .sc-intro-copy p + p { margin-top: .5em; }
+.service-evolution .sc-service-section-intro .sc-intro-copy { max-width: 82ch; }
+.direct-takeaway {
+  max-width: 78ch;
+  color: var(--ink);
   font-size: var(--type-emphasis);
   letter-spacing: -.018em;
+  line-height: 1.42;
 }
-.service-evolution .sc-intro-copy p + p { margin-top: .36em; }
-.service-evolution .sc-service-section-intro .sc-intro-copy { max-width: 70ch; }
+.direct-takeaway strong { color: var(--sc-accent); font-weight: 590; }
 .direct-timeline {
   --era-gutter: clamp(24px, 2.45 * var(--layout-vw), 48px);
   --era-arrow: clamp(46px, 4.1 * var(--layout-vw), 78px);
@@ -116,12 +124,6 @@
   letter-spacing: -.032em;
   text-wrap: pretty;
 }
-.direct-method > p {
-  margin-top: var(--section-lead-gap);
-  max-width: 78ch;
-  font-size: var(--sc-lead);
-}
-.direct-method > p strong { color: var(--ink); font-weight: 620; }
 .direct-actions {
   --answer-offset: clamp(42px, 3.6 * var(--layout-vw), 64px);
   margin-top: var(--sc-panel-gap);

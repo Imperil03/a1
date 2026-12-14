@@ -513,6 +513,14 @@ class ServiceTests(TestCase):
         block = block.split('data-source-section="service-tasks-title"', 1)[0]
         self.assertNotIn('name="direct-goal"', block)
         self.assertNotIn('мастерск', block)
+        opening = block.split('<div class="direct-timeline">', 1)[0]
+        self.assertIn(f'<strong>{escape(section["lead"])}</strong>', opening)
+        self.assertIn(escape(section['intro']), opening)
+        for phrase in section['highlights']:
+            self.assertIn(f'<strong>{escape(phrase)}</strong>', opening)
+        statement = escape(section['takeaway'])
+        self.assertIn(statement, opening.replace('<strong>', '').replace('</strong>', ''))
+        self.assertEqual(block.replace('<strong>', '').replace('</strong>', '').count(statement), 1)
         self.assertLess(block.index('<h3>Раньше</h3>'), block.index('<h3>Сегодня</h3>'))
         for period in section['periods']:
             self.assertIn(escape(period['copy']), block)

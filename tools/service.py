@@ -230,12 +230,14 @@ def evolution(section, heading_id, root):
                          heading=esc(item['heading']), copy=esc(item['copy']),
                          why=esc(item['why']), arrow=selection.ARROW, plus=selection.PLUS)
                for item in section['items']]
-    highlight = esc(section['highlight'])
-    takeaway = esc(section['takeaway']).replace(highlight, f'<strong>{highlight}</strong>', 1)
-    return component('service-evolution', intro=selection.heading(section, heading_id),
+    takeaway = esc(section['takeaway'])
+    for phrase in section['highlights']:
+        highlight = esc(phrase)
+        takeaway = takeaway.replace(highlight, f'<strong>{highlight}</strong>', 1)
+    return component('service-evolution', heading=section_heading(section, heading_id),
+                     lead=esc(section['lead']), intro=esc(section['intro']), takeaway=takeaway,
                      periods='\n'.join(periods), arrow=selection.ARROW,
-                     subheading=esc(section['subheading']), takeaway=takeaway,
-                     actions='\n'.join(actions))
+                     subheading=esc(section['subheading']), actions='\n'.join(actions))
 
 
 def tasks(section, heading_id, root):

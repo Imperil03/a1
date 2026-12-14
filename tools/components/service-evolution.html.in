@@ -1,11 +1,17 @@
-{intro}
+<header class="sc-service-section-intro">
+  {heading}
+  <div class="sc-intro-copy">
+    <p><strong>{lead}</strong></p>
+    <p>{intro}</p>
+  </div>
+  <p class="direct-takeaway">{takeaway}</p>
+</header>
 <div class="direct-timeline">
   {periods}
   <span class="direct-transition" aria-hidden="true">{arrow}</span>
 </div>
 <div class="direct-method">
   <h3>{subheading}</h3>
-  <p>{takeaway}</p>
   <div class="direct-actions">
     {actions}
   </div>
