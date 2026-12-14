@@ -1,5 +1,4 @@
 /* Для длинного предложения факты продолжают обе колонки под роликом. */
-.service-page .service-opening--compact .hero-copy { margin-top: clamp(20px, 1.85 * var(--layout-vw), 36px); }
 .service-page .service-opening--compact .hero-description { max-width: 70ch; text-wrap: pretty; }
 .service-page .service-opening--compact .hero-facts {
   grid-column: 1 / -1;
