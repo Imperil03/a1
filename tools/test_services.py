@@ -830,7 +830,7 @@ class ServiceTests(TestCase):
         self.assertEqual(page.hero['hero-statement'], ('h1', None))
         self.assertIn('<h1 class="hero-statement" id="service-hero-title">'
                       '<span class="type-line type-line--accent">SEO-продвижение</span> '
-                      '<span class="type-line">с фокусом на заявки и продажи</span></h1>', source)
+                      '<span class="type-line">с фокусом на заявки</span></h1>', source)
         opening = source.split('<section class="service-opening', 1)[1].split('</section>', 1)[0]
         self.assertIn('muted loop playsinline', opening)
         self.assertNotIn(' controls', opening)
