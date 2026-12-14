@@ -6,13 +6,16 @@
   const video = head.closest('.hero-reel-slot').querySelector('video');
   const lens = head.querySelector('canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const context = lens.getContext('2d');
-  const poster = new Image();
+  let context, poster;
   let switchSide = false, animation = null, frame = 0;
 
   function magnify() {
     const glass = lens.getBoundingClientRect();
     const box = video.getBoundingClientRect();
+    if (video.readyState < 2 && !poster) {
+      poster = new Image();
+      poster.src = video.poster;
+    }
     const source = video.readyState >= 2 ? video : poster;
     const width = source.videoWidth || source.naturalWidth;
     const height = source.videoHeight || source.naturalHeight;
@@ -48,7 +51,6 @@
   }
 
   async function inspect() {
-    if (video.readyState < 2 && !poster.src) poster.src = video.poster;
     await move([[0,21,5,1,0], [0,-4,-6,1.02,1]], 250);
     head.classList.add('is-inspecting');
     frame = requestAnimationFrame(magnify);
@@ -72,7 +74,9 @@
   head.disabled = false;
   head.addEventListener('click', async () => {
     if (animation) return;
-    if (reduced.matches || !head.animate || !context) {
+    // Ресурсы лупы нужны только при первом запуске анимации.
+    if (!reduced.matches && head.animate) context ??= lens.getContext('2d');
+    if (reduced.matches || !context) {
       head.classList.toggle('is-left');
       return;
     }

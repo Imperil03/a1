@@ -94,6 +94,7 @@
       light.setAttribute('stroke', '#fffcfa');
       light.setAttribute('pathLength', '1');
       light.setAttribute('stroke-dasharray', '.16 1.1');
+      light.style.opacity = 0;
       path.parentNode.append(light);
       return {
         path, light, visitor: visitors[i], normal: path.getAttribute('d'),
@@ -103,13 +104,14 @@
     });
 
     let flight = null, restTimer;
-    let dx = 0, dy = 0, px = 0, py = 0;
+    let pointer = null, dx = 0, dy = 0, px = 0, py = 0;
     let visible = !('IntersectionObserver' in window);
     let elapsed = 0, last = 0, frame;
     const clamp = value => Math.max(0, Math.min(1, value));
     const ease = t => t * t * (3 - 2 * t);
 
     function land() {
+      if (!flight) return;
       clearTimeout(restTimer);
       flight = null;
       guest.setAttribute('opacity', 0);
@@ -132,22 +134,30 @@
       const extra = compact.matches ? 40 : 0;
       map.setAttribute('viewBox', '0 0 640 ' + (520 + extra));
       pages.setAttribute('transform', 'translate(0 ' + extra + ')');
+      // Размер схемы нужен сразу для переходов по якорям, длины кривых — при показе.
       for (const route of routes) {
         const curve = extra ? route.path.dataset.tall : route.normal;
         route.path.setAttribute('d', curve);
         route.light.setAttribute('d', curve);
+        route.length = null;
       }
-      for (const route of routes) route.length = route.path.getTotalLength();
       sync();
     }
 
     function draw(still) {
       const pulse = [0, 0, 0];
+      if (pointer) {
+        const r = figure.getBoundingClientRect();
+        dx = (pointer.clientX - r.left) / r.width * 2 - 1;
+        dy = (pointer.clientY - r.top) / r.height * 2 - 1;
+        pointer = null;
+      }
       px += (dx - px) * .075;
       py += (dy - py) * .075;
       // Сначала читаем геометрию, затем применяем все трансформации одним проходом.
       const interval = 3000;
       for (const route of routes) {
+        route.length ??= route.path.getTotalLength();
         const age = elapsed - route.delay;
         const phase = still ? route.still : clamp(((age + 2 * interval) % interval) / (interval * .79));
         route.phase = phase;
@@ -156,6 +166,7 @@
           ? route.path.getPointAtLength(route.length * (.09 + .84 * phase))
           : null;
       }
+      if (flight) fly(still);
       for (const {page, visitor, light, phase, shown, point} of routes) {
         if (point) visitor.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') scale(1.05)');
         visitor.style.opacity = point ? Math.min(1, phase * 10, (1 - phase) * 10) : 0;
@@ -166,7 +177,6 @@
           pulse[page] = Math.max(pulse[page], arrival);
         }
       }
-      if (flight) fly(still);
       cards.forEach(({card, edge}, i) => {
         const depth = i === 1 ? 1 : -.47;
         const x = 112 + i * 208 + (still ? 0 : px * depth * 5);
@@ -190,10 +200,11 @@
     function sync() {
       cancelAnimationFrame(frame);
       land();
+      pointer = null;
       last = 0;
-      const animate = visible && !document.hidden && !reduced.matches;
-      draw(!animate);
-      if (animate) frame = requestAnimationFrame(tick);
+      if (!visible || document.hidden) return;
+      if (reduced.matches) draw(true);
+      else frame = requestAnimationFrame(tick);
     }
 
     sources.forEach((button, i) => {
@@ -215,12 +226,9 @@
       });
     });
     figure.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || reduced.matches) return;
-      const r = figure.getBoundingClientRect();
-      dx = (event.clientX - r.left) / r.width * 2 - 1;
-      dy = (event.clientY - r.top) / r.height * 2 - 1;
+      if (event.pointerType === 'mouse' && !reduced.matches) pointer = event;
     });
-    figure.addEventListener('pointerleave', () => { dx = dy = 0; });
+    figure.addEventListener('pointerleave', () => { pointer = null; dx = dy = 0; });
     layout();
     compact.addEventListener('change', layout);
     reduced.addEventListener('change', sync);
