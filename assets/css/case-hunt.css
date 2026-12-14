@@ -221,7 +221,7 @@
   .hunt-score { font-size: 16px; }
 }
 
-/* Финал игры с прямой ссылкой на аудит в Telegram. */
+/* Финал игры с прямой ссылкой на аудит. */
 .case-hunt:not([data-stage]) :is(.hunt-ending, .hunt-buddy),
 .case-hunt[data-stage] :is(.hunt-title, #hunt-message, .hunt-runner, .hunt-trace) {
   display: none;

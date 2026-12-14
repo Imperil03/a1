@@ -1,7 +1,6 @@
 """Статический прайс A1. Все суммы и описания доступны без JavaScript."""
 from html import escape
 from textwrap import indent
-from urllib.parse import quote
 
 from assembly import (ADVERTISING_URL, DEVELOPMENT_URL, LINK_ARROW, MARKETING_URL, PRICES,
                       SEO_URL, breadcrumbs, component, data, prefix)
@@ -62,11 +61,11 @@ def section_html(section, spec):
 
     if section.get('note'):
         lines.append(f'  <p class="price-note">{escape(section["note"])}</p>')
-    draft = spec['draft'].format(title=section['title'])
-    url = escape(spec['telegram'] + '?text=' + quote(draft, safe=''))
+    url = escape(data('components/offices')['max'])
     lines.extend([
         f'  <a class="button button-primary price-action cta-motion" data-cta-arrow="diagonal" '
-        f'href="{url}" target="_blank" rel="noopener noreferrer">',
+        f'href="{url}" target="_blank" rel="noopener noreferrer" '
+        f'aria-label="{escape(section["action"])} — написать Эдуарду Буторину в MAX">',
         f'    <span class="cta-motion__label">{escape(section["action"])}</span>'
         f'<span class="cta-motion__arrow" aria-hidden="true">{LINK_ARROW}</span>',
         '  </a>',

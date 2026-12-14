@@ -14,8 +14,8 @@
           </figcaption>
         </figure>
         <div class="contact-actions">
-          <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="{telegram}" rel="noopener" target="_blank"{telegram_label}><span class="cta-motion__label">{telegram_action}</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
-          <a class="button button-light" href="{max}" rel="noopener" target="_blank">{messenger}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+          <a class="button button-primary cta-motion" data-cta-arrow="diagonal" href="{max}" rel="noopener noreferrer" target="_blank"{max_label}><span class="cta-motion__label">{max_action}</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></span></a>
+          <a class="button button-light" href="{telegram}" rel="noopener noreferrer" target="_blank" aria-label="Написать Эдуарду Буторину в Telegram">Telegram<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
           <a class="button button-light" href="tel:{phone}">Позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
         </div>
       </div>

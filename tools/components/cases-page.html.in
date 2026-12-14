@@ -64,7 +64,7 @@
           <div class="hunt-ending">
             <h2 id="hunt-question" tabindex="-1">Кажется, мы потеряли клиента</h2>
             <p id="hunt-reason">Хорошо, что это всего лишь игра. Проверьте, насколько легко оставить заявку на вашем сайте.</p>
-            <a class="button button-primary hunt-contact" href="{audit_url}" target="_blank" rel="noopener noreferrer" aria-label="Получить бесплатный аудит в Telegram">
+            <a class="button button-primary hunt-contact" href="{audit_url}" target="_blank" rel="noopener noreferrer" aria-label="Получить бесплатный аудит в MAX">
               Получить бесплатный аудит
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a>

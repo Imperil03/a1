@@ -10,7 +10,7 @@ import re
 import blog
 import cases
 from assembly import (ABOUT, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
-                      HOME, PRICES, REVIEWS, REVIEWS_URL, ROOT, read, services)
+                      HOME, PRICES, REVIEWS, REVIEWS_URL, ROOT, data, read, services)
 
 BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
@@ -118,6 +118,8 @@ def svg_ids(path):
 
 
 def inspect(pages):
+    contacts = data('components/offices')
+    messengers = {contacts['max'], contacts['telegram']}
     for name in DESIGNED - pages.keys():
         yield f'{name} — нет собранной страницы'
     references = set()
@@ -172,6 +174,9 @@ def inspect(pages):
 
     for name, link in sorted(references):
         if not link.startswith(BASE):
+            url = urlsplit(link)
+            if url.hostname in ('max.ru', 't.me', 'telegram.me') and link not in messengers:
+                yield f'{name} — ссылка на мессенджер не совпадает с контактами A1'
             continue
         parts = urlsplit(link[len(BASE):])
         path = unquote(parts.path)

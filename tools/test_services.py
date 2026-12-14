@@ -17,7 +17,7 @@ import reviews
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
-from check_site import BASE, CASE_DETAILS, DESIGNED, SERVICES, Page
+from check_site import BASE, CASE_DETAILS, DESIGNED, PAGES, SERVICES, Page
 from service import sections_for
 
 # site — также имя встроенного модуля Python.
@@ -460,6 +460,33 @@ class ServiceTests(TestCase):
         self.assertEqual(prototype.navigation(path, 'header').count(href), 2)
         self.assertEqual(prototype.navigation(path, 'footer').count(href), 1)
 
+    def test_public_contacts(self):
+        info = data('components/offices')
+        self.assertTrue(info['max'].startswith('https://max.ru/u/'))
+        self.assertEqual(info['telegram'], 'https://t.me/EduardButorin')
+        phones = {info['phone'], *(o['phone'] for o in info['offices'].values() if 'phone' in o)}
+        messengers = re.compile(r'<a\b([^>]*href="https://(?:t\.me|telegram\.me|max\.ru)/[^"]+"[^>]*)>(.*?)</a>', re.S)
+        for path in PAGES:
+            with self.subTest(path=path):
+                html = read(path)
+                self.assertNotRegex(html, r'00-00-00|hello@a1-reklama\.ru|Университетская, 25|Республики, 61')
+                for phone in re.findall(r'href="tel:([^"]+)"', html):
+                    if path in (CONTACTS, 'prototype/kontakty/index.html') and phone in ('+73462758252', '+73462604516'):
+                        continue  # Бухгалтерия и реквизиты.
+                    self.assertIn(phone, phones)
+                for tag, label in messengers.findall(html):
+                    href = re.search(r'href="([^"]+)"', tag)[1]
+                    channel = 'telegram' if 'Telegram' in re.sub('<[^>]+>', '', label) else 'max'
+                    self.assertEqual(href, info[channel])
+                    if 'primary' in tag:
+                        self.assertEqual(channel, 'max')
+                if path in DESIGNED:
+                    footer = html.split('<footer ', 1)[1]
+                    self.assertIn(f'mailto:{info["email"]}', footer)
+                    self.assertIn(f'tel:{info["offices"]["surgut"]["phone"]}', footer)
+                    self.assertIn(f'tel:{info["phone"]}', footer)
+                    self.assertLess(footer.index(info['max']), footer.index(info['telegram']))
+
     def test_shared_contact_and_home_clients(self):
         source = read(HOME)
         self.assertIn('class="client-grid clients-marquee__list" aria-label="Клиенты"', source)
@@ -473,6 +500,9 @@ class ServiceTests(TestCase):
                 self.assertNotIn('contact-dialogue-01.webp', contact)
                 self.assertNotIn('contact-conversation', contact)
                 self.assertEqual(contact.count('<a '), 3)
+                info = data('components/offices')
+                self.assertEqual(re.findall(r'href="([^"]+)"', contact),
+                                 [info['max'], info['telegram'], 'tel:' + info['phone']])
 
     def test_home_assets(self):
         """Вне общего блока ресурсов у главной нет дополнительных подключений."""
@@ -685,10 +715,11 @@ class ServiceTests(TestCase):
         self.assertNotIn('Уточнить стоимость', source)
         self.assertNotIn('Найти услугу', source)
         self.assertNotIn('price-closing', source)
-        requests = [urlsplit(link) for link in page.links if link.startswith(spec['telegram'] + '?')]
-        self.assertEqual(len(requests), len(sections))
-        for link, section in zip(requests, sections):
-            self.assertEqual(parse_qs(link.query), {'text': [spec['draft'].format(title=section['title'])]})
+        self.assertNotIn('telegram', spec)
+        for section in sections:
+            part = source.split(f'id="price-{section["id"]}"', 1)[1].split('</section>', 1)[0]
+            links = re.findall(r'<a class="[^"]*price-action[^"]*"[^>]*href="([^"]+)"', part)
+            self.assertEqual(links, [data('components/offices')['max']])
         self.assertLess(source.index('id="price-factors-title"'), source.index('id="contact-title"'))
         self.assertIn('data-contact-layout="dialogue"', source)
         self.assertNotIn('Рассчитать стоимость проекта', source)
@@ -878,7 +909,7 @@ class ServiceTests(TestCase):
         self.assertEqual(re.findall(r'<p class="contact-copy">(.*?)</p>', contact), [
             'Обсудим ваши задачи, оценим возможности рекламы и сориентируем по бюджету.'
         ])
-        self.assertIn('aria-label="Обсудить рекламу в Telegram"', contact)
+        self.assertIn('aria-label="Обсудить рекламу в MAX"', contact)
 
     def test_advertising_report(self):
         source = read(ADVERTISING)
@@ -1573,6 +1604,11 @@ class ServiceTests(TestCase):
         self.assertNotIn('КПП', source.split('<section id="all-requisites"')[0])
         for href in ('tel:' + info['phone'], 'mailto:' + info['email'], info['telegram'], info['max']):
             self.assertIn(href, page.links)
+        actions = source.split('class="channel-actions"', 1)[1].split('</div>', 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', actions), [info['max'], info['telegram'], 'tel:' + info['phone']])
+        quick = source.split('class="contacts-quick"', 1)[1].split('</div>', 1)[0]
+        self.assertIn(f'href="{info["max"]}"', quick)
+        self.assertNotIn(info['telegram'], quick)
         self.assertIn('mailto:hr@a1-reklama.ru?subject=', source)
         billing = source.split('id="documents-title"', 1)[1].split('</section>', 1)[0]
         self.assertLess(billing.index('href="tel:'), billing.index('href="mailto:'))
@@ -1646,10 +1682,10 @@ class ServiceTests(TestCase):
         self.assertNotIn('hunt-tidy', game)
         self.assertNotIn('hunt-ready', game)
         audit_link, = Page(CASES, game).links
-        audit = urlsplit(audit_link)
-        self.assertEqual(audit._replace(query='').geturl(), data('components/offices')['telegram'])
-        self.assertEqual(parse_qs(audit.query), {'text': [collection['audit_draft']]})
-        self.assertIn('бесплатный аудит сайта', collection['audit_draft'])
+        self.assertEqual(audit_link, data('components/offices')['max'])
+        pitch = read(cases.DEMO_PAGE).split('class="case-conversion"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('Обсудить в MAX', pitch)
+        self.assertIn(f'href="{audit_link}"', pitch)
         self.assertNotIn('<img', game)
         self.assertNotIn('<video', game)
         self.assertNotIn('Чей результат?', catalog)

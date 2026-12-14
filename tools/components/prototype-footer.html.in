@@ -43,14 +43,14 @@
         <div>
           <a class="office-title" href="{contacts}#map-surgut">Сургут</a>
           <address>
-            <a href="tel:{surgut}">{surgut_label}</a>
+            <a href="tel:{surgut_phone}">{surgut_phone_label}</a>
             <span>{surgut_office}</span>
           </address>
         </div>
         <div>
           <a class="office-title" href="{contacts}#map-tyumen">Тюмень</a>
           <address>
-            <a href="tel:{tyumen}">{tyumen_label}</a>
+            <a href="tel:{tyumen_phone}">{tyumen_phone_label}</a>
             <span>{tyumen_office}</span>
           </address>
         </div>

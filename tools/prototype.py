@@ -1,11 +1,11 @@
-"""Общая навигация прежнего шаблона. Сохраняет исходные контакты и активные пункты."""
+"""Общая навигация прежнего шаблона с актуальными контактами агентства."""
 from functools import lru_cache
 from textwrap import indent
 import re
 
 from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL,
                       FULL_SERVICE_MENU, MARKETING_URL, PRICES_URL, REVIEWS_URL, ROOT, SEO_URL,
-                      component, data, read, replace, service_menu_links, services, stamp)
+                      component, office_data, read, replace, service_menu_links, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -37,12 +37,10 @@ def navigation(page, name, *, full_menu=FULL_SERVICE_MENU):
     route = page.removeprefix('prototype/').removesuffix('index.html')
     if route.startswith(('blog/', 'cases/')):
         route = route.split('/')[0] + '/'
-    contacts = route == 'kontakty/'
     motion = route == 'razrabotka-sajtov/'
-    slots = data('components/prototype-contacts')['contacts' if contacts else 'default']
     label = '<span class="cta-motion__label">{}</span>' if motion else '{}'
     fields = dict(
-        **slots, contacts='../' + CONTACTS_URL, careers='../' + CAREERS_URL,
+        **office_data(), contacts='../' + CONTACTS_URL, careers='../' + CAREERS_URL,
         reviews='../' + REVIEWS_URL,
         marketing='../' + MARKETING_URL,
         seo='../' + SEO_URL,
@@ -97,6 +95,7 @@ def shared_text_styles():
 
 def pages(*, exclude=()):
     styles = shared_text_styles()
+    contacts = office_data()
     yield 'prototype/styles.css', styles
     for file in sorted((ROOT / 'prototype').rglob('index.html')):
         page = file.relative_to(ROOT).as_posix()
@@ -112,6 +111,12 @@ def pages(*, exclude=()):
             start_pos = html.index(start)
             end_pos = html.index(end, start_pos) + len(end)
             html = html[:start_pos] + navigation(page, name) + html[end_pos:]
+        # Собственные кнопки старых страниц используют тот же справочник, что и прайс.
+        html = re.sub(r'(data-a1-messenger="(max|telegram)" href=")[^"]*"',
+                      lambda m: f'{m[1]}{contacts[m[2]]}"', html)
+        html = re.sub(r'<a data-a1-call href="tel:[^"]+" aria-label="[^"]+">',
+                      f'<a data-a1-call href="tel:{contacts["phone"]}" aria-label="Позвонить: {contacts["phone_label"]}">',
+                      html)
         # Вне шапки и подвала остались мобильные ссылки «Обсудить проект».
         html = html.replace('href="kontakty/"', f'href="../{CONTACTS_URL}#channels"')
         # В карточках услуг тоже есть ссылки на те же планируемые подразделы.

@@ -1,6 +1,5 @@
 """Демонстрационная история «12 у озера» для общей страницы проекта."""
 from html import escape as e
-from urllib.parse import quote
 
 from assembly import CASES_URL, LINK_ARROW, ZOOM, component, data, prefix, version
 from cases import DEMO_PAGE, render_page
@@ -320,11 +319,9 @@ def render(assets, shared):
         text('Полученную сумму можно сравнить с расходами на привлечение и обслуживание прямых броней. Важно учесть и комиссии за онлайн-оплату, и стоимость сервиса бронирования.'))
 
 
-    message = 'Здравствуйте! Хочу обсудить прямые бронирования на сайте своего отеля. Ссылка на сайт — '
-    dest = data('components/offices')['telegram'] + '?text=' + quote(message, safe='')
     story = component('case-story', highlights=highlights(now, saved), comparison=comparison(old, now),
                       links=lines(links), chapters=lines(chapters), pitch=e(d['pitch']),
-                      contact_url=e(dest), arrow=LINK_ARROW)
+                      contact_url=e(data('components/offices')['max']), arrow=LINK_ARROW)
     accent, text_part = map(e, d['headline'])
     return render_page(DEMO_PAGE, assets, shared, project=d, theme=' lake-study',
                        headline=f'<em>{accent}</em> {text_part}', intro=d['intro'],

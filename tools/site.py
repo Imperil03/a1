@@ -16,7 +16,7 @@ import service
 import team
 from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       DEVELOPMENT, DEVELOPMENT_URL, FULL_SERVICE_MENU, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
-                      REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, breadcrumbs, component, data, prefix, read, replace,
+                      REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, breadcrumbs, component, data, office_data, prefix, read, replace,
                       run, service_menu_links, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
@@ -135,15 +135,6 @@ def video_control(label, described_by=None):
         description=f' aria-describedby="{escape(described_by)}"' if described_by else '')
 
 
-def office_data():
-    info = data('components/offices')
-    slots = {key: escape(value) for key, value in info.items() if key != 'offices'}
-    for slug, office in info['offices'].items():
-        address = office['address']
-        slots[slug + '_office'] = escape(', '.join(filter(None, (address, office.get('details')))))
-    return slots
-
-
 def city_illustration(root, slug):
     path = f'assets/contacts/city-{slug}.webp'
     return f'{root}{path}?v={version(path)}'
@@ -199,7 +190,7 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     if name == 'contact':
         variant = 'blog' if page.startswith(BLOG_URL) else (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]
-        telegram_action = escape(content.get('action', 'Написать в Telegram'))
+        max_action = escape(content.get('action', 'Написать в MAX'))
         copy = ''.join(f'<p class="contact-copy">{escape(p)}</p>' for p in content['copy'])
         if len(content['copy']) > 1:
             # В сетке под заголовком для текста выделена одна строка.
@@ -207,10 +198,9 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
         slots.update(
             source=' data-source-section="contact-title"' if spec is not None else '',
             contact_heading=escape(content.get('heading', 'Обсудим ваш проект?')),
-            telegram_action=telegram_action,
-            telegram_label=f' aria-label="{telegram_action} в Telegram" title="Telegram"' if 'action' in content else '',
-            copy=copy,
-            messenger=escape(content['messenger']))
+            max_action=max_action,
+            max_label=f' aria-label="{max_action} в MAX" title="MAX"' if 'action' in content else '',
+            copy=copy)
     if name == 'cases':
         anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
@@ -324,8 +314,7 @@ def build_contacts():
         cards.append(card.format(
             slug=slug, city=city, address=address, address_lines=',&#10;'.join(lines),
             illustration=city_illustration(root, slug),
-            phone=escape(office.get('phone', info['phone'])),
-            phone_label=escape(office.get('phone_label', info['phone_label']))))
+            phone=fields[slug + '_phone'], phone_label=fields[slug + '_phone_label']))
         maps.append(widget.format(slug=slug, city=city, address=address,
                                   map_data=map_widget_data(office['point'], city, address)))
     return component(

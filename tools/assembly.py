@@ -75,6 +75,17 @@ def data(path):
     return json.loads(read('tools/' + path + '.json'), object_pairs_hook=unique_keys)
 
 
+def office_data():
+    """Контакты для обеих тем. У офиса без отдельного номера показываем общий телефон."""
+    info = data('components/offices')
+    slots = {key: escape(value) for key, value in info.items() if key != 'offices'}
+    for slug, office in info['offices'].items():
+        slots[slug + '_office'] = escape(', '.join(filter(None, (office['address'], office.get('details')))))
+        for field in ('phone', 'phone_label'):
+            slots[f'{slug}_{field}'] = escape(office.get(field, info[field]))
+    return slots
+
+
 def services():
     """Путь JSON относительно tools/services задаёт адрес от корня сайта."""
     directory = ROOT / 'tools/services'
