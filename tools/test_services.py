@@ -526,6 +526,9 @@ class ServiceTests(TestCase):
             self.assertIn(escape(period['copy']), block)
             self.assertIn(period['image'], block)
         self.assertEqual(block.count('<details name="direct-method">'), 3)
+        closing = f'<p class="service-note">{escape(section["closing"])}</p>'
+        self.assertEqual(block.count(closing), 1)
+        self.assertGreater(block.index(closing), block.rindex('</details>'))
         rows = block.split('<details name="direct-method">')[1:]
         for step, row in zip(section['items'], rows, strict=True):
             summary, body = row.split('</summary>', 1)

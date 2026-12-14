@@ -237,7 +237,8 @@ def evolution(section, heading_id, root):
     return component('service-evolution', heading=section_heading(section, heading_id),
                      lead=esc(section['lead']), intro=esc(section['intro']), takeaway=takeaway,
                      periods='\n'.join(periods), arrow=selection.ARROW,
-                     subheading=esc(section['subheading']), actions='\n'.join(actions))
+                     subheading=esc(section['subheading']), actions='\n'.join(actions),
+                     closing=esc(section['closing']))
 
 
 def tasks(section, heading_id, root):

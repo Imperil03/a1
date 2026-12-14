@@ -15,4 +15,5 @@
   <div class="direct-actions">
     {actions}
   </div>
+  <p class="service-note">{closing}</p>
 </div>
