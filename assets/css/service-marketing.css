@@ -16,9 +16,9 @@
   .service-page .service-opening--compact .hero-layout { align-items: center; }
   .service-page .service-opening--compact .hero-reel-slot {
     grid-row: 1;
-    width: min(100%, 740px, max(56svh, 33vw));
+    width: min(100%, max(56svh, 33vw));
   }
-  .service-page .service-opening--compact .hero-facts { margin-top: clamp(44px, 4 * var(--layout-vw), 88px); }
+  .service-page .service-opening--compact .hero-facts { margin-top: clamp(36px, 2.5 * var(--layout-vw), 48px); }
 }
 @media (min-width: 600px) {
   .service-page .service-opening--compact .hero-facts { grid-template-columns: .85fr 1.15fr 1fr; }
@@ -77,7 +77,7 @@
 .sc-playback input::-moz-range-thumb { border: 0; background: white; }
 .sc-playback input:focus-visible { outline: 2px solid #ff985f; outline-offset: -1px; }
 @media (min-width: 1000px) {
-  .service-page .service-opening .hero-reel-slot:has(.sc-playback) { width: min(100%, 700px, max(52svh, 31vw)); }
+  .service-page .service-opening .hero-reel-slot:has(.sc-playback) { width: min(100%, max(52svh, 31vw)); }
 }
 
 .service-content {

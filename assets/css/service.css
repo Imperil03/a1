@@ -62,16 +62,22 @@
 .service-opening .service-reel video { object-fit: contain; cursor: default; }
 
 @media (min-width: 1000px) {
+  .service-page .service-opening .hero-inner { min-height: 0; }
   .service-page .service-opening .hero-layout {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     column-gap: 4%;
+  }
+  /* Высокий ролик не должен отодвигать преимущества от кнопок. */
+  .service-page .service-opening:not(.service-opening--compact) .hero-layout {
+    grid-template-rows: max-content 1fr;
   }
   .service-page .service-opening .hero-title { grid-column: 1; }
   .service-page .service-opening .hero-reel-slot {
     grid-column: 2;
     grid-row: 1 / 3;
     align-self: center;
-    width: min(100%, 740px, 56svh);
+    width: min(100%, 56svh);
+    max-width: 512px;
     margin: 0;
   }
   .service-page .service-opening .hero-facts { grid-row: 2; margin-top: clamp(30px, 4 * var(--layout-vw), 68px); }
