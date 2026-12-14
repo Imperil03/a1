@@ -207,7 +207,7 @@
 }
 /* Задачи. Все варианты занимают одну ячейку, чтобы ответ менялся без сдвига списка. */
 .task-picker {
-  --task-art: clamp(48px, 4.4 * var(--layout-vw), 78px);
+  --task-art: clamp(46px, 4 * var(--layout-vw), 69px);
   --task-pad: clamp(24px, 2.75 * var(--layout-vw), 54px);
   --task-gap: clamp(20px, 1.6 * var(--layout-vw), 36px);
 }
@@ -227,7 +227,7 @@
   display: grid;
   grid-template-columns: var(--task-art) minmax(0, 1fr) 1.1em;
   gap: clamp(12px, 1.25 * var(--layout-vw), 26px);
-  padding-block: clamp(9px, .88 * var(--layout-vw), 16px);
+  padding-block: clamp(9px, .8 * var(--layout-vw), 15px);
   font-size: clamp(21px, 1.56 * var(--layout-vw), 30px);
   line-height: 1.22;
   letter-spacing: -.024em;
@@ -246,9 +246,9 @@
   background: none;
   color: inherit;
 }
-.service-tasks .task-picker [role="tab"][aria-selected="false"] svg { color: var(--surface-icon); }
+.task-picker [role="tab"][aria-selected="false"]:not(:hover, :focus-visible) svg { opacity: 0; }
 .service-tasks .task-picker [role="tab"][aria-selected="false"]:hover { color: #743861; }
-.service-tasks .task-picker [aria-selected="true"] svg { stroke-width: 2; transform: translateX(-1px); }
+.service-tasks .task-picker [role="tab"][aria-selected="true"] svg { stroke-width: 2; transform: translateX(-1px); }
 .service-tasks .task-picker .sc-solution {
   min-width: 0;
   align-self: stretch;
@@ -281,6 +281,7 @@
   align-items: center;
   gap: 0 1.55em;
 }
+.task-picker [role="tabpanel"] .task-links { margin-block-start: .35em; }
 .task-picker .sc-solution a, .channel-copy a {
   display: inline-flex;
   align-items: center;
@@ -295,10 +296,11 @@
 .task-picker a:is(:focus-visible,:hover), .channel-copy a:is(:hover,:focus-visible) { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .task-picker [role="tab"] img { transition: transform .32s ease-out; }
+  .service-tasks .task-picker [role="tab"] svg { transition: opacity .15s, transform .2s; }
   .task-picker [aria-selected="true"] img { transform: rotate(-7deg) scale(1.08); }
 }
 @media (max-width: 960px) {
-  .task-picker { --task-pad: 22px; --task-gap: 18px; }
+  .task-picker { --task-art: 48px; --task-pad: 22px; --task-gap: 18px; }
   .service-tasks .task-picker summary { min-height: 78px; -webkit-tap-highlight-color: transparent; }
   .task-picker .sc-solution { margin-bottom: 14px; }
 }

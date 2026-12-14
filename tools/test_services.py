@@ -761,6 +761,8 @@ class ServiceTests(TestCase):
         source = read(ADVERTISING)
         page = Page(ADVERTISING, source)
         block = source.split('data-source-section="service-tasks-title"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('sc-intro-copy', block)
+        self.assertEqual(section['items'][2]['heading'], 'Много нецелевых обращений')
         self.assertEqual(section['initial'], 1)
         self.assertIn('data-initial-tab="1"', block)
         self.assertEqual(len(section['items']), 6)
