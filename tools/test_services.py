@@ -773,13 +773,37 @@ class ServiceTests(TestCase):
             for other in (DEVELOPMENT, SEO, MARKETING):
                 self.assertNotIn(f'/evidence-viewer.{ext}?', read(other))
 
-    def test_advertising_landing_and_report(self):
+    def test_advertising_landing(self):
         spec = deepcopy(dict(services())[ADVERTISING])
         source = read(ADVERTISING)
         landing = source.split('data-source-section="service-landing-title"', 1)[1].split('</section>', 1)[0]
+        block = spec['landing']
+        self.assertIn('<p>' + escape(block['intro'][0]) + '</p>', landing)
+        self.assertIn(escape(block['team']), landing)
+        self.assertIn(escape(block['note']), landing)
+        self.assertNotIn('name="landing-example" open', landing)
+        self.assertEqual(landing.count('class="art-zoom"'), 4)
+        self.assertEqual(landing.count('class="draw-art '), 8)
+        self.assertEqual(landing.count('class="draw-sprite"'), 4)
+        self.assertEqual(landing.count('class="draw-field"'), 7)
+        self.assertEqual(landing.count('class="draw-handset"'), 2)
+        self.assertIn('class="landing-zoom"', landing)
+        self.assertIn(block['catalog'], landing)
+        self.assertIn(block['image'], landing)
+        for item, row in zip(block['items'], landing.split('<details name="landing-example">')[1:], strict=True):
+            for key in ('heading', 'before', 'after'):
+                self.assertIn(escape(item[key]), row)
+            self.assertIn('Условный пример', row)
+            self.assertEqual(row.count('class="draw-art draw-' + item['view']), 2)
+        for ext in ('css', 'js'):
+            self.assertEqual(source.count(f'/service-landing.{ext}?'), 1)
+            for other in (DEVELOPMENT, SEO, MARKETING):
+                self.assertNotIn(f'/service-landing.{ext}?', read(other))
         example = landing.split('id="landing-solution-4"', 1)[1].split('</details>', 1)[0]
         before, after = example.split('class="sample-after"')
-        self.assertIn('Что обнаружили с помощью аналитики', before)
+        self.assertIn('Что показывает аналитика', before)
+        self.assertIn('5 полей', before)
+        self.assertIn('2 поля', after)
         self.assertEqual(re.findall(r'class="sample-field">([^<]+)', before),
                          ['Имя', 'Телефон', 'Электронная почта', 'Модель ноутбука', 'Описание проблемы'])
         self.assertEqual(re.findall(r'class="sample-field">([^<]+)', after), ['Телефон', 'Модель ноутбука'])
@@ -788,6 +812,10 @@ class ServiceTests(TestCase):
         self.assertNotIn('href="#faq-site-work"', landing)
         self.assertGreater(landing.index('class="service-note"'), landing.rindex('</details>'))
         self.assertIn('id="faq-site-work"', source)
+
+    def test_advertising_report(self):
+        spec = deepcopy(dict(services())[ADVERTISING])
+        source = read(ADVERTISING)
         self.assertEqual(source.count('class="step-result"'), 5)
         report = source.split('data-source-section="service-reporting-title"', 1)[1].split('</section>', 1)[0]
         visible, extra = report.split('<details', 1)

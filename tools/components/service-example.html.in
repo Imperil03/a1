@@ -1,19 +1,19 @@
-<details name="landing-example"{opened}>
+<details name="landing-example">
   <summary>{heading}{plus}</summary>
   <div class="sc-solution" id="landing-solution-{number}">
-    <p>{copy}</p>
     <figure class="landing-view sample-{view}">
       <figcaption>
         {caption}
-        <small>Условный пример</small>
+        <small>{label}</small>
+        <button type="button" class="art-zoom" aria-haspopup="dialog" aria-label="Увеличить сравнение" hidden>{zoom}</button>
       </figcaption>
       <div class="sample-before">
-        <b>До</b>
+        <b>До{before_count}</b>
         {before}
         <span>{change_from}</span>
       </div>
       <div class="sample-after">
-        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
+        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После{after_count}</b>
         {after}
         <span>{change_to}</span>
       </div>

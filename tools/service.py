@@ -5,6 +5,7 @@ from textwrap import indent
 import re
 
 import reviews
+import service_landing
 import service_selection as selection
 import team
 from assembly import LINK_ARROW, ZOOM, breadcrumbs, component, data, prefix, version
@@ -321,34 +322,8 @@ def quality(section, heading_id, root):
                      back=media(root, flow['back']), front=media(root, flow['front']))
 
 
-def sample_screen(layout, data, image):
-    title, text, action_label = data
-    if layout == 'form':
-        content = ''.join(f'<span class="sample-field">{esc(field)}</span>' for field in text)
-    else:
-        content = f'<img width="720" height="720" alt="" src="{image}" loading="lazy" decoding="async">'
-        if text:
-            content += f'<span class="sample-info">{esc(text)}</span>'
-    return (f'<div class="sample-screen"><strong>{esc(title)}</strong>'
-            + content + f'<span class="sample-cta">{esc(action_label)}</span></div>')
-
-
 def landing(section, heading_id, root):
-    examples = []
-    image = media(root, section['image'])
-    for index, item in enumerate(section['items']):
-        view = item['view']
-        before, after = (sample_screen(view, screen, image) for screen in item['screens'])
-        caption = f'{selection.symbol("search")}<span>{esc(section["example"])}</span>'
-        if finding := item.get('finding'):
-            caption = (f'{selection.symbol("tracking")}<span><strong>{esc(finding["heading"])}</strong>'
-                       f'{esc(finding["copy"])}</span>')
-        examples.append(component('service-example', opened='' if index else ' open', number=index + 1,
-                                  heading=esc(item['heading']), plus=selection.PLUS, copy=esc(item['copy']),
-                                  view=esc(view), before=before, after=after, caption=caption,
-                                  change_from=esc(item['before']), change_to=esc(item['after'])))
-    return component('service-landing', intro=selection.heading(section, heading_id), id=heading_id,
-                     items='\n'.join(examples), team=esc(section['team']), note=esc(section['note']))
+    return service_landing.render(section, heading_id, media(root, section['image']), media(root, section['catalog']))
 
 
 def assessment(section, heading_id, root):
@@ -624,6 +599,8 @@ def asset_groups(spec, sections):
             groups.add('service-seo.css')
         if renderer in (tasks, quality, landing, assessment, channels, folded_steps, reporting, evolution):
             groups.add('service-advertising')
+        if renderer is landing:
+            groups.add('service-landing')
         if renderer is channels:
             groups.add('evidence-viewer')
         if 'sc-block' in classes.split() or 'director' in spec[key] or (key == 'team' and 'details' in spec[key]):

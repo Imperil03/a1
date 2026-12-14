@@ -17,7 +17,8 @@
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=a7b0dc3bc5">
     <link rel="stylesheet" href="../assets/css/evidence-viewer.css?v=51c08416d9">
-    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=21f9a698cf">
+    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=17ebc7f6a2">
+    <link rel="stylesheet" href="../assets/css/service-landing.css?v=1ada339baf">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=acdba34f6d">
     <link rel="stylesheet" href="../assets/css/service-variants.css?v=f4fc4c152b">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
@@ -35,6 +36,7 @@
     <script defer src="../assets/js/service.js?v=bf9a89ac60"></script>
     <script defer src="../assets/js/evidence-viewer.js?v=76431a6703"></script>
     <script defer src="../assets/js/service-advertising.js?v=74b3aa9c2d"></script>
+    <script defer src="../assets/js/service-landing.js?v=ee45bf308c"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -428,104 +430,119 @@
         <section class="sc-choice service-landing" data-source-section="service-landing-title" aria-labelledby="service-landing-title">
           <div class="sc-container">
             <header class="sc-service-section-intro">
-              <h2 class="service-content__title" id="service-landing-title">Помогаем превращать переходы из рекламы <em>в заявки</em></h2>
-              <div class="sc-intro-copy"><p>Вы уже заплатили за привлечение потенциального клиента на сайт. Теперь важно, чтобы он нашёл нужный товар или услугу, получил ответы на свои вопросы и смог легко оформить заказ или оставить заявку.</p><p>Поэтому при ведении рекламы мы анализируем и сам сайт: определяем, что мешает посетителям обращаться в вашу компанию и какие изменения помогут получать больше заявок при том же рекламном бюджете.</p></div>
+              <h2 class="service-content__title" id="service-landing-title">Помогаем превращать переходы из рекламы <em>в заявки</em></h2>
+              <div class="sc-intro-copy"><p>Анализ сайта входит в ведение рекламы. Изучаем, на каком этапе уходят посетители, и проверяем, что мешает им позвонить или оставить заявку.</p></div>
             </header>
             <div class="landing-layout">
               <div class="landing-examples sc-needs" data-needs aria-labelledby="service-landing-title">
-                <details name="landing-example" open>
-                  <summary>Направляем на нужную страницу<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                <details name="landing-example">
+                  <summary>Нужную услугу трудно найти<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
                   <div class="sc-solution" id="landing-solution-1">
-                    <p>Подбираем страницы, соответствующие рекламным объявлениям. Если человек ищет конкретный товар или услугу, он должен сразу увидеть нужное предложение, а не искать его повторно на сайте.</p>
                     <figure class="landing-view sample-destination">
                       <figcaption>
                         <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span>Замена экрана ноутбука</span>
                         <small>Условный пример</small>
+                        <button type="button" class="art-zoom" aria-haspopup="dialog" aria-label="Увеличить сравнение" hidden><svg class="draw-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
                       </figcaption>
                       <div class="sample-before">
                         <b>До</b>
-                        <div class="sample-screen"><strong>Сервисный центр</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Ремонт техники</span><span class="sample-cta">Все услуги</span></div>
-                        <span>Объявление ведёт на главную. Нужную услугу приходится искать заново.</span>
+                        <div class="draw-art draw-destination before-draw"><div class="draw-page"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-box draw-catalog"><span class="draw-h">Ремонт техники</span><div class="draw-tiles"><span class="draw-tile"><span class="draw-tech item-0"><img class="draw-sprite" src="../assets/service-advertising/landing-catalog.webp?v=3ea2c150bc" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span><span>Смартфоны</span></span><span class="draw-tile"><span class="draw-tech item-1"><img class="draw-sprite" src="../assets/service-advertising/landing-catalog.webp?v=3ea2c150bc" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span><span>Наушники</span></span><span class="draw-tile"><span class="draw-tech item-2"><img class="draw-sprite" src="../assets/service-advertising/landing-catalog.webp?v=3ea2c150bc" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span><span>Ноутбуки</span></span><span class="draw-tile"><span class="draw-tech item-3"><img class="draw-sprite" src="../assets/service-advertising/landing-catalog.webp?v=3ea2c150bc" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span><span>Планшеты</span></span></div></div></div></div>
+                        <span>Объявление о замене экрана ведёт на главную страницу сервиса.</span>
                       </div>
                       <div class="sample-after">
                         <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
-                        <div class="sample-screen"><strong>Замена экрана ноутбука</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-cta">Узнать стоимость</span></div>
-                        <span>Клиент сразу попадает на страницу замены экрана.</span>
+                        <div class="draw-art draw-destination after-draw"><div class="draw-page"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-box draw-hero"><span class="draw-h">Замена экрана<br>ноутбука</span><img class="draw-laptop" src="../assets/service-advertising/landing-display.webp?v=434579242e" alt="Ноутбук с разбитым экраном" width="1254" height="1254" loading="lazy" decoding="async"><span class="draw-action">Узнать стоимость<svg class="draw-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></div>
+                        <span>Направляем сразу на страницу замены экрана.</span>
                       </div>
                     </figure>
                   </div>
                 </details>
                 <details name="landing-example">
-                  <summary>Проверяем содержание страниц<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <summary>Непонятно, что входит в услугу<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
                   <div class="sc-solution" id="landing-solution-2">
-                    <p>Оцениваем, достаточно ли информации для принятия решения: понятно ли предложение, указаны ли цены и условия, есть ли примеры работ и ответы на важные для покупателя вопросы.</p>
                     <figure class="landing-view sample-content">
                       <figcaption>
                         <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span>Замена экрана ноутбука</span>
                         <small>Условный пример</small>
+                        <button type="button" class="art-zoom" aria-haspopup="dialog" aria-label="Увеличить сравнение" hidden><svg class="draw-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
                       </figcaption>
                       <div class="sample-before">
                         <b>До</b>
-                        <div class="sample-screen"><strong>Ремонт ноутбуков</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Подробности у мастера</span><span class="sample-cta">Связаться</span></div>
-                        <span>Нет описания ремонта. За условиями придётся обращаться в сервис.</span>
+                        <div class="draw-art draw-content before-draw"><div class="draw-page"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-box draw-brief"><span class="draw-h">Замена экрана</span><img class="draw-laptop" src="../assets/service-advertising/landing-display.webp?v=434579242e" alt="Ноутбук с разбитым экраном" width="1254" height="1254" loading="lazy" decoding="async"><span class="draw-copy">Подробности у мастера</span><span class="draw-action">Связаться<svg class="draw-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></div>
+                        <span>Чтобы узнать условия ремонта, нужно обращаться в сервис.</span>
                       </div>
                       <div class="sample-after">
                         <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
-                        <div class="sample-screen"><strong>Замена экрана</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Подберём матрицу, установим и проверим экран.</span><span class="sample-cta">Расчёт по модели</span></div>
-                        <span>Видно, что сделает мастер и как получить расчёт по модели ноутбука.</span>
+                        <div class="draw-art draw-content after-draw"><div class="draw-page"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-box draw-details"><span class="draw-h">Замена экрана</span><div class="draw-list"><span class="draw-item"><span><svg class="draw-device" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.6"/><path d="m4 16-2 3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1l-2-3"/></svg></span>Подберём экран под модель</span><span class="draw-item"><span><svg class="draw-mount" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 8.2-8.2A5.6 5.6 0 0 1 19.6 2l-3 3 .8 2.6 2.6.8 2-2c.1 4.4-3 7.2-7.2 6.1l-7.6 7.7a2.3 2.3 0 0 1-3.2-3.2Z"/></svg></span>Установим новый экран</span><span class="draw-item"><span><svg class="draw-passed" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="m7.9 12.3 2.8 2.8 5.8-6.2"/></svg></span>Проверим изображение</span></div><span class="draw-copy">Для расчёта цены укажите модель ноутбука</span><span class="draw-action">Узнать цену<svg class="draw-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></div>
+                        <span>Объясняем, что сделает мастер и как узнать цену для своей модели.</span>
                       </div>
                     </figure>
                   </div>
                 </details>
                 <details name="landing-example">
-                  <summary>Проверяем удобство сайта<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <summary>С телефона трудно позвонить<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
                   <div class="sc-solution" id="landing-solution-3">
-                    <p>Проверяем, насколько удобно пользоваться сайтом со смартфона, находить нужную информацию, оформлять заказы, звонить и оставлять заявки.</p>
                     <figure class="landing-view sample-phone">
                       <figcaption>
                         <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg><span>Замена экрана ноутбука</span>
                         <small>Условный пример</small>
+                        <button type="button" class="art-zoom" aria-haspopup="dialog" aria-label="Увеличить сравнение" hidden><svg class="draw-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
                       </figcaption>
                       <div class="sample-before">
                         <b>До</b>
-                        <div class="sample-screen"><strong>Ремонт техники</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-info">Наши услуги</span><span class="sample-cta">Контакты</span></div>
-                        <span>На телефоне приходится увеличивать страницу, чтобы найти контакты.</span>
+                        <div class="draw-art draw-phone before-draw"><div class="draw-handset"><div class="draw-glass"><div class="draw-status" aria-hidden="true">9:41<i></i><span><svg class="draw-signal" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-2m5 2v-6m5 6V8m5 10V4" stroke-width="3"/></svg><svg class="draw-charge" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="6" width="20" height="12" rx="3"/><rect x="4" y="9" width="14" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M23 10v4"/></svg></span></div><div class="draw-minified"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><span>Услуги</span><span>Контакты</span></span></div><div class="draw-tiny-banner"><span>Ремонт<br>ноутбуков</span><img class="draw-laptop" src="../assets/service-advertising/landing-display.webp?v=434579242e" alt="Ноутбук с разбитым экраном" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="draw-tiny-list"><strong>Наши услуги</strong><span>Замена экрана<svg class="draw-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Замена клавиатуры<svg class="draw-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Чистка ноутбука<svg class="draw-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span><span>Ремонт корпуса<svg class="draw-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></div><div class="draw-magnifier" aria-hidden="true">Контакты</div></div></div></div></div>
+                        <span>Контакты трудно разглядеть без увеличения страницы.</span>
                       </div>
                       <div class="sample-after">
                         <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
-                        <div class="sample-screen"><strong>Замена экрана</strong><img width="720" height="720" alt="" src="../assets/service-advertising/laptop.webp?v=008971d93c" loading="lazy" decoding="async"><span class="sample-cta">Позвонить</span></div>
-                        <span>Услуга и кнопка звонка видны на одном экране.</span>
+                        <div class="draw-art draw-phone after-draw"><div class="draw-handset"><div class="draw-glass"><div class="draw-status" aria-hidden="true">9:41<i></i><span><svg class="draw-signal" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-2m5 2v-6m5 6V8m5 10V4" stroke-width="3"/></svg><svg class="draw-charge" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="6" width="20" height="12" rx="3"/><rect x="4" y="9" width="14" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M23 10v4"/></svg></span></div><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-sheet"><span class="draw-h">Замена<br>экрана</span><img class="draw-laptop" src="../assets/service-advertising/landing-display.webp?v=434579242e" alt="Ноутбук с разбитым экраном" width="1254" height="1254" loading="lazy" decoding="async"><span class="draw-action"><svg class="draw-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 3 3.1 5.1-2.1 2.4a14 14 0 0 0 6 6l2.4-2.1 5.1 3.1-.6 2.4c-.2.8-1 1.3-1.8 1.2C10.7 20.3 3.7 13.3 2.9 5.4c-.1-.8.4-1.6 1.2-1.8Z"/></svg>Позвонить</span></div></div></div></div>
+                        <span>Добавляем кнопку звонка рядом с описанием услуги.</span>
                       </div>
                     </figure>
                   </div>
                 </details>
                 <details name="landing-example">
-                  <summary>Находим, где сайт теряет потенциальных клиентов<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
+                  <summary>Форму не заполняют до конца<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
                   <div class="sc-solution" id="landing-solution-4">
-                    <p>Изучаем поведение посетителей после перехода из рекламы. Выявляем, на каких этапах они уходят с сайта, и проверяем, что может мешать им обратиться в компанию.</p>
                     <figure class="landing-view sample-form">
                       <figcaption>
-                        <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M5 8h48v38H34l-11 8v-8H5zm0 10h48"/><path class="offer-symbol-accent" d="M13 32h8l4-8 6 15 4-7h10"/></svg><span><strong>Что обнаружили с помощью аналитики</strong>Посетители начинают заполнять форму, но часто уходят, не отправив заявку.</span>
+                        <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M5 8h48v38H34l-11 8v-8H5zm0 10h48"/><path class="offer-symbol-accent" d="M13 32h8l4-8 6 15 4-7h10"/></svg><span><strong>Что показывает аналитика</strong>Посетители начинают заполнять форму и уходят до отправки заявки.</span>
                         <small>Условный пример</small>
+                        <button type="button" class="art-zoom" aria-haspopup="dialog" aria-label="Увеличить сравнение" hidden><svg class="draw-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/></svg></button>
                       </figcaption>
                       <div class="sample-before">
-                        <b>До</b>
-                        <div class="sample-screen"><strong>Заявка на ремонт</strong><span class="sample-field">Имя</span><span class="sample-field">Телефон</span><span class="sample-field">Электронная почта</span><span class="sample-field">Модель ноутбука</span><span class="sample-field">Описание проблемы</span><span class="sample-cta">Отправить</span></div>
-                        <span>Возможная причина — пять обязательных полей. Чтобы узнать цену, нужно заполнить их все.</span>
+                        <b>До<span class="count-fields">5 полей</span></b>
+                        <div class="draw-art draw-form before-draw"><div class="draw-page"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-box draw-fields"><span class="draw-h">Заявка на ремонт</span><div class="draw-stack"><span class="draw-field"><svg class="draw-person" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span class="sample-field">Имя</span><i aria-hidden="true">*</i></span><span class="draw-field"><svg class="draw-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 3 3.1 5.1-2.1 2.4a14 14 0 0 0 6 6l2.4-2.1 5.1 3.1-.6 2.4c-.2.8-1 1.3-1.8 1.2C10.7 20.3 3.7 13.3 2.9 5.4c-.1-.8.4-1.6 1.2-1.8Z"/></svg><span class="sample-field">Телефон</span><i aria-hidden="true">*</i></span><span class="draw-field"><svg class="draw-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><span class="sample-field">Электронная почта</span><i aria-hidden="true">*</i></span><span class="draw-field"><svg class="draw-device" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.6"/><path d="m4 16-2 3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1l-2-3"/></svg><span class="sample-field">Модель ноутбука</span><i aria-hidden="true">*</i></span><span class="draw-field"><svg class="draw-comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14c1.7 0 3 1.3 3 3v8a3 3 0 0 1-3 3h-7l-6 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg><span class="sample-field">Описание проблемы</span><i aria-hidden="true">*</i></span></div><span class="draw-action">Отправить<svg class="draw-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></div>
+                        <span>Возможно, посетителей останавливают пять обязательных полей.</span>
                       </div>
                       <div class="sample-after">
-                        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После</b>
-                        <div class="sample-screen"><strong>Рассчитать стоимость ремонта</strong><span class="sample-field">Телефон</span><span class="sample-field">Модель ноутбука</span><span class="sample-cta">Узнать стоимость</span></div>
-                        <span>Оставили информацию, необходимую для предварительного расчёта стоимости и связи с клиентом.</span>
+                        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>После<span class="count-fields">2 поля</span></b>
+                        <div class="draw-art draw-form after-draw"><div class="draw-page"><div class="draw-brand"><span class="draw-logo"><svg class="draw-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" stroke="none"/></svg></span>Сервисный центр<span class="draw-right"><svg class="draw-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span></div><div class="draw-box draw-fields"><span class="draw-h">Рассчитать стоимость ремонта</span><div class="draw-stack"><span class="draw-field"><svg class="draw-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 3 3.1 5.1-2.1 2.4a14 14 0 0 0 6 6l2.4-2.1 5.1 3.1-.6 2.4c-.2.8-1 1.3-1.8 1.2C10.7 20.3 3.7 13.3 2.9 5.4c-.1-.8.4-1.6 1.2-1.8Z"/></svg><span class="sample-field">Телефон</span><i aria-hidden="true">*</i></span><span class="draw-field"><svg class="draw-device" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.6"/><path d="m4 16-2 3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1l-2-3"/></svg><span class="sample-field">Модель ноутбука</span><i aria-hidden="true">*</i></span></div><span class="draw-action">Узнать стоимость<svg class="draw-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></div>
+                        <span>Оставляем два поля и проверяем, стали ли форму отправлять чаще.</span>
                       </div>
                     </figure>
                   </div>
                 </details>
               </div>
               <div class="service-note">
-                <p><strong>В нашей команде есть дизайнеры, редакторы и разработчики.</strong> Если для повышения эффективности рекламы необходимо изменить содержание страницы, улучшить её оформление или создать новую страницу под конкретную услугу, мы можем самостоятельно выполнить эти работы, предварительно согласовав их с вами.</p>
+                <p><strong>Можем сами доработать сайт</strong> Наши дизайнеры, редакторы и разработчики помогут изменить текст, упростить форму или создать страницу под конкретную услугу. Объём и стоимость работ согласуем с вами отдельно.</p>
               </div>
             </div>
+            <dialog class="landing-zoom" aria-labelledby="landing-zoom-title">
+              <header>
+                <strong id="landing-zoom-title" aria-live="polite"></strong>
+                <button type="button" aria-label="Предыдущий пример" data-step="-1">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                </button>
+                <button type="button" aria-label="Следующий пример" data-step="1">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
+                <button type="button" aria-label="Закрыть сравнение" autofocus>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+                </button>
+              </header>
+              <div class="landing-zoom__body" tabindex="0"></div>
+            </dialog>
           </div>
         </section>
         <section class="sc-choice service-assessment" data-source-section="service-assessment-title" aria-labelledby="service-assessment-title">
