@@ -639,41 +639,14 @@
   }
 }
 
-/* Внедрение — пример из общего кейса клиники и условия работы с подрядчиком. */
-.sc-implementation .service-content__title { max-width: none; }
-.sc-implementation .sc-intro-copy { max-width: 83ch; }
-.sc-implementation__case {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: var(--sc-gap);
-}
-.sc-implementation__case img { width: 100%; height: auto; border-radius: 16px; }
-.sc-implementation__case h3 { font-size: var(--type-subheading); text-wrap: pretty; }
-.sc-implementation__case h3 + p { margin-top: 1em; }
-.sc-implementation__count {
-  display: flex;
-  align-items: center;
-  gap: 1.25em;
-  padding-top: 1em;
-  margin-top: 1.4em;
-  border-top: 1px solid var(--choice-line);
-}
-.sc-implementation__count strong {
-  font-size: clamp(70px, 6.8 * var(--layout-vw), 120px);
-  color: var(--choice-accent);
-  line-height: 1;
-  font-weight: 560;
-  letter-spacing: -.04em;
-}
-.sc-implementation__count p { max-width: 48ch; }
+/* Работа с разработчиком заказчика. */
 .sc-contractor { border-top: 1px solid var(--choice-line); margin-top: var(--section-heading-gap); }
 .sc-contractor summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 1.1em 0 .45em;
+  padding: 1em 0 .42em;
   font-size: var(--type-card-title);
   font-weight: 510;
   line-height: 1.32;
@@ -681,17 +654,13 @@
 }
 .sc-contractor summary:is(:hover, :focus-visible) { color: var(--choice-accent); }
 .sc-contractor[open] > summary > svg { background: var(--action); }
-.sc-contractor p { max-width: 77ch; padding-block: .3em .65em; }
-@media (max-width: 990px) {
-  .sc-implementation__case { grid-template-columns: minmax(0, 1fr); gap: 1.25em; }
-  .sc-implementation__case img { max-width: 550px; }
-}
+.sc-contractor p { max-width: 75ch; }
+.sc-contractor p:first-of-type { margin-top: .55em; }
+.sc-contractor p + p { margin-top: .74em; }
+.sc-contractor p:last-child { padding-bottom: .75em; }
 @media (max-width: 620px) {
-  .sc-implementation__count { gap: 14px; align-items: flex-start; }
-  .sc-implementation__count strong { font-size: clamp(52px, 14vw, 74px); }
-  .sc-implementation__count p { font-size: var(--type-card-copy); }
-  .sc-implementation__case img { max-height: 54vw; object-fit: cover; object-position: 50% 52%; }
-  .sc-contractor summary { font-size: 19px; }
+  .sc-contractor { margin-top: 26px; }
+  .sc-contractor summary { font-size: 18px; }
 }
 
 /* Пример ежемесячного отчёта на условных данных. */

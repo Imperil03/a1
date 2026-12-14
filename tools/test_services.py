@@ -7,6 +7,7 @@ from unittest import TestCase, main
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 import json
+import re
 import zlib
 
 import blog
@@ -62,10 +63,10 @@ class ServiceTests(TestCase):
 
     def test_service_resources_follow_sections(self):
         for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection'}),
-                              (MARKETING, {'marketing'}), (SEO, {'selection'})):
+                              (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation'})):
             with self.subTest(page=path):
                 source = read(path)
-                for name in ('delivery', 'advertising', 'marketing', 'selection'):
+                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation'):
                     for ext in ('css', 'js'):
                         self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(name in modules))
                 for asset in ('css/services-list.css', 'js/offer-stack.js'):
@@ -722,18 +723,30 @@ class ServiceTests(TestCase):
 
     def test_seo_implementation(self):
         spec = dict(services())[SEO]['implementation']
-        case = spec['example']
+        example = spec['example']
         block = read(SEO).split('data-source-section="seo-delivery-title"', 1)[1].split('</section>', 1)[0]
         self.assertIn('<em>Сами внедряем</em> изменения на сайте', block)
-        self.assertIn('Как мы доработали сайт клиники «Кожа»', block)
-        self.assertIn('assets/project-led/case-estee-poster.webp', block)
-        self.assertIn('<strong>68</strong>', block)
-        self.assertNotIn('Преимущества для клиента', block)
-        for text in [spec['intro'], *case['copy'], case['description']]:
-            self.assertIn(escape(text), block)
+        for absent in ('Кожа', 'case-estee', 'Показать ещё раз', '<button', '<input', '<form', '<video'):
+            self.assertNotIn(absent, block)
+        text = re.sub('<[^>]+>', '', block)
+        self.assertIn(escape(spec['intro']), text)
+        for paragraph in spec['paragraphs']:
+            self.assertIn(escape(paragraph['text']), text)
+            self.assertIn(f'<b>{escape(paragraph["accent"])}</b>', block)
+        self.assertIn('data-delivery-demo', block)
+        self.assertIn('Задачи SEO-специалиста', text)
+        self.assertEqual(len(example['tasks']), 4)
+        self.assertEqual(block.count('class="demo-unit '), len(example['tasks']))
+        for task in example['tasks']:
+            self.assertIn(escape(task), text)
+        for image in [example['image'], *example['images']]:
+            self.assertIn(f'{image}?v={version(image)}', block)
+        for field in ('price', 'includes', 'portfolio', 'question', 'answer', 'phone', 'action'):
+            self.assertIn(escape(example[field]), text)
         details = block.split('<details class="sc-contractor">', 1)[1].split('</details>', 1)[0]
-        for text in spec['contractor'].values():
-            self.assertIn(escape(text), details)
+        self.assertIn(escape(spec['contractor']['question']), details)
+        for answer in spec['contractor']['answer']:
+            self.assertIn(f'<p>{escape(answer)}</p>', details)
 
     def test_seo_report(self):
         spec = deepcopy(dict(services())[SEO])

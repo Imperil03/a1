@@ -16,7 +16,8 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=70d7f77a85">
-    <link rel="stylesheet" href="../assets/css/service-selection.css?v=34354827f8">
+    <link rel="stylesheet" href="../assets/css/service-implementation.css?v=510b4352eb">
+    <link rel="stylesheet" href="../assets/css/service-selection.css?v=bda497ed07">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
@@ -27,6 +28,7 @@
     <script defer src="../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=f7dd413bf3"></script>
+    <script defer src="../assets/js/service-implementation.js?v=82b86b6e64"></script>
     <script defer src="../assets/js/service-selection.js?v=c6ec37def7"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -559,22 +561,69 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="seo-delivery-title"><em>Сами внедряем</em> изменения на сайте</h2>
-              <p class="sc-intro-copy">Вам не придётся искать исполнителей и координировать их работу. Наш SEO‑специалист ставит задачи редактору, дизайнеру и разработчику, а после публикации проверяет результат. Объём и стоимость доработок согласуем с вами заранее.</p>
+              <div class="sc-delivery-intro">
+                <p><strong>Вам не придётся искать разработчиков, дизайнеров и других специалистов для выполнения <span class="sc-term">SEO-задач</span>.</strong></p>
+                <p>Продвижение сайта часто требует создания новых страниц, технических доработок и изменений в дизайне. Всё это можем выполнить <b>силами нашей команды.</b></p>
+                <p><span class="sc-term">SEO-специалист</span> определяет необходимые изменения, координирует работу коллег и проверяет результат после внедрения. <b>Объём, сроки и стоимость</b> доработок согласовываем с вами заранее.</p>
+              </div>
             </header>
-            <div class="sc-implementation__case">
-              <img src="../assets/project-led/case-estee-poster.webp?v=9699f36e02" alt="Клиника косметологии «Кожа»" width="1080" height="720" loading="lazy" decoding="async">
-              <div>
-                <h3>Как мы доработали сайт клиники «Кожа»</h3>
-                <p>Когда человек ищет цену лазерной эпиляции конкретной зоны, общего описания услуги мало. Ему важно сразу найти стоимость и узнать, как проходит процедура.</p><p>Для разных зон мы создали отдельные страницы. Теперь из поиска можно перейти сразу к описанию нужной процедуры.</p>
-                <div class="sc-implementation__count">
-                  <strong>68</strong>
-                  <p>страниц услуг переработали на сайте клиники. Добавили цены, этапы процедур и ответы на вопросы пациентов.</p>
+            <div class="sc-delivery-demo" data-delivery-demo>
+              <div class="demo-paper">
+                <div class="demo-note">
+                  <h3>Задачи <span class="sc-term">SEO-специалиста</span></h3>
+                  <ol class="demo-tasks" role="list">
+                    <li><span class="demo-check"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>Добавить стоимость и состав услуги</li>
+                    <li><span class="demo-check"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>Добавить примеры работ</li>
+                    <li><span class="demo-check"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>Добавить ответы на частые вопросы</li>
+                    <li><span class="demo-check"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>Упростить форму заявки</li>
+                  </ol>
+                  <div class="demo-progress" aria-hidden="true"><span></span></div>
                 </div>
               </div>
+              <div class="demo-bridge" aria-hidden="true">
+                <svg viewBox="0 0 80 38"><path d="M2 19h72m-14-14 14 14-14 14"/></svg>
+              </div>
+              <div class="demo-browser" role="img" aria-label="Условный пример изменений на странице создания лендинга. Появляются цена и состав услуги, примеры, ответ о сроках и короткая форма заявки.">
+                <div class="demo-site">
+                  <div class="demo-bar">
+                    <i></i><i></i><i></i>
+                    <span><svg viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Пример</span>
+                    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M16 4v16"/></svg>
+                  </div>
+                  <div class="demo-unit demo-hero">
+                    <strong>Создание лендинга</strong>
+                    <div class="demo-swap">
+                      <div class="demo-before">Стоимость уточняйте<br>у менеджера</div>
+                      <div class="demo-after"><b>от 60 000 ₽</b><span>Дизайн, вёрстка и запуск</span></div>
+                    </div>
+                    <img src="../assets/service-advertising/laptop.webp?v=008971d93c" alt="" loading="lazy" decoding="async">
+                  </div>
+                  <div class="demo-unit demo-projects demo-swap">
+                    <div class="demo-before"><b>О нас</b><span>Создаём сайты для компаний. Напишите нам, чтобы узнать подробности и получить примеры работ.</span></div>
+                    <div class="demo-after">
+                      <b>Примеры работ</b>
+                      <div class="demo-images">
+                        <img src="../assets/menu-v2-web.webp?v=03fc3e1af7" alt="" loading="lazy" decoding="async">
+                        <img src="../assets/menu-v2-design.webp?v=1fd620aaec" alt="" loading="lazy" decoding="async">
+                        <img src="../assets/menu-v2-mobile.webp?v=8f23ef0177" alt="" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="demo-unit demo-answer demo-swap">
+                    <div class="demo-before">Есть вопросы? Свяжитесь с нами.<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+                    <div class="demo-after"><b>Сколько времени займёт разработка?</b><span>от 5 недель</span></div>
+                  </div>
+                  <div class="demo-unit demo-inquiry demo-swap">
+                    <div class="demo-before"><span>Имя</span><span>Телефон</span><span>Почта</span><b>Отправить</b></div>
+                    <div class="demo-after"><span>Ваш телефон</span><b>Оставить заявку<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></b></div>
+                  </div>
+                </div>
+              </div>
+              <svg class="demo-wire" aria-hidden="true"><path pathLength="1"/><circle r="5"/></svg>
             </div>
             <details class="sc-contractor">
               <summary>А если у нас уже есть разработчик?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
-              <p>Можем работать с вашим подрядчиком. Подготовим техническое задание, согласуем с ним изменения и проверим, как они реализованы на сайте.</p>
+              <p>Можем работать совместно с вашим разработчиком или командой, которая обслуживает сайт. Подготовим подробные технические задания, ответим на вопросы в процессе реализации и проверим корректность внесённых изменений.</p><p>При необходимости часть задач можем взять на себя, чтобы не замедлять продвижение сайта.</p>
             </details>
           </div>
         </section>

@@ -1,16 +1,60 @@
-{intro}
-<div class="sc-implementation__case">
-  <img src="{image}" alt="{alt}" width="1080" height="720" loading="lazy" decoding="async">
-  <div>
-    <h3>{title}</h3>
-    {copy}
-    <div class="sc-implementation__count">
-      <strong>{count}</strong>
-      <p>{description}</p>
+<header class="sc-service-section-intro">
+  {title}
+  <div class="sc-delivery-intro">
+    <p><strong>{lead}</strong></p>
+{copy}
+  </div>
+</header>
+<div class="sc-delivery-demo" data-delivery-demo>
+  <div class="demo-paper">
+    <div class="demo-note">
+      <h3>{tasks_heading}</h3>
+      <ol class="demo-tasks" role="list">
+{tasks}
+      </ol>
+      <div class="demo-progress" aria-hidden="true"><span></span></div>
     </div>
   </div>
+  <div class="demo-bridge" aria-hidden="true">
+    <svg viewBox="0 0 80 38"><path d="M2 19h72m-14-14 14 14-14 14"/></svg>
+  </div>
+  <div class="demo-browser" role="img" aria-label="{label}">
+    <div class="demo-site">
+      <div class="demo-bar">
+        <i></i><i></i><i></i>
+        <span><svg viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{caption}</span>
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M16 4v16"/></svg>
+      </div>
+      <div class="demo-unit demo-hero">
+        <strong>{service}</strong>
+        <div class="demo-swap">
+          <div class="demo-before">{price_before}</div>
+          <div class="demo-after"><b>{price}</b><span>{includes}</span></div>
+        </div>
+        <img src="{image}" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="demo-unit demo-projects demo-swap">
+        <div class="demo-before"><b>{about}</b><span>{about_copy}</span></div>
+        <div class="demo-after">
+          <b>{portfolio}</b>
+          <div class="demo-images">
+{images}
+          </div>
+        </div>
+      </div>
+      <div class="demo-unit demo-answer demo-swap">
+        <div class="demo-before">{faq_before}{arrow}</div>
+        <div class="demo-after"><b>{question}</b><span>{answer}</span></div>
+      </div>
+      <div class="demo-unit demo-inquiry demo-swap">
+        <div class="demo-before">{fields}<b>{send}</b></div>
+        <div class="demo-after"><span>{phone}</span><b>{action}{arrow}</b></div>
+      </div>
+    </div>
+  </div>
+  <svg class="demo-wire" aria-hidden="true"><path pathLength="1"/><circle r="5"/></svg>
 </div>
 <details class="sc-contractor">
-  <summary>{question}{plus}</summary>
-  <p>{answer}</p>
+  <summary>{contractor_question}{plus}</summary>
+  {contractor_answer}
 </details>

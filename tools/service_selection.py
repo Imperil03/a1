@@ -34,12 +34,16 @@ def checklist(values):
     return f'<ul class="sc-checklist">{items}</ul>'
 
 
-def heading(section, heading_id):
+def section_title(section, heading_id):
     title = title_html(section['heading'])
     if section.get('accent'):
         accent = esc(section['accent'])
         title = title.replace(accent, f'<em>{accent}</em>', 1)
-    parts = [f'<h2 class="service-content__title" id="{heading_id}">{title}</h2>']
+    return f'<h2 class="service-content__title" id="{heading_id}">{title}</h2>'
+
+
+def heading(section, heading_id):
+    parts = [section_title(section, heading_id)]
     if section.get("intro"):
         intro = section["intro"]
         if isinstance(intro, list):
@@ -199,11 +203,32 @@ def scope(section, heading_id, root):
 def implementation(section, heading_id, root):
     example = section['example']
     contractor = section['contractor']
-    return component('service-implementation', intro=heading(section, heading_id),
-                     image=image_url(example['image'], root), alt=esc(example['alt']),
-                     title=esc(example['title']), copy=paragraphs(example['copy']),
-                     count=esc(example['count']), description=esc(example['description']),
-                     question=esc(contractor['question']), answer=esc(contractor['answer']), plus=PLUS)
+    copy = []
+    for paragraph in section['paragraphs']:
+        before, accent, after = paragraph['text'].partition(paragraph['accent'])
+        if not accent:
+            raise ValueError('Проверьте акцент во вступлении к блоку внедрения')
+        copy.append(f'<p>{title_html(before)}<b>{esc(accent)}</b>{title_html(after)}</p>')
+    if len(example['tasks']) != 4:
+        raise ValueError('Для примера внедрения нужны четыре задачи')
+    tasks = [f'<li><span class="demo-check">{TICK}</span>{esc(task)}</li>' for task in example['tasks']]
+    images = [f'<img src="{image_url(path, root)}" alt="" loading="lazy" decoding="async">'
+              for path in example['images']]
+    return component('service-implementation', title=section_title(section, heading_id),
+                     lead=title_html(section['intro']), copy=lines(copy, 4),
+                     tasks_heading=title_html(example['heading']), tasks=lines(tasks, 8),
+                     label=esc(example['label']), caption=esc(example['caption']),
+                     service=esc(example['title']), image=image_url(example['image'], root),
+                     price_before='<br>'.join(map(esc, example['price_before'])),
+                     price=esc(example['price']), includes=esc(example['includes']),
+                     about=esc(example['about']), about_copy=esc(example['about_copy']),
+                     portfolio=esc(example['portfolio']), images=lines(images, 12),
+                     faq_before=esc(example['faq_before']), question=esc(example['question']),
+                     answer=esc(example['answer']), send=esc(example['send']), phone=esc(example['phone']),
+                     fields=''.join(f'<span>{esc(name)}</span>' for name in example['fields']),
+                     action=esc(example['action']), arrow=ARROW, plus=PLUS,
+                     contractor_question=esc(contractor['question']),
+                     contractor_answer=paragraphs(contractor['answer']))
 
 
 def rank_columns(chart):

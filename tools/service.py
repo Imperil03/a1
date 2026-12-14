@@ -519,6 +519,8 @@ def asset_groups(spec, sections):
             groups.add('service-delivery')
         if renderer is process and any(item.get('scene') for item in spec[key]['items']):
             groups.add('service-scenes')
+        if renderer is selection.implementation:
+            groups.add('service-implementation')
         if renderer in (tasks, quality, landing, assessment, channels, folded_steps, reporting, evolution):
             groups.add('service-advertising')
         if 'sc-block' in classes.split() or 'director' in spec[key] or (key == 'team' and 'details' in spec[key]):
