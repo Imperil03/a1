@@ -63,15 +63,12 @@
       stop();
       const path = paths[direct ? 1 : 0];
       if (!motion()) return;
-      // Координаты SVG заданы в процентах. Перемещаем курсор без пересчёта сетки на каждом кадре.
-      const area = cursor.parentElement.getBoundingClientRect();
-      const end = cursor.getBoundingClientRect();
+      // Проценты сохраняют траекторию при увеличении в середине движения.
       const duration = direct ? 650 : 1870;
       const keys = samplePath(path, 64).map(({x, y}, i) => ({
-        transform: `translate(${area.left + x * area.width / 100 - end.left}px, ${area.top + y * area.height / 100 - end.top}px)`,
-        offset: i / 64 * .92
+        left: x + '%', top: y + '%', offset: i / 64 * .92
       }));
-      keys.push({transform: 'none', offset: 1});
+      keys.push({offset: 1});
       moves.push(cursor.animate(keys, {duration, easing:'ease-in-out'}));
       moves.push(path.animate([{strokeDasharray:'0 1200'}, {strokeDasharray:'1200 0'}],
         {duration:duration * .92, easing:'ease-in-out'}));
@@ -264,10 +261,9 @@
       receipt.querySelector('span').textContent = 'Заявка принята';
       update(scene, connected ? 4 : 3, -1);
       if (motion()) {
-        // Один замер на все три направления и обратное подтверждение из 1С.
-        const {width, height} = diagram.getBoundingClientRect();
+        // Конверты и SVG занимают одну колонку. Размеры пути меняются вместе с ней.
         const tracks = paths.map(path => samplePath(path, 20).map(({x, y}) => ({
-          opacity: 1, transform: 'translate(' + x * width / 100 + 'px,' + (y - 150) * height / 300 + 'px)'
+          opacity: 1, left: x + '%', top: y / 3 + '%'
         })));
         const requests = tracks.map(async (track, i) => {
           await deliver(track, 90 + i * 235);
@@ -436,7 +432,8 @@
   const modal = story.parentElement.querySelector('.process-dialog');
   function refresh() {
     for (const [host, sync] of players) {
-      sync(nearby.has(host) && !host.inert && !document.hidden && !modal.open);
+      const visible = modal.open ? modal.contains(host) : nearby.has(host);
+      sync(visible && !host.inert && !document.hidden);
     }
   }
   // Одновременно в поле зрения несколько закреплённых схем, но активна только одна.

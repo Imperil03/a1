@@ -143,6 +143,7 @@ def stage_scene(scene, spec, root):
 
 def process(section, heading_id, root, spec):
     sprite = media(root, section['sprite'])
+    label = esc(section.get('label', 'Результат этапа:'))
     stages = []
     for n, stage in enumerate(section['items'], 1):
         name = esc(stage['heading'])
@@ -155,7 +156,7 @@ def process(section, heading_id, root, spec):
   <div class="chapter">
     <h3 id="service-stage-{n}"><span class="num" aria-hidden="true">{n:02}.</span> <span class="name">{name}</span></h3>
     <div class="work"><p>{esc(stage["work"])}</p></div>
-    <p class="outcome"><span class="result-label">Результат этапа:</span> {esc(stage["result"])}</p>
+    <p class="outcome"><span class="result-label">{label}</span> {esc(stage["result"])}</p>
   </div>
   <div class="{exhibit}">{extra}
     <button type="button" class="hero-image" aria-haspopup="dialog" aria-label="Увеличить иллюстрацию. {name}">

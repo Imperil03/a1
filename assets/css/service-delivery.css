@@ -348,11 +348,11 @@
 .process-view .hero-image:is(:hover,:focus-visible) span {opacity:1}
 .process-dialog {padding:0;border:0;background:transparent;max-width:94vw;max-height:94svh;margin:auto;overflow:visible;cursor:zoom-out}
 .process-dialog::backdrop {background:rgb(25 13 32 /.88)}
-.process-dialog .stage-art {width:min(92 * var(--layout-vw),116svh,1360px);height:auto;max-height:82svh;border-radius:14px;display:block}
-.process-dialog button svg {stroke-width:1.8}
-.process-dialog button {position:absolute;right:0;bottom:calc(100% + 8px);width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--ink);border:none;cursor:pointer}
-.process-dialog button:focus-visible{outline:3px solid #ff895a;outline-offset:4px}
-html:has(.process-dialog[open]){overflow:hidden}
+.process-dialog__view > .stage-art {width:min(92 * var(--layout-vw),116svh,1360px);height:auto;max-height:82svh;border-radius:14px;display:block}
+.process-dialog > button svg {stroke-width:1.8}
+.process-dialog > button {position:absolute;right:0;bottom:calc(100% + 8px);width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--ink);border:none;cursor:pointer}
+.process-dialog > button:focus-visible{outline:3px solid #ff895a;outline-offset:4px}
+html:has(.process-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(min-width:960px) and (min-height:580px){
   .process-view.is-ready{
     grid-template-columns:minmax(0,1fr) clamp(45%,535px,49.5%);
@@ -383,7 +383,7 @@ html:has(.process-dialog[open]){overflow:hidden}
   .process-view .hero-image span{width:29px;right:5px;bottom:5px}
   .process-view .hero-image span svg{width:17px}
 }
-@media(max-height:600px){.process-dialog button{bottom:auto;top:6px;right:6px}}
+@media(max-height:600px){.process-dialog > button{bottom:auto;top:6px;right:6px}}
 
 /* Подход и видео с примером */
 .service-content > .demand-section {

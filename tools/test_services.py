@@ -196,12 +196,22 @@ class ServiceTests(TestCase):
         self.assertIn('>Рассчитать проект<', estimate)
         self.assertEqual(source.count('class="demand-decision"'), 3)
         self.assertNotIn('demand-outcome', source)
-        self.assertEqual(source.count('class="result-label"'), 6)
-        for stage in self.spec['process']['items']:
+        process = self.spec['process']
+        self.assertIn(escape(process['intro']), source)
+        self.assertEqual(source.count('class="result-label">Результат</span>'), 6)
+        for stage in process['items']:
+            self.assertIn(escape(stage['work']), source)
             self.assertIn(escape(stage['result']), source)
 
+    def test_illustrated_stage_labels(self):
+        process = self.spec['process']
+        process['label'] = 'A & B'
+        self.assertEqual(build_service(DEVELOPMENT, self.spec).count('class="result-label">A &amp; B</span>'), 6)
+        del process['label']
+        self.assertEqual(build_service(DEVELOPMENT, self.spec).count('class="result-label">Результат этапа:</span>'), 6)
+
     def test_interactive_development_stages(self):
-        """У каждой сцены сохраняется статичная схема и её увеличение."""
+        """У каждой сцены есть запасная схема. Окно для увеличения общее и изначально пустое."""
         source = read(DEVELOPMENT)
         story = source.split('data-stage-story', 1)[1].split('<dialog', 1)[0]
         steps = self.spec['process']['items']
@@ -212,6 +222,9 @@ class ServiceTests(TestCase):
         self.assertEqual(story.count('class="lead-proof"'), 1)
         self.assertEqual(story.count('class="proof-send"'), 1)
         self.assertEqual(story.count('data-example="'), 6)
+        self.assertEqual(source.count('class="process-dialog"'), 1)
+        self.assertEqual(source.count('<div class="process-dialog__view"></div>'), 1)
+        self.assertEqual(source.count('data-example="'), 6)
         projector = self.spec['process']['example_image']
         self.assertEqual(story.count(f'{projector}?v={version(projector)}'), 3)
         research, route, editor, phone, lead, scan = story.split('<li class="beat">')[1:]

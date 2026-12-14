@@ -53,7 +53,9 @@
     const pictures = steps.map(step => step.querySelector('.hero-image'));
     const texts = steps.map(step => step.querySelector('.chapter'));
     const modal = story.parentElement.querySelector('dialog');
-    let view, owner;
+    const viewport = modal.querySelector('.process-dialog__view');
+    const dismiss = modal.querySelector('button');
+    let owner, placeholder;
     let active = -1;
     let pending = false;
     const desktop = matchMedia('(min-width:960px) and (min-height:580px)');
@@ -87,19 +89,56 @@
     addEventListener('resize', queue);
     if ('ResizeObserver' in window) new ResizeObserver(queue).observe(story);
 
+    // Перемещаем тот же узел вместе с обработчиками, таймером и текущим кадром.
+    function moveScene(host, parent, before = null) {
+      if (parent.moveBefore) parent.moveBefore(host, before);
+      else parent.insertBefore(host, before);
+    }
     pictures.forEach(button => button.addEventListener('click', () => {
+      if (owner) return;
       owner = button;
-      view = button.querySelector('.stage-art').cloneNode(true);
-      modal.append(view);
-      modal.setAttribute('aria-label', view.getAttribute('aria-label'));
+      const host = button.parentElement;
+      const scene = host.querySelector('[data-example]:not([hidden])');
+      const art = button.querySelector('.stage-art');
+      modal.toggleAttribute('data-live', !!scene);
+      modal.setAttribute('aria-label', (scene || art).getAttribute('aria-label'));
+      if (scene) {
+        // На телефоне замещаем пример блоком той же высоты, чтобы не сдвинуть страницу.
+        placeholder = document.createElement('div');
+        placeholder.className = host.className;
+        placeholder.style.height = host.getBoundingClientRect().height + 'px';
+        placeholder.setAttribute('aria-hidden', 'true');
+        host.before(placeholder);
+        moveScene(host, viewport);
+      } else {
+        viewport.append(art.cloneNode(true));
+      }
       modal.showModal();
+      viewport.scrollTop = 0;
     }));
-    modal.addEventListener('click', () => modal.close());
-    modal.addEventListener('close', () => {
-      view.remove();
-      view = null;
-      owner?.focus({preventScroll:true});
+    function closeView() {
+      if (!owner) return;
+      if (placeholder) {
+        moveScene(owner.parentElement, placeholder.parentElement, placeholder);
+        placeholder.remove();
+        placeholder = null;
+      } else {
+        viewport.replaceChildren();
+      }
+      modal.close();
+      owner.focus({preventScroll:true});
+      owner = null;
       queue();
+    }
+    dismiss.addEventListener('click', closeView);
+    modal.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeView();
+    });
+    modal.addEventListener('click', event => {
+      // Ссылка «Отправить» в макете телефона ведёт к следующему этапу на странице.
+      if (event.target === modal || !modal.hasAttribute('data-live') ||
+          event.target.closest('a[href^="#"]')) closeView();
     });
   }
 
