@@ -3,20 +3,23 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canObserve = 'IntersectionObserver' in window;
-  const exampleThreshold = .4;
 
   function initMedia() {
     const players = new Map();
+    const connection = navigator.connection;
     // На телефоне завязка сюжета не должна пройти, пока виден только верх ролика.
+    const startThreshold = .4;
     const filmThreshold = .85;
+    const pauseThreshold = .1;
+    let autoplay = !reduced.matches && !connection?.saveData;
     const observer = canObserve && new IntersectionObserver(entries => {
       for (const entry of entries) {
         const state = players.get(entry.target);
-        state.visible = entry.isIntersecting;
+        state.visible = entry.intersectionRatio >= pauseThreshold;
         state.ready = entry.intersectionRatio >= state.threshold;
         state.sync();
       }
-    }, {threshold: [0, exampleThreshold, filmThreshold]});
+    }, {threshold: [pauseThreshold, startThreshold, filmThreshold]});
 
     function register(container, example) {
       if (!container) return;
@@ -24,11 +27,11 @@
       const control = example ? container : container.querySelector('.showreel-control');
       const title = control?.dataset.filmLabel || 'видео';
       const summaryStart = Number(film.dataset.summaryStart);
-      const threshold = film.hasAttribute('data-wait-for-view') ? filmThreshold
-        : (example || container.querySelector('.sc-playback') ? exampleThreshold : 0);
-      const state = { visible: !canObserve, ready: false, threshold, sync };
+      const threshold = film.hasAttribute('data-wait-for-view') ? filmThreshold : startThreshold;
+      const state = { film, visible: !canObserve, ready: false, threshold, sync };
       // Автопауза при уходе с экрана не отменяет выбор зрителя.
       let manualPause = false;
+      let pending;
 
       function update() {
         if (!control) return;
@@ -41,13 +44,17 @@
         }
       }
 
+      function play() {
+        film.play().catch(update);
+      }
+
       function sync() {
-        if (document.hidden || !state.visible) {
-          film.pause();
-        } else if (state.ready && film.paused && !film.ended && !manualPause &&
-                   !reduced.matches && !navigator.connection?.saveData && !film.error) {
-          film.play().catch(update);
-        }
+        clearTimeout(pending);
+        if (document.hidden || !state.visible) return film.pause();
+        if (!autoplay || !state.ready || !film.paused || film.ended || manualPause || film.error) return;
+        // При быстрой прокрутке мимо примера ограничиваемся постером.
+        if (example && !film.readyState) pending = setTimeout(play, 180);
+        else play();
       }
 
       // Зацикленные примеры без кнопок тоже ставим на паузу за пределами экрана.
@@ -68,15 +75,15 @@
       } else {
         film.controls = false;
         control.hidden = false;
-        initPlayback(container, film);
         film.addEventListener('error', () => { control.hidden = true; });
       }
       control.addEventListener('click', event => {
         if (example && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || film.error)) return;
         event.preventDefault();
+        clearTimeout(pending);
         manualPause = !film.paused;
         if (manualPause) film.pause();
-        else film.play().catch(update);
+        else play();
       });
       for (const event of ['play', 'pause', 'ended']) film.addEventListener(event, update);
       update();
@@ -84,40 +91,17 @@
 
     register(document.querySelector('.service-reel'), false);
     register(document.querySelector('.demand-film'), true);
-    document.addEventListener('visibilitychange', () => players.forEach(state => state.sync()));
-    reduced.addEventListener('change', () => {
-      for (const [container, state] of players) {
-        if (reduced.matches) container.querySelector('video').pause();
-        else state.sync();
-      }
-    });
-  }
-
-  // В длинном примере можно вернуться к любой сцене. Управление остальных роликов прежнее.
-  function initPlayback(container, film) {
-    const bar = container.querySelector('.sc-playback');
-    if (!bar) return;
-    const input = bar.querySelector('input');
-    const elapsed = bar.querySelector('[data-elapsed]');
-    const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-    const show = t => {
-      const time = clock(t);
-      input.value = Math.floor(t);
-      input.style.setProperty('--played', (100 * t / input.max) + '%');
-      elapsed.textContent = time;
-      input.setAttribute('aria-valuetext', time + ' из ' + clock(input.max));
-    };
-    bar.hidden = false;
-    const sync = () => show(film.currentTime);
-    film.addEventListener('timeupdate', sync);
-    film.addEventListener('seeked', sync);
-    input.addEventListener('input', () => {
-      const time = input.valueAsNumber;
-      if (!film.readyState) film.preload = 'auto';
-      film.currentTime = time;
-      show(time);
-    });
-    film.addEventListener('error', () => { bar.hidden = true; film.controls = true; });
+    const sync = () => players.forEach(state => state.sync());
+    function preferenceChanged() {
+      const allowed = !reduced.matches && !connection?.saveData;
+      if (allowed === autoplay) return;
+      autoplay = allowed;
+      if (!autoplay) players.forEach(({film}) => film.pause());
+      sync();
+    }
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', preferenceChanged);
+    connection?.addEventListener?.('change', preferenceChanged);
   }
 
   function initEntrance() {
@@ -130,23 +114,6 @@
         );
       });
     }
-    if (!canObserve) return;
-    const reveal = new IntersectionObserver(entries => {
-      let delay = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const row = entry.target;
-        reveal.unobserve(row);
-        row.style.setProperty('--demand-delay', delay + 'ms');
-        row.dataset.demandReveal = 'shown';
-        delay += 75;
-      }
-    }, { threshold: .05 });
-    document.querySelectorAll('.demand-decision').forEach(row => {
-      if (row.getBoundingClientRect().top < innerHeight) return;
-      row.dataset.demandReveal = 'pending';
-      reveal.observe(row);
-    });
   }
 
   function initIndex() {
@@ -161,12 +128,13 @@
     const headings = links.map(link => document.getElementById(link.hash.slice(1)));
     const sections = headings.map(heading => heading.closest('[data-source-section]'));
     let offsets = [];
+    let guide = 0;
     let current = -1;
     let frame = 0;
 
     function update() {
       frame = 0;
-      const line = scrollY + index.offsetHeight + Math.min(150, innerHeight * .22);
+      const line = scrollY + guide;
       const active = offsets.findIndex(bounds => bounds.top <= line && line < bounds.bottom);
       if (active === current) return;
       if (current >= 0) links[current].removeAttribute('aria-current');
@@ -183,6 +151,7 @@
       }
     }
     function measure() {
+      guide = index.offsetHeight + Math.min(150, innerHeight * .22);
       offsets = sections.map(section => {
         const rect = section.getBoundingClientRect();
         return {top: rect.top + scrollY, bottom: rect.bottom + scrollY};
@@ -252,7 +221,11 @@
         window.setTimeout(stop, 3500);
       }, {once:true, signal});
     }
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.querySelector('main'));
+    if ('ResizeObserver' in window) {
+      const sizes = new ResizeObserver(measure);
+      sizes.observe(index);
+      sizes.observe(document.querySelector('main'));
+    }
     document.fonts?.ready.then(measure);
     addEventListener('resize', measure, { passive: true });
     addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });

@@ -34,7 +34,7 @@ def hero_title(hero):
 
 
 def intro(section, heading_id):
-    return f'''<div class="sc-service-section-intro delivery-intro">
+    return f'''<div class="sc-service-section-intro">
   <h2 class="service-content__title" id="{heading_id}">{esc(section["heading"])}</h2>
   <p class="sc-intro-copy">{esc(section["intro"])}</p>
 </div>'''
@@ -58,13 +58,13 @@ def formats(section, heading_id, root):
     answers = ''.join(f'<p>{esc(p)}</p>' for p in section['answer'])
     offers = indent('\n'.join(rows), '    ')
     return f'''{intro(section, heading_id)}
-<div class="services-lab format-row-group" data-service-sheets>
+<div class="services-lab" data-service-sheets>
   <ul class="offers-grid services-list format-rows">
 {offers}
   </ul>
 </div>
 <div class="delivery-estimate">
-  <details class="sc-service-cost-factors">
+  <details>
     <summary><h3 id="service-pricing-title">{esc(section["question"])}</h3></summary>
     {answers}
   </details>
@@ -533,7 +533,7 @@ SECTIONS = (
     ('assessment', 'service-assessment-title', 'sc-choice service-assessment', assessment),
     ('channels', 'service-channels-title', 'sc-choice service-formats', channels),
     ('cases', CASES_HEADING, '', None),
-    ('process', 'service-process-title', 'sc-service-process delivery-process', process),
+    ('process', 'service-process-title', 'delivery-process', process),
     ('implementation', 'seo-delivery-title', 'sc-choice sc-implementation', selection.implementation),
     ('results', 'seo-reporting-title', 'sc-choice sc-choice-report', selection.report),
     ('handover', 'service-after-launch-title', 'delivery-handover', handover),
@@ -571,6 +571,10 @@ def sections_for(spec):
 def asset_groups(spec, sections):
     """Набор ресурсов зависит от компонентов, в том числе в смешанных услугах."""
     groups = set()
+    hero = spec['hero']
+    movie = hero['video']
+    if movie.get('duration') and movie.get('controls', True):
+        groups.add('service-marketing')
     for key, _, classes, renderer in sections:
         if renderer in (formats, folded_steps, selection.models):
             groups.add('offers')
@@ -593,6 +597,8 @@ def asset_groups(spec, sections):
             groups.add('service-selection.css')
         if renderer in (selection.journey, selection.assessment, selection.report):
             groups.add('service-selection.js')
+    if hero.get('compact') and 'service-marketing' not in groups:
+        groups.add('service-marketing.css')
     return groups
 
 

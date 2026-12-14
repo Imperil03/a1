@@ -2,7 +2,7 @@
 <div class="demand-layout">
   <figure class="demand-example">
     <a class="demand-film" href="{mp4}" aria-label="Посмотреть {label}" aria-details="demand-decisions" data-film-label="{label}">
-      <video id="demand-movie" muted playsinline preload="none" width="{width}" height="{height}" aria-hidden="true"
+      <video id="demand-movie" muted playsinline loading="lazy" preload="none" width="{width}" height="{height}" aria-hidden="true"
              poster="{poster}"{summary}>
         {sources}
         Посмотреть {label}

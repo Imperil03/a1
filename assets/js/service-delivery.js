@@ -3,6 +3,49 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canObserve = 'IntersectionObserver' in window;
 
+  // Подписка на прокрутку нужна лишь рядом с блоком, пока он реагирует на движение.
+  function watchScroll(target, queue, enabled, margin = '0px', leave) {
+    let near = !canObserve;
+    function sync() {
+      if (near && enabled()) {
+        window.addEventListener('scroll', queue, {passive: true});
+        queue();
+      } else {
+        window.removeEventListener('scroll', queue);
+      }
+    }
+    if (canObserve) {
+      new IntersectionObserver(([entry]) => {
+        near = entry.isIntersecting;
+        if (!near) leave?.();
+        sync();
+      }, {rootMargin: margin}).observe(target);
+    } else sync();
+    return sync;
+  }
+
+  function initApproach() {
+    if (reduced.matches || !canObserve) return;
+    // Сначала измеряем все строки, затем меняем стили. При входе по якорю текст уже виден.
+    const rows = [...document.querySelectorAll('.demand-decision')]
+      .filter(row => row.getBoundingClientRect().top >= innerHeight);
+    if (!rows.length) return;
+    const reveal = new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        reveal.unobserve(target);
+        target.style.setProperty('--demand-delay', delay + 'ms');
+        target.dataset.demandReveal = 'shown';
+        delay += 75;
+      }
+    }, {threshold: .05});
+    for (const row of rows) {
+      row.dataset.demandReveal = 'pending';
+      reveal.observe(row);
+    }
+  }
+
   function initStages() {
     const story = document.querySelector('[data-stage-story]');
     if (!story) return;
@@ -24,11 +67,14 @@
         if (next === -1) next = steps.length - 1;
       }
       if (next === active) return;
-      active = next;
-      steps.forEach((step, i) => {
-        step.classList.toggle('is-current', i === active);
-        pictures[i].parentElement.inert = desktop.matches && active !== i;
+      if (active >= 0) steps[active].classList.remove('is-current');
+      if (next >= 0) steps[next].classList.add('is-current');
+      pictures.forEach((button, i) => {
+        const host = button.parentElement;
+        const inactive = desktop.matches && next !== i;
+        if (host.inert !== inactive) host.inert = inactive;
       });
+      active = next;
     };
     const queue = () => {
       if (!pending) { pending = true; requestAnimationFrame(select); }
@@ -36,20 +82,8 @@
     story.classList.add('is-ready');
     select();
     document.fonts?.ready.then(queue);
-    desktop.addEventListener('change', queue);
-    // Вне раздела прокрутка не требует замеров высоты этапов.
-    if (canObserve) {
-      new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          addEventListener('scroll', queue, {passive:true});
-          queue();
-        } else {
-          removeEventListener('scroll', queue);
-        }
-      }, {rootMargin: '160px 0px'}).observe(story);
-    } else {
-      addEventListener('scroll', queue, {passive:true});
-    }
+    const sync = watchScroll(story, queue, () => desktop.matches, '160px 0px');
+    desktop.addEventListener('change', () => { sync(); queue(); });
     addEventListener('resize', queue);
     if ('ResizeObserver' in window) new ResizeObserver(queue).observe(story);
 
@@ -76,13 +110,12 @@
     const nav = document.querySelector('[data-section-index]');
     let scheduled = 0;
     let manual = false;
-    let visible = false;
     let startX = 0;
     let startY = 0;
 
     function update() {
       scheduled = 0;
-      if (!visible || reduced.matches || manual || document.hidden) return;
+      if (reduced.matches || manual || document.hidden) return;
       const box = viewport.getBoundingClientRect();
       const limit = viewport.scrollWidth - viewport.clientWidth;
       const height = window.innerHeight - (nav?.offsetHeight || 0);
@@ -94,7 +127,7 @@
     }
 
     function queue() {
-      if (!scheduled && visible && !manual && !reduced.matches) {
+      if (!scheduled && !manual && !reduced.matches) {
         scheduled = requestAnimationFrame(update);
       }
     }
@@ -107,19 +140,11 @@
         viewport.scrollLeft = 0;
       } else {
         viewport.tabIndex = 0;
-        queue();
       }
+      sync();
     }
 
-    if (canObserve) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        if (!visible) manual = false;
-        queue();
-      }).observe(viewport);
-    } else {
-      visible = true;
-    }
+    const sync = watchScroll(viewport, queue, () => !reduced.matches, '0px', () => { manual = false; });
     // Нативный свайп и клавиатура имеют приоритет, пока лента видна.
     viewport.addEventListener('touchstart', e => {
       startX = e.touches[0].clientX;
@@ -138,13 +163,13 @@
     viewport.addEventListener('focusin', e => {
       if (e.target.matches(':focus-visible')) manual = true;
     });
-    document.addEventListener('visibilitychange', queue);
-    window.addEventListener('scroll', queue, {passive:true});
-    window.addEventListener('resize', queue);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('resize', sync);
     reduced.addEventListener('change', setMotion);
     setMotion();
   }
 
+  initApproach();
   initStages();
   initPlatforms();
 })();

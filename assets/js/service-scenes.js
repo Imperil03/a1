@@ -62,15 +62,16 @@
     function trace() {
       stop();
       const path = paths[direct ? 1 : 0];
-      // Координаты линий заданы в процентах. Курсор сохраняет позицию при смене ширины.
-      const destination = direct ? {x:78, y:78} : {x:36, y:90};
-      cursor.style.left = destination.x + '%';
-      cursor.style.top = destination.y + '%';
       if (!motion()) return;
+      // Координаты SVG заданы в процентах. Перемещаем курсор без пересчёта сетки на каждом кадре.
+      const area = cursor.parentElement.getBoundingClientRect();
+      const end = cursor.getBoundingClientRect();
       const duration = direct ? 650 : 1870;
-      const keys = samplePath(path, 64).map(({x, y}, i) =>
-        ({left: x + '%', top: y + '%', offset: i / 64 * .92}));
-      keys.push({left: cursor.style.left, top: cursor.style.top, offset: 1});
+      const keys = samplePath(path, 64).map(({x, y}, i) => ({
+        transform: `translate(${area.left + x * area.width / 100 - end.left}px, ${area.top + y * area.height / 100 - end.top}px)`,
+        offset: i / 64 * .92
+      }));
+      keys.push({transform: 'none', offset: 1});
       moves.push(cursor.animate(keys, {duration, easing:'ease-in-out'}));
       moves.push(path.animate([{strokeDasharray:'0 1200'}, {strokeDasharray:'1200 0'}],
         {duration:duration * .92, easing:'ease-in-out'}));
@@ -328,13 +329,14 @@
     host.append(control, progress);
     const frames = [...example.steps, [2250, null]];
     const duration = frames.reduce((total, [ms]) => total + ms, 0);
+    const icon = control.querySelector('path');
     let state, timer, started = false, visible = false, held = [];
     function setState(value) {
       state = value;
       const [label, path] = controls[value];
       control.setAttribute('aria-label', label);
       control.title = label;
-      control.querySelector('path').setAttribute('d', path);
+      icon.setAttribute('d', path);
       live.setAttribute('aria-live', value === 'pause' ? 'off' : 'polite');
       progress.hidden = value === 'replay';
     }
@@ -386,12 +388,15 @@
     }
     function sync(inView) {
       const automatic = !reduced.matches && canAnimate && 'IntersectionObserver' in window;
-      control.hidden = !automatic;
       if (!automatic) {
-        if (state !== 'replay') stop();
-        example.stop?.();
+        if (!control.hidden) {
+          control.hidden = true;
+          stop();
+          example.stop?.();
+        }
         return;
       }
+      if (control.hidden) control.hidden = false;
       if (visible === inView) return;
       visible = inView;
       if (!visible) {

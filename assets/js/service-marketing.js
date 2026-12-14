@@ -3,6 +3,34 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canObserve = 'IntersectionObserver' in window;
 
+  // В длинном примере можно вернуться к любой сцене. Управление остальных роликов прежнее.
+  function initPlayback() {
+    const bar = document.querySelector('.sc-playback');
+    if (!bar) return;
+    const film = bar.closest('.service-reel').querySelector('video');
+    const input = bar.querySelector('input');
+    const elapsed = bar.querySelector('[data-elapsed]');
+    const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+    const show = t => {
+      const time = clock(t);
+      input.value = Math.floor(t);
+      input.style.setProperty('--played', (100 * t / input.max) + '%');
+      elapsed.textContent = time;
+      input.setAttribute('aria-valuetext', time + ' из ' + clock(input.max));
+    };
+    bar.hidden = false;
+    const sync = () => show(film.currentTime);
+    film.addEventListener('timeupdate', sync);
+    film.addEventListener('seeked', sync);
+    input.addEventListener('input', () => {
+      const time = input.valueAsNumber;
+      if (!film.readyState) film.preload = 'auto';
+      film.currentTime = time;
+      show(time);
+    });
+    film.addEventListener('error', () => { bar.hidden = true; film.controls = true; });
+  }
+
   // Одна линия чтения для вертикальных этапов и горизонтальной схемы диагностики.
   function initReadingPaths() {
     const paths = [...document.querySelectorAll('[data-reading-path]')].map(root => ({
@@ -68,5 +96,6 @@
     reset();
   }
 
+  initPlayback();
   initReadingPaths();
 })();

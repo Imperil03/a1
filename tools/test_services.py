@@ -366,6 +366,48 @@ class ServiceTests(TestCase):
                 self.assertIn('preload="none"', source.split('<video ', 1)[1].split('>', 1)[0])
         self.assertLess(read(HOME).index('assets/js/home.js?'), read(HOME).index('assets/js/home-cases.js?'))
 
+    def test_development_media(self):
+        source = read(DEVELOPMENT)
+        videos = re.findall(r'<video\b[^>]*>', source)
+        self.assertEqual(len(videos), 3)
+        for tag in videos:
+            self.assertIn('preload="none"', tag)
+            self.assertNotIn('autoplay', tag)
+        self.assertIn('loading="lazy"', videos[1])
+        self.assertIn('data-case-video-src=', videos[2])
+        self.assertNotIn(' src=', videos[2])
+
+        demo = source.split('id="demand-movie"', 1)[1].split('</video>', 1)[0]
+        self.assertEqual(re.findall(r'type="video/(\w+)"', demo), ['webm', 'mp4'])
+        # Для быстрого старта браузеру нужны данные о дорожках до первого кадра.
+        movies = set(re.findall(r'(assets/[\w./-]+\.mp4)\?v=', source))
+        self.assertEqual(len(movies), 3)
+        for movie in sorted(movies):
+            with self.subTest(movie=movie), (ROOT / movie).open('rb') as stream:
+                while header := stream.read(8):
+                    size, kind = int.from_bytes(header[:4], 'big'), header[4:]
+                    if kind in (b'moov', b'mdat'):
+                        self.assertEqual(kind, b'moov')
+                        break
+                    self.assertGreaterEqual(size, 8)
+                    stream.seek(size - 8, 1)
+                else:
+                    self.fail('В MP4 нет заголовка дорожек')
+
+    def test_service_player_assets_follow_video_options(self):
+        spec = self.spec
+        spec['hero']['video']['duration'] = 12
+        source = build_service(DEVELOPMENT, spec)
+        self.assertIn('class="sc-playback"', source)
+        for ext in ('css', 'js'):
+            self.assertEqual(source.count(f'/service-marketing.{ext}?'), 1)
+        spec['hero']['video']['controls'] = False
+        spec['hero']['compact'] = True
+        source = build_service(DEVELOPMENT, spec)
+        self.assertNotIn('class="sc-playback"', source)
+        self.assertIn('/service-marketing.css?', source)
+        self.assertNotIn('/service-marketing.js?', source)
+
     def test_repeated_assets_ignore_url_versions(self):
         source = '''<link rel="preload" as="style" href="assets/css/home.css">
           <link rel="stylesheet" href="assets/css/home.css?v=1">

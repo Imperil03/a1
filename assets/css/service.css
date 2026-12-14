@@ -158,21 +158,21 @@
   .service-index, .service-opening .hero-reel-slot { display: none; }
 }
 
+/* Обложки имеют заданные пропорции. До приближения к кейсам их не нужно рисовать. */
+@media screen {
+  .service-page .cases-section .project-cover:not([data-cover-near]) { content-visibility: auto; }
+}
+
 /* Общие стили разделов */
 .service-content {
   --sc-accent: #b83c09;
-  --sc-lead: var(--type-copy);
-  --sc-title: var(--type-item-title);
-  --sc-panel-gap: clamp(24px, 2.35 * var(--layout-vw), 54px);
-  --sc-paper-body: var(--text-body);
   --sc-body: var(--type-copy);
+  --sc-panel-gap: clamp(24px, 2.35 * var(--layout-vw), 54px);
   --sc-gap: clamp(24px, 4.5 * var(--layout-vw), 92px);
   color: var(--ink);
   background: var(--paper);
   font: 400 var(--sc-body)/1.55 Onest, sans-serif;
 }
-.service-content :where(h2, h3, p, figure, blockquote, dl, dd, ol, ul) { margin: 0; }
-.service-content :where(ol, ul) { list-style: none; padding: 0; }
 .service-content :where(h2, h3, summary, button) { overflow-wrap: break-word; }
 .service-content :where(a, button, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--action); outline-offset: 4px;
@@ -206,8 +206,6 @@
 .sc-button--primary { color: white; background: var(--action); }
 .sc-button--primary:hover { background: #a53005; }
 
-.sc-service-process { background: var(--surface-canvas); }
-
 @media (max-width: 620px) {
   .service-content { --sc-gap: 24px; }
 }
@@ -218,19 +216,14 @@
   }
 }
 
-/* Этапы, технологии и сопровождение */
-.delivery-intro .sc-intro-copy {
-  margin: 0;
-  color: var(--text-body);
-}
-
+/* Этапы */
+.delivery-process { background: var(--surface-canvas); }
 .delivery-process .service-content__title {
   max-width: none;
 }
 
 .delivery-process .sc-intro-copy {
   max-width: 72ch;
-  font-size: var(--type-copy);
   line-height: 1.5;
 }
 
@@ -267,87 +260,4 @@
   display: inline;
   margin: 0;
   text-underline-offset: .21em;
-}
-
-/* Для длинного предложения факты продолжают обе колонки под роликом. */
-.service-page .service-opening--compact .hero-copy { margin-top: clamp(20px, 1.85 * var(--layout-vw), 36px); }
-.service-page .service-opening--compact .hero-description { max-width: 70ch; text-wrap: pretty; }
-.service-page .service-opening--compact .hero-facts {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
-}
-.service-page .service-opening--compact .hero-facts dt { white-space: normal; }
-.service-page .service-opening--compact .hero-facts dd { max-width: 36ch; text-wrap: pretty; }
-@media (min-width: 1000px) and (max-height: 800px) {
-  .service-page .service-opening--compact .hero-inner { padding-top: 14px; }
-  .service-page .service-opening--compact .service-breadcrumbs ol { margin-bottom: 18px; }
-  .service-page .service-opening--compact .hero-title .hero-category { margin-bottom: 18px; }
-  .service-page .service-opening--compact .hero-description { font-size: clamp(17px, 1.3 * var(--layout-vw), 21px); }
-}
-@media (min-width: 1000px) {
-  .service-page .service-opening--compact .hero-layout { align-items: center; }
-  .service-page .service-opening--compact .hero-reel-slot {
-    grid-row: 1;
-    width: min(100%, 740px, max(56svh, 33vw));
-  }
-  .service-page .service-opening--compact .hero-facts { margin-top: clamp(44px, 4 * var(--layout-vw), 88px); }
-}
-@media (min-width: 600px) {
-  .service-page .service-opening--compact .hero-facts { grid-template-columns: .85fr 1.15fr 1fr; }
-}
-@media (max-width: 599px) {
-  .service-page .service-opening--compact .hero-facts > div { display: block; }
-  .service-page .service-opening--compact .hero-facts dt { font-size: 25px; }
-  .service-page .service-opening--compact .hero-facts dd { margin-top: 6px; }
-}
-
-/* На длинном ролике ползунок стоит за пределами кадра. */
-.service-opening .hero-reel-slot:has(.sc-playback),
-.service-opening .service-reel:has(.sc-playback) { aspect-ratio: auto; }
-.service-opening .service-reel:has(.sc-playback) video { height: auto; }
-.sc-playback:not([hidden]) {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 4px 20px 4px 6px;
-  color: white;
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-}
-:root[data-surface] .sc-playback .showreel-control {
-  position: static;
-  flex: none;
-  border: none;
-  color: inherit;
-  background: transparent;
-  box-shadow: none;
-  outline-offset: -3px;
-}
-:root[data-surface] .sc-playback .showreel-control:is(:hover,:focus-visible) {
-  color: var(--ink);
-  background: var(--paper);
-  outline-color: var(--action);
-}
-.sc-playback input {
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-  margin: 0;
-  padding-inline: 0;
-  cursor: pointer;
-  appearance: none;
-  accent-color: #ff935e;
-  background: linear-gradient(to left, #917e9c calc(100% - var(--played, 0%)), #ff935e 0) center / 100% 4px no-repeat;
-}
-.sc-playback input::-webkit-slider-thumb {
-  appearance: none;
-  background: white;
-  border-radius: 50%;
-  width: 14px;
-  height: 14px;
-}
-.sc-playback input::-moz-range-thumb { border: 0; background: white; }
-.sc-playback input:focus-visible { outline: 2px solid #ff985f; outline-offset: -1px; }
-@media (min-width: 1000px) {
-  .service-page .service-opening .hero-reel-slot:has(.sc-playback) { width: min(100%, 700px, max(52svh, 31vw)); }
 }
