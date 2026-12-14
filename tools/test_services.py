@@ -743,6 +743,10 @@ class ServiceTests(TestCase):
                     self.assertEqual(items.count('<svg '), len(urls))
                 self.assertEqual(footer.count('data-office='), 2)
                 self.assertIn('data-office-list', footer)
+                menu = footer.split('aria-label="Разделы сайта"', 1)[1].split('</nav>', 1)[0]
+                self.assertNotIn('<h2', menu)
+                self.assertEqual(Page(path, menu).anchors, [BASE + url for url in (
+                    'about_us/', CASES_URL, BLOG_URL, REVIEWS_URL, CAREERS_URL, PRICES_URL, CONTACTS_URL)])
                 channels = footer.split('class="footer-contact__channels">', 1)[1].split('</div>', 1)[0]
                 for key in ('max', 'telegram'):
                     icon = f'assets/contacts/{key}.svg'

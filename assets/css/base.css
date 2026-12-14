@@ -1207,7 +1207,8 @@ button:disabled {
   padding-block: var(--footer-space) 24px;
 }
 
-#footer .footer-width { margin-inline: var(--content-inset); }
+/* Разделители идут от края до края. Внутренние поля выравнивают текст по сетке. */
+#footer .footer-width { padding-inline: var(--content-inset); }
 #footer ul { list-style: none; margin: 0; padding: 0; }
 
 #footer h2 {
@@ -1367,15 +1368,11 @@ button:disabled {
 #footer .footer-office__phone { white-space: nowrap; }
 
 #footer .footer-company {
-  display: flex;
-  align-items: center;
-  gap: 18px var(--footer-space);
   border-top: 1px solid var(--surface-line);
   padding-block: clamp(22px, 2.1 * var(--layout-vw), 40px);
 }
 #footer .footer-company ul {
   display: flex;
-  flex: 1;
   flex-wrap: wrap;
   gap: 0 20px;
   justify-content: space-between;
@@ -1412,7 +1409,6 @@ button:disabled {
 @media (max-width: 959px) {
   #footer .footer-overview { grid-template-columns: 1fr 1.6fr; gap: var(--footer-gap); }
   #footer .footer-cities { gap: var(--footer-gap); }
-  #footer .footer-company { display: grid; }
 }
 
 @media (max-width: 759px) {
