@@ -1,37 +1,26 @@
-/* Вступление и демонстрация используют одни и те же две колонки. */
+/* Пояснения обрамляют пример. Две колонки остаются только у демонстрации. */
 .service-content > .sc-implementation {
   --demo-gap: clamp(78px, 8vw, 165px);
-  padding-block: clamp(36px, 3.4vw, 72px);
   overflow: clip;
 }
 .sc-implementation h2.service-content__title {
   max-width: none;
   font-size: clamp(34px, 4.12vw, 76px);
 }
-.sc-delivery-intro, .sc-delivery-demo {
+.sc-implementation .sc-intro-copy,
+.sc-delivery-terms {
+  max-width: 80ch;
+  text-wrap: balance;
+}
+.sc-delivery-terms { margin-top: var(--choice-space); }
+.sc-implementation .sc-contractor { margin-top: var(--choice-space); }
+.sc-delivery-demo {
+  position: relative;
   display: grid;
+  align-items: center;
   grid-template-columns: minmax(0,.79fr) minmax(0,1.08fr);
   column-gap: var(--demo-gap);
 }
-.sc-delivery-intro {
-  row-gap: clamp(18px, 1.65vw, 32px);
-  align-items: start;
-  font-size: var(--type-copy);
-  line-height: 1.5;
-}
-.sc-delivery-intro p { margin: 0; text-wrap: balance; }
-.sc-delivery-intro p:first-child {
-  grid-column: 1 / -1;
-  font-size: clamp(19px, 1.7vw, 30px);
-  letter-spacing: -.02em;
-  line-height: 1.33;
-  color: var(--paper);
-}
-.sc-delivery-intro strong { font-weight: 560; }
-.sc-implementation .sc-delivery-intro .sc-term { display: inline; white-space: nowrap; }
-.sc-delivery-intro p + p { color: #ebdeef; max-width: 70ch; }
-.sc-delivery-intro b { display: inline-block; max-width: 100%; font-weight: 560; color: #ffae83; }
-.sc-delivery-demo { position: relative; align-items: center; }
 .demo-paper, .demo-browser { container-type: inline-size; min-width: 0; }
 
 /* Задачи слева. В исходном HTML все задачи уже выполнены. */
@@ -84,20 +73,7 @@
   border-radius: 50%;
 }
 .demo-check svg { width: 72%; height: 72%; stroke-width: 2.9; }
-.demo-progress {
-  height: 4px;
-  border-radius: 2px;
-  background: #e6dee9;
-  overflow: hidden;
-  margin-top: 1.9cqi;
-}
-.demo-progress span {
-  display: block;
-  height: 100%;
-  background: var(--orange);
-  transform-origin: left;
-  border-radius: inherit;
-}
+.demo-tasks li:last-child { padding-bottom: 0; }
 .demo-bridge {
   position: absolute;
   left: 42.25%;
@@ -154,7 +130,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  width: 39%;
+  width: min(64%, max(39%, 146px));
   height: 3.7cqi;
   border-radius: .62cqi;
   background: #fffdff;
@@ -177,10 +153,9 @@
   display: grid;
   align-content: center;
   min-height: 22cqi;
-  background: #f2edf5;
+  background: #e5eef7;
 }
 .demo-hero strong { font-size: 5.15cqi; font-weight: 630; letter-spacing: -.038em; line-height: 1.24; }
-.demo-hero img { position: absolute; right: 3.2cqi; width: 29%; height: 98%; object-fit: contain; top: 1%; }
 .demo-hero .demo-swap { margin-top: 1.32cqi; max-width: 68%; align-items: center; }
 .demo-hero .demo-before { color: #62586a; font-size: 2.75cqi; }
 .demo-hero .demo-after { display: grid; gap: .4cqi; }
@@ -192,9 +167,35 @@
 .demo-projects b, .demo-answer b { font-size: 2.85cqi; font-weight: 590; letter-spacing: -.016em; }
 .demo-projects .demo-after { display: flex; align-items: center; justify-content: space-between; gap: 2cqi; }
 .demo-projects .demo-after b { max-width: 10ch; line-height: 1.16; }
-.demo-images { width: 70%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3cqi; }
-.demo-images img { width: 100%; height: 12.8cqi; object-fit: cover; border-radius: 1.2cqi; }
-.demo-images img:nth-child(2) { object-position: 50% 45%; }
+/* Четыре ячейки одного спрайта. Первая — в шапке, остальные — в примерах работ. */
+.demo-product {
+  position: absolute;
+  right: 5cqi;
+  inset-block: 0;
+  margin-block: auto;
+  height: min(100%, 26cqi);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.demo-product img, .demo-images img {
+  position: absolute;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  left: 0;
+  top: 0;
+}
+.demo-images { width: 68%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3cqi; }
+.demo-images span {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  border-radius: 1.2cqi;
+  background: #e5eef7;
+}
+.demo-images img { top: 50%; left: 50%; width: 188%; transform: translate(-75%, -28%); }
+.demo-images span:nth-child(2) img { transform: translate(-25%, -77%); }
+.demo-images span:nth-child(3) img { transform: translate(-75%, -77%); }
 .demo-answer { border-block: 1px solid #e9e3ed; min-height: 9.2cqi; padding: 1.6cqi 4.2cqi; }
 .demo-answer > div { display: flex; align-items: center; justify-content: space-between; gap: .6em; }
 .demo-answer .demo-before { color: #62586a; }
@@ -220,19 +221,13 @@
   .service-content > .sc-implementation { --demo-gap: 6vw; }
   .demo-bridge { left: 42.75%; }
 }
-@media (min-width: 941px) and (max-width: 1119px) {
-  .sc-delivery-intro { font-size: 17px; }
-}
 @media (max-width: 1080px) {
   .demo-tasks li { font-size: 16px; padding-block: 3cqi; }
   .demo-site { font-size: 2.65cqi; }
 }
 @media (max-width: 940px) {
   .sc-implementation .sc-container { max-width: 760px; }
-  .sc-implementation .sc-service-section-intro { margin-bottom: 30px; }
-  .sc-delivery-intro { grid-template-columns: minmax(0,1fr); row-gap: .85em; }
-  .sc-delivery-intro p:first-child { font-size: var(--type-card-title); }
-  .sc-delivery-intro p + p { text-wrap: pretty; }
+  .sc-implementation .sc-intro-copy, .sc-delivery-terms { text-wrap: pretty; }
   .sc-delivery-demo {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 28px auto;
@@ -246,19 +241,10 @@
   .demo-note { padding: 4cqi 5cqi; }
   .demo-note h3 { font-size: clamp(18px,4cqi,26px); }
   .demo-tasks li { padding-block: 1.55cqi; min-height: 35px; font-size: clamp(15px,3.3cqi,20px); }
-  .demo-progress { height: 3px; margin-top: 1.4cqi; }
   .demo-note .demo-tasks { margin-top: 2.5cqi; }
 }
 @media (max-width: 620px) {
-  .service-content > .sc-implementation {
-    --section-heading-gap: 23px;
-    --section-lead-gap: 14px;
-    padding-block: 24px 28px;
-  }
-  .sc-implementation .sc-service-section-intro { margin-bottom: var(--section-heading-gap); }
   .sc-implementation h2.service-content__title { font-size: clamp(28px,8vw,44px); }
-  .sc-delivery-intro { font-size: 16px; line-height: 1.44; row-gap: .78em; }
-  .sc-delivery-intro p:first-child { font-size: clamp(18px,4.94vw,21px); line-height: 1.32; }
   .demo-paper { margin-inline: 1.2%; }
   .demo-tasks li { font-size: clamp(14.5px,4.2cqi,17px); min-height: 36px; gap: .62em; }
   .demo-note h3 { font-size: clamp(17px,5cqi,23px); }
@@ -268,7 +254,6 @@
   .demo-hero b { font-size: 4.1cqi; }
   .demo-hero .demo-before, .demo-hero span, .demo-projects b, .demo-answer b { font-size: max(11.5px,3cqi); }
   .demo-projects .demo-after b { font-size: 3.5cqi; }
-  .demo-images img { height: 15cqi; }
   .demo-projects .demo-before { font-size: max(11px,3cqi); gap: .35em; }
   .demo-answer span { font-size: 12px; }
   .demo-inquiry :is(.demo-before, .demo-after) :is(span,b) { font-size: max(11px,3.15cqi); }
@@ -283,30 +268,14 @@
   .demo-tasks li { font-size: 14px; }
   .demo-inquiry .demo-before :is(span,b) { padding-inline: 1.15cqi; }
 }
-@media (min-width: 941px) and (max-height: 840px) {
-  .service-content > .sc-implementation {
-    --section-heading-gap: clamp(24px, 1.95vw, 38px);
-    --section-lead-gap: clamp(16px, 1.35vw, 25px);
-    padding-block: clamp(24px, 2vw, 40px);
-  }
-}
 @media (min-width: 1081px) and (min-aspect-ratio: 3/2) {
-  .service-content > .sc-implementation {
-    --section-heading-gap: clamp(24px, 1.85vw, 36px);
-    --section-lead-gap: clamp(16px, 1.18vw, 23px);
-    padding-top: clamp(24px, 1.8vw, 42px);
-  }
   .demo-bar { height: 5.45cqi; }
   .demo-hero { min-height: 18.3cqi; padding-block: 1.4cqi; }
   .demo-hero .demo-swap { margin-top: 1cqi; }
   .demo-projects { padding-block: 1.3cqi; }
-  .demo-images img { height: 10.2cqi; }
   .demo-projects .demo-before { gap: .28em; }
   .demo-answer { min-height: 7.65cqi; padding-block: 1.15cqi; }
   .demo-inquiry { padding-block: 1.4cqi; }
-}
-@media (min-width: 1081px) and (min-aspect-ratio: 3/2) and (max-height: 740px) {
-  .service-content > .sc-implementation { padding-top: 20px; --section-heading-gap: 20px; --section-lead-gap: 14px; }
 }
 
 /* Анимация включается только при наличии сценария и разрешённом движении. */
@@ -315,11 +284,9 @@
   .sc-delivery-demo.is-running .demo-tasks li,
   .sc-delivery-demo.is-running .demo-swap > div,
   .sc-delivery-demo.is-running .demo-unit::after,
-  .sc-delivery-demo.is-running .demo-progress span,
   .sc-delivery-demo.is-running .demo-bridge {
     transition: opacity .24s, background-color .24s, color .22s, border-color .22s, transform .42s cubic-bezier(.16,1,.3,1);
   }
-  .sc-delivery-demo.is-animated .demo-progress span { transform: scaleX(var(--progress, 0)); }
   .sc-delivery-demo.is-animated li:not(.is-done) .demo-check { background: transparent; border-color: #b7aabb; }
   .sc-delivery-demo.is-animated li:not(.is-done) .demo-check svg { opacity: 0; }
   .sc-delivery-demo.is-animated li.is-current { color: var(--sc-accent); }

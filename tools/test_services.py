@@ -974,24 +974,32 @@ class ServiceTests(TestCase):
         example = spec['example']
         block = read(SEO).split('data-source-section="seo-delivery-title"', 1)[1].split('</section>', 1)[0]
         self.assertIn('<em>Сами внедряем</em> изменения на сайте', block)
-        for absent in ('Кожа', 'case-estee', 'Показать ещё раз', '<button', '<input', '<form', '<video'):
+        for absent in ('Кожа', 'case-estee', 'Показать ещё раз', '<button', '<input', '<form', '<video',
+                       'Создание лендинга', 'demo-progress', 'sc-delivery-intro'):
             self.assertNotIn(absent, block)
-        text = re.sub('<[^>]+>', '', block)
-        self.assertIn(escape(spec['intro']), text)
-        for paragraph in spec['paragraphs']:
-            self.assertIn(escape(paragraph['text']), text)
-            self.assertIn(f'<b>{escape(paragraph["accent"])}</b>', block)
-        self.assertIn('data-delivery-demo', block)
+        header, demo = block.split('data-delivery-demo', 1)
+        self.assertEqual(header.count('<p '), 1)
+        self.assertIn(escape(spec['intro']), re.sub('<[^>]+>', '', header))
+        self.assertNotIn('<strong>', header)
+        demo, footer = demo.split('<p class="sc-delivery-terms">', 1)
+        self.assertTrue(footer.startswith(escape(spec['terms']) + '</p>'))
+        text = re.sub('<[^>]+>', '', demo)
         self.assertIn('Задачи SEO-специалиста', text)
         self.assertEqual(len(example['tasks']), 4)
-        self.assertEqual(block.count('class="demo-unit '), len(example['tasks']))
+        self.assertEqual(demo.count('class="demo-unit '), len(example['tasks']))
+        self.assertEqual(demo.count('class="demo-check"'), len(example['tasks']))
+        self.assertIn('class="demo-wire"', demo)
         for task in example['tasks']:
             self.assertIn(escape(task), text)
-        for image in [example['image'], *example['images']]:
-            self.assertIn(f'{image}?v={version(image)}', block)
+        self.assertIn('Условный пример', text)
+        self.assertIn('Имплантация зубов', text)
+        self.assertIn(f'role="img" aria-label="{escape(example["label"])}"', demo)
+        sprite = example['sprite']
+        self.assertEqual(demo.count(f'{sprite}?v={version(sprite)}'), 4)
         for field in ('price', 'includes', 'portfolio', 'question', 'answer', 'phone', 'action'):
             self.assertIn(escape(example[field]), text)
-        details = block.split('<details class="sc-contractor">', 1)[1].split('</details>', 1)[0]
+        details = footer.split('<details class="sc-contractor">', 1)[1].split('</details>', 1)[0]
+        self.assertEqual(details.count('<p>'), 1)
         self.assertIn(escape(spec['contractor']['question']), details)
         for answer in spec['contractor']['answer']:
             self.assertIn(f'<p>{escape(answer)}</p>', details)

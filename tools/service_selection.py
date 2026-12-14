@@ -206,26 +206,19 @@ def scope(section, heading_id, root):
 def implementation(section, heading_id, root):
     example = section['example']
     contractor = section['contractor']
-    copy = []
-    for paragraph in section['paragraphs']:
-        before, accent, after = paragraph['text'].partition(paragraph['accent'])
-        if not accent:
-            raise ValueError('Проверьте акцент во вступлении к блоку внедрения')
-        copy.append(f'<p>{title_html(before)}<b>{esc(accent)}</b>{title_html(after)}</p>')
     if len(example['tasks']) != 4:
         raise ValueError('Для примера внедрения нужны четыре задачи')
     tasks = [f'<li><span class="demo-check">{TICK}</span>{esc(task)}</li>' for task in example['tasks']]
-    images = [f'<img src="{image_url(path, root)}" alt="" loading="lazy" decoding="async">'
-              for path in example['images']]
+    sprite = f'<img src="{image_url(example["sprite"], root)}" alt="" loading="lazy" decoding="async">'
     return component('service-implementation', title=section_title(section, heading_id),
-                     lead=title_html(section['intro']), copy=lines(copy, 4),
+                     lead=title_html(section['intro']), terms=esc(section['terms']),
                      tasks_heading=title_html(example['heading']), tasks=lines(tasks, 8),
                      label=esc(example['label']), caption=esc(example['caption']),
-                     service=esc(example['title']), image=image_url(example['image'], root),
+                     service=esc(example['title']), sprite=sprite,
                      price_before='<br>'.join(map(esc, example['price_before'])),
                      price=esc(example['price']), includes=esc(example['includes']),
                      about=esc(example['about']), about_copy=esc(example['about_copy']),
-                     portfolio=esc(example['portfolio']), images=lines(images, 12),
+                     portfolio=esc(example['portfolio']),
                      faq_before=esc(example['faq_before']), question=esc(example['question']),
                      answer=esc(example['answer']), send=esc(example['send']), phone=esc(example['phone']),
                      fields=''.join(f'<span>{esc(name)}</span>' for name in example['fields']),

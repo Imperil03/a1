@@ -1,9 +1,6 @@
 <header class="sc-service-section-intro">
   {title}
-  <div class="sc-delivery-intro">
-    <p><strong>{lead}</strong></p>
-{copy}
-  </div>
+  <p class="sc-intro-copy">{lead}</p>
 </header>
 <div class="sc-delivery-demo" data-delivery-demo>
   <div class="demo-paper">
@@ -12,7 +9,6 @@
       <ol class="demo-tasks" role="list">
 {tasks}
       </ol>
-      <div class="demo-progress" aria-hidden="true"><span></span></div>
     </div>
   </div>
   <div class="demo-bridge" aria-hidden="true">
@@ -31,14 +27,16 @@
           <div class="demo-before">{price_before}</div>
           <div class="demo-after"><b>{price}</b><span>{includes}</span></div>
         </div>
-        <img src="{image}" alt="" loading="lazy" decoding="async">
+        <span class="demo-product">{sprite}</span>
       </div>
       <div class="demo-unit demo-projects demo-swap">
         <div class="demo-before"><b>{about}</b><span>{about_copy}</span></div>
         <div class="demo-after">
           <b>{portfolio}</b>
           <div class="demo-images">
-{images}
+            <span>{sprite}</span>
+            <span>{sprite}</span>
+            <span>{sprite}</span>
           </div>
         </div>
       </div>
@@ -54,6 +52,7 @@
   </div>
   <svg class="demo-wire" aria-hidden="true"><path pathLength="1"/><circle r="5"/></svg>
 </div>
+<p class="sc-delivery-terms">{terms}</p>
 <details class="sc-contractor">
   <summary>{contractor_question}{plus}</summary>
   {contractor_answer}

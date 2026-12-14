@@ -10,12 +10,13 @@
   if (!tasks.length || tasks.length !== blocks.length) return;
 
   const paper = scene.querySelector('.demo-note');
+  const preview = scene.querySelector('.demo-browser');
   const path = scene.querySelector('.demo-wire path');
   const dot = scene.querySelector('.demo-wire circle');
   const wire = path.parentNode;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stepTime = 1850;
-  const holdTime = 2600;
+  const holdTime = 5200;
   let visible = false;
   let running = false;
   let step = 0;
@@ -66,7 +67,6 @@
         task.classList.remove('is-current');
         task.classList.add('is-done');
         block.classList.add('is-done', 'is-current');
-        scene.style.setProperty('--progress', (step + 1) / tasks.length);
       }
       if (phase < .7) {
         if (length) {
@@ -94,7 +94,6 @@
   function reset() {
     step = 0;
     for (const el of [...tasks, ...blocks]) el.classList.remove('is-current', 'is-done');
-    scene.style.removeProperty('--progress');
   }
 
   function begin() {
@@ -119,14 +118,30 @@
     }
   }
 
+  // На телефоне список идёт выше макета. Запускаем показ, когда видны
+  // 85% самого макета. На низком экране учитываем доступную высоту окна.
+  let observer;
+  let startRatio;
+  function watchPreview() {
+    const ratio = Math.min(.85, .8 * window.innerHeight / Math.max(1, preview.offsetHeight));
+    if (startRatio === ratio) return;
+    startRatio = ratio;
+    observer?.disconnect();
+    observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting && (visible || entry.intersectionRatio >= startRatio);
+      sync();
+    }, {threshold: [0, startRatio]});
+    observer.observe(preview);
+  }
+
   sync();
-  new IntersectionObserver(entries => {
-    // При входе по якорю за один кадр могут прийти изменения и до, и после прокрутки.
-    const entry = entries[entries.length - 1];
-    visible = entry.isIntersecting && (visible || entry.intersectionRatio >= .5);
-    sync();
-  }, {threshold: [0, .5]}).observe(scene);
-  if ('ResizeObserver' in window) new ResizeObserver(connect).observe(scene);
+  watchPreview();
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    watchPreview();
+    connect();
+  }).observe(preview);
+  window.addEventListener('resize', watchPreview, {passive: true});
   reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
 })();
