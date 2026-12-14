@@ -20,7 +20,6 @@
   let geometry;
   let frame = 0;
   let previous;
-  let inView = false;
   let intention = 'auto';
   let resumeAt = 0;
 
@@ -76,6 +75,11 @@
     video.setAttribute('aria-label', video.paused ? 'Воспроизвести шоурил A1' : 'Приостановить шоурил A1');
   }
   function playback() {
+    // После смены формата уведомление наблюдателя может относиться к прежней сетке.
+    // Измеряем кадр в момент решения, в том числе при явном нажатии пользователя.
+    const rect = player.getBoundingClientRect();
+    const visible = Math.min(rect.bottom, innerHeight) - Math.max(0, rect.top);
+    const inView = visible > 0 && visible >= rect.height * .08;
     const auto = intention === 'auto' && !reduced.matches && !data?.saveData;
     if (!inView || document.hidden || (!auto && intention !== 'play')) video.pause();
     else if (video.paused) video.play().catch(syncLabel);
@@ -119,11 +123,11 @@
   });
   data?.addEventListener?.('change', playback);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= .08;
-      playback();
-    }, {threshold: [0, .08]}).observe(player);
-  } else { inView = true; playback(); }
+    new IntersectionObserver(playback, {threshold: [0, .08]}).observe(player);
+  } else {
+    window.addEventListener('scroll', playback, {passive: true});
+    playback();
+  }
 
   function rest() {
     eyes.style.removeProperty('--gaze-x');
@@ -144,7 +148,10 @@
   window.addEventListener('scroll', () => {
     if (geometry && !frame) frame = requestAnimationFrame(paint);
   }, {passive: true});
-  window.addEventListener('resize', measure, {passive: true});
+  window.addEventListener('resize', () => {
+    measure();
+    playback();
+  }, {passive: true});
   if ('ResizeObserver' in window) {
     const sizes = new ResizeObserver(measure);
     [layout, origin, header].forEach(el => sizes.observe(el));
