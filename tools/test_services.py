@@ -802,31 +802,49 @@ class ServiceTests(TestCase):
             self.assertIn(f'<p>{escape(answer)}</p>', details)
 
     def test_seo_report(self):
-        spec = deepcopy(dict(services())[SEO])
-        example = spec['results']['example']
+        report = dict(services())[SEO]['results']
+        example = report['example']
         block = read(SEO).split('data-source-section="seo-reporting-title"', 1)[1].split('</section>', 1)[0]
-        self.assertIn(escape(example['title']), block)
+        self.assertIn('Вы видите, <em>за что платите</em>', block)
+        self.assertEqual(len(report['intro']), 2)
+        for paragraph in report['intro']:
+            self.assertIn(f'<p>{escape(paragraph)}</p>', block)
         self.assertIn('Пример отчёта', block)
-        self.assertNotIn('Данные условные', block)
-        for removed in ('Кожа', 'estee', 'Calltouch', 'Яндекс', 'Посмотреть кейс', 'href=', 'evidence-'):
+        self.assertIn('<time datetime="2026-07">Июль 2026</time>', block)
+        for removed in ('Данные условные', 'Кожа', 'estee', 'Calltouch', 'Яндекс', 'Посмотреть кейс',
+                        'href=', 'evidence-', 'sc-rank', '<details', '<button'):
             self.assertNotIn(removed, block)
-        for metric in example['metrics']:
-            for text in metric.values():
-                self.assertIn(escape(text), block)
-        chart = example['positions']
-        for (period, top3, top10), month in zip(chart['rows'], ('Декабрь', 'Апрель', 'Июнь', 'Июль'), strict=True):
-            self.assertIn(f'datetime="{period}">{month} <span>{period[:4]}</span></time>', block)
-            for count in (top3, top10):
-                self.assertIn(f'<b>{count}</b>', block)
-                self.assertIn(f'--height:{100 * count / chart["total"]:.3f}%', block)
-        for name, purpose in example['work']['items']:
-            self.assertIn(f'<dt>{escape(name)}</dt><dd>{escape(purpose)}</dd>', block)
+        self.assertEqual(re.findall(r'<th scope="col">([^<]+)</th>', block),
+                         ['Показатель', 'Июнь', 'Июль', 'Рост'])
+        rows = re.findall(r'<tr>(.*?)</tr>', block.split('<tbody>')[1], re.S)
+        expected = [('Обращения из поиска', '75', '96', '+28%'),
+                    ('Переходы из поиска', '2 000', '2 400', '+20%'),
+                    ('Запросы в топ-10', '61', '84', '+37,7%')]
+        for row, (label, previous, current, growth) in zip(rows, expected, strict=True):
+            self.assertIn(f'<th scope="row">{label}</th>', row)
+            self.assertEqual(re.findall(r'<span [^>]*>([^<]*)</span>', row), [previous, current])
+            self.assertIn(f'<td>{growth}</td>', row)
+        self.assertIn('Что сделали', block)
+        self.assertEqual(block.count('<li>'), 3)
+        for task in example['work']['items']:
+            self.assertIn(f'<span>{escape(task)}</span>', block)
         self.assertIn('План на август', block)
         self.assertIn(escape(example['plan']['copy']), block)
         self.assertLess(block.index('sc-report-work'), block.index('sc-report-plan'))
-        self.assertIsInstance(spec['results']['intro'], str)
-        chart['rows'][0][2] = 0
-        with self.assertRaisesRegex(ValueError, 'количество запросов'):
+
+    def test_seo_report_calculates_months_and_growth(self):
+        spec = deepcopy(dict(services())[SEO])
+        example = spec['results']['example']
+        example['period'] = '2027-01'
+        metric = example['metrics'][0]
+        metric.update(previous=80, current=90)
+        source = build_service(SEO, spec)
+        self.assertIn('<time datetime="2027-01">Январь 2027</time>', source)
+        self.assertIn('<th scope="col">Декабрь</th>', source)
+        self.assertIn('<span style="--share:0.8889">80</span>', source)
+        self.assertIn('<td>+12,5%</td>', source)
+        metric['previous'] = 0
+        with self.assertRaisesRegex(ValueError, 'значения показателя'):
             build_service(SEO, spec)
 
     def test_models_include_their_prices(self):

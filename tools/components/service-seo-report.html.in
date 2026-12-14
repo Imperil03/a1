@@ -1,34 +1,30 @@
 {intro}
-<div class="sc-review-report">
-  <h3 class="sc-review-report__heading">{title}</h3>
-  <div class="sc-review-report__figures">
-    <div class="sc-review-report__metrics">
-      {metrics}
+<div class="sc-report-stack">
+  <article class="sc-report-sheet" aria-labelledby="seo-report-example">
+    <div class="sc-report-period">
+      <h3 id="seo-report-example">{title}</h3>
+      <time datetime="{period}">{month} {year}</time>
     </div>
-    <figure class="sc-rank" data-seo-reveal>
-      <figcaption>{chart_title}</figcaption>
-      <p>{chart_note}</p>
-      <div class="sc-rank__key" aria-hidden="true">
-        <span>{top_three}</span><span>{top_ten}</span>
-      </div>
-      <ol class="sc-rank__plot">
-        {columns}
-      </ol>
-    </figure>
-  </div>
-  <div class="sc-report-work">
-    <h4>{work_title}</h4>
-    <dl>
+    <table class="sc-report-table" aria-label="{comparison}" data-seo-reveal>
+      <thead>
+        <tr>
+          <th scope="col">{metric_heading}</th>
+          <th scope="col">{previous_month}</th>
+          <th scope="col">{month}</th>
+          <th scope="col">{growth_heading}</th>
+        </tr>
+      </thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+    <div class="sc-report-work">
+      <h4>{work_title}</h4>
       {changes}
-    </dl>
-  </div>
-  <div class="sc-report-plan">
-    <h4>{plan_title}</h4>
-    <p>{plan_copy}</p>
-  </div>
+    </div>
+    <div class="sc-report-plan">
+      <h4>{plan_title}</h4>
+      <p>{plan_copy}</p>
+    </div>
+  </article>
 </div>
-<details class="sc-report-contents">
-  <summary>{list_heading}{plus}</summary>
-  {items}
-  <p>{note}</p>
-</details>

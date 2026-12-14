@@ -544,8 +544,8 @@ def render(page, spec, *, plan, assets, shared, video_control):
                     'formats', 'approach', 'tasks', 'quality', 'landing', 'evolution',
                     'channels', 'process', 'reporting', 'pricing', 'faq',
                     'scenarios', 'diagnostics', 'directions'):
-        field = {'approach': 'points', 'implementation': 'example', 'reporting': 'summary',
-                 'diagnostics': 'columns'}.get(section, 'items')
+        field = {'approach': 'points', 'implementation': 'example', 'results': 'example',
+                 'reporting': 'summary', 'diagnostics': 'columns'}.get(section, 'items')
         if section in spec and not spec[section][field]:
             raise ValueError(f'{page} — нет данных в {section}.{field}')
     root = prefix(page)

@@ -231,40 +231,38 @@ def implementation(section, heading_id, root):
                      contractor_answer=paragraphs(contractor['answer']))
 
 
-def rank_columns(chart):
-    # Одна шкала для всех месяцев. Сохраняем в HTML подписи и значения при отключённой анимации.
-    columns = []
-    total = chart['total']
-    months = ('Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
-              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь')
-    for period, top3, top10 in chart['rows']:
-        month = date.fromisoformat(period + '-01')
-        if not 0 <= top3 <= top10 <= total or total <= 0:
-            raise ValueError(f'Проверьте количество запросов за {period}')
-        bars = [f'<span class="sc-rank__bar" style="--height:{100 * count / total:.3f}%">'
-                f'<span class="sc-rank__label">{esc(label)} </span><b>{count}</b></span>'
-                for label, count in zip(chart['columns'], (top3, top10), strict=True)]
-        columns.append(f'''<li>
-  <div class="sc-rank__bars">{''.join(bars)}</div>
-  <time class="sc-rank__date" datetime="{period}">{months[month.month - 1]} <span>{month.year}</span></time>
-</li>''')
-    return '\n'.join(columns)
+def report_row(metric):
+    previous, current = metric['previous'], metric['current']
+    if not (isinstance(previous, int) and isinstance(current, int) and previous > 0 and current >= 0):
+        raise ValueError(f'Проверьте значения показателя «{metric["label"]}» в отчёте')
+    # Длины полос сравнимы внутри строки. За основу берём большее из двух значений.
+    scale = max(previous, current)
+    cells = []
+    for value in (previous, current):
+        number = f'{value:,}'.replace(',', '\u00a0')
+        cells.append(f'<td><span style="--share:{value / scale:.4f}">{number}</span></td>')
+    growth = f'{(current - previous) * 100 / previous:+.1f}'.removesuffix('.0').replace('.', ',')
+    return f'''<tr>
+  <th scope="row">{esc(metric['label'])}</th>
+  {cells[0]}
+  {cells[1]}
+  <td>{growth}%</td>
+</tr>'''
 
 
 def report(section, heading_id, root):
     example = section['example']
-    work, chart, plan = example['work'], example['positions'], example['plan']
-    metrics = [f'''<div class="sc-report-stat">
-  <strong>{esc(item["value"])}</strong>
-  <span class="sc-report-stat__unit">{esc(item["unit"])}</span>
-  <span class="sc-report-stat__change">{esc(item["change"])}</span>
-</div>''' for item in example['metrics']]
-    changes = [f'<div><dt>{esc(name)}</dt><dd>{esc(text)}</dd></div>' for name, text in work['items']]
+    work, plan = example['work'], example['plan']
+    if not example['metrics'] or not work['items']:
+        raise ValueError('Для примера отчёта нужны показатели и выполненные работы')
+    months = ('Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь')
+    period = date.fromisoformat(example['period'] + '-01')
     return component('service-seo-report', intro=heading(section, heading_id),
-                     title=esc(example['title']), metrics='\n'.join(metrics),
-                     chart_title=esc(chart['title']), chart_note=esc(chart['note']),
-                     top_three=esc(chart['columns'][0]), top_ten=esc(chart['columns'][1]),
-                     columns=rank_columns(chart), work_title=esc(work['title']),
-                     plan_title=esc(plan['title']), plan_copy=esc(plan['copy']),
-                     changes='\n'.join(changes), list_heading=esc(section['list_heading']),
-                     plus=PLUS, items=checklist(section['items']), note=esc(section['note']))
+                     title=esc(example['title']), period=period.strftime('%Y-%m'), year=period.year,
+                     previous_month=months[period.month - 2], month=months[period.month - 1],
+                     comparison=esc(example['comparison']), metric_heading=esc(example['metric_heading']),
+                     growth_heading=esc(example['growth_heading']),
+                     rows=lines([report_row(metric) for metric in example['metrics']], 8),
+                     work_title=esc(work['title']), changes=checklist(work['items']),
+                     plan_title=esc(plan['title']), plan_copy=esc(plan['copy']))
