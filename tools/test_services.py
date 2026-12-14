@@ -69,7 +69,26 @@ class ServiceTests(TestCase):
                 self.assertNotIn('hero-facts', opening)
                 self.assertNotIn('Ключевые показатели', opening)
                 self.assertIn('class="hero-reel-slot"', opening)
-        self.assertIn('class="hero-facts', read(HOME))
+        self.assertNotIn('class="hero-facts', read(HOME))
+
+    def test_home_studio_reel(self):
+        opening = read(HOME).split('id="hero"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(opening.count('<video '), 1)
+        movie = opening.split('<video ', 1)[1].split('</video>', 1)[0]
+        self.assertIn('loop muted playsinline', movie)
+        self.assertNotIn('controls', movie)
+        self.assertNotIn('autoplay', movie)
+        self.assertNotIn('<button', opening)
+        self.assertNotIn('type="range"', opening)
+        self.assertIn('media="(max-width: 759px)"', movie)
+        self.assertIn('Три вымышленных проекта', movie)
+        self.assert_fast_start(movie, 2)
+        for name in ('director.webp', 'studio-mobile.mp4', 'studio.mp4'):
+            asset = 'assets/home/' + name
+            self.assertEqual(opening.count(f'src="{asset}?v={version(asset)}"'), 1)
+        old = read('preview/hero/index.html')
+        self.assertIn('rel="canonical" href="../../"', old)
+        self.assertIn('assets/js/redirect.js?v=', old)
 
     def test_service_hero_characters(self):
         pages = dict(services())
@@ -438,7 +457,7 @@ class ServiceTests(TestCase):
 
     def test_first_screen_posters(self):
         posters = {path: spec['hero']['video']['poster'] for path, spec in SERVICES.items()}
-        posters[HOME] = 'assets/apparel-showreel/four-project-reel-poster.jpg'
+        posters[HOME] = 'assets/home/studio-poster.jpg'
         for path, poster in posters.items():
             with self.subTest(path=path):
                 source = read(path)

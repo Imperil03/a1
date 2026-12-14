@@ -15,17 +15,17 @@
     <link rel="stylesheet" href="assets/css/showcase.css?v=ec3f6c4d0c">
     <link rel="stylesheet" href="assets/css/services-list.css?v=be480f8300">
     <link rel="stylesheet" href="assets/css/team.css?v=942b02518d">
-    <link rel="stylesheet" href="assets/css/home.css?v=45fd753b0d">
+    <link rel="stylesheet" href="assets/css/home.css?v=99ec36a8b7">
     <link rel="stylesheet" href="assets/css/proof.css?v=59a8d98fce">
     <link rel="stylesheet" href="assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="assets/css/heading-reveal.css?v=7f6dc65512">
     <link rel="stylesheet" href="assets/css/mobile-menu.css?v=98deb3fc49" media="(max-width: 759px)">
-    <link rel="preload" as="image" href="assets/apparel-showreel/four-project-reel-poster.jpg?v=7cd0ae9fb6" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/home/studio-poster.jpg?v=4af559dcf6" fetchpriority="high">
     <script defer src="assets/js/navigation.js?v=97b73019f4"></script>
     <script defer src="assets/js/anchor-scroll.js?v=05da29e262"></script>
     <script defer src="assets/js/heading-reveal.js?v=60763d2d19"></script>
-    <script defer src="assets/js/home.js?v=0f328553b7"></script>
+    <script defer src="assets/js/home.js?v=05cdc1b794"></script>
     <script defer src="assets/js/home-cases.js?v=8628ca7a6a"></script>
     <script defer src="assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="assets/js/team-entrance.js?v=aab832dd3c"></script>
@@ -116,7 +116,7 @@
       </div>
     </header>
     <!-- /shared:header -->
-    <main><div class="showreel-stage"
+    <main><div class="studio-reel"
         ><section aria-labelledby="hero-page-title" class="home-hero home-hero--flow" id="hero"
           ><div class="hero-inner"
             ><div class="hero-layout"
@@ -125,30 +125,34 @@
                 ><h2 class="hero-statement"
                   ><span class="type-line">Помогаем бизнесу</span>
                   <span class="type-line type-line--accent">привлекать клиентов</span>
-                  <span class="type-line">из интернета</span></h2
-                ></div
-              ><div class="hero-copy"
+                  <span class="type-line">из интернета</span></h2>
+                <span class="hero-director" aria-hidden="true">
+                  <img src="assets/home/director.webp?v=55e357f0f4" width="420" height="384" alt="">
+                  <span class="director-eyes"></span>
+                </span>
+              </div>
+              <div class="hero-copy"
                 ><p class="hero-description"
                   >Разрабатываем сайты, занимаемся SEO-продвижением и контекстной рекламой. Решаем отдельные
                   задачи бизнеса или берём на себя комплексный интернет-маркетинг.</p
                 ></div
               ><div class="hero-reel-slot">
                 <div class="showreel-player">
-                  <video aria-label="Шоурил A1" aria-description="ApparelBoats, «Каменный мыс», клиника «Кожа» и «Алгоритмика»"
-                         controls loop muted playsinline preload="none" width="1920" height="1080"
-                         poster="assets/apparel-showreel/four-project-reel-poster.jpg?v=7cd0ae9fb6">
-                    <source media="(max-width: 759px)" src="assets/apparel-showreel/four-project-reel-mobile.mp4?v=f4636c6aea" type="video/mp4">
-                    <source src="assets/apparel-showreel/four-project-reel.mp4?v=e29c690742" type="video/mp4">
+                  <video id="a1-reel" aria-label="Шоурил A1"
+                         aria-description="Три вымышленных проекта. На сайте лимонада «ПШ!» меняют вкус, в рекламе фестиваля «Эхо» выбирают билеты, а из поиска переходят к бронированию лыж на курорте «Пух»."
+                         loop muted playsinline disablepictureinpicture preload="none" width="1920" height="1080"
+                         poster="assets/home/studio-poster.jpg?v=4af559dcf6">
+                    <source media="(max-width: 759px)" src="assets/home/studio-mobile.mp4?v=e38becc6e0" type="video/mp4">
+                    <source src="assets/home/studio.mp4?v=5397f683e4" type="video/mp4">
                   </video>
                 </div>
               </div>
-              <dl class="hero-facts"
-                ><div><dt>с 2013 г</dt><dd>работаем в digital</dd></div
-                ><div><dt>300+</dt><dd>реализованных проектов</dd></div
-                ><div><dt>6 месяцев</dt><dd>гарантия после запуска сайта</dd></div></dl
-              ></div
-            ><div aria-hidden="true" class="showreel-runway"></div></div></section></div
-      ><!-- shared:cases -->
+            </div>
+            <div aria-hidden="true" class="showreel-runway"></div>
+          </div>
+        </section>
+      </div>
+       <!-- shared:cases -->
        <section class="home-section cases-section" id="cases">
          <div class="section-inner">
            <header class="section-heading">

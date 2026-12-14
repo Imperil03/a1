@@ -22,7 +22,7 @@ from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_U
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
-REEL_PATH = 'assets/apparel-showreel/four-project-reel'
+REEL_PATH = 'assets/home/studio'
 
 
 def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_poster=None):
@@ -356,7 +356,7 @@ def build_pages():
                 source = stamp(source, REEL_PATH + suffix)
             poster = REEL_PATH + '-poster.jpg'
             source = stamp(source, poster, url=f'poster="{poster}')
-            for image in ('monitor', 'notebook'):
+            for image in ('director', 'monitor', 'notebook'):
                 source = stamp(source, f'assets/home/{image}.webp')
         if path == ABOUT:
             for image in ('northern-lights', 'photographer'):
@@ -401,8 +401,8 @@ def build_pages():
         result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
     old_process = 'preview/process/index.html'
     result[old_process] = redirect(old_process, '#process', 'Как проходит работа над проектом', 'Этапы работы')
-    old_home = 'prototype/index.html'
-    result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
+    for old_home in ('prototype/index.html', 'preview/hero/index.html'):
+        result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
     old_prices = 'prototype/prices/index.html'
     result[old_prices] = redirect(old_prices, PRICES_URL, 'Цены на услуги', 'Цены')
     old_careers = 'prototype/company/careers/index.html'
