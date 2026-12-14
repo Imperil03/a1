@@ -69,7 +69,20 @@ class ServiceTests(TestCase):
                 self.assertNotIn('hero-facts', opening)
                 self.assertNotIn('Ключевые показатели', opening)
                 self.assertIn('class="hero-reel-slot"', opening)
-        self.assertNotIn('class="hero-facts', read(HOME))
+
+    def test_home_opening_with_facts(self):
+        opening = read(HOME).split('id="hero"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(opening.count('class="hero-director"'), 1)
+        self.assertEqual(opening.count('class="hero-facts"'), 1)
+        self.assertEqual(re.findall(r'<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', opening), [
+            ('с 2013 г', 'работаем в digital'),
+            ('300+', 'реализованных проектов'),
+            ('6 месяцев', 'гарантия после запуска сайта'),
+        ])
+        self.assertLess(opening.index('hero-description'), opening.index('hero-facts'))
+        self.assertNotIn('<canvas', opening)
+        for path in ('assets/css/home.css', 'assets/js/home.js'):
+            self.assertNotIn('film-light', read(path))
 
     def test_home_studio_reel(self):
         opening = read(HOME).split('id="hero"', 1)[1].split('</section>', 1)[0]
@@ -81,7 +94,10 @@ class ServiceTests(TestCase):
         self.assertNotIn('<button', opening)
         self.assertNotIn('type="range"', opening)
         self.assertIn('media="(max-width: 759px)"', movie)
-        self.assertIn('Три вымышленных проекта', movie)
+        self.assertEqual(movie.count('<source '), 2)
+        self.assertIn('preload="none"', movie)
+        for project in ('Каменного мыса', 'Сургутнефтегаз Маркет', 'Хеликса', 'ApparelBoats', 'Кожа'):
+            self.assertIn(project, movie)
         self.assert_fast_start(movie, 2)
         for name in ('director.webp', 'studio-mobile.mp4', 'studio.mp4'):
             asset = 'assets/home/' + name
@@ -573,7 +589,7 @@ class ServiceTests(TestCase):
 
     def test_first_screen_posters(self):
         posters = {path: spec['hero']['video']['poster'] for path, spec in SERVICES.items()}
-        posters[HOME] = 'assets/home/studio-poster.jpg'
+        posters[HOME] = 'assets/home/studio-poster.webp'
         for path, poster in posters.items():
             with self.subTest(path=path):
                 source = read(path)

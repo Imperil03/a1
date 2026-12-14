@@ -8,7 +8,10 @@
   const origin = stage.querySelector('.hero-reel-slot');
   const player = origin.querySelector('.showreel-player');
   const video = player.querySelector('video');
-  const eyes = stage.querySelector('.director-eyes');
+  const title = stage.querySelector('.hero-title');
+  const runway = stage.querySelector('.showreel-runway');
+  const director = stage.querySelector('.hero-director');
+  const eyes = director.querySelector('.director-eyes');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia(video.querySelector('source[media]').media);
   const desktop = matchMedia('(min-width: 1000px)');
@@ -24,29 +27,12 @@
   let previous;
   let intention = 'auto';
   let resumeAt = 0;
-  let tint;
 
-  // Шесть образцов цвета вместо второго видео или непрерывного цикла отрисовки.
-  function sample() {
-    if (!automatic()) {
-      if (tint) tint.canvas.hidden = true;
-      return;
-    }
-    if (document.hidden || video.readyState < 2 || stage.hasAttribute('data-wide')) return;
-    if (tint === undefined) {
-      const light = document.createElement('canvas');
-      light.className = 'film-light';
-      light.setAttribute('aria-hidden', 'true');
-      light.width = 3;
-      light.height = 2;
-      light.hidden = true;
-      tint = light.getContext('2d', {alpha: false});
-      if (tint) origin.closest('.home-hero').prepend(light);
-    }
-    if (!tint) return;
-    tint.globalAlpha = tint.canvas.hidden ? 1 : .42;
-    tint.drawImage(video, 0, 0, 3, 2);
-    tint.canvas.hidden = false;
+  // На широком экране персонаж выглядывает из-за видео. Сам плеер не переносим,
+  // чтобы смена сетки не прерывала воспроизведение или паузу.
+  function placeDirector() {
+    const host = desktop.matches ? origin : title;
+    if (director.parentElement !== host) host.prepend(director);
   }
 
   function paint() {
@@ -56,45 +42,47 @@
     const offset = Math.min(g.length + g.hold, Math.max(0, scrollY - g.start));
     if (offset === previous) return;
     previous = offset;
-    const t = clamp(offset / g.length);
-    const k = ease(1 - (1 - t) ** 1.26);
+    const t = Math.min(1, offset / g.length);
+    const k = ease(t);
     const scale = g.ratio + (1 - g.ratio) * k;
+    const dy = g.y * k + Math.max(0, offset - g.length);
     stage.toggleAttribute('data-wide', offset > 0);
     stage.toggleAttribute('data-moving', t > 0 && t < 1);
-    stage.style.setProperty('--copy-alpha', 1 - ease(t / .196));
-    stage.style.setProperty('--cinema', ease((t - .02) / .36));
-    player.style.setProperty('--film-scale', scale.toFixed(6));
+    stage.style.setProperty('--proof-opacity', 1 - clamp((t - .12) / .32));
+    origin.style.setProperty('--film-y', px(dy));
+    origin.style.setProperty('--director-drop', ease(t / .225));
     player.style.setProperty('--film-x', px(g.x * k));
-    player.style.setProperty('--film-y', px(offset + g.y * k));
-    player.style.setProperty('--curve', ((1 - k) / scale).toFixed(4));
+    player.style.setProperty('--film-scale', scale.toFixed(6));
+    player.style.setProperty('--film-radius', px(20 * (1 - k) / scale));
   }
 
   function measure() {
-    const mast = header.offsetHeight;
-    stage.style.setProperty('--mast-size', mast + 'px');
-    const rect = origin.getBoundingClientRect();
-    const box = layout.getBoundingClientRect();
-    stage.style.setProperty('--opening-depth', px(box.height));
-    const width = Math.min(box.width, (innerHeight - 40) * 16 / 9);
-    if (!desktop.matches || reduced.matches || width < rect.width + 160) {
+    previous = null;
+    if (!desktop.matches || reduced.matches) {
       geometry = null;
       stage.removeAttribute('data-wide');
       stage.removeAttribute('data-moving');
-      for (const name of ['--reel-travel', '--copy-alpha', '--cinema']) stage.style.removeProperty(name);
+      stage.style.removeProperty('--proof-opacity');
+      stage.style.removeProperty('--reel-travel');
       return;
     }
-    const inset = (innerHeight - width * 9 / 16) / 2;
-    const length = Math.min(620, Math.max(380, innerHeight * .46));
-    const hold = Math.min(330, Math.max(160, innerHeight * .23));
-    const start = box.top + scrollY;
+    const rect = origin.getBoundingClientRect();
+    const box = layout.getBoundingClientRect();
+    const target = runway.getBoundingClientRect().top + 40;
+    const width = Math.min(box.width, Math.max(180, innerHeight - 24) * 16 / 9);
+    const height = width * 9 / 16;
+    const inset = Math.max(12, (innerHeight - height) / 2);
+    const start = Math.max(0, rect.top + scrollY - innerHeight * .7);
+    const length = Math.max(Math.min(460, innerHeight * .4), target + scrollY - inset - start);
+    const hold = Math.min(360, Math.max(180, innerHeight * .26));
     geometry = {
       start, length, hold, ratio: rect.width / width,
       x: box.left + (box.width - width) / 2 - rect.left,
-      y: inset - (rect.top - box.top)
+      y: target - rect.top
     };
-    stage.style.setProperty('--reel-travel', px(length + hold + innerHeight - box.height));
+    // Оставляем после раскрытия короткий участок прокрутки с видео по центру.
+    stage.style.setProperty('--reel-travel', px(height + hold + 48));
     player.style.setProperty('--screen-width', px(width));
-    previous = null;
     paint();
   }
 
@@ -121,8 +109,6 @@
   video.setAttribute('role', 'button');
   video.addEventListener('play', syncLabel);
   video.addEventListener('pause', syncLabel);
-  video.addEventListener('timeupdate', sample);
-  video.addEventListener('loadeddata', sample);
   video.addEventListener('click', toggle);
   video.addEventListener('keydown', event => {
     if (![' ', 'Enter'].includes(event.key)) return;
@@ -145,16 +131,12 @@
   // Восстанавливаем только разрешённое воспроизведение, сохраняя ручную паузу.
   video.addEventListener('canplay', playback);
   document.addEventListener('visibilitychange', playback);
-  function preferencesChanged() {
-    sample();
-    playback();
-  }
   reduced.addEventListener('change', () => {
     if (reduced.matches && intention === 'play') intention = 'auto';
     measure();
-    preferencesChanged();
+    playback();
   });
-  data?.addEventListener?.('change', preferencesChanged);
+  data?.addEventListener?.('change', playback);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(playback, {threshold: [0, .08]}).observe(player);
   } else {
@@ -168,7 +150,7 @@
   }
   stage.addEventListener('pointermove', event => {
     if (!gaze.matches || event.pointerType !== 'mouse' || stage.hasAttribute('data-wide')) return;
-    const rect = eyes.parentElement.getBoundingClientRect();
+    const rect = director.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
     const d = Math.max(105, Math.hypot(x, y));
@@ -190,6 +172,8 @@
       playback();
     });
   }
+  placeDirector();
+  desktop.addEventListener('change', placeDirector);
   window.addEventListener('resize', scheduleMeasure, {passive: true});
   if ('ResizeObserver' in window) {
     const sizes = new ResizeObserver(scheduleMeasure);

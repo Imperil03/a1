@@ -23,6 +23,7 @@ from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_U
 PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
 REEL_PATH = 'assets/home/studio'
+REEL_POSTER = REEL_PATH + '-poster.webp'
 
 
 def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_poster=None):
@@ -112,7 +113,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
         media = ' media="(max-width: 759px)"' if name == 'mobile-menu' else ''
         result.append(f'<link rel="stylesheet" href="{root}{path}?v={version(path)}"{media}>')
     if page == HOME:
-        hero_poster = REEL_PATH + '-poster.jpg'
+        hero_poster = REEL_POSTER
     if hero_poster:
         poster = service.media(root, hero_poster)
         result.append(f'<link rel="preload" as="image" href="{poster}" fetchpriority="high">')
@@ -349,8 +350,7 @@ def build_pages():
         if path == HOME:
             for suffix in ('.mp4', '-mobile.mp4'):
                 source = stamp(source, REEL_PATH + suffix)
-            poster = REEL_PATH + '-poster.jpg'
-            source = stamp(source, poster, url=f'poster="{poster}')
+            source = stamp(source, REEL_POSTER, url=f'poster="{REEL_POSTER}')
             for image in ('director', 'monitor', 'notebook'):
                 source = stamp(source, f'assets/home/{image}.webp')
             for image in ('code', 'lens', 'loudspeaker', 'puzzle'):
