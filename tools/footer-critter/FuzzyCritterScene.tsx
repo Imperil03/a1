@@ -366,9 +366,55 @@ type Rig = {
   lastThud: number
 }
 
-export default function FuzzyCritterScene({ onUnavailable }: { onUnavailable: () => void }) {
+// Вычисления без DOM и WebGL. Передаём готовые массивы из фонового потока
+// без копирования. Количество волосков, форма тела и положение глаз прежние.
+export function prepareCritters(narrow: boolean) {
+  const strands = narrow ? 6000 : 10000
+  return DEFAULT_CRITTERS.map((spec, i) => {
+    const geo = bodyGeometry(spec.shape)
+    geo.computeBoundingBox()
+    const front = geo.boundingBox ? geo.boundingBox.max.z : 0.3
+    const yaw = -0.22 + hash(i * 3.3) * 0.3
+    const reach = halfWidth(geo, 0.16, yaw) + 0.24 // on-screen half-width, longest (curled) fur included
+    const core = new THREE.Mesh(geo)
+    const [er, el, , gap] = EYES[spec.eyes]
+    const eyeY = EYE_LINE[spec.shape]
+    const clear = er + el / 2 + 0.09
+
+    // fur roots sampled over the body; strands near the eyes are trimmed so the eyes sit in a dip
+    const sampler = new MeshSurfaceSampler(core).build()
+    const roots = new Float32Array(strands * 3), nrms = new Float32Array(strands * 3), hair = new Float32Array(strands * 4)
+    const p = new THREE.Vector3(), n = new THREE.Vector3()
+    for (let s = 0; s < strands; s++) {
+      const seed = s * 7.13 + i * 97
+      sampler.sample(p, n)
+      n.normalize()
+      let len = 0.15 * (0.86 + hash(seed + 3.1) * 0.28)
+      if (n.z > 0.4 && p.z > front - 0.2) {
+        const d = Math.min(Math.hypot(p.x - gap, p.y - eyeY), Math.hypot(p.x + gap, p.y - eyeY))
+        if (d < clear) len *= 0.08 + 0.92 * (d / clear) ** 2
+      }
+      const bend = n.z > 0.55 ? (0.42 + hash(seed + 7.9) * 0.36) * Math.min(1, len / 0.12) : (hash(seed + 7.9) - 0.5) * 0.38
+      roots.set([p.x, p.y, p.z], s * 3)
+      nrms.set([n.x, n.y, n.z], s * 3)
+      hair.set([hash(seed + 5.3) * Math.PI * 2, len, bend, hash(seed + 9.2)], s * 4)
+    }
+    return {
+      positions: geo.getAttribute("position").array,
+      normals: geo.getAttribute("normal").array,
+      indices: geo.index?.array, roots, nrms, hair, front, yaw, reach,
+    }
+  })
+}
+
+type Prepared = ReturnType<typeof prepareCritters>
+
+export default function FuzzyCritterScene({ prepared, onUnavailable }: {
+  prepared: Prepared
+  onUnavailable: () => void
+}) {
   const critters = DEFAULT_CRITTERS
-  const gravity = 2600, bounce = 0.32, wind = 1, density = 1
+  const gravity = 2600, bounce = 0.32, wind = 1
   const sound = false, volume = 0.4, idleHops = false
   const rootRef = React.useRef(null as HTMLDivElement | null)
   const stageRef = React.useRef(null as HTMLDivElement | null)
@@ -430,46 +476,25 @@ export default function FuzzyCritterScene({ onUnavailable }: { onUnavailable: ()
     })()
     const card = strandCard()
     const white = new THREE.MeshBasicMaterial({ color: 0xffffff })
-    const strands = Math.round(10000 * Math.max(0.2, density) * (world.w < 640 ? 0.6 : 1))
 
     const bodies: Body[] = []
     const rigs: Rig[] = critters.map((spec, i) => {
       const k = Math.max(0.5, Math.min(1.8, spec.size ?? 1))
-      const geo = bodyGeometry(spec.shape)
-      geo.computeBoundingBox()
-      const front = geo.boundingBox ? geo.boundingBox.max.z : 0.3
-      const yaw = -0.22 + hash(i * 3.3) * 0.3
-      const reach = halfWidth(geo, 0.16, yaw) + 0.24 // on-screen half-width, longest (curled) fur included
+      const { positions, normals, indices, roots, nrms, hair, front, yaw, reach } = prepared[i]
+      const geo = new THREE.BufferGeometry()
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3))
+      geo.setAttribute("normal", new THREE.BufferAttribute(normals, 3))
+      if (indices) geo.setIndex(new THREE.BufferAttribute(indices, 1))
       const core = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.colors[0]) }))
       const [er, el, tilt, gap] = EYES[spec.eyes]
       const eyeY = EYE_LINE[spec.shape]
-      const clear = er + el / 2 + 0.09
-
-      // fur roots sampled over the body; strands near the eyes are trimmed so the eyes sit in a dip
-      const sampler = new MeshSurfaceSampler(core).build()
-      const roots = new Float32Array(strands * 3), nrms = new Float32Array(strands * 3), hair = new Float32Array(strands * 4)
-      const p = new THREE.Vector3(), n = new THREE.Vector3()
-      for (let s = 0; s < strands; s++) {
-        const seed = s * 7.13 + i * 97
-        sampler.sample(p, n)
-        n.normalize()
-        let len = 0.15 * (0.86 + hash(seed + 3.1) * 0.28)
-        if (n.z > 0.4 && p.z > front - 0.2) {
-          const d = Math.min(Math.hypot(p.x - gap, p.y - eyeY), Math.hypot(p.x + gap, p.y - eyeY))
-          if (d < clear) len *= 0.08 + 0.92 * (d / clear) ** 2
-        }
-        const bend = n.z > 0.55 ? (0.42 + hash(seed + 7.9) * 0.36) * Math.min(1, len / 0.12) : (hash(seed + 7.9) - 0.5) * 0.38
-        roots.set([p.x, p.y, p.z], s * 3)
-        nrms.set([n.x, n.y, n.z], s * 3)
-        hair.set([hash(seed + 5.3) * Math.PI * 2, len, bend, hash(seed + 9.2)], s * 4)
-      }
       const fg = new THREE.InstancedBufferGeometry()
       fg.setAttribute("position", new THREE.Float32BufferAttribute(card.pos, 3))
       fg.setIndex(card.idx)
       fg.setAttribute("aRoot", new THREE.InstancedBufferAttribute(roots, 3))
       fg.setAttribute("aNrm", new THREE.InstancedBufferAttribute(nrms, 3))
       fg.setAttribute("aHair", new THREE.InstancedBufferAttribute(hair, 4))
-      fg.instanceCount = strands
+      fg.instanceCount = roots.length / 3
       const u = { uJolt: { value: 0 }, uStroke: { value: 0 }, uHand: { value: new THREE.Vector3(9, 9, 9) } }
       // ShaderMaterial skips the output transform, so hand it display-space colours
       const disp = (c: THREE.Color) => c.clone().convertLinearToSRGB()
@@ -843,7 +868,7 @@ export default function FuzzyCritterScene({ onUnavailable }: { onUnavailable: ()
       if (audio) void audio.close()
       setReady(false)
     }
-  }, [critters, gravity, bounce, wind, density, idleHops, onUnavailable])
+  }, [critters, gravity, bounce, wind, prepared, idleHops, onUnavailable])
 
   return (
     <div ref={rootRef} className="fcf-root">

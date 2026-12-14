@@ -327,6 +327,31 @@ class ServiceTests(TestCase):
                       'js/heading-reveal.js', 'footer-critter/load.js'):
             self.assertEqual(resources[root + asset], 1, asset)
 
+    def test_responsive_brand(self):
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                header = read(path).split('class="brand-art">', 1)[1].split('</picture>', 1)[0]
+                for logo in ('mark', 'lockup'):
+                    original = f'assets/a1-test-{logo}.svg'
+                    self.assertIn(original, header)
+                    for factor in (2, 4):
+                        asset = f'assets/a1-{logo}-div{factor}.svg'
+                        self.assertEqual(header.count(f'{asset}?v={version(asset)}'), 1)
+                        self.assertLess((ROOT / asset).stat().st_size, (ROOT / original).stat().st_size)
+
+    def test_first_screen_posters(self):
+        posters = {path: spec['hero']['video']['poster'] for path, spec in SERVICES.items()}
+        posters[HOME] = 'assets/apparel-showreel/four-project-reel-poster.jpg'
+        for path, poster in posters.items():
+            with self.subTest(path=path):
+                source = read(path)
+                href = source.split('poster="', 1)[1].split('"', 1)[0]
+                self.assertTrue(href.endswith(f'{poster}?v={version(poster)}'))
+                self.assertEqual(source.count(f'rel="preload" as="image" href="{href}" fetchpriority="high"'), 1)
+                self.assertNotIn('as="video"', source)
+                self.assertIn('preload="none"', source.split('<video ', 1)[1].split('>', 1)[0])
+        self.assertLess(read(HOME).index('assets/js/home.js?'), read(HOME).index('assets/js/home-cases.js?'))
+
     def test_repeated_assets_ignore_url_versions(self):
         source = '''<link rel="preload" as="style" href="assets/css/home.css">
           <link rel="stylesheet" href="assets/css/home.css?v=1">
@@ -409,16 +434,19 @@ class ServiceTests(TestCase):
 
     def test_shared_footer_scene(self):
         poster = 'assets/footer-critter/still.webp'
+        scene = 'assets/footer-critter/scene.js'
         # В заголовке расширенного WebP флаг альфа-канала защищает от возврата заливки.
         header = (ROOT / poster).read_bytes()[:30]
         self.assertEqual(header[8:16], b'WEBPVP8X')
         self.assertTrue(header[20] & 0x10, 'У резервного кадра должна быть прозрачность')
-        for path in (HOME, ABOUT, PRICES, CONTACTS, CASES, CAREERS, REVIEWS, cases.DEMO_PAGE, *CASE_DETAILS, *dict(services())):
+        for path in DESIGNED:
             with self.subTest(path=path):
                 source = read(path)
                 self.assertEqual(source.count('data-critter-host='), 1)
                 self.assertEqual(source.count('data-critter-fallback='), 1)
                 self.assertEqual(source.count(f'{poster}?v={version(poster)}'), 1)
+                self.assertEqual(source.count(f'{scene}?v={version(scene)}'), 1)
+                self.assertNotIn(scene, source.split('</head>', 1)[0])
                 self.assertEqual(source.count('assets/footer-critter/load.js?v='), 1)
 
     def test_prices(self):
@@ -1149,6 +1177,25 @@ class ServiceTests(TestCase):
         href = f'href="../{CASES_URL}"'
         for component, count in (('header', 2), ('footer', 1)):
             self.assertEqual(prototype.navigation('prototype/seo/index.html', component).count(href), count)
+
+    def test_responsive_case_covers(self):
+        for project in data('components/cases')['projects']:
+            if 'video' in project or 'cover' in project:
+                continue
+            file = 'assets/project-led/case-' + project['id'] + '-inset'
+            small = file + '-270.webp'
+            if not (ROOT / small).is_file():
+                continue
+            self.assertLess((ROOT / small).stat().st_size, (ROOT / (file + '.webp')).stat().st_size)
+            for path in (HOME, CASES, *SERVICES):
+                with self.subTest(path=path, project=project['id']):
+                    markup = cases.media(project, path)
+                    self.assertIn(f'{small}?v={version(small)} 270w', markup)
+                    self.assertIn(f'{file}.webp 1080w', markup)
+                    self.assertIn('loading="lazy"', markup)
+            full = cases.media(project, cases.detail_url(project) + 'index.html')
+            self.assertIn('fetchpriority="high"', full)
+            self.assertNotIn(small, full)
 
     def test_case_details(self):
         projects = data('components/cases')['projects']

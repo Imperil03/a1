@@ -22,9 +22,10 @@ from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_U
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
+REEL_PATH = 'assets/apparel-showreel/four-project-reel'
 
 
-def styles_and_scripts(page, *, service_groups=None, case_video=False):
+def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_poster=None):
     root = prefix(page)
     is_case = page.startswith(CASES_URL)
     is_service = service_groups is not None
@@ -39,6 +40,9 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
         js.append('prices')
     if showcase or is_case:
         css.append('project-cover')
+    # Сначала шоурил занимает своё место. Только затем измеряем близость кейсов.
+    if page == HOME:
+        js.append('home')
     if showcase or page == CASES or case_video:
         js.append('home-cases')
     if showcase:
@@ -50,7 +54,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
         js.append('team-entrance')
     if page == HOME:
         css += ['home']
-        js += ['home', 'home-journey', 'home-process']
+        js += ['home-journey', 'home-process']
     if is_service:
         modules = ['service', *sorted(service_groups - {'offers'})]
         css.extend(modules)
@@ -104,6 +108,11 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False):
         path = f'assets/css/{name}.css'
         media = ' media="(max-width: 759px)"' if name == 'mobile-menu' else ''
         result.append(f'<link rel="stylesheet" href="{root}{path}?v={version(path)}"{media}>')
+    if page == HOME:
+        hero_poster = REEL_PATH + '-poster.jpg'
+    if hero_poster:
+        poster = service.media(root, hero_poster)
+        result.append(f'<link rel="preload" as="image" href="{poster}" fetchpriority="high">')
     for name in js:
         path = f'assets/js/{name}.js'
         result.append(f'<script defer src="{root}{path}?v={version(path)}"></script>')
@@ -159,6 +168,10 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
                  advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
                  tech=dev + '#service-stage-5')
     if name == 'header':
+        for logo in ('mark', 'lockup'):
+            for size, divisor in (('small', 4), ('large', 2)):
+                asset = f'assets/a1-{logo}-div{divisor}.svg'
+                slots[f'{logo}_{size}'] = f'{root}{asset}?v={version(asset)}'
         slots['services_menu'] = (component('services-full', **slots) if full_menu else
                                   component('services-compact', links=service_menu_links(root, page)))
         for key, filename in (('scene', 'scene.js'), ('cube', 'cube.webp'), ('triangle', 'triangle.webp')):
@@ -173,6 +186,8 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     if name == 'footer':
         poster = 'assets/footer-critter/still.webp'
         slots['critter_poster'] = f'{root}{poster}?v={version(poster)}'
+        scene = 'assets/footer-critter/scene.js'
+        slots['critter_scene'] = f'{root}{scene}?v={version(scene)}'
     if name == 'contact':
         variant = 'blog' if page.startswith(BLOG_URL) else (spec or {}).get('contact', 'default')
         content = data('components/contact')[variant]
@@ -255,7 +270,8 @@ def redirect(page, destination, title, label):
 def build_service(path, spec):
     shared = {name: layout(path, name, spec) for name in (*COMMON, 'cases')}
     plan = service.sections_for(spec)
-    assets = styles_and_scripts(path, service_groups=service.asset_groups(spec, plan))
+    assets = styles_and_scripts(path, service_groups=service.asset_groups(spec, plan),
+                                hero_poster=spec['hero']['video']['poster'])
     return service.render(path, spec, plan=plan, assets=assets,
                           shared=shared, video_control=video_control('Воспроизвести видео'))
 
@@ -325,8 +341,10 @@ def build_pages():
     for path in PAGES:
         source = insert(read(path), 'assets', styles_and_scripts(path))
         if path == HOME:
-            for suffix in ('.mp4', '-mobile.mp4', '-poster.jpg'):
-                source = stamp(source, 'assets/apparel-showreel/four-project-reel' + suffix)
+            for suffix in ('.mp4', '-mobile.mp4'):
+                source = stamp(source, REEL_PATH + suffix)
+            poster = REEL_PATH + '-poster.jpg'
+            source = stamp(source, poster, url=f'poster="{poster}')
             for image in ('monitor', 'notebook'):
                 source = stamp(source, f'assets/home/{image}.webp')
         if path == ABOUT:

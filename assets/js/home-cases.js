@@ -9,6 +9,18 @@
   const home = Boolean(document.querySelector('.showreel-runway'));
   const hunt = document.getElementById('case-hunt');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Фоновые WebP не поддерживают loading="lazy". Подгружаем их за 640 px
+  // до появления карточки в подборке на главной и в услугах.
+  if (section.classList.contains('cases-section')) {
+    const backgrounds = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute('data-cover-near', '');
+        backgrounds.unobserve(target);
+      }
+    }, {rootMargin: '640px 0px'});
+    section.querySelectorAll('.project-cover--inset').forEach(cover => backgrounds.observe(cover));
+  }
   const movies = initVideos();
   const entrance = initEntrance();
   if (!movies && !entrance) return;

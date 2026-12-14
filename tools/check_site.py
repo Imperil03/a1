@@ -21,7 +21,7 @@ FOLDERS = {'assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CO
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
-MEDIA = {'src', 'poster', 'data-wave-src', 'data-cube', 'data-triangle', 'data-case-video-src'}
+MEDIA = {'src', 'poster', 'data-wave-src', 'data-cube', 'data-triangle', 'data-case-video-src', 'data-critter-src'}
 
 
 class Page(HTMLParser):

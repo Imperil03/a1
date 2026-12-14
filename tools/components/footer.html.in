@@ -32,7 +32,7 @@
         </div>
       </section>
     </div>
-    <div class="footer-critters" data-critter-host="" data-critter-fallback="true" id="footer-critters">
+    <div class="footer-critters" data-critter-host="" data-critter-src="{critter_scene}" data-critter-fallback="true" id="footer-critters">
       <div aria-hidden="true" data-critter-mount="">
       </div>
       <div class="footer-directory">

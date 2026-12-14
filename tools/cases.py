@@ -4,7 +4,7 @@ from textwrap import indent
 from urllib.parse import quote
 import re
 
-from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW,
+from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW, ROOT,
                       MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, version)
 
 # Подборки на главной и в услугах сохраняют согласованный объём.
@@ -40,16 +40,27 @@ def media(project, page):
     """Статичная обложка доступна до загрузки видео и при ограничении движения."""
     root = prefix(page)
     path = 'assets/project-led/case-'
-    loading = 'fetchpriority="high"' if page == detail_url(project) + 'index.html' else 'loading="lazy"'
+    primary = page == detail_url(project) + 'index.html'
+    loading = 'fetchpriority="high"' if primary else 'loading="lazy"'
     if 'cover' in project:
         return (f'<div aria-hidden="true" class="project-cover">'
                 f'<img alt="" decoding="async" {loading} src="{root}{escape(project["cover"])}" '
                 'width="1080" height="720"/></div>')
     if 'video' not in project:
         slug = project['id']
+        image = path + slug + '-inset.webp'
+        small = path + slug + '-inset-270.webp'
+        variants = ''
+        # В карточке 16:9 графика занимает 0,76 высоты и ~0,64 ширины.
+        # В каталоге, миниатюрах и игре браузер измеряет саму картинку.
+        if not primary and (ROOT / small).is_file():
+            sizes = 'auto, 100vw' if page.startswith(CASES_URL) else '(max-width: 760px) 66vw, 100vw'
+            variants = (f' srcset="{root}{small}?v={version(small)} 270w, {root}{image} 1080w"'
+                        f' sizes="{sizes}"')
+        if not primary:
+            loading += ' fetchpriority="low"'
         return (f'<div aria-hidden="true" class="project-cover project-cover--inset project-cover--{slug}">'
-                f'<img alt="" decoding="async" height="1024" {loading} '
-                f'src="{root}{path}{slug}-inset.webp" width="1536"/>\n</div>')
+                f'<img alt="" decoding="async" width="1080" height="720" {loading}{variants} src="{root}{image}">\n</div>')
 
     path += project['video']
     poster, film = path + '-poster.webp', path + '.mp4'

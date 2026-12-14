@@ -2,7 +2,12 @@
   <div class="site-header-inner">
     <a aria-label="A1-Интернет Эксперт, на главную" class="site-brand brand-preview" href="{root}#top">
       <picture aria-hidden="true" class="brand-art">
-        <source height="430" media="(max-width: 759px)" srcset="{root}assets/a1-test-mark.svg" width="696"/><img alt="" decoding="async" height="430" src="{root}assets/a1-test-lockup.svg" width="1823"/>
+        <source width="696" height="430" media="(max-width: 759px) and (max-resolution: 3.4dppx)" srcset="{mark_small}">
+        <source width="696" height="430" media="(max-width: 759px) and (max-resolution: 6.8dppx)" srcset="{mark_large}">
+        <source width="696" height="430" media="(max-width: 759px)" srcset="{root}assets/a1-test-mark.svg">
+        <source media="(max-resolution: 2.25dppx)" srcset="{lockup_small}">
+        <source media="(max-resolution: 4.5dppx)" srcset="{lockup_large}">
+        <img alt="" decoding="async" height="430" src="{root}assets/a1-test-lockup.svg" width="1823"/>
       </picture><span class="brand-wordmark-text"><strong>A1</strong><span>Интернет<br/>Эксперт</span></span></a>
     <button aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>

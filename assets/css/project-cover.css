@@ -71,6 +71,13 @@
   background: var(--case-cover-surface) var(--case-cover-image, none) center / cover no-repeat;
 }
 
+/* Без JavaScript, при печати и в каталоге действует исходное кадрирование. */
+@media screen and (scripting: enabled) {
+  .cases-section .project-cover--inset:not([data-cover-near]) {
+    background-image: none;
+  }
+}
+
 .project-cover--inset > img {
   position: absolute;
   inset: 0;
