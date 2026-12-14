@@ -58,11 +58,15 @@ def image_url(path, root):
 
 
 def journey(section, heading_id, root):
-    sources = [f'''<button type="button" disabled aria-pressed="false" aria-label="{esc(item['label'])}">
+    tip = section['explanation']
+    sources = [f'''<button type="button" disabled aria-label="{esc(item['label'])}">
   <img src="{image_url(item['image'], root)}" alt="{esc(item['name'])}" decoding="async">
 </button>''' for item in section['items']]
     catalog, services, pricing = section['pages']
-    return component('service-search', intro=heading(section, heading_id), sources=lines(sources, 6),
+    return component('service-search', title=section_title(section, heading_id), intro=esc(section['intro']),
+                     tip_title=esc(tip['title']), definition=esc(tip['definition']),
+                     copy=esc(tip['copy']), close=esc(tip['close']),
+                     guest=image_url(section['guest'], root), sources=lines(sources, 6),
                      description=esc(section['description']), catalog=esc(catalog),
                      services=esc(services), pricing=esc(pricing), site=esc(section['site']))
 

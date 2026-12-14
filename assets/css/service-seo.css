@@ -17,9 +17,79 @@
   gap: var(--sc-gap);
   align-items: center;
 }
-.sc-search-story .sc-service-section-intro { margin-bottom: 0; }
+.sc-search-story .sc-service-section-intro { margin-bottom: 0; position: relative; z-index: 2; min-width: 0; }
 .sc-journey .service-content__title { max-width: none; }
 .sc-journey .sc-intro-copy { max-width: 54ch; }
+
+/* Без JS пояснение раскрывается в потоке. Скрипт выбирает сторону для небольшого окна. */
+.sc-seo-tip { position: relative; justify-self: start; max-width: 100%; }
+.sc-journey .sc-seo-tip::details-content { overflow: visible; transition: none; }
+.sc-journey .sc-seo-tip summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  gap: .4em;
+  color: var(--choice-accent);
+  font-weight: 520;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.sc-journey .sc-seo-tip summary:hover { text-decoration-color: currentColor; }
+.sc-journey .sc-seo-tip summary:focus-visible { outline-color: var(--choice-accent); }
+.sc-journey .sc-seo-tip summary > svg {
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  stroke-width: 1.9;
+}
+.sc-journey .sc-seo-tip[open] summary > svg path { transform: rotate(180deg); }
+.sc-seo-tip__body {
+  padding: clamp(18px, 1.6vw, 24px);
+  background: var(--paper);
+  border-radius: 14px;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.45;
+  --text-body: #473d4c;
+  color: var(--ink);
+}
+.sc-seo-tip__body strong { color: var(--ink); font-weight: 630; }
+.sc-seo-tip__body p:first-of-type { padding-right: 20px; }
+.sc-seo-tip__body p + p { margin-top: .62em; }
+.sc-seo-tip__body button:not([hidden]) {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+.sc-seo-tip__body button:hover { color: var(--action); }
+.sc-seo-tip__body button svg { width: 18px; height: 18px; stroke-width: 1.9; }
+.sc-seo-tip[data-popup] .sc-seo-tip__body {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: min(440px, 100vw - 2 * var(--type-gutter) - 16px);
+  max-height: var(--tip-height, 60vh);
+  overflow: auto;
+  box-shadow: 0 16px 40px #12031e40;
+}
+.sc-seo-tip[data-popup="below"] .sc-seo-tip__body { top: calc(100% + 10px); bottom: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-seo-tip[open] .sc-seo-tip__body { animation: sc-answer .18s ease-out; }
+  .sc-flow__sources button { transition: transform .16s ease-out; }
+  .sc-flow__sources button:active { transform: translateY(2px); }
+}
 
 /* Посетители из Яндекса и Google попадают на разные страницы сайта. */
 .sc-flow {
@@ -54,7 +124,7 @@
 .sc-flow__sources button:disabled { cursor: default; opacity: 1; }
 .sc-flow__sources img { width: 72%; height: 69%; object-fit: contain; pointer-events: none; }
 .sc-flow__sources button + button img { width: 68.5%; translate: 0 3.5%; }
-.sc-flow__sources button:is(:focus-visible, .is-active) {
+.sc-flow__sources button:is(:focus-visible, :enabled:hover) {
   outline: max(2px, .55cqi) solid #ff9e68;
   outline-offset: .34cqi;
 }

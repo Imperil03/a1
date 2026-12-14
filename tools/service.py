@@ -23,6 +23,11 @@ def hero_character(hero, root):
     if not re.fullmatch('[a-z0-9-]+', name):
         raise ValueError('Проверьте имя персонажа услуги')
     src = media(root, f'assets/service-characters/{name}.webp')
+    if hero.get('lens_label'):
+        return (f'<button type="button" class="service-listener service-listener--{name}" '
+                f'data-service-lens disabled aria-label="{esc(hero["lens_label"])}" '
+                f'style="background-image: url(\'{src}\')"><span aria-hidden="true"></span>'
+                '<canvas width="220" height="220" aria-hidden="true"></canvas></button>')
     return (f'<div class="service-listener service-listener--{name}" aria-hidden="true" '
             f'style="background-image: url(\'{src}\')"><span></span></div>')
 
@@ -579,6 +584,8 @@ def asset_groups(spec, sections):
     groups = set()
     hero = spec['hero']
     movie = hero['video']
+    if hero.get('character') and hero.get('lens_label'):
+        groups.add('service-lens')
     if movie.get('duration') and movie.get('controls', True):
         groups.add('service-marketing')
     for key, _, classes, renderer in sections:

@@ -1,5 +1,16 @@
 <div class="sc-search-story">
-  {intro}
+  <header class="sc-service-section-intro">
+    {title}
+    <p class="sc-intro-copy">{intro}</p>
+    <details class="sc-seo-tip">
+      <summary>{tip_title}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg></summary>
+      <div class="sc-seo-tip__body">
+        <button type="button" hidden aria-label="{close}"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+        <p><strong>{definition}</strong></p>
+        <p>{copy}</p>
+      </div>
+    </details>
+  </header>
   <figure class="sc-flow" data-search-flow aria-label="{description}">
     <div class="sc-flow__sources">
 {sources}
@@ -49,6 +60,11 @@
         <path d="M201 80C201 171 293 147 301 237" data-tall="M201 80C201 171 293 147 301 277"/>
         <path d="M439 80C439 171 347 147 339 237" data-tall="M439 80C439 171 347 147 339 277"/>
         <path d="M473 80C473 161 535 169 535 279" data-tall="M473 80C473 161 535 169 535 319"/>
+      </g>
+      <g class="sc-flow__guest" opacity="0" pointer-events="none">
+        <image href="{guest}" x="-46" y="-39" width="92" height="74"/>
+        <ellipse cx="-12" cy="-5" rx="3.7" ry="7.9" fill="white"/>
+        <ellipse cx="9" cy="-5" rx="2.6" ry="5.1" fill="white"/>
       </g>
       <g class="sc-flow__pages">
         <g data-page="catalog" transform="translate(112 358) rotate(-6) scale(.91)">

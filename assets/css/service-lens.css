@@ -1,0 +1,73 @@
+/* Жёлтый герой над роликом SEO. В покое край плеера закрывает низ персонажа. */
+.hero-reel-slot:has([data-service-lens]) {
+  position: relative;
+  isolation: isolate;
+}
+[data-service-lens] {
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  touch-action: manipulation;
+  --lens-turn: 5deg;
+  transform: translateY(21%) rotate(var(--lens-turn));
+}
+[data-service-lens]:enabled { pointer-events: auto; cursor: zoom-in; }
+[data-service-lens] + .service-reel { z-index: 2; }
+[data-service-lens].is-left { right: auto; left: 8%; --lens-turn: -5deg; }
+[data-service-lens].is-inspecting { z-index: 3; cursor: default; }
+[data-service-lens]:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+  border-radius: 46%;
+}
+[data-service-lens] canvas {
+  position: absolute;
+  pointer-events: none;
+  left: 22.25%;
+  top: 27.2%;
+  width: 29.6%;
+  height: 37%;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity .14s ease;
+}
+[data-service-lens].is-magnifying canvas { opacity: 1; }
+[data-service-lens].is-magnifying span::before { opacity: 0; }
+@media (max-width: 999px) {
+  .service-page .service-opening .hero-reel-slot:has([data-service-lens]) {
+    margin-top: clamp(68px, 16vw, 108px);
+  }
+  [data-service-lens] {
+    display: block;
+    position: absolute;
+    right: 8%;
+    bottom: 100%;
+    width: clamp(84px, 20vw, 125px);
+    aspect-ratio: 528 / 423;
+    background: center / contain no-repeat;
+    transform-origin: bottom;
+  }
+  [data-service-lens] span {
+    position: absolute;
+    left: 35%;
+    top: 38%;
+    width: 30%;
+    height: 16%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  [data-service-lens] span::before, [data-service-lens] span::after {
+    content: "";
+    width: 27%;
+    height: 124%;
+    border-radius: 50%;
+    background: white;
+  }
+  [data-service-lens] span::after { width: 18%; height: 88%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-service-lens]:enabled { cursor: pointer; }
+  [data-service-lens] canvas { transition: none; }
+}

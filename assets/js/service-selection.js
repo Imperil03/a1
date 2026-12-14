@@ -2,14 +2,84 @@
 (() => {
   'use strict';
 
-  // Все страницы и маршруты доступны без JavaScript. Этот слой добавляет
-  // движение по кривым SVG и даёт выделить один источник трафика.
+  // При наведении и фокусе окно открывается временно, по нажатию остаётся открытым.
+  function explain(tip) {
+    const trigger = tip.querySelector('summary');
+    const panel = tip.querySelector('.sc-seo-tip__body');
+    const close = panel.querySelector('button');
+    const menu = document.querySelector('[data-section-index]');
+    let pinned = false, returning = false, timer;
+
+    function position() {
+      if (!tip.open) return;
+      const rect = trigger.getBoundingClientRect();
+      const above = rect.top - (menu?.offsetHeight || 0) - 20;
+      const below = innerHeight - rect.bottom - 20;
+      const down = above < panel.scrollHeight && below > above;
+      tip.dataset.popup = down ? 'below' : 'above';
+      tip.style.setProperty('--tip-height', Math.max(90, down ? below : above) + 'px');
+    }
+    function show() {
+      clearTimeout(timer);
+      if (!tip.open) {
+        tip.open = true;
+        panel.scrollTop = 0;
+      }
+      position();
+    }
+    function hide(restoreFocus = false) {
+      clearTimeout(timer);
+      pinned = false;
+      tip.open = false;
+      if (restoreFocus) {
+        returning = true;
+        trigger.focus({preventScroll: true});
+        returning = false;
+      }
+    }
+
+    tip.dataset.popup = 'above';
+    close.hidden = false;
+    tip.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show();
+    });
+    tip.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || pinned) return;
+      // Дать курсору пересечь зазор между заголовком и окном.
+      timer = setTimeout(() => {
+        if (!tip.matches(':hover, :focus-within') && !pinned) hide();
+      }, 160);
+    });
+    trigger.addEventListener('focus', () => {
+      if (!returning && trigger.matches(':focus-visible')) show();
+    });
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      if (pinned) return hide();
+      pinned = true;
+      show();
+    });
+    close.addEventListener('click', () => hide(true));
+    tip.addEventListener('focusout', event => {
+      if (!tip.contains(event.relatedTarget)) hide();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && tip.open) hide(tip.contains(document.activeElement));
+    });
+    document.addEventListener('pointerdown', event => {
+      if (tip.open && !tip.contains(event.target)) hide();
+    });
+    window.addEventListener('resize', position, {passive: true});
+  }
+
+  // Карточки остаются иллюстрацией. Только логотипы запускают персонажа.
   function searchFlow(figure) {
     const map = figure.querySelector('.sc-flow__map');
     const sources = [...figure.querySelectorAll('button')];
     const compact = matchMedia('(max-width: 419px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const visitors = map.querySelectorAll('.sc-flow__visitors use');
+    const guest = map.querySelector('.sc-flow__guest');
     const pages = map.querySelector('.sc-flow__pages');
     const cards = ['catalog', 'services', 'pricing'].map(name => {
       const card = pages.querySelector('[data-page="' + name + '"]');
@@ -32,10 +102,30 @@
       };
     });
 
-    let picked = -1, preview = -1;
+    let flight = null, restTimer;
     let dx = 0, dy = 0, px = 0, py = 0;
-    let visible = false, elapsed = 0, last = 0, frame;
+    let visible = !('IntersectionObserver' in window);
+    let elapsed = 0, last = 0, frame;
     const clamp = value => Math.max(0, Math.min(1, value));
+    const ease = t => t * t * (3 - 2 * t);
+
+    function land() {
+      clearTimeout(restTimer);
+      flight = null;
+      guest.setAttribute('opacity', 0);
+    }
+
+    function fly(still) {
+      const {route, start} = flight;
+      const t = still ? .7 : (elapsed - start) / 1780;
+      if (t >= 1) return land();
+      const point = route.path.getPointAtLength(route.length * ease(clamp(t / .67)));
+      const turn = (route.source ? 1 : -1) * Math.sin(t * Math.PI * 3) * 12;
+      const peek = -23 * Math.sin(Math.PI * clamp((t - .6) / .34)) + 44 * ease(clamp((t - .88) / .12));
+      const scale = .76 + .24 * ease(clamp(t / .32));
+      guest.setAttribute('opacity', Math.min(1, t * 9, (1 - t) * 9));
+      guest.setAttribute('transform', `translate(${point.x} ${point.y + peek}) rotate(${turn}) scale(${scale})`);
+    }
 
     function layout() {
       // На телефоне оставляем больше места между поисковиками и сайтом.
@@ -52,18 +142,16 @@
     }
 
     function draw(still) {
-      const chosen = preview < 0 ? picked : preview;
       const pulse = [0, 0, 0];
       px += (dx - px) * .075;
       py += (dy - py) * .075;
       // Сначала читаем геометрию, затем применяем все трансформации одним проходом.
-      const interval = chosen < 0 ? 3000 : 2200;
+      const interval = 3000;
       for (const route of routes) {
         const age = elapsed - route.delay;
-        const active = chosen < 0 || route.source === chosen;
         const phase = still ? route.still : clamp(((age + 2 * interval) % interval) / (interval * .79));
         route.phase = phase;
-        route.shown = active && (still || age >= 0 || chosen >= 0);
+        route.shown = route !== flight?.route && (still || age >= 0);
         route.point = route.shown && phase < 1
           ? route.path.getPointAtLength(route.length * (.09 + .84 * phase))
           : null;
@@ -78,6 +166,7 @@
           pulse[page] = Math.max(pulse[page], arrival);
         }
       }
+      if (flight) fly(still);
       cards.forEach(({card, edge}, i) => {
         const depth = i === 1 ? 1 : -.47;
         const x = 112 + i * 208 + (still ? 0 : px * depth * 5);
@@ -100,46 +189,28 @@
 
     function sync() {
       cancelAnimationFrame(frame);
+      land();
       last = 0;
       const animate = visible && !document.hidden && !reduced.matches;
       draw(!animate);
       if (animate) frame = requestAnimationFrame(tick);
     }
 
-    function select(value) {
-      preview = value;
-      const chosen = preview < 0 ? picked : preview;
-      sources.forEach((button, i) => {
-        button.setAttribute('aria-pressed', String(picked === i));
-        button.classList.toggle('is-active', chosen === i);
-      });
-      for (const route of routes) {
-        route.path.style.opacity = chosen < 0 || chosen === route.source ? .73 : .16;
-      }
-      cards.forEach(({card}, i) => {
-        card.style.opacity = chosen >= 0 && i === 2 - 2 * chosen ? .6 : 1;
-      });
-      draw(reduced.matches || !visible);
-    }
-
     sources.forEach((button, i) => {
+      const paths = routes.filter(route => route.source === i);
+      if (i) paths.reverse();
+      let next = 0;
       button.disabled = false;
       button.addEventListener('click', () => {
-        picked = picked === i ? -1 : i;
-        select(-1);
-      });
-      button.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') select(i);
-      });
-      button.addEventListener('pointerleave', () => select(-1));
-      button.addEventListener('focus', () => {
-        if (button.matches(':focus-visible')) select(i);
-      });
-      button.addEventListener('blur', () => select(-1));
-      button.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          picked = -1;
-          select(-1);
+        land();
+        flight = {route: paths[next], start: elapsed};
+        next = (next + 1) % paths.length;
+        if (reduced.matches) {
+          draw(true);
+          restTimer = setTimeout(() => {
+            land();
+            draw(true);
+          }, 1300);
         }
       });
     });
@@ -176,6 +247,7 @@
     examples.forEach(el => observer.observe(el));
   }
 
+  document.querySelectorAll('.sc-seo-tip').forEach(explain);
   document.querySelectorAll('[data-search-flow]').forEach(searchFlow);
   initExamples();
 })();

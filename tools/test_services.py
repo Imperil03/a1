@@ -81,7 +81,13 @@ class ServiceTests(TestCase):
                 self.assertEqual(pages[path]['hero']['character'], character)
                 self.assertEqual(opening.count('assets/service-characters/'), 1)
                 self.assertIn(f'../{asset}?v={version(asset)}', opening)
-                self.assertIn(f'service-listener--{character}" aria-hidden="true"', opening)
+                if path == SEO:
+                    self.assertIn('class="service-listener service-listener--lens" data-service-lens', opening)
+                    self.assertIn(f'aria-label="{pages[path]["hero"]["lens_label"]}"', opening)
+                    self.assertIn('<canvas ', opening)
+                else:
+                    self.assertIn(f'service-listener--{character}" aria-hidden="true"', opening)
+                    self.assertNotIn('data-service-lens', opening)
                 self.assertNotIn('career-faces', opening)
         self.spec['hero'].pop('character')
         self.assertNotIn('service-listener', build_service(DEVELOPMENT, self.spec))
@@ -91,10 +97,10 @@ class ServiceTests(TestCase):
 
     def test_service_resources_follow_sections(self):
         for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
-                              (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation'})):
+                              (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation', 'lens'})):
             with self.subTest(page=path):
                 source = read(path)
-                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants'):
+                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants', 'lens'):
                     for ext in ('css', 'js'):
                         needed = name in modules and not (path == ADVERTISING and name == 'selection' and ext == 'js')
                         self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(needed))
@@ -909,8 +915,20 @@ class ServiceTests(TestCase):
         self.assertIn(escape(journey['intro']), story)
         self.assertIn('data-search-flow', story)
         self.assertIn(escape(journey['description']), story)
-        self.assertEqual(story.count('<button'), 2)
-        self.assertEqual(story.count('aria-pressed="false"'), 2)
+        intro, figure = story.split('<figure', 1)
+        self.assertIn('<details class="sc-seo-tip">', intro)
+        self.assertIn('<summary>Как работает SEO?', intro)
+        self.assertIn('<strong>SEO — это поисковая оптимизация сайта.</strong>', intro)
+        self.assertIn(escape(journey['explanation']['copy']), intro)
+        self.assertIn(f'aria-label="{escape(journey["explanation"]["close"])}"', intro)
+        self.assertEqual(figure.count('<button'), 2)
+        self.assertNotIn('aria-pressed', figure)
+        self.assertIn('class="sc-flow__guest"', figure)
+        guest = journey['guest']
+        self.assertIn(f'{guest}?v={version(guest)}', figure)
+        self.assertNotIn('<button', figure.split('<svg', 1)[1])
+        self.assertNotIn('Нажмите на карточку', story)
+        self.assertNotIn('flow-answer', story)
         self.assertEqual([item['name'] for item in journey['items']], ['Яндекс', 'Google'])
         for item in journey['items']:
             self.assertIn(f'aria-label="{escape(item["label"])}"', story)

@@ -17,8 +17,9 @@
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=a7b0dc3bc5">
     <link rel="stylesheet" href="../assets/css/service-implementation.css?v=eb37b6bf81">
+    <link rel="stylesheet" href="../assets/css/service-lens.css?v=b420d8906f">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=acdba34f6d">
-    <link rel="stylesheet" href="../assets/css/service-seo.css?v=1bc7862d6b">
+    <link rel="stylesheet" href="../assets/css/service-seo.css?v=288b823769">
     <link rel="stylesheet" href="../assets/css/service-variants-extra.css?v=0cfe8b09fe">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
@@ -33,7 +34,8 @@
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=bf9a89ac60"></script>
     <script defer src="../assets/js/service-implementation.js?v=26030fb082"></script>
-    <script defer src="../assets/js/service-selection.js?v=f38ff865b7"></script>
+    <script defer src="../assets/js/service-lens.js?v=d79499496d"></script>
+    <script defer src="../assets/js/service-selection.js?v=d4ce101015"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -131,7 +133,7 @@
                 </div>
               </div>
               <div class="hero-reel-slot">
-                <div class="service-listener service-listener--lens" aria-hidden="true" style="background-image: url('../assets/service-characters/lens.webp?v=5d691f9963')"><span></span></div>
+                <button type="button" class="service-listener service-listener--lens" data-service-lens disabled aria-label="Рассмотреть ролик через лупу" style="background-image: url('../assets/service-characters/lens.webp?v=5d691f9963')"><span aria-hidden="true"></span><canvas width="220" height="220" aria-hidden="true"></canvas></button>
                 <div class="showreel-player service-reel">
                   <video aria-label="Пример SEO-продвижения. Покупатель вводит запрос «угловые кухни на заказ». Сайт мастерской поднимается с 12-го места на 1-е. Покупатель переходит на сайт и оставляет заявку на расчёт." muted loop playsinline preload="none" data-wait-for-view
                          width="960" height="1200" poster="../assets/service-seo/hero-search.webp?v=e90a3c5b29" src="../assets/service-seo/hero-search.mp4?v=276cc9c509"></video>
@@ -226,13 +228,21 @@
               <header class="sc-service-section-intro">
                 <h2 class="service-content__title" id="seo-growth-title">Привлекаем клиентов, которые <em>уже ищут</em> ваши товары и услуги</h2>
                 <p class="sc-intro-copy">Создаём и продвигаем страницы под поисковые запросы ваших потенциальных клиентов. Привлекаем посетителей из Яндекса и Google без оплаты за каждый переход.</p>
+                <details class="sc-seo-tip">
+                  <summary>Как работает SEO?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg></summary>
+                  <div class="sc-seo-tip__body">
+                    <button type="button" hidden aria-label="Закрыть пояснение"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+                    <p><strong>SEO — это поисковая оптимизация сайта.</strong></p>
+                    <p>Мы изучаем спрос, улучшаем страницы и исправляем технические ошибки, чтобы клиенты чаще находили вас в Яндексе и Google.</p>
+                  </div>
+                </details>
               </header>
               <figure class="sc-flow" data-search-flow aria-label="Посетители из Яндекса и Google переходят в каталог, на страницы услуг и цен вашего сайта.">
                 <div class="sc-flow__sources">
-                  <button type="button" disabled aria-pressed="false" aria-label="Посетители из Яндекса">
+                  <button type="button" disabled aria-label="Запустить персонажа из Яндекса">
                     <img src="../assets/onest/Yandex_logo_ru.svg?v=f1f1115018" alt="Яндекс" decoding="async">
                   </button>
-                  <button type="button" disabled aria-pressed="false" aria-label="Посетители из Google">
+                  <button type="button" disabled aria-label="Запустить персонажа из Google">
                     <img src="../assets/service-seo/google.png?v=262084257c" alt="Google" decoding="async">
                   </button>
                 </div>
@@ -281,6 +291,11 @@
                     <path d="M201 80C201 171 293 147 301 237" data-tall="M201 80C201 171 293 147 301 277"/>
                     <path d="M439 80C439 171 347 147 339 237" data-tall="M439 80C439 171 347 147 339 277"/>
                     <path d="M473 80C473 161 535 169 535 279" data-tall="M473 80C473 161 535 169 535 319"/>
+                  </g>
+                  <g class="sc-flow__guest" opacity="0" pointer-events="none">
+                    <image href="../assets/service-characters/lens.webp?v=5d691f9963" x="-46" y="-39" width="92" height="74"/>
+                    <ellipse cx="-12" cy="-5" rx="3.7" ry="7.9" fill="white"/>
+                    <ellipse cx="9" cy="-5" rx="2.6" ry="5.1" fill="white"/>
                   </g>
                   <g class="sc-flow__pages">
                     <g data-page="catalog" transform="translate(112 358) rotate(-6) scale(.91)">
