@@ -59,7 +59,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 Адрес услуги совпадает с путём её JSON относительно `tools/services/` без расширения. На GitHub Pages это, например, `/a1/seo/`. Старые адреса четырёх услуг в `preview/` сохраняются как перенаправления. Параметры и якоря переносит [redirect.js](assets/js/redirect.js).
 
-В [tools/assembly.py](tools/assembly.py) список `SERVICE_LINKS` задаёт четыре пункта «Услуг» в обеих темах. Для возврата [полного каталога](tools/components/services-full.html.in) установите `FULL_SERVICE_MENU = True` и пересоберите сайт.
+В [tools/assembly.py](tools/assembly.py) список `SERVICE_LINKS` задаёт пункты компактного меню «Услуги» в обеих темах. Для возврата [полного каталога](tools/components/services-full.html.in) установите `FULL_SERVICE_MENU = True` и пересоберите сайт.
 
 - [tools/site.py](tools/site.py) — единая точка сборки. [tools/assembly.py](tools/assembly.py) отвечает за пути, данные и версии, [tools/service.py](tools/service.py) за разделы услуг. Новые JSON в [tools/services/](tools/services/) подхватываются автоматически.
 - [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. Для главной и страницы компании границы общих фрагментов в HTML отмечены комментариями. Ручные правки внутри границ сотрутся при сборке.

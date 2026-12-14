@@ -208,7 +208,7 @@ class ServiceTests(TestCase):
         self.assertEqual(Page(DEVELOPMENT, plain).stage_art, 4)
 
     def test_header_dropdowns(self):
-        expected = [BASE + path for path in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL)]
+        expected = [BASE + path for path in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL)]
         for path in DESIGNED:
             with self.subTest(path=path):
                 source = site_builder['layout'](path, 'header', full_menu=False)
@@ -220,13 +220,14 @@ class ServiceTests(TestCase):
                 self.assertEqual(Page(path, compact).anchors, expected)
                 self.assertNotIn('target=', compact)
                 self.assertNotIn('catalog-panel', compact)
-                self.assertEqual(compact.count('aria-current="page"'), int(path in (DEVELOPMENT, SEO, ADVERTISING, MARKETING)))
+                self.assertEqual(compact.count('aria-current="page"'), int(path in (DEVELOPMENT, SEO, ADVERTISING)))
                 self.assertEqual(Page(path, source).links.count(BASE + PRICES_URL), 1)
 
                 # Полная версия остаётся готова к включению после заполнения подразделов.
                 source = site_builder['layout'](path, 'header', full_menu=True)
                 catalog = source.split('id="services-catalog">', 1)[1].split('</details>', 1)[0]
                 self.assertNotIn('target=', catalog)
+                self.assertIn(BASE + MARKETING_URL, Page(path, catalog).anchors)
                 self.assertEqual(catalog.count('catalog-destination'), 48)
                 self.assertEqual(catalog.count('data-catalog-panel=')
                                  + catalog.count('class="catalog-direct ')
@@ -685,9 +686,12 @@ class ServiceTests(TestCase):
         self.assertNotIn('class="offer-price"', source)
         self.assertLess(source.index('class="sc-director"'), source.index('id="reviews-title"'))
         for path in (HOME, ABOUT, PRICES, *dict(services())):
-            self.assertGreaterEqual(Page(path).links.count(BASE + MARKETING_URL), 3 if path in (HOME, PRICES) else 2)
+            self.assertIn(BASE + MARKETING_URL, Page(path, site_builder['layout'](path, 'footer')).anchors)
+            if path in (HOME, PRICES):
+                self.assertIn(BASE + MARKETING_URL, Page(path, read(path).split('<main', 1)[1].split('</main>', 1)[0]).anchors)
         href = f'href="../{MARKETING_URL}"'
-        self.assertEqual(prototype.navigation('prototype/seo/index.html', 'header').count(href), 2)
+        self.assertNotIn(href, prototype.navigation('prototype/seo/index.html', 'header', full_menu=False))
+        self.assertEqual(prototype.navigation('prototype/seo/index.html', 'header', full_menu=True).count(href), 2)
         self.assertEqual(prototype.navigation('prototype/seo/index.html', 'footer').count(href), 1)
         spec['order'].append('faq')
         with self.assertRaisesRegex(ValueError, 'order'):

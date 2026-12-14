@@ -38,7 +38,6 @@ SERVICE_LINKS = (
     (DEVELOPMENT_URL, 'Разработка сайтов'),
     (SEO_URL, 'SEO-продвижение'),
     (ADVERTISING_URL, 'Контекстная реклама'),
-    (MARKETING_URL, 'Комплексный маркетинг'),
 )
 LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 
