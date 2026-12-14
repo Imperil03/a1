@@ -1,41 +1,4 @@
-/* Без JavaScript и при ограничении движения логотипы переходят на следующую строку. */
-.delivery-stack {
-  background: #fff;
-  border-block: 1px solid var(--surface-line);
-  scroll-margin-block-start: var(--service-anchor-gap, 70px);
-}
-.delivery-stack__window {
-  overflow-x: auto;
-  max-inline-size: 100%;
-  scrollbar-width: thin;
-  overscroll-behavior-x: contain;
-}
-.delivery-stack__brands {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  align-items: center;
-  list-style: none;
-}
-.delivery-stack__brands li {
-  --logo: 74%;
-  position: relative;
-  height: clamp(92px, 8.8 * var(--layout-vw), 182px);
-  overflow: hidden;
-}
-.delivery-stack__brands a {
-  display: block;
-  height: 100%;
-}
-.delivery-stack__brands a:focus-visible,
-.delivery-stack__window:focus-visible { outline-offset: -5px; }
-.delivery-stack__brands img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  inline-size: var(--logo);
-  block-size: auto;
-  transform: translate(-50%, -50%);
-}
+/* Размеры логотипов платформ разработки. */
 .delivery-stack__brands .brand-wordpress { --logo: 99%; }
 .delivery-stack__brands .brand-tilda { --logo: 92%; }
 .delivery-stack__brands .brand-laravel { --logo: 94%; }
@@ -43,36 +6,6 @@
 .delivery-stack__brands .brand-modx { --logo: 56%; }
 .delivery-stack__brands .brand-b24 { --logo: 69%; }
 .delivery-stack__brands .brand-amo { --logo: 46%; }
-
-@media (max-width: 1250px) {
-  .delivery-stack__brands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .delivery-stack__brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .delivery-stack__brands li { height: 76px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .delivery-stack[data-linked] .delivery-stack__window { scrollbar-width: none; }
-  .delivery-stack[data-linked] .delivery-stack__window::-webkit-scrollbar { display: none; }
-  .delivery-stack[data-linked] .delivery-stack__brands {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: calc(100% / var(--platform-count, 6));
-  }
-  .delivery-stack[data-linked] .delivery-stack__brands li {
-    height: clamp(96px, 9.6 * var(--layout-vw), 200px);
-  }
-}
-
-@media (max-width: 959px) {
-  .delivery-stack { --platform-count: 4; }
-}
-@media (max-width: 650px) {
-  .delivery-stack { --platform-count: 3; }
-}
-@media (max-width: 480px) {
-  .delivery-stack { --platform-count: 2; }
-}
 
 /* Сдача проекта, гарантийные обязательства и дальнейшая работа. */
 .service-content > .delivery-handover {

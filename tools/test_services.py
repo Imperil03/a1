@@ -96,11 +96,11 @@ class ServiceTests(TestCase):
             build_service(DEVELOPMENT, self.spec)
 
     def test_service_resources_follow_sections(self):
-        for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
-                              (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation', 'lens'})):
+        for path, modules in ((DEVELOPMENT, {'delivery', 'strip'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
+                              (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation', 'lens', 'strip'})):
             with self.subTest(page=path):
                 source = read(path)
-                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants', 'lens'):
+                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants', 'lens', 'strip'):
                     for ext in ('css', 'js'):
                         needed = name in modules and not (path == ADVERTISING and name == 'selection' and ext == 'js')
                         self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(needed))
@@ -162,6 +162,7 @@ class ServiceTests(TestCase):
         self.assertNotIn('service-stage-5', page.ids)
         self.assertNotIn('href="#service-stage-5"', source)
         self.assertNotIn('service-platforms', source)
+        self.assertNotIn('service-strip.', source)
         self.assertNotIn('service-after-launch-title', source)
         self.assertEqual(page.menu, page.sections[1:-1])
         self.assertEqual(page.controls - page.ids.keys(), set())
@@ -1046,6 +1047,25 @@ class ServiceTests(TestCase):
             'Оценим перспективы продвижения, предложим подходящий формат работы и сориентируем по стоимости.'
         ])
         self.assertNotIn('Первичная консультация бесплатна', contact)
+
+    def test_seo_tools_strip(self):
+        source = read(SEO)
+        self.assertEqual(source.count('data-platform-strip'), 1)
+        start = source.index('data-source-section="service-process-title"')
+        end = source.index('data-source-section="seo-delivery-title"')
+        strip = source[source.index('</section>', start):end]
+        self.assertIn('id="seo-tools" data-platform-strip', strip)
+        self.assertIn('aria-label="Инструменты SEO"', strip)
+        self.assertEqual(re.findall(r'alt="([^"]+)"', strip), [
+            'Яндекс Метрика', 'Google Search Console', 'Топвизор', 'Яндекс Вебмастер',
+            'Keys.so', 'Screaming Frog', 'Яндекс Вордстат', 'Google Analytics'
+        ])
+        self.assertEqual(strip.count('src="../assets/service-seo/tools/'), 8)
+        self.assertEqual(strip.count('loading="lazy"'), 8)
+        self.assertNotIn('<h2', strip)
+        self.assertNotIn('<a ', strip)
+        self.assertNotIn('seo-tools', Page(SEO).menu)
+        self.assertIn('id="service-platforms" data-platform-strip', read(DEVELOPMENT))
 
     def test_seo_assessment(self):
         spec = dict(services())[SEO]['potential']

@@ -590,6 +590,8 @@ def asset_groups(spec, sections):
     if movie.get('duration') and movie.get('controls', True):
         groups.add('service-marketing')
     for key, _, classes, renderer in sections:
+        if key == 'process' and spec[key].get('strip'):
+            groups.add('service-strip')
         if renderer in (formats, folded_steps, selection.models):
             groups.add('offers')
         if renderer in (formats, approach, process, handover):
