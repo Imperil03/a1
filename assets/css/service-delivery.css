@@ -161,7 +161,12 @@
 @media (max-width: 740px) {
   .delivery-follow-up {grid-template-columns: 1fr;row-gap:26px}
   .delivery-follow-up article+article {padding-top:28px;border-top:1px solid var(--surface-line)}
-  .delivery-handover__intro .service-content__title {text-wrap: balance}
+  .delivery-handover__intro { container-type: inline-size; }
+  .delivery-handover__intro .service-content__title {
+    font-size: min(var(--type-heading), 9.85cqi);
+    text-wrap: balance;
+  }
+  .delivery-handover__intro em { display: block; }
 }
 @media (max-width: 620px) {
   .delivery-handover h3 {font-size: 25px}
