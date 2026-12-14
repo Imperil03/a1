@@ -232,7 +232,13 @@
     addEventListener('hashchange', revealTarget);
   }
 
-  initMedia();
+  // При прямом входе в раздел первый кадр раскладки ещё может показывать hero.
+  // Наблюдаем видео после перехода к якорю, чтобы не загрузить лишний ролик.
+  if (location.hash && document.readyState !== 'complete') {
+    window.addEventListener('load', () => requestAnimationFrame(initMedia), {once: true});
+  } else {
+    initMedia();
+  }
   initEntrance();
   initIndex();
 })();

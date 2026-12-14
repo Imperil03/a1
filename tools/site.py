@@ -116,9 +116,14 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     if hero_poster:
         poster = service.media(root, hero_poster)
         result.append(f'<link rel="preload" as="image" href="{poster}" fetchpriority="high">')
+    # Вкладки меняют высоту страницы. Собираем их до измерения позиций якорного меню.
+    if 'service-variants' in js:
+        js.remove('service-variants')
+        js.insert(0, 'service-variants')
     for name in js:
         path = f'assets/js/{name}.js'
-        result.append(f'<script defer src="{root}{path}?v={version(path)}"></script>')
+        priority = ' fetchpriority="high"' if name == 'service-variants' else ''
+        result.append(f'<script defer{priority} src="{root}{path}?v={version(path)}"></script>')
     loader = 'assets/footer-critter/load.js'
     result.append(f'<script type="module" src="{root}{loader}?v={version(loader)}"></script>')
     return '\n'.join(result)

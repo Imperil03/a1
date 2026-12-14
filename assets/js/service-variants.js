@@ -2,29 +2,39 @@
 (() => {
   'use strict';
 
+  const wide = matchMedia('screen and (min-width: 961px)');
+
   function solutions(container) {
-    const wide = matchMedia('screen and (min-width: 961px)');
     const folds = [...container.querySelectorAll('details')];
     const panels = folds.map(fold => fold.querySelector('.sc-solution'));
-    const list = document.createElement('div');
-    list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-orientation', 'vertical');
-    list.setAttribute('aria-labelledby', container.getAttribute('aria-labelledby'));
+    const headings = folds.map(fold => fold.querySelector('summary'));
     const openOnMobile = folds.some(fold => fold.open);
     let selected = Number(container.dataset.initialTab || 1) - 1;
-    const tabs = folds.map((fold, i) => {
-      const tab = document.createElement('button');
-      tab.type = 'button';
-      tab.id = panels[i].id + '-tab';
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-controls', panels[i].id);
-      const summary = fold.querySelector('summary');
-      const image = summary.querySelector('img');
-      if (image) tab.append(image.cloneNode());
-      tab.append(summary.textContent.trim());
-      tab.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
-      list.append(tab);
-      tab.addEventListener('click', () => select(i));
+    let list, tabs;
+
+    // На телефоне достаточно исходных details. Новый экземпляр картинки
+    // даже вне документа может инициировать запрос до появления блока.
+    function buildTabs() {
+      list = document.createElement('div');
+      list.setAttribute('role', 'tablist');
+      list.setAttribute('aria-orientation', 'vertical');
+      list.setAttribute('aria-labelledby', container.getAttribute('aria-labelledby'));
+      tabs = headings.map((summary, i) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.id = panels[i].id + '-tab';
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panels[i].id);
+        tab.append(summary.textContent.trim());
+        tab.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
+        list.append(tab);
+        tab.addEventListener('click', () => select(i));
+        return tab;
+      });
+      list.addEventListener('keydown', moveFocus);
+    }
+
+    folds.forEach((fold, i) => {
       fold.addEventListener('toggle', () => {
         if (wide.matches || !fold.open) return;
         selected = i;
@@ -39,7 +49,6 @@
           }
         });
       });
-      return tab;
     });
 
     function select(index) {
@@ -54,7 +63,7 @@
       });
     }
 
-    list.addEventListener('keydown', event => {
+    function moveFocus(event) {
       const next = {
         ArrowUp: (selected + tabs.length - 1) % tabs.length,
         ArrowDown: (selected + 1) % tabs.length,
@@ -65,26 +74,31 @@
       event.preventDefault();
       select(next);
       tabs[next].focus();
-    });
+    }
 
     function layout() {
       const hadFocus = container.contains(document.activeElement);
       if (wide.matches) {
+        if (!list) buildTabs();
         panels.forEach((panel, i) => {
+          const image = headings[i].querySelector('img');
+          if (image) tabs[i].prepend(image);
           panel.setAttribute('role', 'tabpanel');
           panel.setAttribute('aria-labelledby', tabs[i].id);
         });
         select(selected);
         container.replaceChildren(list, ...panels);
         if (hadFocus) tabs[selected].focus({preventScroll: true});
-      } else if (list.isConnected) {
+      } else if (list?.isConnected) {
         panels.forEach((panel, i) => {
+          const image = tabs[i].querySelector('img');
+          if (image) headings[i].prepend(image);
           for (const attr of ['role','aria-labelledby','aria-hidden','tabindex','inert']) panel.removeAttribute(attr);
           folds[i].append(panel);
           folds[i].open = openOnMobile && i === selected;
         });
         container.replaceChildren(...folds);
-        if (hadFocus) folds[selected].querySelector('summary').focus({preventScroll: true});
+        if (hadFocus) headings[selected].focus({preventScroll: true});
       }
     }
     wide.addEventListener('change', layout);

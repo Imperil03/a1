@@ -803,10 +803,9 @@
   .landing-view > div { gap: 10px; }
   .landing-view b { font-size: 19px; }
   .landing-view b svg { transform: rotate(90deg); }
-  .landing-view .sample-screen { align-self: start; }
+  .landing-view .sample-screen { align-self: start; max-width: 100%; }
   .landing-view .sample-before { padding-bottom: 20px; border-bottom: 1px solid var(--surface-line); }
   .landing-view > div > span { grid-row: 2; }
-  .landing-view .sample-screen { max-width: 100%; }
   .sample-destination .sample-screen, .sample-content .sample-screen { min-height: 62cqi; }
   .sample-phone .sample-screen { justify-self: center; }
 }
@@ -971,10 +970,6 @@
 .channel-example--product span { color: var(--sc-accent); font-weight: 540; }
 
 /* В диаграмме обе цены показаны в одном масштабе. */
-.service-content > .service-reporting {
-  --choice-line: var(--surface-line);
-  --choice-accent: var(--sc-accent);
-}
 .monthly-report {
   display: grid;
   grid-template-columns: minmax(0,1.03fr) minmax(0,1fr);
@@ -1059,11 +1054,7 @@
   .report-details { grid-template-columns: minmax(0,1fr); gap: 1.38em; }
 }
 @media (max-width: 620px) {
-  .service-content > .sc-choice.service-reporting {
-    --choice-size: 17px;
-    --choice-lead: 17px;
-    --section-heading-gap: 32px;
-  }
+  .service-content > .service-reporting { --section-heading-gap: 32px; }
   .monthly-report { gap: 28px; }
   .monthly-example { padding: 21px 20px 22px; }
   .monthly-example figcaption { padding-right: 0; }

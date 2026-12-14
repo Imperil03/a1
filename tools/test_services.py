@@ -72,6 +72,8 @@ class ServiceTests(TestCase):
                         self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(needed))
                 for asset in ('css/services-list.css', 'js/offer-stack.js'):
                     self.assertEqual(f'assets/{asset}?' in source, 'offers-grid' in source)
+                self.assertEqual(source.count('assets/css/service-seo.css?'), int(path == SEO))
+                self.assertEqual(source.count('assets/css/service-variants-extra.css?'), int(path == SEO))
 
         # На новом адресе сочетание блоков определяет зависимости независимо от названия услуги.
         spec = self.spec
@@ -88,7 +90,8 @@ class ServiceTests(TestCase):
         spec['benefits'] = {'nav': 'Опыт', 'heading': 'Опыт', 'year': '2013',
                             'items': [{'title': 'Работаем с 2013 года', 'copy': 'Пример'}]}
         source = build_service('mixed/index.html', spec)
-        self.assertEqual(source.count('assets/css/service-variants.css?'), 1)
+        self.assertEqual(source.count('assets/css/service-variants-extra.css?'), 1)
+        self.assertNotIn('assets/css/service-variants.css?', source)
         self.assertNotIn('assets/js/service-variants.js', source)
         self.assertIn('benefit-proof-year', source)
 
@@ -384,9 +387,25 @@ class ServiceTests(TestCase):
 
         demo = source.split('id="demand-movie"', 1)[1].split('</video>', 1)[0]
         self.assertEqual(re.findall(r'type="video/(\w+)"', demo), ['webm', 'mp4'])
+        self.assert_fast_start(source, 3)
+
+    def test_advertising_media(self):
+        source = read(ADVERTISING)
+        hero, cover = re.findall(r'<video\b[^>]*>', source)
+        for tag in (hero, cover):
+            self.assertIn('preload="none"', tag)
+            self.assertNotIn('autoplay', tag)
+        self.assertIn('data-wait-for-view', hero)
+        self.assertIn('data-case-video-src=', cover)
+        self.assertNotIn(' src=', cover)
+        self.assert_fast_start(source, 2)
+        self.assertLess(source.index('assets/js/service-variants.js?'), source.index('assets/js/service.js?'))
+        self.assertEqual(source.count('assets/service-advertising/hero.mp4?'), 1)
+
+    def assert_fast_start(self, source, expected):
         # Для быстрого старта браузеру нужны данные о дорожках до первого кадра.
         movies = set(re.findall(r'(assets/[\w./-]+\.mp4)\?v=', source))
-        self.assertEqual(len(movies), 3)
+        self.assertEqual(len(movies), expected)
         for movie in sorted(movies):
             with self.subTest(movie=movie), (ROOT / movie).open('rb') as stream:
                 while header := stream.read(8):
