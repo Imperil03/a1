@@ -625,6 +625,16 @@ class ServiceTests(TestCase):
         for name in ('cases', 'reviews'):
             self.assertEqual(block(source, name), block(read(DEVELOPMENT), name))
 
+    def test_director_first_in_every_team(self):
+        for path in (HOME, ABOUT, CAREERS, *SERVICES):
+            with self.subTest(path=path):
+                directory = path == ABOUT
+                grid = 'about-team__grid' if directory else 'people-grid'
+                cards = read(path).split(f'<ul class="{grid}"', 1)[1].split('</ul>', 1)[0]
+                director = '<h3>Эдуард Буторин</h3>' if directory else '<strong>Эдуард <b>Буторин</b></strong>'
+                self.assertIn(director, cards.split('</li>', 1)[0])
+                self.assertEqual(cards.count(director), 1)
+
     def test_seo_team_and_contact(self):
         spec = dict(services())[SEO]['team']
         source = read(SEO)

@@ -115,8 +115,8 @@
   aspect-ratio: 9 / 10;
   border-radius: clamp(12px,1.05vw,20px);
   overflow:hidden;
+  background:var(--surface-strong);
 }
-.type-study #team .person-photo {background:var(--surface-strong)}
 .type-study #team .person-photo > img {
   display:block;
   width:100%;
@@ -140,13 +140,11 @@
 .type-study #team .people-grid .person-placeholder {
   display:grid;
   place-items:center;
-  background:#eae3f1;
   color:var(--ink);
   font-size:clamp(48px,5vw,104px);
   letter-spacing:-.04em;
   font-weight:490;
 }
-.type-study #team .people-grid li:last-child .person-placeholder { background:#f6e1d7; }
 .type-study #team .people-grid figcaption { padding-top: clamp(18px,1.6 * var(--layout-vw),30px); }
 .type-study #team .people-grid figcaption strong {
   display:block;
