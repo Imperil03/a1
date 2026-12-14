@@ -2,11 +2,31 @@
 <div class="monthly-report">
   <figure class="monthly-example">
     <figcaption>
+      <span>{label}</span>
+      <h3>{title}</h3>
       <img src="{image}" width="820" height="820" alt="" loading="lazy" decoding="async">
-      <h3>{metric}</h3>
-      <p>{caption}</p>
     </figcaption>
-    {campaigns}
+    <div class="monthly-tabs" role="tablist" aria-label="Показать данные" hidden>
+      <button type="button" role="tab" id="report-tab-total" aria-controls="report-total">{totals}</button>
+      <button type="button" role="tab" id="report-tab-campaigns" aria-controls="report-campaigns">{campaigns}</button>
+    </div>
+    <div class="monthly-panels">
+      <div class="monthly-total" id="report-total">
+        <div class="monthly-amount"><span>{spend_label}</span><strong>{spend}</strong></div>
+        <div class="monthly-amount"><span>{leads_label}</span><strong>{leads}</strong></div>
+        <div class="monthly-ticks" aria-hidden="true">{ticks}</div>
+        <div class="monthly-key"><span>{qualified}</span><span>{unqualified}</span></div>
+        <div class="monthly-amount monthly-cost"><span>{metric}</span><strong>{average}</strong></div>
+      </div>
+      <div id="report-campaigns">
+        <table aria-label="Показатели по кампаниям">
+          <thead><tr><td></td>{names}</tr></thead>
+          <tbody>
+            {rows}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </figure>
   <div class="monthly-findings">
     {summary}

@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=a7b0dc3bc5">
     <link rel="stylesheet" href="../assets/css/evidence-viewer.css?v=51c08416d9">
-    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=e87c570aa9">
+    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=1d0bbe7f6b">
     <link rel="stylesheet" href="../assets/css/service-landing.css?v=1ada339baf">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=1a023b97b6">
     <link rel="stylesheet" href="../assets/css/service-variants.css?v=f4fc4c152b">
@@ -35,7 +35,7 @@
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=bf9a89ac60"></script>
     <script defer src="../assets/js/evidence-viewer.js?v=76431a6703"></script>
-    <script defer src="../assets/js/service-advertising.js?v=74b3aa9c2d"></script>
+    <script defer src="../assets/js/service-advertising.js?v=2d45b08626"></script>
     <script defer src="../assets/js/service-landing.js?v=ee45bf308c"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -748,31 +748,45 @@
         <section class="sc-choice service-reporting service-dark" data-source-section="service-reporting-title" aria-labelledby="service-reporting-title">
           <div class="sc-container">
             <header class="sc-service-section-intro">
-              <h2 class="service-content__title" id="service-reporting-title">Что вы увидите <em>в отчёте за месяц</em></h2>
-              <p class="sc-intro-copy">Покажем, на что ушёл бюджет, что изменилось за месяц и как улучшить результат.</p>
+              <h2 class="service-content__title" id="service-reporting-title">Что вы увидите <em>в отчёте за месяц</em></h2>
             </header>
             <div class="monthly-report">
               <figure class="monthly-example">
                 <figcaption>
+                  <span>Условный пример</span>
+                  <h3>Две кампании за месяц</h3>
                   <img src="../assets/service-advertising/report.webp?v=9e94f75ac4" width="820" height="820" alt="" loading="lazy" decoding="async">
-                  <h3>Стоимость целевой заявки</h3>
-                  <p>Условный пример. Бюджет каждой кампании — 10 000 ₽.</p>
                 </figcaption>
-                <div class="monthly-campaign">
-                  <div><strong>Кампания А</strong><b>2 500 ₽</b></div>
-                  <div class="monthly-track" aria-hidden="true"><span style="width: 100%"></span></div>
-                  <p>4 из 20 заявок — целевые</p>
+                <div class="monthly-tabs" role="tablist" aria-label="Показать данные" hidden>
+                  <button type="button" role="tab" id="report-tab-total" aria-controls="report-total">Итоги</button>
+                  <button type="button" role="tab" id="report-tab-campaigns" aria-controls="report-campaigns">По кампаниям</button>
                 </div>
-                <div class="monthly-campaign">
-                  <div><strong>Кампания Б</strong><b>1 250 ₽</b></div>
-                  <div class="monthly-track" aria-hidden="true"><span style="width: 50%"></span></div>
-                  <p>8 из 10 заявок — целевые</p>
+                <div class="monthly-panels">
+                  <div class="monthly-total" id="report-total">
+                    <div class="monthly-amount"><span>Расходы на рекламу</span><strong>20 000 ₽</strong></div>
+                    <div class="monthly-amount"><span>Заявки</span><strong>30</strong></div>
+                    <div class="monthly-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i><i class="is-other"></i></div>
+                    <div class="monthly-key"><span>12 целевых</span><span>18 нецелевых</span></div>
+                    <div class="monthly-amount monthly-cost"><span>Стоимость целевой заявки</span><strong>≈ 1 667 ₽</strong></div>
+                  </div>
+                  <div id="report-campaigns">
+                    <table aria-label="Показатели по кампаниям">
+                      <thead><tr><td></td><th scope="col">Кампания А</th><th scope="col">Кампания Б</th></tr></thead>
+                      <tbody>
+                        <tr class="monthly-spend"><th scope="row">Расходы</th><td>10 000 ₽</td><td>10 000 ₽</td></tr>
+                        <tr class="monthly-leads"><th scope="row">Все заявки</th><td>20</td><td>10</td></tr>
+                        <tr class="monthly-qualified"><th scope="row">Целевые</th><td>4</td><td>8</td></tr>
+                        <tr class="monthly-unqualified"><th scope="row">Нецелевые</th><td>16</td><td>2</td></tr>
+                        <tr class="monthly-cost"><th scope="row">Стоимость целевой заявки</th><td>2 500 ₽</td><td>1 250 ₽</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </figure>
               <div class="monthly-findings">
-                <div><h3>Что видно по заявкам?</h3><p>При одинаковом бюджете кампания Б принесла вдвое больше целевых заявок.</p></div>
-                <div><h3>А что с продажами?</h3><p>Если есть данные о сделках, сравним число продаж и стоимость привлечения покупателя в каждой кампании.</p></div>
-                <div><h3>Что предлагаем дальше?</h3><p>В кампании А 16 из 20 заявок оказались нецелевыми. Проверим, какие объявления их привели и где стоит уточнить условия.</p></div>
+                <div><h3>Что выяснили</h3><p>На кампанию А пришлось <strong>16 из 18 нецелевых заявок.</strong></p></div>
+                <div><h3>План на следующий месяц</h3><p>Проверим, что искали эти посетители. Исключим неподходящие запросы и уточним условия в объявлениях.</p></div>
+                <div><h3>Как оценим результат</h3><p>Сравним долю и стоимость целевых заявок до и после изменений. Если есть данные о сделках, покажем, сколько было продаж и во сколько обошлось привлечение клиента.</p></div>
               </div>
             </div>
             <details class="direct-work">

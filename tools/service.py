@@ -347,31 +347,49 @@ def assessment(section, heading_id, root):
 
 
 def reporting(section, heading_id, root, comparison):
-    # Таблица и диаграмма берут одни и те же данные. Длина полосы пропорциональна цене.
+    # В сводке делим общие расходы на все целевые заявки, не усредняем цены кампаний.
     example = section['example']
     budget, campaigns = comparison['budget'], comparison['items']
-    costs = [budget / item['qualified'] for item in campaigns]
-    bars = []
-    for campaign, cost in zip(campaigns, costs, strict=True):
-        width = cost / max(costs) * 100
-        note = example['note'].format(**campaign)
-        bars.append(f'''<div class="monthly-campaign">
-  <div><strong>{esc(campaign["name"])}</strong><b>{rubles(cost)}</b></div>
-  <div class="monthly-track" aria-hidden="true"><span style="width: {width:g}%"></span></div>
-  <p>{esc(note)}</p>
-</div>''')
-    leads = campaigns[0]['leads']
+    spend = budget * len(campaigns)
+    leads = sum(item['leads'] for item in campaigns)
+    qualified = sum(item['qualified'] for item in campaigns)
+    unqualified = leads - qualified
+    average = ('≈\u00a0' if spend % qualified else '') + rubles(spend / qualified)
+    ticks = '<i></i>' * qualified + '<i class="is-other"></i>' * unqualified
+
+    metric = comparison['labels']['qualified_cost']
+    labels = example['rows']
+    other = [item['leads'] - item['qualified'] for item in campaigns]
+    rows = []
+    for key, label, values in (
+        ('spend', labels['spend'], [rubles(budget)] * len(campaigns)),
+        ('leads', labels['leads'], [item['leads'] for item in campaigns]),
+        ('qualified', labels['qualified'], [item['qualified'] for item in campaigns]),
+        ('unqualified', labels['unqualified'], other),
+        ('cost', metric, [rubles(budget / item['qualified']) for item in campaigns]),
+    ):
+        cells = ''.join(f'<td>{value}</td>' for value in values)
+        rows.append(f'<tr class="monthly-{key}"><th scope="row">{esc(label)}</th>{cells}</tr>')
+
     summary = []
     for row in section['summary']:
-        answer = row['answer'].format(leads=leads, unqualified=leads - campaigns[0]['qualified'])
-        summary.append(f'<div><h3>{esc(row["question"])}</h3><p>{esc(answer)}</p></div>')
+        answer = esc(row['answer'])
+        if highlight := row.get('highlight'):
+            detail = highlight.format(unqualified=other[0], all_unqualified=unqualified)
+            answer += f' <strong>{esc(detail)}</strong>'
+        summary.append(f'<div><h3>{esc(row["question"])}</h3><p>{answer}</p></div>')
     groups = [f'<div><h3>{esc(group["heading"])}</h3>{item_list(group["items"])}</div>'
               for group in section['groups']]
-    return component('service-monthly', intro=selection.heading(section, heading_id),
-                     summary='\n'.join(summary), image=media(root, section['image']),
-                     metric=esc(comparison['labels']['qualified_cost']), campaigns='\n'.join(bars),
-                     caption=esc(example['caption'].format(budget=rubles(budget))), details=esc(section['details']),
-                     plus=selection.PLUS, groups='\n'.join(groups), closing=paragraphs(section['closing']))
+    return component(
+        'service-monthly', intro=selection.heading(section, heading_id), image=media(root, section['image']),
+        label=esc(comparison['label']), title=esc(example['heading']), metric=esc(metric),
+        totals=esc(example['totals']), campaigns=esc(example['campaigns']),
+        spend_label=esc(example['spend']), spend=rubles(spend), leads_label=esc(example['leads']), leads=leads,
+        qualified=f'{qualified} {esc(example["qualified"])}',
+        unqualified=f'{unqualified} {esc(example["unqualified"])}', average=average, ticks=ticks,
+        names=''.join(f'<th scope="col">{esc(item["name"])}</th>' for item in campaigns),
+        rows='\n'.join(rows), summary='\n'.join(summary), details=esc(section['details']),
+        plus=selection.PLUS, groups='\n'.join(groups), closing=paragraphs(section['closing']))
 
 
 def channels(section, heading_id, root):

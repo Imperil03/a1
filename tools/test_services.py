@@ -881,26 +881,52 @@ class ServiceTests(TestCase):
         self.assertIn('aria-label="Обсудить рекламу в Telegram"', contact)
 
     def test_advertising_report(self):
-        spec = deepcopy(dict(services())[ADVERTISING])
         source = read(ADVERTISING)
         report = source.split('data-source-section="service-reporting-title"', 1)[1].split('</section>', 1)[0]
         visible, extra = report.split('<details', 1)
-        self.assertEqual(visible.count('class="monthly-campaign"'), 2)
-        self.assertEqual(visible.count('class="monthly-track"'), 2)
-        self.assertEqual(re.findall(r'style="width: (\d+)%"', visible), ['100', '50'])
-        self.assertIn('4 из 20 заявок — целевые', visible)
-        self.assertIn('8 из 10 заявок — целевые', visible)
-        self.assertIn('16 из 20 заявок оказались нецелевыми', visible)
+        visible = visible.replace('\u00a0', ' ')
+        self.assertNotIn('sc-intro-copy', visible)
+        self.assertIn('Условный пример', visible)
+        self.assertIn('aria-controls="report-total">Итоги</button>', visible)
+        self.assertIn('aria-controls="report-campaigns">По кампаниям</button>', visible)
+        totals, campaigns = visible.split('id="report-campaigns"')
+        self.assertIn('id="report-total"', totals)
+        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', totals), ['20 000 ₽', '30', '≈ 1 667 ₽'])
+        self.assertEqual(totals.count('<i></i>'), 12)
+        self.assertEqual(totals.count('<i class="is-other"></i>'), 18)
+        self.assertIn('12 целевых', totals)
+        self.assertIn('18 нецелевых', totals)
+        self.assertEqual(re.findall(r'<td>([^<]+)</td><td>([^<]+)</td>', campaigns), [
+            ('10 000 ₽', '10 000 ₽'), ('20', '10'), ('4', '8'), ('16', '2'), ('2 500 ₽', '1 250 ₽')
+        ])
+        self.assertIn('16 из 18 нецелевых заявок.', visible)
+        self.assertIn('План на следующий месяц', visible)
+        self.assertIn('Если есть данные о сделках', visible)
         self.assertNotIn('href="#service-quality-title"', visible)
         self.assertEqual(visible.split('class="monthly-findings"')[1].count('<h3>'), 3)
         self.assertEqual(extra.count('class="sc-list"'), 3)
         self.assertEqual(extra.count('<li>'), 12)
-        # Пример в отчёте и исходная таблица должны использовать один бюджет.
+        self.assertIn('Доступ к рекламному кабинету остаётся у вас.', extra)
+
+    def test_report_uses_the_quality_example(self):
+        spec = deepcopy(dict(services())[ADVERTISING])
         spec['quality']['budget'] = 16000
         updated = build_service(ADVERTISING, spec).split('class="monthly-example"', 1)[1].split('</figure>', 1)[0]
-        self.assertIn('Бюджет каждой кампании — 16 000 ₽.', updated.replace('\u00a0', ' '))
-        self.assertIn('4 000 ₽', updated.replace('\u00a0', ' '))
-        self.assertIn('2 000 ₽', updated.replace('\u00a0', ' '))
+        updated = updated.replace('\u00a0', ' ')
+        self.assertIn('<strong>32 000 ₽</strong>', updated)
+        self.assertIn('<strong>≈ 2 667 ₽</strong>', updated)
+        self.assertIn('<td>4 000 ₽</td><td>2 000 ₽</td>', updated)
+
+        spec['quality']['budget'] = 12000
+        a, b = spec['quality']['items']
+        a.update(leads=21, qualified=5)
+        b.update(leads=14, qualified=10)
+        changed = build_service(ADVERTISING, spec).split('class="monthly-example"', 1)[1].split('<details', 1)[0]
+        changed = changed.replace('\u00a0', ' ')
+        self.assertIn('<strong>1 600 ₽</strong>', changed)
+        self.assertIn('<strong>35</strong>', changed)
+        self.assertIn('16 из 20 нецелевых заявок.', changed)
+        self.assertEqual(changed.count('</i>'), 35)
 
     def test_advertising_tasks(self):
         spec = deepcopy(dict(services())[ADVERTISING])
