@@ -585,7 +585,20 @@
   "process": {
     "nav": "Этапы",
     "variant": "rows",
-    "strip": "advertising-tools",
+    "strip": {
+      "id": "direct-tools",
+      "label": "Инструменты контекстной рекламы",
+      "items": [
+        {"brand": "wordstat"},
+        {"brand": "keys"},
+        {"brand": "direct"},
+        {"brand": "metrika"},
+        {"brand": "callibri"},
+        {"brand": "calltouch"},
+        {"brand": "b24"},
+        {"brand": "amo"}
+      ]
+    },
     "heading": "Как запускаем и ведём рекламу",
     "accent": "рекламу",
     "participation": {

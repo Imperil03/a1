@@ -1,10 +1,3 @@
-/* Размеры логотипов платформ разработки. */
-.delivery-stack__brands .brand-wordpress { --logo: 99%; }
-.delivery-stack__brands .brand-tilda { --logo: 92%; }
-.delivery-stack__brands .brand-laravel { --logo: 94%; }
-.delivery-stack__brands .brand-joomla { --logo: 70%; }
-.delivery-stack__brands .brand-modx { --logo: 56%; }
-
 /* Сдача проекта, гарантийные обязательства и дальнейшая работа. */
 .service-content > .delivery-handover {
   --handover-accent: #ff9665;

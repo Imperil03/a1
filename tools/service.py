@@ -648,6 +648,31 @@ def asset_groups(spec, sections):
     return groups
 
 
+def brand_strip(strip, root):
+    brands = data('components/service-brands')
+    items = []
+    seen = set()
+    for item in strip['items']:
+        key = item['brand']
+        if key in seen or key not in brands:
+            raise ValueError(f'Повторный или неизвестный логотип в ленте {strip["id"]}: {key}')
+        seen.add(key)
+        brand = brands[key]
+        content = (f'<img src="{root}{esc(brand["src"])}" width="{brand["width"]:d}" height="{brand["height"]:d}" '
+                   f'alt="{esc(brand["alt"])}" loading="lazy" decoding="async">')
+        if caption := brand.get('caption'):
+            text = esc(caption).replace('\u00a0', '&nbsp;')
+            content = f'<span>{content}{text}</span>'
+        # Один и тот же логотип может быть ссылкой только в одной из услуг.
+        if item.get('pending'):
+            content = f'<a {PENDING_SERVICE}>{content}</a>'
+        elif href := item.get('href'):
+            label = esc(item['label'])
+            content = f'<a href="{esc(href)}" aria-label="{label}" title="{label}">{content}</a>'
+        items.append(f'<li class="brand-{esc(key)}">{content}</li>')
+    return component('service-strip', id=esc(strip['id']), label=esc(strip['label']), items='\n'.join(items))
+
+
 def render(page, spec, *, plan, assets, shared, video_control):
     for section in ('hero', 'cases', 'process', 'team', 'reviews', 'faq'):
         if section not in spec:
@@ -696,9 +721,7 @@ def render(page, spec, *, plan, assets, shared, video_control):
 </section>'''
         sections.append((in_content, block))
         if key == 'process' and section.get('strip'):
-            if not re.fullmatch(r'[a-z0-9-]+', section['strip']):
-                raise ValueError(f'{page} — неверное имя ленты платформ')
-            sections.append((True, component(section['strip'], root=root, pending_service=PENDING_SERVICE)))
+            sections.append((True, brand_strip(section['strip'], root)))
 
     groups = []
     for in_content, group in groupby(sections, key=lambda pair: pair[0]):

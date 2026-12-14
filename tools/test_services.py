@@ -1310,41 +1310,45 @@ class ServiceTests(TestCase):
         ])
         self.assertNotIn('Первичная консультация бесплатна', contact)
 
-    def test_advertising_tools_strip(self):
-        source = read(ADVERTISING)
-        self.assertEqual(source.count('data-platform-strip'), 1)
-        start = source.index('</section>', source.index('id="service-stage-5"'))
-        strip = source[start:source.index('data-source-section="service-reporting-title"')]
-        self.assertIn('id="direct-tools" data-platform-strip', strip)
-        self.assertIn('aria-label="Инструменты контекстной рекламы"', strip)
-        self.assertEqual(re.findall(r'alt="([^"]*)"', strip), [
-            'Яндекс Вордстат', 'Keys.so', '', 'Яндекс Метрика',
-            'Callibri', 'Calltouch', 'Битрикс24', 'amoCRM'
-        ])
-        self.assertIn('Яндекс&nbsp;Директ</span>', strip)
-        self.assertEqual(strip.count('loading="lazy"'), 8)
-        self.assertNotIn('<h2', strip)
-        self.assertNotIn('<a ', strip)
-        self.assertNotIn('direct-tools', Page(ADVERTISING).menu)
+    def test_service_strips(self):
+        strips = [
+            (DEVELOPMENT, 'service-platforms', 'Платформы и сервисы', 'service-after-launch-title',
+             ['Битрикс24', 'amoCRM', '1С-Битрикс', 'WordPress', 'Joomla!', 'MODX', 'Tilda', 'Laravel']),
+            (SEO, 'seo-tools', 'Инструменты SEO', 'seo-delivery-title',
+             ['Яндекс Метрика', 'Google Search Console', 'Топвизор', 'Яндекс Вебмастер',
+              'Keys.so', 'Screaming Frog', 'Яндекс Вордстат', 'Google Analytics']),
+            (ADVERTISING, 'direct-tools', 'Инструменты контекстной рекламы', 'service-reporting-title',
+             ['Яндекс Вордстат', 'Keys.so', '', 'Яндекс Метрика', 'Callibri', 'Calltouch', 'Битрикс24', 'amoCRM']),
+        ]
+        for path, anchor, label, following, names in strips:
+            with self.subTest(page=path):
+                source = read(path)
+                self.assertEqual(source.count('data-platform-strip'), 1)
+                start = source.index('data-source-section="service-process-title"')
+                end = source.index(f'data-source-section="{following}"')
+                strip = source[source.index('</section>', start):end]
+                self.assertIn(f'id="{anchor}" data-platform-strip', strip)
+                self.assertIn(f'aria-label="{label}"', strip)
+                self.assertEqual(re.findall(r'alt="([^"]*)"', strip), names)
+                self.assertEqual(strip.count('loading="lazy"'), 8)
+                self.assertNotIn('<h2', strip)
+                self.assertNotIn(anchor, Page(path).menu)
+                if path == DEVELOPMENT:
+                    self.assertEqual(strip.count('href="#" aria-disabled="true" tabindex="-1"'), 2)
+                    self.assertIn('href="https://www.1c-bitrix.ru/partners/321338.php"', strip)
+                else:
+                    self.assertNotIn('<a ', strip)
+                if path == ADVERTISING:
+                    self.assertIn('Яндекс&nbsp;Директ</span>', strip)
+                if path == SEO:
+                    self.assertEqual(strip.count('src="../assets/service-seo/tools/'), 8)
 
-    def test_seo_tools_strip(self):
-        source = read(SEO)
-        self.assertEqual(source.count('data-platform-strip'), 1)
-        start = source.index('data-source-section="service-process-title"')
-        end = source.index('data-source-section="seo-delivery-title"')
-        strip = source[source.index('</section>', start):end]
-        self.assertIn('id="seo-tools" data-platform-strip', strip)
-        self.assertIn('aria-label="Инструменты SEO"', strip)
-        self.assertEqual(re.findall(r'alt="([^"]+)"', strip), [
-            'Яндекс Метрика', 'Google Search Console', 'Топвизор', 'Яндекс Вебмастер',
-            'Keys.so', 'Screaming Frog', 'Яндекс Вордстат', 'Google Analytics'
-        ])
-        self.assertEqual(strip.count('src="../assets/service-seo/tools/'), 8)
-        self.assertEqual(strip.count('loading="lazy"'), 8)
-        self.assertNotIn('<h2', strip)
-        self.assertNotIn('<a ', strip)
-        self.assertNotIn('seo-tools', Page(SEO).menu)
-        self.assertIn('id="service-platforms" data-platform-strip', read(DEVELOPMENT))
+    def test_strip_rejects_unknown_or_duplicate_brands(self):
+        items = self.spec['process']['strip']['items']
+        for key in (items[0]['brand'], 'missing-brand'):
+            with self.subTest(brand=key), self.assertRaisesRegex(ValueError, 'логотип'):
+                items[-1] = {'brand': key}
+                build_service(DEVELOPMENT, self.spec)
 
     def test_seo_assessment(self):
         spec = dict(services())[SEO]['potential']

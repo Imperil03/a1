@@ -224,7 +224,20 @@
         "alt": "После запуска проверяются формы, интеграции, сбор данных и доступность для индексации."
       }
     ],
-    "strip": "development-platforms"
+    "strip": {
+      "id": "service-platforms",
+      "label": "Платформы и сервисы",
+      "items": [
+        {"brand": "b24", "pending": true},
+        {"brand": "amo", "pending": true},
+        {"brand": "bitrix", "href": "https://www.1c-bitrix.ru/partners/321338.php", "label": "Сертифицированный партнёр 1С-Битрикс"},
+        {"brand": "wordpress"},
+        {"brand": "joomla"},
+        {"brand": "modx"},
+        {"brand": "tilda"},
+        {"brand": "laravel"}
+      ]
+    }
   },
   "handover": {
     "nav": "Сопровождение",

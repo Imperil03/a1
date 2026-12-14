@@ -1,0 +1,21 @@
+{
+  "amo": {"src": "assets/onest/AmoCRM_id__hPmmft_1.svg", "width": 83, "height": 25, "alt": "amoCRM"},
+  "analytics": {"src": "assets/service-seo/tools/google-analytics.webp", "width": 960, "height": 331, "alt": "Google Analytics"},
+  "b24": {"src": "assets/onest/Bitrix24-logo-ru.svg", "width": 195, "height": 35, "alt": "Битрикс24"},
+  "bitrix": {"src": "assets/service-development/1c-bitrix-logo.svg", "width": 344, "height": 67, "alt": "1С-Битрикс"},
+  "callibri": {"src": "assets/service-advertising/tools/callibri.png", "width": 360, "height": 111, "alt": "Callibri"},
+  "calltouch": {"src": "assets/service-advertising/tools/calltouch.svg", "width": 406, "height": 102, "alt": "Calltouch"},
+  "direct": {"src": "assets/onest/Yandex_Direct_icon.svg", "width": 40, "height": 40, "alt": "", "caption": "Яндекс Директ"},
+  "joomla": {"src": "assets/service-development/platforms/joomla.svg", "width": 381, "height": 79, "alt": "Joomla!"},
+  "keys": {"src": "assets/service-seo/tools/keys-so.png", "width": 628, "height": 242, "alt": "Keys.so"},
+  "laravel": {"src": "assets/service-development/platforms/laravel.svg", "width": 934, "height": 345, "alt": "Laravel"},
+  "metrika": {"src": "assets/service-seo/tools/yandex-metrika.svg", "width": 224, "height": 49, "alt": "Яндекс Метрика"},
+  "modx": {"src": "assets/service-development/platforms/modx.png", "width": 320, "height": 101, "alt": "MODX"},
+  "screaming-frog": {"src": "assets/service-seo/tools/screaming-frog.svg", "width": 2500, "height": 407, "alt": "Screaming Frog"},
+  "search-console": {"src": "assets/service-seo/tools/google-search-console.svg", "width": 278, "height": 40, "alt": "Google Search Console"},
+  "tilda": {"src": "assets/service-development/platforms/tilda.svg", "width": 560, "height": 560, "alt": "Tilda"},
+  "topvisor": {"src": "assets/service-seo/tools/topvisor.svg", "width": 539, "height": 100, "alt": "Топвизор"},
+  "webmaster": {"src": "assets/service-seo/tools/yandex-webmaster.svg", "width": 239, "height": 49, "alt": "Яндекс Вебмастер"},
+  "wordpress": {"src": "assets/service-development/platforms/wordpress.webp", "width": 820, "height": 279, "alt": "WordPress"},
+  "wordstat": {"src": "assets/service-seo/tools/yandex-wordstat.svg", "width": 330, "height": 56, "alt": "Яндекс Вордстат"}
+}

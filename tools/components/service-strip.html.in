@@ -1,0 +1,7 @@
+<div class="delivery-stack" id="{id}" data-platform-strip>
+  <div class="delivery-stack__window" role="group" aria-label="{label}">
+    <ul class="delivery-stack__brands" role="list">
+      {items}
+    </ul>
+  </div>
+</div>

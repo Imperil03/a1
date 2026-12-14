@@ -22,12 +22,6 @@
   height: clamp(92px, 8.8 * var(--layout-vw), 182px);
   overflow: hidden;
 }
-/* Логотипы, общие для нескольких услуг. */
-.delivery-stack__brands .brand-wordstat { --logo: 77%; }
-.delivery-stack__brands .brand-keys { --logo: 49%; }
-.delivery-stack__brands .brand-metrika { --logo: 66%; }
-.delivery-stack__brands .brand-b24 { --logo: 69%; }
-.delivery-stack__brands .brand-amo { --logo: 46%; }
 .delivery-stack__brands a {
   display: block;
   height: 100%;
@@ -42,6 +36,44 @@
   block-size: auto;
   transform: translate(-50%, -50%);
 }
+
+/* Оптические размеры знаков общие для всех услуг. */
+.delivery-stack__brands .brand-amo { --logo: 46%; }
+.delivery-stack__brands .brand-analytics { --logo: 57%; }
+.delivery-stack__brands .brand-b24 { --logo: 69%; }
+.delivery-stack__brands .brand-callibri,
+.delivery-stack__brands .brand-keys { --logo: 49%; }
+.delivery-stack__brands .brand-calltouch { --logo: 67%; }
+.delivery-stack__brands .brand-joomla { --logo: 70%; }
+.delivery-stack__brands .brand-laravel { --logo: 94%; }
+.delivery-stack__brands .brand-metrika { --logo: 66%; }
+.delivery-stack__brands .brand-modx { --logo: 56%; }
+.delivery-stack__brands .brand-screaming-frog { --logo: 82%; }
+.delivery-stack__brands .brand-search-console { --logo: 88%; }
+.delivery-stack__brands .brand-tilda { --logo: 92%; }
+.delivery-stack__brands .brand-topvisor { --logo: 71%; }
+.delivery-stack__brands .brand-wordpress { --logo: 99%; }
+.delivery-stack__brands .brand-wordstat { --logo: 77%; }
+
+.delivery-stack__brands .brand-direct { container-type: inline-size; }
+.delivery-stack__brands .brand-direct span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.3cqi;
+  height: 100%;
+  font-size: 8.9cqi;
+  font-weight: 590;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  color: #101010;
+}
+.delivery-stack__brands .brand-direct img {
+  position: static;
+  inline-size: 13.5cqi;
+  transform: none;
+}
+
 @media (max-width: 1250px) {
   .delivery-stack__brands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

@@ -980,28 +980,6 @@ html:has(.service-page .sc-enlarged[open]) { scrollbar-gutter: stable; }
 }
 
 
-/* Инструменты контекстной рекламы между этапами и отчётом. */
-.delivery-stack__brands .brand-callibri { --logo: 49%; }
-.delivery-stack__brands .brand-calltouch { --logo: 67%; }
-.delivery-stack__brands .brand-direct { container-type: inline-size; }
-.brand-direct span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2.3cqi;
-  height: 100%;
-  font-size: 8.9cqi;
-  font-weight: 590;
-  line-height: 1.1;
-  letter-spacing: -.04em;
-  color: #101010;
-}
-.delivery-stack__brands .brand-direct img {
-  position: static;
-  inline-size: 13.5cqi;
-  transform: none;
-}
-
 /* Пять открытых этапов и ссылка на участие заказчика. */
 .process-overview {
   display: flex;

@@ -160,7 +160,20 @@
     "intro": "Каждый месяц определяем приоритетные работы с учётом состояния сайта, конкуренции и результатов продвижения.",
     "variant": "accordion",
     "layout": "scope",
-    "strip": "seo-tools",
+    "strip": {
+      "id": "seo-tools",
+      "label": "Инструменты SEO",
+      "items": [
+        {"brand": "metrika"},
+        {"brand": "search-console"},
+        {"brand": "topvisor"},
+        {"brand": "webmaster"},
+        {"brand": "keys"},
+        {"brand": "screaming-frog"},
+        {"brand": "wordstat"},
+        {"brand": "analytics"}
+      ]
+    },
     "items": [
       {
         "heading": "Анализ спроса и конкурентов",

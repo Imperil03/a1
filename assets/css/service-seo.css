@@ -388,13 +388,6 @@
   .sc-work details[open] .sc-work-body { animation: sc-answer .28s ease-out; }
 }
 
-/* Размеры логотипов с учётом пропорций знака и надписи. */
-.delivery-stack__brands .brand-search-console { --logo: 88%; }
-.delivery-stack__brands .brand-topvisor { --logo: 71%; }
-.delivery-stack__brands .brand-webmaster { --logo: 74%; }
-.delivery-stack__brands .brand-screaming-frog { --logo: 82%; }
-.delivery-stack__brands .brand-analytics { --logo: 57%; }
-
 /* Работа с разработчиком заказчика. */
 .sc-contractor { border-top: 1px solid var(--choice-line); margin-top: var(--section-heading-gap); }
 .sc-contractor summary {
