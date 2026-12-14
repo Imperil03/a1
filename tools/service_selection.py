@@ -117,14 +117,17 @@ def models(section, heading_id, root):
 
 def assessment(section, heading_id, root):
     promise = section['promise']
-    return component('service-assessment', intro=heading(section, heading_id),
-                     promise=esc(promise['text']), accent=esc(promise['accent']),
+    before, accent, after = promise['text'].partition(promise['accent'])
+    if not accent:
+        raise ValueError('Проверьте акцент во вступлении к оценке потенциала SEO')
+    return component('service-assessment', title=section_title(section, heading_id),
+                     before=esc(before), accent=esc(accent), after=esc(after),
                      list_heading=esc(section['list_heading']), outcome=esc(section['outcome']),
                      inputs=lines([f'<li>{esc(text)}</li>' for text in section['items']], 0),
                      outputs=checklist(section['results']),
                      scenarios_heading=esc(section['scenarios_heading']), plus=PLUS,
                      scenarios=lines([f'<li>{esc(text)}</li>' for text in section['scenarios']], 0),
-                     action=esc(section['action']), arrow=ARROW, note=esc(section['note']))
+                     action=esc(section['action']), arrow=ARROW)
 
 
 def scenarios(section, heading_id, root):
