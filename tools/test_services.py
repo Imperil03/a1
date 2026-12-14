@@ -647,8 +647,6 @@ class ServiceTests(TestCase):
         self.assertNotIn('data-service-map', source)
         self.assertEqual(len(spec['faq']['items']), 9)
         self.assertNotIn('Отчёт без воды', opening)
-        self.assertEqual([row['price'] for row in spec['pricing']['items']],
-                         ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽/мес.', 'От 30 000 ₽'])
         for i in range(1, 6):
             self.assertIn('service-stage-' + str(i), page.ids)
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
@@ -660,6 +658,25 @@ class ServiceTests(TestCase):
             self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, Page(HOME, full).anchors)
             self.assertIn(anchor, page.ids)
             self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+
+    def test_advertising_pricing(self):
+        pricing = dict(services())[ADVERTISING]['pricing']
+        block = read(ADVERTISING).split('data-source-section="service-pricing-title"', 1)[1].split('</section>', 1)[0]
+        heading, rows = block.split('</header>', 1)
+        self.assertIn('id="service-pricing-title">Стоимость контекстной рекламы</h2>', heading)
+        self.assertNotIn('<p', heading)
+        offers, details = rows.split('<details class="sc-factors">', 1)
+        self.assertEqual(re.findall(r'<strong>(.*?)</strong>', offers),
+                         ['от 25 000 ₽', 'от 30 000 ₽', 'от 30 000 ₽/мес.', 'от 30 000 ₽'])
+        self.assertEqual(re.findall(r'<p>(.*?)</p>', offers),
+                         [escape(row['copy']) for row in pricing['items']])
+        summary, body = details.split('</summary>', 1)
+        self.assertIn('<h3>Из чего складываются расходы на рекламу</h3>', summary)
+        self.assertTrue(body.lstrip().startswith('<ul class="sc-checklist">'))
+        self.assertEqual(body.count('<li>'), 4)
+        self.assertEqual(re.findall(r'<p>(.*?)</p>', body), [escape(pricing['cost']['note'])])
+        self.assertIn('href="#contact-title"', body)
+        self.assertIn(escape(pricing['action']), body)
 
     def test_advertising_channels(self):
         source = read(ADVERTISING)

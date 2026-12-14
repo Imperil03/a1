@@ -94,10 +94,12 @@ def models(section, heading_id, root):
     intro = heading(section, heading_id)
     if heading_id == 'seo-formats-title':
         intro = '<div id="seo-pricing-title">\n' + indent(intro, '  ') + '\n</div>'
-    explanation = cost['intro']
-    copy = paragraphs(explanation if isinstance(explanation, list) else [explanation])
+    details = []
+    if explanation := cost.get('intro'):
+        details.append(paragraphs(explanation if isinstance(explanation, list) else [explanation]))
     if cost.get('items'):
-        copy += '\n    ' + checklist(cost['items'])
+        details.append(checklist(cost['items']))
+    details.append(f'<p>{esc(cost["note"])}</p>')
     return f'''{intro}
 <div data-service-sheets>
   <ul class="sc-models__list offers-grid services-list">
@@ -108,8 +110,7 @@ def models(section, heading_id, root):
 <div class="sc-models__estimate">
   <details class="sc-factors">
     <summary><h3>{esc(cost["factors"])}</h3>{PLUS}</summary>
-    {copy}
-    <p>{esc(cost["note"])}</p>
+{lines(details, 4)}
   </details>
   {component('service-action', action=esc(section["action"]))}
 </div>'''
