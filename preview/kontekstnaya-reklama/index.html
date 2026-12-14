@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../../assets/css/service.css?v=70d7f77a85">
-    <link rel="stylesheet" href="../../assets/css/service-advertising.css?v=4b70bcc23b">
+    <link rel="stylesheet" href="../../assets/css/service-advertising.css?v=b7f868ad00">
     <link rel="stylesheet" href="../../assets/css/service-selection.css?v=34354827f8">
     <link rel="stylesheet" href="../../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../../assets/css/cta-motion.css?v=555e5899a8">
@@ -230,7 +230,7 @@
               <dl aria-label="Ключевые показатели" class="hero-facts hero-facts--long">
                 <div><dt>С 2013 года</dt><dd>Ведём рекламу</dd></div>
                 <div><dt>Реклама и сайт</dt><dd>В одной команде</dd></div>
-                <div><dt>Отчёт за месяц</dt><dd>Число и цена заявок</dd></div>
+                <div><dt>Отчёт без воды</dt><dd>Какая реклама дала заявки</dd></div>
               </dl>
             </div>
           </div>
@@ -275,7 +275,7 @@
                     <svg class="offer-symbol" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M5 8h48v38H34l-11 8v-8H5zm0 10h48"/><path class="offer-symbol-accent" d="M13 32h8l4-8 6 15 4-7h10"/></svg>
                     <h3 class="offer-title">Ежемесячное ведение рекламы</h3>
                     <div class="offer-copy"><p>Контролируем рекламные кампании, анализируем результаты, тестируем новые объявления и работаем над повышением эффективности рекламных расходов.</p></div>
-                    <div class="offer-price" id="rate-monthly"><strong>От 30 000 ₽ в месяц</strong></div>
+                    <div class="offer-price" id="rate-monthly"><strong>От 30 000 ₽/мес.</strong></div>
                     <span class="offer-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
                   </a>
                 </li>
@@ -306,90 +306,56 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="ads-evolution-title">Яндекс Директ меняется — <em>подходы тоже</em></h2>
-              <div class="sc-intro-copy"><p><strong>Раньше</strong> контекстная реклама во многом строилась вокруг ключевых слов, объявлений и ручного управления ставками.</p><p><strong>Сегодня</strong> значительную часть решений принимает алгоритм Яндекса: он определяет, кому и когда показать рекламу и как распределить бюджет.</p></div>
+              <div class="sc-intro-copy"><p>Заявок может стать больше, а продаж — нет.</p><p>Если Директ видит только отправленные формы, он не знает, какие обращения привели к покупке.</p></div>
             </header>
-            <div class="direct-example">
-              <div class="direct-inbox">
-                <h3>Две заявки в мастерскую</h3>
-                <p>В этом примере мастерская ремонтирует только ноутбуки.</p>
-                <ul role="list">
-                  <li class="is-paid">
-                    <img src="../../assets/service-advertising/laptop.webp?v=008971d93c" alt="" width="180" height="180" loading="lazy" decoding="async">
-                    <div>
-                      <p>«Разбил экран ноутбука. Когда можно привезти?»</p>
-                      <span>Экран заменили, ремонт оплачен</span>
-                    </div>
-                    <span class="direct-score" aria-hidden="true"></span>
-                  </li>
-                  <li class="is-unpaid">
-                    <img src="../../assets/service-advertising/phone-screen.webp?v=1dfe466ea0" alt="" width="180" height="180" loading="lazy" decoding="async">
-                    <div>
-                      <p>«А экран на телефоне поменяете?»</p>
-                      <span>Заказа нет, телефоны здесь не чинят</span>
-                    </div>
-                    <span class="direct-score" aria-hidden="true"></span>
-                  </li>
-                </ul>
+            <div class="direct-timeline">
+              <div class="direct-period">
+                <img src="../../assets/service-advertising/manual-bids.webp?v=17d4d1437e" width="700" height="700" alt="" loading="lazy" decoding="async">
+                <h3>Раньше</h3>
+                <p>контекстная реклама во многом строилась вокруг ключевых слов, объявлений и ручного управления ставками.</p>
               </div>
-              <div class="direct-outcome">
-                <h3 id="direct-goal-title">Что считать результатом?</h3>
-                <div class="direct-choices" role="radiogroup" aria-labelledby="direct-goal-title">
-                  <label><input type="radio" name="direct-goal" value="forms"><span>Отправку формы</span></label>
-                  <label><input type="radio" name="direct-goal" value="orders" checked><span>Оплату ремонта</span></label>
-                </div>
-                <div class="direct-feedback" aria-live="polite" aria-atomic="true">
-                  <div class="direct-feedback__total">
-                    <img src="../../assets/service-advertising/direct-token.webp?v=54823f87fa" width="384" height="384" alt="Яндекс Директ" loading="lazy" decoding="async">
-                    <div>
-                      <strong class="direct-forms">2 заявки</strong>
-                      <strong class="direct-orders">1 заказ</strong>
-                    </div>
-                  </div>
-                  <div class="direct-feedback__copy">
-                    <p class="direct-forms">Оба посетителя отправили форму. Для Директа цель достигнута дважды, хотя мастерская получила только один заказ.</p>
-                    <p class="direct-orders">Из CRM в Директ передали данные об оплате. Теперь алгоритм может искать людей, которые с большей вероятностью закажут ремонт.</p>
-                  </div>
-                </div>
+              <div class="direct-period">
+                <img src="../../assets/service-advertising/goal-strategy.webp?v=784d4f81ca" width="700" height="700" alt="" loading="lazy" decoding="async">
+                <h3>Сегодня</h3>
+                <p>значительную часть решений принимает алгоритм Яндекса: он определяет, кому и когда показать рекламу и как распределить бюджет.</p>
               </div>
+              <span class="direct-transition" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </div>
             <div class="direct-method">
               <h3>Что это меняет в нашей работе</h3>
-              <p>Важно дать алгоритму правильные данные о том, <strong>какие пользователи действительно оставляют заявки и становятся клиентами</strong>.</p>
+              <p>Поэтому задача специалиста изменилась. Важно дать алгоритму правильные данные о том, <strong>какие пользователи действительно оставляют заявки и становятся клиентами</strong>.</p>
               <div class="direct-actions">
                 <details name="direct-method">
                   <summary>
-                    <img src="../../assets/service-advertising/analysis.webp?v=3b6ee43ae6" width="120" height="120" alt="" loading="lazy" decoding="async">
-                    <h4>Настраиваем аналитику до запуска рекламы</h4>
-                    <span>Отправляем тестовую заявку на сайте мастерской и проверяем, что Метрика её видит.</span>
+                    <span class="direct-problem">Непонятно, какая реклама приводит клиентов</span>
+                    <span class="direct-response"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Настраиваем аналитику до запуска рекламы</span></span>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                   </summary>
                   <div class="direct-answer">
-                    <p><strong>Что делаем</strong>Проверяем Яндекс Метрику, цели, формы, звонки и другие конверсии.</p>
-                    <p><strong>Зачем</strong>Алгоритмы должны получать корректные данные о действиях пользователей с самого начала.</p>
+                    <p>Проверяем Яндекс Метрику, цели, формы, звонки и другие конверсии. Алгоритмы должны получать корректные данные о действиях пользователей с самого начала.</p>
+                    <p>Для этого мы настраиваем Яндекс Метрику и цели, отслеживаем реальные конверсии, а при необходимости передаём данные из CRM.</p>
                   </div>
                 </details>
                 <details name="direct-method">
                   <summary>
-                    <img src="../../assets/service-advertising/connected.webp?v=9efc2e927f" width="120" height="120" alt="" loading="lazy" decoding="async">
-                    <h4>Передаём данные о качестве обращений</h4>
-                    <span>Сообщаем Директу, что клиент из первой заявки оплатил замену экрана.</span>
+                    <span class="direct-problem">Заявки есть, но многие из них нецелевые</span>
+                    <span class="direct-response"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Передаём данные о качестве обращений</span></span>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                   </summary>
                   <div class="direct-answer">
-                    <p><strong>Что делаем</strong>Когда это возможно, связываем рекламу с CRM и передаём в Директ данные о целевых обращениях и продажах.</p>
-                    <p><strong>Зачем</strong>Так алгоритмы ориентируются не только на количество обращений, но и на их качество.</p>
+                    <p>Когда это возможно, связываем рекламу с CRM и передаём информацию о квалифицированных лидах. Так алгоритмы ориентируются не только на количество обращений, но и на их качество.</p>
+                    <p>На основе этих сигналов автоматические стратегии лучше понимают, какая аудитория приносит результат, и могут направлять больше рекламного бюджета на пользователей с высокой вероятностью обращения.</p>
                   </div>
                 </details>
                 <details name="direct-method">
                   <summary>
-                    <img src="../../assets/service-advertising/controls.webp?v=24bffbb069" width="120" height="120" alt="" loading="lazy" decoding="async">
-                    <h4>Контролируем работу автоматических стратегий</h4>
-                    <span>Смотрим, какие объявления приводят заказы, а какие — вопросы о ремонте телефонов.</span>
+                    <span class="direct-problem">Привлекать клиентов становится дороже</span>
+                    <span class="direct-response"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Контролируем работу автоматических стратегий</span></span>
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                   </summary>
                   <div class="direct-answer">
-                    <p><strong>Что делаем</strong>Следим за стоимостью и качеством конверсий, корректируем цели, бюджеты, структуру кампаний и другие настройки по мере накопления данных.</p>
-                    <p><strong>Зачем</strong>Так можно вовремя заметить, что заявки дешевеют, а привлечение платящего клиента обходится всё дороже.</p>
+                    <p>Автоматизация не означает, что рекламу можно оставить без управления. Следим за стоимостью и качеством конверсий, корректируем цели, бюджеты, структуру кампаний и другие настройки по мере накопления данных.</p>
+                    <p>Поэтому сегодня эффективная работа с Директом — это не только ключевые слова и объявления. Это аналитика, работа с данными и аудиториями, посадочными страницами — и постоянная оптимизация всей системы.</p>
                   </div>
                 </details>
               </div>

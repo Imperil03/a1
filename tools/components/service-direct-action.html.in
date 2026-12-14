@@ -1,12 +1,11 @@
 <details name="direct-method">
   <summary>
-    <img src="{image}" width="120" height="120" alt="" loading="lazy" decoding="async">
-    <h4>{heading}</h4>
-    <span>{example}</span>
+    <span class="direct-problem">{problem}</span>
+    <span class="direct-response">{arrow}<span>{heading}</span></span>
     {plus}
   </summary>
   <div class="direct-answer">
-    <p><strong>Что делаем</strong>{copy}</p>
-    <p><strong>Зачем</strong>{why}</p>
+    <p>{copy}</p>
+    <p>{why}</p>
   </div>
 </details>

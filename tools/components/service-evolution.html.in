@@ -1,32 +1,7 @@
 {intro}
-<div class="direct-example">
-  <div class="direct-inbox">
-    <h3>{title}</h3>
-    <p>{context}</p>
-    <ul role="list">
-      {messages}
-    </ul>
-  </div>
-  <div class="direct-outcome">
-    <h3 id="direct-goal-title">{goal}</h3>
-    <div class="direct-choices" role="radiogroup" aria-labelledby="direct-goal-title">
-      <label><input type="radio" name="direct-goal" value="forms"><span>{form_label}</span></label>
-      <label><input type="radio" name="direct-goal" value="orders" checked><span>{sale_label}</span></label>
-    </div>
-    <div class="direct-feedback" aria-live="polite" aria-atomic="true">
-      <div class="direct-feedback__total">
-        <img src="{direct}" width="384" height="384" alt="Яндекс Директ" loading="lazy" decoding="async">
-        <div>
-          <strong class="direct-forms">{forms}</strong>
-          <strong class="direct-orders">{sales}</strong>
-        </div>
-      </div>
-      <div class="direct-feedback__copy">
-        <p class="direct-forms">{form_text}</p>
-        <p class="direct-orders">{sale_text}</p>
-      </div>
-    </div>
-  </div>
+<div class="direct-timeline">
+  {periods}
+  <span class="direct-transition" aria-hidden="true">{arrow}</span>
 </div>
 <div class="direct-method">
   <h3>{subheading}</h3>

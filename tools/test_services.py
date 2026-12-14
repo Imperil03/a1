@@ -457,8 +457,9 @@ class ServiceTests(TestCase):
         self.assertEqual(len(assessment['outcomes']['items']), 5)
         self.assertNotIn('data-service-map', source)
         self.assertEqual(len(spec['faq']['items']), 8)
+        self.assertIn('<dt>Отчёт без воды</dt><dd>Какая реклама дала заявки</dd>', opening)
         self.assertEqual([row['price'] for row in spec['pricing']['items']],
-                         ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽ в месяц', 'От 30 000 ₽'])
+                         ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽/мес.', 'От 30 000 ₽'])
         for i in range(1, 8):
             self.assertIn('service-stage-' + str(i), page.ids)
         for path in (HOME, ABOUT, PRICES, *dict(services()), 'prototype/seo/index.html'):
@@ -471,26 +472,22 @@ class ServiceTests(TestCase):
 
     def test_advertising_evolution(self):
         section = dict(services())[ADVERTISING]['evolution']
-        example = section['example']
         block = read(ADVERTISING).split('data-source-section="ads-evolution-title"', 1)[1]
         block = block.split('data-source-section="service-tasks-title"', 1)[0]
-        self.assertNotIn('type="range"', block)
-        self.assertEqual(block.count('name="direct-goal"'), 2)
-        self.assertIn('value="orders" checked', block)
-        self.assertEqual(block.count('class="direct-score"'), 2)
-        for msg in example['messages']:
-            self.assertIn(escape(msg['text']), block)
-            self.assertIn(escape(msg['outcome']), block)
-        forms, sales = example['goals']
-        self.assertEqual(forms['value'], f"{len(example['messages'])} заявки")
-        self.assertEqual(sales['value'], f"{sum(m['paid'] for m in example['messages'])} заказ")
-        for goal in example['goals']:
-            for text in goal.values():
-                self.assertIn(escape(text), block)
+        self.assertNotIn('name="direct-goal"', block)
+        self.assertNotIn('мастерск', block)
+        self.assertLess(block.index('<h3>Раньше</h3>'), block.index('<h3>Сегодня</h3>'))
+        for period in section['periods']:
+            self.assertIn(escape(period['copy']), block)
+            self.assertIn(period['image'], block)
         self.assertEqual(block.count('<details name="direct-method">'), 3)
-        for step in section['items']:
-            for key in ('heading', 'example', 'copy', 'why'):
-                self.assertIn(escape(step[key]), block)
+        rows = block.split('<details name="direct-method">')[1:]
+        for step, row in zip(section['items'], rows, strict=True):
+            summary, body = row.split('</summary>', 1)
+            for key in ('problem', 'heading'):
+                self.assertIn(escape(step[key]), summary)
+            for key in ('copy', 'why'):
+                self.assertIn(escape(step[key]), body)
 
     def test_marketing(self):
         spec = deepcopy(dict(services())[MARKETING])

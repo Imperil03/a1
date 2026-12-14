@@ -221,33 +221,19 @@ def action(section):
 
 
 def evolution(section, heading_id, root):
-    example = section['example']
-    messages = []
-    for item in example['messages']:
-        messages.append(f"""<li class="{'is-paid' if item['paid'] else 'is-unpaid'}">
-  <img src="{media(root, item['image'])}" alt="" width="180" height="180" loading="lazy" decoding="async">
-  <div>
-    <p>{esc(item['text'])}</p>
-    <span>{esc(item['outcome'])}</span>
-  </div>
-  <span class="direct-score" aria-hidden="true"></span>
-</li>""")
-    # Меняется цель, сами обращения в примере остаются прежними.
-    form, sale = example['goals']
-    actions = [component('service-direct-action', image=media(root, step['image']),
-                         heading=esc(step['heading']), copy=esc(step['copy']),
-                         example=esc(step['example']), why=esc(step['why']), plus=selection.PLUS) for step in section['items']]
+    periods = [f"""<div class="direct-period">
+  <img src="{media(root, item['image'])}" width="700" height="700" alt="" loading="lazy" decoding="async">
+  <h3>{esc(item['heading'])}</h3>
+  <p>{esc(item['copy'])}</p>
+</div>""" for item in section['periods']]
+    actions = [component('service-direct-action', problem=esc(item['problem']),
+                         heading=esc(item['heading']), copy=esc(item['copy']),
+                         why=esc(item['why']), arrow=selection.ARROW, plus=selection.PLUS)
+               for item in section['items']]
     highlight = esc(section['highlight'])
     takeaway = esc(section['takeaway']).replace(highlight, f'<strong>{highlight}</strong>', 1)
-    opening = selection.heading(section, heading_id)
-    for period in ('Раньше', 'Сегодня'):
-        opening = opening.replace(f'<p>{period} ', f'<p><strong>{period}</strong> ', 1)
-    return component('service-evolution', intro=opening,
-                     title=esc(example['title']), context=esc(example['context']),
-                     messages='\n'.join(messages), goal=esc(example['title_goal']),
-                     direct=media(root, example['direct']), form_label=esc(form['name']),
-                     sale_label=esc(sale['name']), forms=esc(form['value']), sales=esc(sale['value']),
-                     form_text=esc(form['explanation']), sale_text=esc(sale['explanation']),
+    return component('service-evolution', intro=selection.heading(section, heading_id),
+                     periods='\n'.join(periods), arrow=selection.ARROW,
                      subheading=esc(section['subheading']), takeaway=takeaway,
                      actions='\n'.join(actions))
 
