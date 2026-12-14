@@ -64,6 +64,11 @@ class ServiceTests(TestCase):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
 
     def test_service_opening(self):
+        title_lines = {
+            DEVELOPMENT: ['Разрабатываем', 'сайты с учётом', 'SEO и рекламы'],
+            SEO: ['SEO-продвижение', 'с фокусом', 'на заявки'],
+            ADVERTISING: ['Контекстная', 'реклама', 'в Яндекс.Директе'],
+        }
         for path, spec in services():
             with self.subTest(path=path):
                 opening = read(path).split('class="service-opening', 1)[1].split('</section>', 1)[0]
@@ -73,7 +78,7 @@ class ServiceTests(TestCase):
                 if path == MARKETING:
                     self.assertNotIn('service-opening--facts', opening)
                     self.assertNotIn('service-facts', opening)
-                if path not in (DEVELOPMENT, SEO, ADVERTISING):
+                if path not in title_lines:
                     continue
                 self.assertIn('service-opening--facts', opening)
                 self.assertEqual(opening.count('aria-label="Преимущества"'), 1)
@@ -85,11 +90,7 @@ class ServiceTests(TestCase):
                 accent = [node.text for node in title.iter('span') if 'type-line--accent' in node.get('class', '').split()]
                 self.assertEqual(' '.join(accent), hero['slogan'][0])
                 self.assertEqual(''.join(title.itertext()), ' '.join(hero['slogan']))
-                lines = [''.join(line.itertext()) for line in title]
-                if path == DEVELOPMENT:
-                    self.assertEqual(lines, ['Разрабатываем', 'сайты с учётом', 'SEO и рекламы'])
-                else:
-                    self.assertEqual(lines, hero['slogan'])
+                self.assertEqual([''.join(line.itertext()) for line in title], title_lines[path])
 
     def test_service_facts_and_title_data(self):
         hero = self.spec['hero']
@@ -1248,7 +1249,8 @@ class ServiceTests(TestCase):
         self.assertEqual(page.hero['hero-statement'], ('h1', None))
         self.assertIn('<h1 class="hero-statement" id="service-hero-title">'
                       '<span class="type-line type-line--accent">SEO-продвижение</span> '
-                      '<span class="type-line">с фокусом на заявки</span></h1>', source)
+                      '<span class="type-line">с фокусом</span> '
+                      '<span class="type-line">на заявки</span></h1>', source)
         opening = source.split('<section class="service-opening', 1)[1].split('</section>', 1)[0]
         self.assertIn('muted loop playsinline', opening)
         self.assertNotIn(' controls', opening)
