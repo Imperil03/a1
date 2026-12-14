@@ -1,16 +1,10 @@
-{heading}
+{intro}
 <div class="direct-timeline">
   {periods}
 </div>
-<div class="direct-context">
-  <div class="sc-intro-copy">
-    <p><strong>{lead}</strong></p>
-    <p>{intro}</p>
-  </div>
-  <p class="direct-takeaway">{takeaway}</p>
-</div>
 <div class="direct-method">
   <h3>{subheading}</h3>
+  <p class="direct-takeaway">{takeaway}</p>
   <div class="direct-actions">
     {actions}
   </div>

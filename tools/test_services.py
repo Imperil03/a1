@@ -1047,12 +1047,15 @@ class ServiceTests(TestCase):
         block = block.split('</section>', 1)[0]
         self.assertNotIn('name="direct-goal"', block)
         self.assertNotIn('мастерск', block)
-        self.assertRegex(block, r'</h2>\s*<div class="direct-timeline">')
         self.assertNotIn('direct-transition', block)
-        timeline, remainder = block.split('<div class="direct-context">', 1)
-        context, method = remainder.split('<div class="direct-method">', 1)
-        self.assertIn(f'<strong>{escape(section["lead"])}</strong>', context)
-        self.assertIn(escape(section['intro']), context)
+        self.assertNotIn('direct-context', block)
+        intro, remainder = block.split('<div class="direct-timeline">', 1)
+        timeline, method = remainder.split('<div class="direct-method">', 1)
+        self.assertRegex(intro, r'</h2>\s*<p class="sc-intro-copy">')
+        self.assertIn(f'<p class="sc-intro-copy">{escape(section["intro"])}</p>', intro)
+        self.assertEqual(block.count(escape(section['intro'])), 1)
+        context = method.split('<div class="direct-actions">', 1)[0]
+        self.assertRegex(context, r'</h3>\s*<p class="direct-takeaway">')
         for phrase in section['highlights']:
             self.assertIn(f'<strong>{escape(phrase)}</strong>', context)
         statement = escape(section['takeaway'])

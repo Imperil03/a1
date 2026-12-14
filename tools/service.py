@@ -262,8 +262,7 @@ def evolution(section, heading_id, root):
     for phrase in section['highlights']:
         highlight = esc(phrase)
         takeaway = takeaway.replace(highlight, f'<strong>{highlight}</strong>', 1)
-    return component('service-evolution', heading=section_heading(section, heading_id),
-                     lead=esc(section['lead']), intro=esc(section['intro']), takeaway=takeaway,
+    return component('service-evolution', intro=selection.heading(section, heading_id), takeaway=takeaway,
                      periods='\n'.join(periods),
                      subheading=esc(section['subheading']), actions='\n'.join(actions),
                      closing=esc(section['closing']))

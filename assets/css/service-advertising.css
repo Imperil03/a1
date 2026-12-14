@@ -28,13 +28,20 @@
 .service-content .service-assessment .service-content__title,
 .service-content .service-formats .service-content__title,
 .service-content .service-reporting .service-content__title { max-width: none; text-wrap: balance; }
-/* Сначала сопоставляем два периода, затем объясняем изменения. */
-.service-evolution {
-  --direct-space: clamp(32px, 3.1 * var(--layout-vw), 60px);
-  --direct-gap: clamp(32px, 4 * var(--layout-vw), 78px);
-  background: var(--surface-canvas);
+/* Две колонки только для сравнения периодов. */
+.service-evolution { background: var(--surface-canvas); }
+.service-evolution .sc-service-section-intro {
+  margin-bottom: clamp(30px, 2.75 * var(--layout-vw), 54px);
 }
-.service-evolution .service-content__title { margin: 0 0 var(--direct-space); }
+.service-evolution .sc-service-section-intro .sc-intro-copy,
+.service-evolution .direct-takeaway,
+.service-evolution .direct-method .service-note {
+  max-width: 80ch;
+  font-size: var(--type-copy);
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--text-body);
+}
 .direct-timeline {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -73,54 +80,23 @@
 .service-evolution .direct-period + .direct-period h3 { color: #ff9b6d; }
 .direct-period + .direct-period p { color: var(--paper); }
 
-.direct-context {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--direct-gap);
-  margin-top: var(--direct-space);
-}
-.service-evolution .sc-intro-copy { max-width: none; }
-.direct-context .sc-intro-copy strong {
-  display: block;
-  font-size: var(--type-emphasis);
-  color: var(--ink);
-  font-weight: 540;
-  line-height: 1.23;
-  letter-spacing: -.022em;
-  text-wrap: balance;
-}
-.direct-context .sc-intro-copy p + p { margin-top: .64em; }
-.direct-takeaway { margin: 0; font-size: var(--type-copy); }
-.direct-takeaway strong { color: var(--sc-accent); font-weight: 560; }
-
-/* В строке видно действие, внутри — задача клиента и пояснения. */
-.direct-method {
-  display: grid;
-  grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
-  grid-template-rows: auto 1fr;
-  column-gap: var(--direct-gap);
-  align-items: start;
-  padding-top: var(--direct-space);
-  margin-top: var(--direct-space);
-  border-top: 1px solid var(--surface-line);
-}
+.direct-method { margin-top: clamp(36px, 3.1 * var(--layout-vw), 62px); }
 .service-evolution .direct-method > h3 {
-  max-width: 17ch;
   font-size: var(--type-subheading);
-  line-height: 1.12;
-  letter-spacing: -.033em;
-  font-weight: 530;
+  line-height: 1.16;
+  letter-spacing: -.026em;
+  font-weight: 550;
   text-wrap: balance;
 }
-.direct-actions { grid-area: 1 / 2 / 3; }
+.direct-method .direct-takeaway { margin: .8em 0 0; }
+.direct-takeaway strong { color: var(--sc-accent); font-weight: 560; white-space: nowrap; }
 .direct-method .service-note {
-  grid-area: 2 / 1;
-  max-width: 43ch;
-  margin-top: var(--section-lead-gap);
-  color: var(--text-body);
-  font: inherit;
-  letter-spacing: normal;
+  margin-top: clamp(20px, 1.82 * var(--layout-vw), 36px);
+  font-weight: 400;
+}
+.direct-actions {
+  margin-top: clamp(23px, 2.1 * var(--layout-vw), 40px);
+  border-top: 1px solid var(--surface-line);
 }
 .direct-actions details { border-bottom: 1px solid var(--surface-line); }
 .direct-actions summary {
@@ -128,18 +104,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 1em;
-  padding-block: clamp(19px, 1.7 * var(--layout-vw), 34px);
-  font-size: var(--type-emphasis);
-  line-height: 1.24;
-  font-weight: 540;
+  padding-block: clamp(16px, 1.25 * var(--layout-vw), 25px);
+  font-size: clamp(20px, 1.55 * var(--layout-vw), 29px);
+  line-height: 1.23;
+  font-weight: 530;
   letter-spacing: -.02em;
   text-wrap: pretty;
 }
-.direct-actions details:first-child summary { padding-top: 0; }
 .direct-actions details summary > svg { width: clamp(34px, 2.75 * var(--layout-vw), 50px); }
 .direct-actions details:is([open], :hover, :focus-within) > summary { color: var(--sc-accent); }
 .direct-actions summary:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
-.direct-answer { padding: 0 3.3em 1.45em 0; max-width: 68ch; }
+.direct-answer { padding-bottom: 1.45em; max-width: 76ch; }
 .direct-answer p + p { margin-top: .6em; }
 .direct-problem { color: var(--ink); font-weight: 550; line-height: 1.34; }
 .direct-answer .direct-work-copy { margin-top: 1em; }
@@ -150,28 +125,29 @@
   .direct-period p { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
-  .direct-method { display: block; }
-  .service-evolution .direct-method > h3 { max-width: none; text-wrap: pretty; }
-  .direct-actions { margin-top: var(--sc-panel-gap); }
-  .direct-method .service-note { max-width: none; }
-  .direct-answer { padding-right: 0; }
+  .service-evolution .sc-service-section-intro { margin-bottom: 26px; }
+  .direct-method { margin-top: 32px; }
+  .direct-actions { margin-top: 20px; }
 }
 @media (max-width: 840px) {
   .direct-timeline { grid-template-columns: minmax(0, 1fr); }
   .direct-period { grid-template-columns: minmax(0, 1fr) 24%; gap: 10px 12px; }
   .direct-period img { max-width: 128px; justify-self: end; }
-  .direct-context { display: block; }
-  .direct-takeaway { margin-top: .9em; }
-  .direct-actions summary { font-size: 20px; }
+}
+@media (max-width: 620px) {
+  .service-evolution .sc-service-section-intro .sc-intro-copy,
+  .service-evolution .direct-takeaway,
+  .service-evolution .direct-method .service-note { font-size: 17px; line-height: 1.47; }
+  .service-evolution .direct-method > h3 { font-size: 24px; }
+  .direct-method .direct-takeaway { margin-top: .72em; }
+  .direct-actions summary { font-size: 19px; gap: .68em; line-height: 1.24; }
+  .direct-method .service-note { margin-top: 18px; }
+  .direct-answer { font-size: 16px; }
 }
 @media (max-width: 560px) {
   .direct-period { grid-template-columns: minmax(0, 1fr) 26%; gap: 8px; padding: 17px 20px 22px; }
   .direct-period p { grid-column: 1 / -1; font-size: 17px; }
   .direct-period img { grid-area: 1 / 2; max-width: 78px; }
-  .direct-context .sc-intro-copy strong { font-size: 21px; }
-  .direct-takeaway { font-size: 17px; }
-  .direct-actions summary { font-size: 19px; gap: .65em; }
-  .direct-method .service-note { margin-top: 1.2em; }
 }
 @media print {
   .direct-period + .direct-period { background: white; }
