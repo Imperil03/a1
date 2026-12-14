@@ -212,8 +212,8 @@ class ServiceTests(TestCase):
         self.assertIn('A &lt; B', source)
         self.assertIn('src="../../assets/js/service.js?v=', source)
         self.assertIn('href="../../razrabotka-sajtov/"', source)
-        self.assertIn('href="../../razrabotka-sajtov/#site-types-title"', source)
-        self.assertIn('href="../../razrabotka-sajtov/#service-stage-5"', source)
+        self.assertIn('href="../../seo/"', source)
+        self.assertIn('href="../../kontekstnaya-reklama/"', source)
         self.assertIn('ролик «Другой пример»', source)
         self.assertNotIn('data-summary-start=', source)
         self.assertEqual(source.count('class="offer-price"'), 2)
@@ -251,7 +251,7 @@ class ServiceTests(TestCase):
         home = read(HOME)
         self.assertEqual(home.count('class="offer-link"'), 4)
         self.assertEqual(home.count('class="offer-arrow"'), 4)
-        for target in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL):
+        for target in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, '#'):
             self.assertRegex(home, rf'class="offer-link"\s+href="{re.escape(target)}"')
 
     def test_development_formats(self):
@@ -386,7 +386,8 @@ class ServiceTests(TestCase):
                 source = site_builder['layout'](path, 'header', full_menu=True)
                 catalog = source.split('id="services-catalog">', 1)[1].split('</details>', 1)[0]
                 self.assertNotIn('target=', catalog)
-                self.assertIn(BASE + MARKETING_URL, Page(path, catalog).anchors)
+                self.assertNotIn(BASE + MARKETING_URL, Page(path, catalog).anchors)
+                self.assertEqual(Page(path, catalog).placeholders, 2)
                 self.assertEqual(catalog.count('catalog-destination'), 48)
                 self.assertEqual(catalog.count('data-catalog-panel=')
                                  + catalog.count('class="catalog-direct ')
@@ -422,7 +423,28 @@ class ServiceTests(TestCase):
         offers = read(HOME).split('id="services"', 1)[1].split('</section>', 1)[0]
         self.assertNotIn('target="_blank"', offers)
         self.assertEqual(Page(HOME, offers).anchors, [BASE + path for path in
-                         (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL)])
+                         (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL)])
+        self.assertEqual(Page(HOME, offers).placeholders, 1)
+
+    def test_service_placeholders(self):
+        ready = [BASE + url for url in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL)]
+        for path in PAGES:
+            source = read(path)
+            if path not in DESIGNED and '<!-- prototype:scripts -->' not in source:
+                continue  # Старые закладки ведут прямо на сохранённые страницы.
+            with self.subTest(path=path):
+                self.assertNotIn(BASE + MARKETING_URL, Page(path, source).anchors)
+                marker = 'class="footer-services"' if path in DESIGNED else 'aria-label="Услуги в подвале"'
+                services_nav = source.split(marker, 1)[1].split('</nav>', 1)[0]
+                # В прежней теме ссылки разрешаются относительно <base>.
+                nav = Page(path if path in DESIGNED else 'prototype/index.html', services_nav)
+                self.assertEqual(nav.anchors, ready)
+                self.assertEqual(nav.placeholders, 13 if path in DESIGNED else 7)
+        for path in (HOME, CAREERS, PRICES, 'cases/nadja/index.html',
+                     blog.article_path('celi-v-analitike'), blog.article_path('istochnik-zayavki')):
+            with self.subTest(path=path):
+                content = read(path).split('<main', 1)[1].split('</main>', 1)[0]
+                self.assertEqual(Page(path, content).placeholders, 1)
 
     def test_anchor_navigation(self):
         for path in DESIGNED:
@@ -471,9 +493,8 @@ class ServiceTests(TestCase):
                 page = Page(path)
                 target = BASE + DEVELOPMENT_URL
                 self.assertGreaterEqual(page.links.count(target), 3 if path == HOME else 2)
-                section = BASE + path if path == DEVELOPMENT else target
-                self.assertIn(section + '#site-types-title', page.links)
-                self.assertIn(section + '#service-stage-5', page.links)
+        for anchor in ('site-types-title', 'service-stage-5'):
+            self.assertIn(BASE + DEVELOPMENT + '#' + anchor, Page(DEVELOPMENT).anchors)
         # Меню старой темы на компьютере и телефоне используют разные ссылки.
         path = 'prototype/seo/index.html'
         href = f'href="../{DEVELOPMENT_URL}"'
@@ -700,6 +721,33 @@ class ServiceTests(TestCase):
                 source = read(path)
                 self.assertEqual(source.count('aria-label="Хлебные крошки"'), 1)
                 self.assertEqual(source.count('class="breadcrumb-list"'), 1)
+
+    def test_footer_services_and_contacts(self):
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                footer = read(path).split('<footer ', 1)[1].split('</footer>', 1)[0]
+                catalog = footer.split('class="footer-services">', 1)[1].split('</nav>', 1)[0]
+                self.assertNotIn('<img', catalog)
+                self.assertNotIn('<details', catalog)
+                groups = re.findall(r'<h3>(.*?)</h3>\s*<ul>(.*?)</ul>', catalog, re.S)
+                expected = (
+                    ('Сайты и приложения', 5, [DEVELOPMENT_URL]),
+                    ('Маркетинг и реклама', 5, [SEO_URL, ADVERTISING_URL]),
+                    ('Аудит и экспертиза', 3, []),
+                    ('Интеграции и поддержка', 3, []),
+                )
+                for (title, items), (label, count, urls) in zip(groups, expected, strict=True):
+                    self.assertEqual(title, label)
+                    self.assertEqual(items.count('<li>'), count)
+                    self.assertEqual(Page(path, items).anchors, [BASE + url for url in urls])
+                    self.assertEqual(items.count('<svg '), len(urls))
+                self.assertEqual(footer.count('data-office='), 2)
+                self.assertIn('data-office-list', footer)
+                channels = footer.split('class="footer-contact__channels">', 1)[1].split('</div>', 1)[0]
+                for key in ('max', 'telegram'):
+                    icon = f'assets/contacts/{key}.svg'
+                    link = channels.split(f'href="{data("components/offices")[key]}"', 1)[1].split('</a>', 1)[0]
+                    self.assertIn(f'{icon}?v={version(icon)}', link)
 
     def test_shared_footer_scene(self):
         poster = 'assets/footer-critter/still.webp'
@@ -1103,14 +1151,10 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('100 000 ₽'), 2)
         self.assertNotIn('class="offer-price"', source)
         self.assertLess(source.index('class="sc-director"'), source.index('id="reviews-title"'))
-        for path in (HOME, ABOUT, PRICES, *dict(services())):
-            self.assertIn(BASE + MARKETING_URL, Page(path, site_builder['layout'](path, 'footer')).anchors)
-            if path in (HOME, PRICES):
-                self.assertIn(BASE + MARKETING_URL, Page(path, read(path).split('<main', 1)[1].split('</main>', 1)[0]).anchors)
         href = f'href="../{MARKETING_URL}"'
-        self.assertNotIn(href, prototype.navigation('prototype/seo/index.html', 'header', full_menu=False))
-        self.assertEqual(prototype.navigation('prototype/seo/index.html', 'header', full_menu=True).count(href), 2)
-        self.assertEqual(prototype.navigation('prototype/seo/index.html', 'footer').count(href), 1)
+        for full_menu in (False, True):
+            self.assertNotIn(href, prototype.navigation('prototype/seo/index.html', 'header', full_menu=full_menu))
+        self.assertNotIn(href, prototype.navigation('prototype/seo/index.html', 'footer'))
         spec['order'].append('faq')
         with self.assertRaisesRegex(ValueError, 'order'):
             build_service(MARKETING, spec)
@@ -1619,8 +1663,6 @@ class ServiceTests(TestCase):
             self.assertEqual(source.count('assets/' + asset + '?v='), 1)
         self.assertIn('assets/onest/butorin.jpg', source)
         self.assertIn('Руководитель A1-Интернет Эксперт', source.replace('<br>', ''))
-        for asset in ('telegram.svg', 'max.svg'):
-            self.assertEqual(source.count('assets/contacts/' + asset), 1)
         self.assertEqual(source.count('scope="rowgroup"'), 4)
         self.assertEqual(source.count('scope="row"'), 25)
         self.assertIn('>Адрес регистрации</th>', source)
@@ -1628,6 +1670,8 @@ class ServiceTests(TestCase):
         for href in ('tel:' + info['phone'], 'mailto:' + info['email'], info['telegram'], info['max']):
             self.assertIn(href, page.links)
         actions = source.split('class="channel-actions"', 1)[1].split('</div>', 1)[0]
+        for asset in ('assets/contacts/telegram.svg', 'assets/contacts/max.svg'):
+            self.assertEqual(actions.count(f'{asset}?v={version(asset)}'), 1)
         self.assertEqual(re.findall(r'href="([^"]+)"', actions), [info['max'], info['telegram'], 'tel:' + info['phone']])
         quick = source.split('class="contacts-quick"', 1)[1].split('</div>', 1)[0]
         self.assertIn(f'href="{info["max"]}"', quick)

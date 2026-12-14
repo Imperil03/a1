@@ -117,7 +117,7 @@
           </div>
         </div>
         <ul class="mega-panel__links">
-          <li><a class="mega-panel__hub-link" href="{marketing}">Комплексный интернет-маркетинг</a></li>
+          <li><a class="mega-panel__hub-link" {marketing_link}>Комплексный интернет-маркетинг</a></li>
         </ul>
       </div>
 

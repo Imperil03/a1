@@ -7,7 +7,7 @@ from pathlib import PurePosixPath
 import re
 
 from assembly import (ADVERTISING_URL, BLOG, BLOG_URL, DEVELOPMENT_URL, LINK_ARROW,
-                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, version)
+                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, service_link, version)
 
 AUTHORS_URL = BLOG_URL + 'authors/'
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
@@ -176,7 +176,7 @@ def article(page, slug, item):
                      author=author_line(page, item), published=published, duration=duration,
                      topic=category_link(page, item['category']), bookmark=BOOKMARK,
                      toc=toc, summary=summary, chapters=sections, profile=profile,
-                     service=prefix(page) + service_url, service_name=service_name, service_detail=detail,
+                     service_link=service_link(prefix(page), service_url), service_name=service_name, service_detail=detail,
                      arrow=LINK_ARROW, catalog=url(page), cards=cards(page, item['related']))
 
 

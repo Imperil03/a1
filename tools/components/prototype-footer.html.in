@@ -15,13 +15,13 @@
           <li><a href="{development}">Разработка сайтов</a></li>
           <li><a href="{seo}">SEO-продвижение</a></li>
           <li><a href="{advertising}">Контекстная реклама</a></li>
-          <li><a href="{marketing}">Комплексный интернет-маркетинг</a></li>
-          <li><span class="site-footer__service-label">Внедрение CRM</span></li>
-          <li><span class="site-footer__service-label">Мобильные приложения</span></li>
-          <li><span class="site-footer__service-label">Веб-дизайн</span></li>
-          <li><span class="site-footer__service-label">Отраслевая экспертиза</span></li>
-          <li><span class="site-footer__service-label">Техподдержка сайтов</span></li>
-          <li><span class="site-footer__service-label">Геомаркетинг</span></li>
+          <li><a {marketing_link}>Комплексный интернет-маркетинг</a></li>
+          <li><a {pending_service}>Внедрение CRM</a></li>
+          <li><a {pending_service}>Мобильные приложения</a></li>
+          <li><a {pending_service}>Веб-дизайн</a></li>
+          <li><a {pending_service}>Отраслевая экспертиза</a></li>
+          <li><a {pending_service}>Техподдержка сайтов</a></li>
+          <li><a {pending_service}>Геомаркетинг</a></li>
         </ul>
       </nav>
 

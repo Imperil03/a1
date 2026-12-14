@@ -1,134 +1,105 @@
 <footer class="onest-footer a1-footer" id="footer">
-  <div class="footer-inner">
-    <div class="footer-overview">
-      <div class="footer-contact">
-        <h2>Контакты</h2>
-        <p>Диджитал-агентство полного цикла</p>
-        <a class="footer-contact__phone" href="tel:{phone}">{phone_label}</a>
-        <p class="footer-contact__region">Сургут и Тюмень</p>
-        <div class="footer-contact__channels">
-          <a href="mailto:{email}">{email}</a>
-          <a href="{max}" rel="noopener noreferrer" target="_blank">MAX</a>
-          <a href="{telegram}" rel="noopener noreferrer" target="_blank">Telegram</a>
-        </div>
-      </div>
-      <section aria-labelledby="footer-offices-title" class="footer-offices" data-office-list>
-        <h2 id="footer-offices-title">Офисы</h2>
-        <div class="footer-office" data-office="surgut">
-          <h3>
-            <a href="{map_surgut}">Сургут</a>
-          </h3>
-          <address><span>{surgut_office}</span>
-            <a href="tel:{surgut_phone}">{surgut_phone_label}</a>
-          </address>
-        </div>
-        <div class="footer-office" data-office="tyumen">
-          <h3>
-            <a href="{map_tyumen}">Тюмень</a>
-          </h3>
-          <address><span>{tyumen_office}</span>
-            <a href="tel:{tyumen_phone}">{tyumen_phone_label}</a>
-          </address>
-        </div>
-      </section>
-    </div>
-    <div class="footer-critters" data-critter-host="" data-critter-src="{critter_scene}" data-critter-fallback="true" id="footer-critters">
-      <div aria-hidden="true" data-critter-mount="">
-      </div>
-      <div class="footer-directory">
-        <nav aria-labelledby="footer-services-title" class="footer-services">
-          <h2 id="footer-services-title">Услуги</h2>
-          <div class="footer-services__lists">
-            <ul>
-              <li>
-                <a href="{development}">Разработка сайтов</a>
-              </li>
-              <li>
-                <a href="{types}">Корпоративные сайты</a>
-              </li>
-              <li>
-                <a href="{prices}#price-development">Интернет-магазины</a>
-              </li>
-              <li>
-                <a href="{prices}#price-design">Веб-дизайн</a>
-              </li>
-              <li>
-                <a href="{prices}#price-mobile-apps">Мобильные приложения</a>
-              </li>
-              <li>
-                <a href="{prices}#price-support">Техподдержка сайтов</a>
-              </li>
-              <li>
-                <a href="{prices}#price-crm">Внедрение CRM</a>
-              </li>
-              <li>
-                <a href="{tech}">Интеграция с 1С</a>
-              </li>
-            </ul>
-            <ul>
-              <li>
-                <a href="{marketing}">Комплексный интернет-маркетинг</a>
-              </li>
-              <li>
-                <a href="{seo}">SEO-продвижение</a>
-              </li>
-              <li>
-                <a href="{advertising}">Контекстная реклама</a>
-              </li>
-              <li>
-                <a href="https://a1-reklama.ru/service_smm/">Продвижение в соцсетях</a>
-              </li>
-              <li>
-                <a href="{prices}#price-seo">SEO-аудит</a>
-              </li>
-              <li>
-                <a href="{prices}#price-ads">Аудит Яндекс Директа</a>
-              </li>
-              <li>
-                <a href="{prices}#price-geomarketing">Геомаркетинг</a>
-              </li>
-              <li>
-                <a href="{root}prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Отраслевая экспертиза</a>
-              </li>
-            </ul>
-          </div>
-        </nav>
-        <nav aria-labelledby="footer-company-title" class="footer-company">
-          <h2 id="footer-company-title">Компания</h2>
+  <nav aria-labelledby="footer-services-title" class="footer-services">
+    <div class="footer-width">
+      <h2 id="footer-services-title">Услуги</h2>
+      <div class="footer-groups">
+        <div>
+          <h3>Сайты и приложения</h3>
           <ul>
-            <li>
-              <a href="{root}about_us/"{current}>О компании</a>
-            </li>
-            <li>
-              <a href="{cases_url}"{cases_current}>Кейсы</a>
-            </li>
-            <li>
-              <a href="{blog_url}"{blog_current}>Блог</a>
-            </li>
-            <li>
-              <a href="{reviews}"{current_reviews}>Отзывы</a>
-            </li>
-            <li>
-              <a href="{careers}"{current_careers}>Вакансии</a>
-            </li>
-            <li>
-              <a href="{prices}"{prices_current}>Цены</a>
-            </li>
-            <li>
-              <a href="{contacts}"{current_contacts}>Контакты</a>
-            </li>
+            <li><a href="{development}">Разработка <span>сайтов{arrow}</span></a></li>
+            <li><a {pending_service}>Корпоративные сайты</a></li>
+            <li><a {pending_service}>Интернет-магазины</a></li>
+            <li><a {pending_service}>Веб-дизайн</a></li>
+            <li><a {pending_service}>Мобильные приложения</a></li>
           </ul>
-        </nav>
+        </div>
+        <div>
+          <h3>Маркетинг и реклама</h3>
+          <ul>
+            <li><a href="{seo}"><span>SEO-продвижение{arrow}</span></a></li>
+            <li><a href="{advertising}">Контекстная <span>реклама{arrow}</span></a></li>
+            <li><a {marketing_link}>Комплексный интернет-маркетинг</a></li>
+            <li><a {pending_service}>Продвижение в соцсетях</a></li>
+            <li><a {pending_service}>Геомаркетинг</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Аудит и экспертиза</h3>
+          <ul>
+            <li><a {pending_service}>SEO-аудит</a></li>
+            <li><a {pending_service}>Аудит Яндекс Директа</a></li>
+            <li><a {pending_service}>Отраслевая экспертиза</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Интеграции и поддержка</h3>
+          <ul>
+            <li><a {pending_service}>Внедрение CRM</a></li>
+            <li><a {pending_service}>Интеграция с 1С</a></li>
+            <li><a {pending_service}>Техподдержка сайтов</a></li>
+          </ul>
+        </div>
       </div>
-      <div aria-hidden="true" class="footer-critters__landing" data-critter-landing="">
-      </div>
-      <img alt="" class="footer-critters__poster" decoding="async" height="300" loading="lazy" src="{critter_poster}" width="1560"/>
     </div>
-    <div class="site-footer__bottom">
-      <div>© 2026 A1-Интернет Эксперт. Все права защищены.</div>
-      <div>
-        <a href="https://a1-reklama.ru/upload/Politika_obrabotki_a1_reklama.pdf">Политика конфиденциальности</a><span>Пользовательское соглашение</span>
+  </nav>
+  <div class="footer-critters" data-critter-host="" data-critter-src="{critter_scene}" data-critter-fallback="true" id="footer-critters">
+    <div aria-hidden="true" data-critter-mount=""></div>
+    <div class="footer-width footer-directory">
+      <div class="footer-overview">
+        <section class="footer-contact" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title">Контакты</h2>
+          <a class="footer-contact__phone" href="tel:{phone}">{phone_label}</a>
+          <p class="footer-contact__region">Сургут и Тюмень</p>
+          <a class="footer-email" href="mailto:{email}">{email}</a>
+          <div class="footer-contact__channels">
+            <a href="{max}" rel="noopener noreferrer" target="_blank">
+              <img src="{max_icon}" width="26" height="26" loading="lazy" alt="">MAX
+            </a>
+            <a href="{telegram}" rel="noopener noreferrer" target="_blank">
+              <img src="{telegram_icon}" width="26" height="26" loading="lazy" alt="">Telegram
+            </a>
+          </div>
+        </section>
+        <section aria-labelledby="footer-offices-title" class="footer-offices">
+          <h2 id="footer-offices-title">Офисы</h2>
+          <div class="footer-cities" data-office-list>
+            <div class="footer-office" data-office="surgut">
+              <h3><a href="{map_surgut}">Сургут{arrow}</a></h3>
+              <address>{surgut_office}</address>
+              <a class="footer-office__phone" href="tel:{surgut_phone}">{surgut_phone_label}</a>
+            </div>
+            <div class="footer-office" data-office="tyumen">
+              <h3><a href="{map_tyumen}">Тюмень{arrow}</a></h3>
+              <address>{tyumen_office}</address>
+              <a class="footer-office__phone" href="tel:{tyumen_phone}">{tyumen_phone_label}</a>
+            </div>
+          </div>
+        </section>
       </div>
+      <nav aria-labelledby="footer-company-title" class="footer-company">
+        <h2 id="footer-company-title">Компания</h2>
+        <ul>
+          <li><a href="{root}about_us/"{current}>О компании</a></li>
+          <li><a href="{cases_url}"{cases_current}>Кейсы</a></li>
+          <li><a href="{blog_url}"{blog_current}>Блог</a></li>
+          <li><a href="{reviews}"{current_reviews}>Отзывы</a></li>
+          <li><a href="{careers}"{current_careers}>Вакансии</a></li>
+          <li><a href="{prices}"{prices_current}>Цены</a></li>
+          <li><a href="{contacts}"{current_contacts}>Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div aria-hidden="true" class="footer-critters__landing" data-critter-landing=""></div>
+    <img alt="" class="footer-critters__poster" decoding="async" height="300" loading="lazy" src="{critter_poster}" width="1560"/>
+  </div>
+  <div class="footer-width site-footer__bottom">
+    <div class="footer-signature">
+      <img src="{footer_logo}" width="119" height="28" alt="A1-Интернет Эксперт" loading="lazy">
+      <div>Диджитал-агентство полного цикла<br>© 2026 A1-Интернет Эксперт. Все права защищены.</div>
+    </div>
+    <div class="footer-legal">
+      <a href="https://a1-reklama.ru/upload/Politika_obrabotki_a1_reklama.pdf">Политика конфиденциальности</a>
+      <span>Пользовательское соглашение</span>
     </div>
   </div>
 </footer>

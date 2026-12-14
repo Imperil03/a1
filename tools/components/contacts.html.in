@@ -35,11 +35,11 @@
             </address>
             <div class="channel-actions" role="group" aria-label="Быстрые способы связи">
               <a class="button button-primary cta-motion" href="{max}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX Эдуарду Буторину, откроется в новой вкладке">
-                <img src="{root}assets/contacts/max.svg" alt="" width="26" height="26">
+                <img src="{max_icon}" alt="" width="26" height="26">
                 <span class="cta-motion__label">Написать в MAX</span>
               </a>
               <a class="button" href="{telegram}" target="_blank" rel="noopener noreferrer" aria-label="Написать Эдуарду Буторину в Telegram, откроется в новой вкладке">
-                <img src="{root}assets/contacts/telegram.svg" alt="" width="26" height="26">
+                <img src="{telegram_icon}" alt="" width="26" height="26">
                 Telegram
               </a>
               <a class="button" href="tel:{phone}" aria-label="Позвонить по номеру {phone_label}">

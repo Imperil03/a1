@@ -31,6 +31,7 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.links = []
         self.anchors = []
+        self.placeholders = 0
         self.new_tabs = set()
         self.controls = set()
         self.resources = Counter()
@@ -75,12 +76,18 @@ class Page(HTMLParser):
             self.sections.append(attrs['data-source-section'])
         if tag == 'div' and attrs.get('id') == 'service-index-links':
             self.in_menu = True
+        if tag == 'a' and attrs.get('href') == '#':
+            if attrs.get('aria-disabled') != 'true' or attrs.get('tabindex') != '-1':
+                raise ValueError(f'{self.base} — ссылка-заглушка доступна для перехода')
+            self.placeholders += 1
+            # Пустой якорь не является переходом на саму страницу или на её <base>.
+            del attrs['href']
         if tag == 'a' and attrs.get('href'):
             destination = urljoin(self.base, attrs['href'])
             self.anchors.append(destination)
             if attrs.get('target') == '_blank':
                 self.new_tabs.add(destination)
-        if tag == 'a' and self.in_menu:
+        if tag == 'a' and self.in_menu and 'href' in attrs:
             self.menu.append(attrs['href'].removeprefix('#'))
         for name in ('hero-category', 'hero-statement'):
             if name in classes:

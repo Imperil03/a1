@@ -4,7 +4,7 @@ from textwrap import indent
 import re
 
 from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW, ROOT,
-                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, version)
+                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, service_link, version)
 
 # Подборки на главной и в услугах сохраняют согласованный объём.
 FEATURED_LIMIT = 6
@@ -123,7 +123,7 @@ def render_page(page, assets, shared, *, project, headline, intro, cover, back,
     for key in project['categories']:
         if key in TOPICS:
             url, label = TOPICS[key]
-            topics.append(f'<li><a href="{root}{url}">{escape(label)}{LINK_ARROW}</a></li>')
+            topics.append(f'<li><a {service_link(root, url)}>{escape(label)}{LINK_ARROW}</a></li>')
     related = ('<section class="case-topics" aria-labelledby="case-services-title">'
                '<h2 id="case-services-title">Услуги в проекте</h2><ul>' + ''.join(topics) +
                '</ul></section>' if topics else '')

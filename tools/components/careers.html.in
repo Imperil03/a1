@@ -168,7 +168,7 @@
               </div>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
             </a>
-            <a href="{marketing}">
+            <a {marketing_link}>
               <svg class="project-icon" viewBox="0 0 60 60" aria-hidden="true">
                 <rect x="5" y="7" width="13" height="10" rx="2"/>
                 <rect x="5" y="25" width="13" height="10" rx="2"/>

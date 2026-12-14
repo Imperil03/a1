@@ -2286,14 +2286,8 @@ address {
   line-height: 1.45;
 }
 
-.site-footer__service-label {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
+.site-footer nav[aria-label="Услуги в подвале"] a[aria-disabled="true"] {
   color: #8f8d86;
-  font-size: 14px;
-  font-weight: 550;
-  line-height: 1.45;
 }
 
 .site-footer nav a:hover,
@@ -2956,7 +2950,7 @@ address {
 }
 
 /* У будущих разделов сохраняется подпись, пока нет готовой страницы. */
-a[data-planned-href] {
+a[aria-disabled="true"] {
   pointer-events: none;
   color: var(--muted);
 }

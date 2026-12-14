@@ -86,6 +86,10 @@
   menuButton.addEventListener('click', () => setMenu(!mobileOpen()));
   window.addEventListener('pagehide', () => setMenu(false));
   document.addEventListener('click', event => {
+    if (event.target.closest('a[href="#"][aria-disabled="true"]')) {
+      event.preventDefault();
+      return;
+    }
     if (mobileOpen() && chooser.open && !chooser.contains(event.target)) {
       chooser.open = false;
       if (!event.target.closest('a')) return;

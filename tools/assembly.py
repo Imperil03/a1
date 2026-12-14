@@ -39,6 +39,7 @@ SERVICE_LINKS = (
     (SEO_URL, 'SEO-продвижение'),
     (ADVERTISING_URL, 'Контекстная реклама'),
 )
+PENDING_SERVICE = 'href="#" aria-disabled="true" tabindex="-1"'
 LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 ZOOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>'
 
@@ -75,12 +76,15 @@ def data(path):
     return json.loads(read('tools/' + path + '.json'), object_pairs_hook=unique_keys)
 
 
-def office_data():
+def office_data(*, split_address=False):
     """Контакты для обеих тем. У офиса без отдельного номера показываем общий телефон."""
     info = data('components/offices')
     slots = {key: escape(value) for key, value in info.items() if key != 'offices'}
     for slug, office in info['offices'].items():
-        slots[slug + '_office'] = escape(', '.join(filter(None, (office['address'], office.get('details')))))
+        address = escape(office['address'])
+        if details := escape(office.get('details') or ''):
+            address += f', <span>{details}</span>' if split_address else f', {details}'
+        slots[slug + '_office'] = address
         for field in ('phone', 'phone_label'):
             slots[f'{slug}_{field}'] = escape(office.get(field, info[field]))
     return slots
@@ -96,6 +100,13 @@ def services():
         if not re.fullmatch(r'[a-z0-9]+(?:[-/][a-z0-9]+)*', slug) or slug.split('/')[0] in reserved:
             raise ValueError(f'Недопустимый адрес услуги {slug}')
         yield f'{slug}/index.html', data('services/' + slug)
+
+
+def service_link(root, url):
+    """В подборках доступны те же услуги, что и в компактном меню обеих тем."""
+    if any(url == path for path, _ in SERVICE_LINKS):
+        return f'href="{escape(root + url)}"'
+    return PENDING_SERVICE
 
 
 def service_menu_links(root, page, *, list_items=False):

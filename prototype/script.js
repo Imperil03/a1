@@ -1,5 +1,5 @@
 const focusableSelector = [
-  "a[href]",
+  'a[href]:not([aria-disabled="true"])',
   "button:not([disabled])",
   "summary",
   "input:not([disabled])",
@@ -7,6 +7,11 @@ const focusableSelector = [
   "textarea:not([disabled])",
   '[tabindex]:not([tabindex="-1"])',
 ].join(",");
+
+// Из-за <base> пустой якорь мог бы открыть корень прежней темы.
+document.addEventListener("click", (event) => {
+  if (event.target.closest('a[href="#"][aria-disabled="true"]')) event.preventDefault();
+});
 
 const header = document.querySelector("[data-header]");
 const popoverToggles = Array.from(

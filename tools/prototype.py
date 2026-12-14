@@ -4,8 +4,8 @@ from textwrap import indent
 import re
 
 from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL,
-                      FULL_SERVICE_MENU, MARKETING_URL, PRICES_URL, REVIEWS_URL, ROOT, SEO_URL,
-                      component, office_data, read, replace, service_menu_links, services, stamp)
+                      FULL_SERVICE_MENU, MARKETING_URL, PENDING_SERVICE, PRICES_URL, REVIEWS_URL, ROOT, SEO_URL,
+                      component, office_data, read, replace, service_link, service_menu_links, services, stamp)
 
 PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
 SCRIPTS = {
@@ -28,9 +28,10 @@ def available(target):
 
 def planned_link(match):
     target = match[1]
-    if available(target):
+    if available(target) and not target.startswith('otraslevaya-ekspertiza/'):
         return f'href="{target}"'
-    return f'data-planned-href="{target}" aria-disabled="true"'
+    attrs = 'aria-disabled="true"' if target == 'akcii/' else PENDING_SERVICE
+    return f'data-planned-href="{target}" {attrs}'
 
 
 def navigation(page, name, *, full_menu=FULL_SERVICE_MENU):
@@ -42,7 +43,7 @@ def navigation(page, name, *, full_menu=FULL_SERVICE_MENU):
     fields = dict(
         **office_data(), contacts='../' + CONTACTS_URL, careers='../' + CAREERS_URL,
         reviews='../' + REVIEWS_URL,
-        marketing='../' + MARKETING_URL,
+        marketing_link=service_link('../', MARKETING_URL), pending_service=PENDING_SERVICE,
         seo='../' + SEO_URL,
         development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,
         cases_url='../' + CASES_URL, blog_url='../' + BLOG_URL,
@@ -120,7 +121,8 @@ def pages(*, exclude=()):
         # Вне шапки и подвала остались мобильные ссылки «Обсудить проект».
         html = html.replace('href="kontakty/"', f'href="../{CONTACTS_URL}#channels"')
         # В карточках услуг тоже есть ссылки на те же планируемые подразделы.
-        html = re.sub(r'data-planned-href="([\w./-]+/)" aria-disabled="true"', planned_link, html)
+        html = re.sub(r'data-planned-href="([\w./-]+/)" (?:href="#" )?aria-disabled="true"(?: tabindex="-1")?',
+                      planned_link, html)
         # Карточки и хлебные крошки прежней темы. Ссылки на Niko M остаются на месте.
         html = html.replace('href="cases/"', f'href="../{CASES_URL}"')
         scripts = ['script', *dict.fromkeys(name for attr, name in SCRIPTS.items() if attr in html)]

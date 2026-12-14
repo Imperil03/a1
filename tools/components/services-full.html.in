@@ -54,7 +54,7 @@
         </ul>
       </div>
     </section>
-    <a class="catalog-direct catalog-destination" href="{marketing}">Комплексный интернет-маркетинг</a>
+    <a class="catalog-direct catalog-destination" {marketing_link}>Комплексный интернет-маркетинг</a>
     <section class="catalog-panel" id="catalog-panel-crm" data-catalog-panel="crm" aria-labelledby="catalog-title-crm">
       <strong class="catalog-title" id="catalog-title-crm">Внедрение CRM</strong>
       <div class="catalog-columns">
@@ -82,7 +82,7 @@
         <ul class="catalog-links">
           <li><span class="catalog-destination">Для стоматологий</span></li>
           <li><span class="catalog-destination">Для автосалонов</span></li>
-          <li><a class="catalog-destination" href="{root}prototype/otraslevaya-ekspertiza/medicinskie-kliniki/">Для медицинских клиник</a></li>
+          <li><a class="catalog-destination" {pending_service}>Для медицинских клиник</a></li>
           <li><span class="catalog-destination">Для косметологии</span></li>
         </ul>
       </div>

@@ -40,7 +40,7 @@
       </ul>
     </details>
   </li>
-  <li><a class="mobile-service-hub" href="{marketing}">Комплексный интернет-маркетинг</a></li>
+  <li><a class="mobile-service-hub" {marketing_link}>Комплексный интернет-маркетинг</a></li>
   <li>
     <details>
       <summary>Внедрение CRM</summary>

@@ -8,7 +8,7 @@ import reviews
 import service_landing
 import service_selection as selection
 import team
-from assembly import LINK_ARROW, ZOOM, breadcrumbs, component, data, prefix, version
+from assembly import LINK_ARROW, PENDING_SERVICE, ZOOM, breadcrumbs, component, data, prefix, service_link, version
 
 
 def media(root, path):
@@ -204,7 +204,7 @@ def handover(section, heading_id, root):
     articles = []
     for article in section['follow_up']:
         links = '\n    '.join(
-            f'<a href="{root}{esc(link["path"])}">{esc(link["label"])} {LINK_ARROW}</a>'
+            f'<a {service_link(root, link["path"])}>{esc(link["label"])} {LINK_ARROW}</a>'
             for link in article['links'])
         articles.append(f'''<article>
   <h3>{esc(article["heading"])}</h3>
@@ -477,7 +477,8 @@ def directions(section, heading_id, root):
     icons = data('components/service-icons')
     folds = []
     for item in section['items']:
-        paragraphs = ''.join(f'<p>{p.replace("{root}", root)}</p>' for p in item['copy_html'])
+        paragraphs = ''.join(f'<p>{p}</p>' for p in item['copy_html'])
+        paragraphs = paragraphs.replace('{root}', root).replace('{pending_service}', PENDING_SERVICE)
         opened = ' open' if not folds else ''
         folds.append(f'''  <details class="sc-fold" id="{esc(item["id"])}"{opened}>
     <summary><svg viewBox="0 0 24 24" aria-hidden="true">{icons[item["icon"]]}</svg><h3>{esc(item["heading"])}</h3></summary>
@@ -697,7 +698,7 @@ def render(page, spec, *, plan, assets, shared, video_control):
         if key == 'process' and section.get('strip'):
             if not re.fullmatch(r'[a-z0-9-]+', section['strip']):
                 raise ValueError(f'{page} — неверное имя ленты платформ')
-            sections.append((True, component(section['strip'], root=root)))
+            sections.append((True, component(section['strip'], root=root, pending_service=PENDING_SERVICE)))
 
     groups = []
     for in_content, group in groupby(sections, key=lambda pair: pair[0]):

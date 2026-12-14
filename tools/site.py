@@ -15,9 +15,9 @@ import reviews
 import service
 import team
 from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
-                      DEVELOPMENT, DEVELOPMENT_URL, FULL_SERVICE_MENU, HOME, MARKETING, MARKETING_URL, PRICES, PRICES_URL,
+                      DEVELOPMENT, DEVELOPMENT_URL, FULL_SERVICE_MENU, HOME, LINK_ARROW, MARKETING_URL, PENDING_SERVICE, PRICES, PRICES_URL,
                       REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, breadcrumbs, component, data, office_data, prefix, read, replace,
-                      run, service_menu_links, services, stamp, version)
+                      run, service_link, service_menu_links, services, stamp, version)
 
 # Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
 PAGES = (HOME, ABOUT)
@@ -140,6 +140,11 @@ def city_illustration(root, slug):
     return f'{root}{path}?v={version(path)}'
 
 
+def messenger_icons(root):
+    return {key + '_icon': service.media(root, f'assets/contacts/{key}.svg')
+            for key in ('max', 'telegram')}
+
+
 def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
@@ -151,7 +156,7 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     cases_current = ''
     if page.startswith(CASES_URL):
         cases_current = ' aria-current="page"' if page == CASES else ' aria-current="location"'
-    slots = dict(**office_data(), root=root, seo=seo or './', seo_models=seo,
+    slots = dict(**office_data(split_address=name == 'footer'), root=root, seo=seo or './', seo_models=seo,
                  current=' aria-current="page"' if page == ABOUT else '',
                  reviews='./' if page == REVIEWS else root + REVIEWS_URL,
                  current_reviews=' aria-current="page"' if page == REVIEWS else '',
@@ -163,9 +168,8 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
                  cases_url=root + CASES_URL, cases_current=cases_current,
                  blog_url=root + BLOG_URL, blog_current=blog_current,
                  prices=root + PRICES_URL, prices_current=' aria-current="page"' if page == PRICES else '',
-                 marketing='./' if page == MARKETING else root + MARKETING_URL,
-                 advertising=root + ADVERTISING_URL, development=dev or './', types=dev + '#site-types-title',
-                 tech=dev + '#service-stage-5')
+                 marketing_link=service_link(root, MARKETING_URL), pending_service=PENDING_SERVICE,
+                 advertising=root + ADVERTISING_URL, development=dev or './')
     if name == 'header':
         for logo in ('mark', 'lockup'):
             for size, divisor in (('small', 4), ('large', 2)):
@@ -183,6 +187,8 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
         ]
         return component(name, city_options='\n'.join(options), **slots)
     if name == 'footer':
+        slots.update(messenger_icons(root), arrow=LINK_ARROW,
+                     footer_logo=service.media(root, 'assets/a1-lockup-div4.svg'))
         poster = 'assets/footer-critter/still.webp'
         slots['critter_poster'] = f'{root}{poster}?v={version(poster)}'
         scene = 'assets/footer-critter/scene.js'
@@ -318,7 +324,7 @@ def build_contacts():
         maps.append(widget.format(slug=slug, city=city, address=address,
                                   map_data=map_widget_data(office['point'], city, address)))
     return component(
-        'contacts', **fields, root=root, careers=root + CAREERS_URL,
+        'contacts', **fields, **messenger_icons(root), root=root, careers=root + CAREERS_URL,
         breadcrumbs=breadcrumbs(CONTACTS, 'Контакты'),
         header=layout(CONTACTS, 'header'), footer=layout(CONTACTS, 'footer'),
         portrait=version('assets/contacts/butorin.webp'),

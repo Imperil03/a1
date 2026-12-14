@@ -3,7 +3,7 @@ from html import escape
 from textwrap import indent
 
 from assembly import (ADVERTISING_URL, DEVELOPMENT_URL, LINK_ARROW, MARKETING_URL, PRICES,
-                      SEO_URL, breadcrumbs, component, data, prefix)
+                      SEO_URL, breadcrumbs, component, data, prefix, service_link)
 
 LINKS = {
     'development': DEVELOPMENT_URL,
@@ -44,9 +44,9 @@ def section_html(section, spec):
         f'    <h2 id="{anchor}-title">{title}</h2>',
     ]
     if key in LINKS:
-        url = prefix(PRICES) + LINKS[key]
+        link = service_link(prefix(PRICES), LINKS[key])
         more = escape(spec['more'])
-        lines.append(f'    <a class="price-more" href="{url}" aria-label="{more} — {title}">{more}{LINK_ARROW}</a>')
+        lines.append(f'    <a class="price-more" {link} aria-label="{more} — {title}">{more}{LINK_ARROW}</a>')
     lines.extend(['  </div>', f'  <p class="price-intro">{escape(section["intro"])}</p>'])
 
     # У коротких направлений один список без промежуточного заголовка.

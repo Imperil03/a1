@@ -4,7 +4,7 @@ from textwrap import indent
 
 import team
 from assembly import (ADVERTISING_URL, CAREERS, DEVELOPMENT_URL, MARKETING_URL,
-                      SEO_URL, data, prefix, read, version)
+                      SEO_URL, data, prefix, read, service_link, version)
 
 
 def vacancies():
@@ -23,7 +23,7 @@ def render(*, assets, header, footer, team_page, people):
         root=root, assets=indent(assets, '    ').lstrip(),
         header=indent(header, '    ').lstrip(), footer=indent(footer, '    ').lstrip(),
         development=root + DEVELOPMENT_URL, seo=root + SEO_URL,
-        advertising=root + ADVERTISING_URL, marketing=root + MARKETING_URL,
+        advertising=root + ADVERTISING_URL, marketing_link=service_link(root, MARKETING_URL),
         chair=version('assets/careers/chair.webp'), break_art=version('assets/careers/break.webp'),
         vacancies=indent('\n'.join(vacancies()), '            ').lstrip(),
         team=indent(team.render_team(team_page, people), '    ').lstrip())

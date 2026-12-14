@@ -36,7 +36,7 @@
       <h2>{service_name}</h2>
       {service_detail}
     </div>
-    <a class="button button-primary" href="{service}">Подробнее об услуге {arrow}</a>
+    <a class="button button-primary" {service_link}>Подробнее об услуге {arrow}</a>
   </aside>
   {profile}
 </article>
