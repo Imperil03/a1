@@ -585,6 +585,7 @@
   "process": {
     "nav": "Этапы",
     "variant": "rows",
+    "strip": "advertising-tools",
     "heading": "Как запускаем и ведём рекламу",
     "accent": "рекламу",
     "participation": {

@@ -389,13 +389,10 @@
 }
 
 /* Размеры логотипов с учётом пропорций знака и надписи. */
-.delivery-stack__brands .brand-metrika { --logo: 66%; }
 .delivery-stack__brands .brand-search-console { --logo: 88%; }
 .delivery-stack__brands .brand-topvisor { --logo: 71%; }
 .delivery-stack__brands .brand-webmaster { --logo: 74%; }
-.delivery-stack__brands .brand-keys { --logo: 49%; }
 .delivery-stack__brands .brand-screaming-frog { --logo: 82%; }
-.delivery-stack__brands .brand-wordstat { --logo: 77%; }
 .delivery-stack__brands .brand-analytics { --logo: 57%; }
 
 /* Работа с разработчиком заказчика. */

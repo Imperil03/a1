@@ -4,8 +4,6 @@
 .delivery-stack__brands .brand-laravel { --logo: 94%; }
 .delivery-stack__brands .brand-joomla { --logo: 70%; }
 .delivery-stack__brands .brand-modx { --logo: 56%; }
-.delivery-stack__brands .brand-b24 { --logo: 69%; }
-.delivery-stack__brands .brand-amo { --logo: 46%; }
 
 /* Сдача проекта, гарантийные обязательства и дальнейшая работа. */
 .service-content > .delivery-handover {

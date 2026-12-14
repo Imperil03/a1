@@ -22,6 +22,12 @@
   height: clamp(92px, 8.8 * var(--layout-vw), 182px);
   overflow: hidden;
 }
+/* Логотипы, общие для нескольких услуг. */
+.delivery-stack__brands .brand-wordstat { --logo: 77%; }
+.delivery-stack__brands .brand-keys { --logo: 49%; }
+.delivery-stack__brands .brand-metrika { --logo: 66%; }
+.delivery-stack__brands .brand-b24 { --logo: 69%; }
+.delivery-stack__brands .brand-amo { --logo: 46%; }
 .delivery-stack__brands a {
   display: block;
   height: 100%;

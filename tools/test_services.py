@@ -156,7 +156,7 @@ class ServiceTests(TestCase):
                     self.assertEqual(source.count(f'assets/{ext}/service-bug.{ext}?'), int(inspect or seal))
 
     def test_service_resources_follow_sections(self):
-        for path, modules in ((DEVELOPMENT, {'delivery', 'strip', 'bug'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
+        for path, modules in ((DEVELOPMENT, {'delivery', 'strip', 'bug'}), (ADVERTISING, {'advertising', 'selection', 'variants', 'strip'}),
                               (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation', 'lens', 'strip'})):
             with self.subTest(page=path):
                 source = read(path)
@@ -1309,6 +1309,23 @@ class ServiceTests(TestCase):
             'Оценим перспективы продвижения, предложим подходящий формат работы и сориентируем по стоимости.'
         ])
         self.assertNotIn('Первичная консультация бесплатна', contact)
+
+    def test_advertising_tools_strip(self):
+        source = read(ADVERTISING)
+        self.assertEqual(source.count('data-platform-strip'), 1)
+        start = source.index('</section>', source.index('id="service-stage-5"'))
+        strip = source[start:source.index('data-source-section="service-reporting-title"')]
+        self.assertIn('id="direct-tools" data-platform-strip', strip)
+        self.assertIn('aria-label="Инструменты контекстной рекламы"', strip)
+        self.assertEqual(re.findall(r'alt="([^"]*)"', strip), [
+            'Яндекс Вордстат', 'Keys.so', '', 'Яндекс Метрика',
+            'Callibri', 'Calltouch', 'Битрикс24', 'amoCRM'
+        ])
+        self.assertIn('Яндекс&nbsp;Директ</span>', strip)
+        self.assertEqual(strip.count('loading="lazy"'), 8)
+        self.assertNotIn('<h2', strip)
+        self.assertNotIn('<a ', strip)
+        self.assertNotIn('direct-tools', Page(ADVERTISING).menu)
 
     def test_seo_tools_strip(self):
         source = read(SEO)
