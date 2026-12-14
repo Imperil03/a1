@@ -1,4 +1,4 @@
-<details{anchor}>
+<details id="{id}">
   <summary>
     {icon}
     <span class="channel-title">{heading}</span>
@@ -7,13 +7,12 @@
   </summary>
   <div class="channel-content">
     <div class="channel-copy">
-      {copy}{link}
+      {copy}
     </div>
-    <figure class="channel-example channel-example--{kind}">
-      <figcaption><span>{context}</span>{context_icon}</figcaption>
-      <div>{picture}
-        <div><small>Пример объявления</small><strong>{title}</strong><span>{text}</span></div>
-      </div>
-    </figure>
+    <a class="channel-example" href="{image}" data-enlarge data-fit
+       data-description="{heading} — пример" aria-label="Увеличить пример. {alt}">
+      <img src="{image}" width="1536" height="1024" alt="{alt}" loading="lazy" decoding="async">
+      {zoom}
+    </a>
   </div>
 </details>

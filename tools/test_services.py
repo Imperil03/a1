@@ -612,6 +612,34 @@ class ServiceTests(TestCase):
             self.assertIn(anchor, page.ids)
             self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
 
+    def test_advertising_channels(self):
+        source = read(ADVERTISING)
+        block = source.split('data-source-section="service-channels-title"', 1)[1].split('</section>', 1)[0]
+        items = dict(services())[ADVERTISING]['channels']['items']
+        self.assertEqual([item['id'] for item in items], [
+            'poiskovaya-reklama', 'reklama-v-rsya', 'retargeting', 'tovarnaya-reklama',
+        ])
+        self.assertEqual(block.count('data-enlarge'), 4)
+        self.assertEqual(block.count('Смотреть в прайсе'), 3)
+        self.assertNotIn('sc-intro-copy', block)
+        self.assertNotIn('service-note', block)
+        for item in items:
+            with self.subTest(channel=item['id']):
+                row = block.split(f'<details id="{item["id"]}">', 1)[1].split('</details>', 1)[0]
+                image = item['example']['image']
+                url = f'../{image}?v={version(image)}'
+                self.assertIn(escape(item['situation']), row)
+                self.assertEqual(re.findall(r'<p>(.*?)</p>', row), [escape(p) for p in item['copy']])
+                self.assertIn(f'href="{url}"', row)
+                self.assertIn(f'src="{url}"', row)
+                self.assertTrue(item['example']['alt'].strip())
+                self.assertIn(f'alt="{escape(item["example"]["alt"])}"', row)
+                self.assertIn('loading="lazy"', row)
+        for ext in ('css', 'js'):
+            self.assertEqual(source.count(f'/evidence-viewer.{ext}?'), 1)
+            for other in (DEVELOPMENT, SEO, MARKETING):
+                self.assertNotIn(f'/evidence-viewer.{ext}?', read(other))
+
     def test_advertising_landing_and_report(self):
         spec = deepcopy(dict(services())[ADVERTISING])
         source = read(ADVERTISING)
@@ -628,7 +656,6 @@ class ServiceTests(TestCase):
         self.assertGreater(landing.index('class="service-note"'), landing.rindex('</details>'))
         self.assertIn('id="faq-site-work"', source)
         self.assertEqual(source.count('class="step-result"'), 5)
-        self.assertEqual(source.count('class="channel-example '), 4)
         report = source.split('data-source-section="service-reporting-title"', 1)[1].split('</section>', 1)[0]
         visible, extra = report.split('<details', 1)
         self.assertEqual(visible.count('class="monthly-campaign"'), 2)

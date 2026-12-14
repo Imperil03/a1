@@ -16,7 +16,8 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=be480f8300">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=250d349226">
-    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=7796bf5bc1">
+    <link rel="stylesheet" href="../assets/css/evidence-viewer.css?v=51c08416d9">
+    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=724ba45d39">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=98eb891d96">
     <link rel="stylesheet" href="../assets/css/service-variants.css?v=f4fc4c152b">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
@@ -31,6 +32,7 @@
     <script defer src="../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=8f64749f7b"></script>
+    <script defer src="../assets/js/evidence-viewer.js?v=76431a6703"></script>
     <script defer src="../assets/js/service-advertising.js?v=74b3aa9c2d"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -124,7 +126,7 @@
                   <h1 class="hero-statement" id="service-hero-title"><span class="type-line type-line--accent">Контекстная реклама</span> <span class="type-line">в Яндекс.Директе</span></h1>
                 </div>
                 <div class="hero-copy">
-                  <p class="hero-description">Настраиваем и ведём рекламу, чтобы потенциальные клиенты находили ваши товары и услуги. Следим за стоимостью и качеством заявок, анализируем результаты и при необходимости дорабатываем сайт, чтобы получать больше отдачи от рекламного бюджета.</p>
+                  <p class="hero-description">Помогаем привлекать клиентов с помощью контекстной рекламы. Работаем над тем, чтобы вы получали больше целевых заявок и снижали стоимость привлечения клиентов. Настраиваем и ведём рекламные кампании, анализируем результаты и при необходимости дорабатываем сайт.</p>
                   <a class="service-action cta-motion" href="#contact-title"><span class="cta-motion__label">Обсудить рекламу</span><span aria-hidden="true" class="cta-motion__arrow"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a> <a class="sc-price-jump" href="#service-pricing-title">Смотреть цены <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
                 </div>
               </div>
@@ -549,91 +551,88 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="service-channels-title">Какие форматы рекламы используем</h2>
-              <p class="sc-intro-copy">Подбираем рекламные форматы с учётом того, как ваши клиенты ищут товары и услуги, знакомятся с предложениями и принимают решение о покупке.</p>
             </header>
             <div class="service-channels">
-              <details>
+              <details id="poiskovaya-reklama">
                 <summary>
                   <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M9 16h30m-30 7h18M9 41h11M9 48h22"/><path class="offer-symbol-accent" d="M45 32a11 11 0 1 1-22 0 11 11 0 0 1 22 0Zm-3 8 11 11"/></svg>
                   <span class="channel-title">Поисковая реклама</span>
-                  <span class="channel-when">Клиент уже ищет ваш товар или услугу.</span>
+                  <span class="channel-when">Клиенты уже ищут ваши товары или услуги в Яндексе</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
                 <div class="channel-content">
                   <div class="channel-copy">
-                    <p>Показываем объявления в результатах поиска Яндекса по запросам потенциальных покупателей. Помогаем вашему бизнесу попасть в число компаний, между которыми клиент выбирает.</p>
-              <p>Подходит для продвижения товаров и услуг, на которые уже сформирован поисковый спрос.</p>
+                    <p>Показываем объявления в результатах поиска Яндекса по запросам потенциальных клиентов.</p>
+                    <p>Например, когда человек ищет «ремонт ноутбука», он может увидеть объявление вашей компании в поиске и перейти на страницу нужной услуги.</p>
                   </div>
-                  <figure class="channel-example channel-example--search">
-                    <figcaption><span>замена экрана ноутбука</span><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><circle cx="25" cy="25" r="18"/><path class="offer-symbol-accent" d="m38 38 15 15"/></svg></figcaption>
-                    <div>
-                      <div><small>Пример объявления</small><strong>Замена экрана ноутбука</strong><span>Подберём матрицу под вашу модель</span></div>
-                    </div>
-                  </figure>
+                  <a class="channel-example" href="../assets/service-advertising/format-search.webp?v=78ab9c1615" data-enlarge data-fit
+                     data-description="Поисковая реклама — пример" aria-label="Увеличить пример. Объявление сервисного центра в поиске Яндекса по запросу «ремонт ноутбука» со ссылками на цены, виды ремонта и контакты.">
+                    <img src="../assets/service-advertising/format-search.webp?v=78ab9c1615" width="1536" height="1024" alt="Объявление сервисного центра в поиске Яндекса по запросу «ремонт ноутбука» со ссылками на цены, виды ремонта и контакты." loading="lazy" decoding="async">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+                  </a>
                 </div>
               </details>
               <details id="reklama-v-rsya">
                 <summary>
                   <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M6 38h13v13H6ZM41 38h13v13H41ZM12 37V28h36v9m-18-9V18"/><path class="offer-symbol-accent" d="M23 5h14v13H23Z"/></svg>
                   <span class="channel-title">Реклама в РСЯ</span>
-                  <span class="channel-when">Хотим привлечь дополнительную аудиторию.</span>
+                  <span class="channel-when">Знакомим с вашим предложением новую аудиторию.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
                 <div class="channel-content">
                   <div class="channel-copy">
-                    <p>Показываем объявления на сайтах, в приложениях и сервисах Рекламной сети Яндекса. Подбираем аудиторию с учётом интересов, поведения пользователей и задач рекламной кампании.</p>
-              <p>Помогает расширять охват, знакомить потенциальных покупателей с вашим предложением и привлекать дополнительных клиентов.</p><a href="../prices/#price-reklama-v-rsya" data-planned-href="kontekstnaya-reklama/reklama-v-rsya/" aria-label="Реклама в РСЯ — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                    <p>Показываем рекламу на сайтах, в приложениях и сервисах Рекламной сети Яндекса (РСЯ). При настройке учитываем интересы пользователей и их поведение в интернете.</p>
+                    <p>Например, человек недавно интересовался кухнями на заказ. Вашу рекламу он может увидеть через несколько дней, когда будет читать новости или смотреть прогноз погоды.</p>
+                    <a href="../prices/#price-reklama-v-rsya" data-planned-href="kontekstnaya-reklama/reklama-v-rsya/" aria-label="Реклама в РСЯ — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
-                  <figure class="channel-example channel-example--network">
-                    <figcaption><span>Статья о ремонте техники</span></figcaption>
-                    <div><img src="../assets/service-advertising/phone-screen.webp?v=1dfe466ea0" alt="" loading="lazy" decoding="async">
-                      <div><small>Пример объявления</small><strong>Разбили экран телефона?</strong><span>Узнайте стоимость замены</span></div>
-                    </div>
-                  </figure>
+                  <a class="channel-example" href="../assets/service-advertising/format-rsya.webp?v=130a259100" data-enlarge data-fit
+                     data-description="Реклама в РСЯ — пример" aria-label="Увеличить пример. Три объявления в Рекламной сети Яндекса о загородных домах, кухнях на заказ и турах в Турцию.">
+                    <img src="../assets/service-advertising/format-rsya.webp?v=130a259100" width="1536" height="1024" alt="Три объявления в Рекламной сети Яндекса о загородных домах, кухнях на заказ и турах в Турцию." loading="lazy" decoding="async">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+                  </a>
                 </div>
               </details>
               <details id="retargeting">
                 <summary>
                   <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M7 25A23 23 0 0 1 49 17m0-10v12H37M53 35A23 23 0 0 1 11 43m0 10V41h12"/><path class="offer-symbol-accent" d="M22 30h16m-5-5 5 5-5 5"/></svg>
                   <span class="channel-title">Ретаргетинг</span>
-                  <span class="channel-when">Клиент заинтересовался, но ещё не совершил покупку.</span>
+                  <span class="channel-when">Возвращаем потенциальных клиентов на сайт.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
                 <div class="channel-content">
                   <div class="channel-copy">
-                    <p>Повторно показываем рекламу людям, которые изучали ваши услуги, просматривали товары или не завершили оформление заказа.</p>
-              <p>Особенно полезен для товаров и услуг, при выборе которых покупателю требуется время на принятие решения.</p><a href="../prices/#price-retargeting" data-planned-href="kontekstnaya-reklama/retargeting/" aria-label="Ретаргетинг — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                    <p>Показываем рекламу людям, которые уже были на вашем сайте, но не оставили заявку или не завершили покупку.</p>
+                    <p>Например, посетитель изучал проекты кухонь, смотрел цены и ушёл сравнивать предложения. Позже мы можем напомнить ему о вашей компании и предложить рассчитать стоимость кухни по его размерам.</p>
+                    <a href="../prices/#price-retargeting" data-planned-href="kontekstnaya-reklama/retargeting/" aria-label="Ретаргетинг — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
-                  <figure class="channel-example channel-example--return">
-                    <figcaption><span>Смотрели услугу, но не оставили заявку</span><svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M7 25A23 23 0 0 1 49 17m0-10v12H37M53 35A23 23 0 0 1 11 43m0 10V41h12"/><path class="offer-symbol-accent" d="M22 30h16m-5-5 5 5-5 5"/></svg></figcaption>
-                    <div>
-                      <div><small>Пример объявления</small><strong>Вернуться к расчёту</strong><span>Замена экрана ноутбука</span></div>
-                    </div>
-                  </figure>
+                  <a class="channel-example" href="../assets/service-advertising/format-retargeting.webp?v=907d5fae8d" data-enlarge data-fit
+                     data-description="Ретаргетинг — пример" aria-label="Увеличить пример. Посетитель смотрит угловую кухню на сайте, а позже видит в РСЯ ту же кухню с кнопкой «Рассчитать цену».">
+                    <img src="../assets/service-advertising/format-retargeting.webp?v=907d5fae8d" width="1536" height="1024" alt="Посетитель смотрит угловую кухню на сайте, а позже видит в РСЯ ту же кухню с кнопкой «Рассчитать цену»." loading="lazy" decoding="async">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+                  </a>
                 </div>
               </details>
               <details id="tovarnaya-reklama">
                 <summary>
                   <svg class="offer-symbol" aria-hidden="true" viewBox="0 0 60 60"><path d="M13 21h34l3 30H10zm9 2v-7a8 8 0 0 1 16 0v7"/><path class="offer-symbol-accent" d="m23 35 5 5 10-12"/></svg>
                   <span class="channel-title">Товарная реклама</span>
-                  <span class="channel-when">Покупателю важно сразу увидеть товар и цену.</span>
+                  <span class="channel-when">Покупатели сравнивают товары и цены.</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
                 </summary>
                 <div class="channel-content">
                   <div class="channel-copy">
-                    <p>Рекламируем конкретные товары из вашего ассортимента. Покупатель может увидеть фотографию, название и цену товара ещё до перехода на сайт.</p>
-              <p>Подходит интернет-магазинам, производителям и компаниям с каталогом товаров.</p><a href="../prices/#price-tovarnaya-reklama" data-planned-href="kontekstnaya-reklama/tovarnaya-reklama/" aria-label="Товарная реклама — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                    <p>Создаём объявления на основе вашего каталога товаров. Покупатель видит фотографию, название и стоимость товара ещё до перехода на сайт.</p>
+                    <p>При нажатии на объявление он сразу попадает в карточку выбранного товара, где может изучить характеристики и оформить заказ.</p>
+                    <a href="../prices/#price-tovarnaya-reklama" data-planned-href="kontekstnaya-reklama/tovarnaya-reklama/" aria-label="Товарная реклама — стоимость в прайсе">Смотреть в прайсе <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
                   </div>
-                  <figure class="channel-example channel-example--product">
-                    <figcaption><span>Запрос «купить ноутбук для работы»</span></figcaption>
-                    <div><img src="../assets/service-advertising/laptop.webp?v=008971d93c" alt="" loading="lazy" decoding="async">
-                      <div><small>Пример объявления</small><strong>Ноутбук для работы</strong><span>Цена из каталога</span></div>
-                    </div>
-                  </figure>
+                  <a class="channel-example" href="../assets/service-advertising/format-shopping.webp?v=f6a7d574b1" data-enlarge data-fit
+                     data-description="Товарная реклама — пример" aria-label="Увеличить пример. В товарной галерее Яндекса по запросу «купить наушники» видны четыре модели с фотографиями, ценами и названиями магазинов.">
+                    <img src="../assets/service-advertising/format-shopping.webp?v=f6a7d574b1" width="1536" height="1024" alt="В товарной галерее Яндекса по запросу «купить наушники» видны четыре модели с фотографиями, ценами и названиями магазинов." loading="lazy" decoding="async">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+                  </a>
                 </div>
               </details>
             </div>
-            <p class="service-note">Подбираем и комбинируем рекламные форматы с учётом спроса, особенностей вашей аудитории, рекламного бюджета и задач бизнеса.</p>
           </div>
         </section>
       </div>

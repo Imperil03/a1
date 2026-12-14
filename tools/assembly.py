@@ -40,6 +40,7 @@ SERVICE_LINKS = (
     (ADVERTISING_URL, 'Контекстная реклама'),
 )
 LINK_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>'
+ZOOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>'
 
 
 def read(path):

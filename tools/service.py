@@ -7,7 +7,7 @@ import re
 import reviews
 import service_selection as selection
 import team
-from assembly import LINK_ARROW, breadcrumbs, component, data, prefix, version
+from assembly import LINK_ARROW, ZOOM, breadcrumbs, component, data, prefix, version
 
 
 def media(root, path):
@@ -377,23 +377,16 @@ def channels(section, heading_id, root):
     for item in section['items']:
         title = esc(item['heading'])
         example = item['example']
-        context_icon = {'search': 'search', 'return': 'transfer'}.get(example['kind'])
-        picture = ''
-        if 'image' in example:
-            picture = f'<img src="{media(root, example["image"])}" alt="" loading="lazy" decoding="async">'
-        anchor = link = ''
+        copy = paragraphs(item['copy'])
         if 'path' in item:
-            anchor = f' id="{esc(item["id"])}"'
-            link = (f'<a href="{root}{esc(item["path"])}" data-planned-href="{esc(item["planned"])}" '
-                    f'aria-label="{title} — стоимость в прайсе">Смотреть в прайсе {LINK_ARROW}</a>')
-        rows.append(component('service-channel', anchor=anchor, icon=selection.symbol(item['icon']),
+            copy += (f'\n<a href="{root}{esc(item["path"])}" data-planned-href="{esc(item["planned"])}" '
+                     f'aria-label="{title} — стоимость в прайсе">Смотреть в прайсе {LINK_ARROW}</a>')
+        rows.append(component('service-channel', id=esc(item['id']), icon=selection.symbol(item['icon']),
                               heading=title, situation=esc(item['situation']), plus=selection.PLUS,
-                              copy=paragraphs(item['copy']), link=link, kind=esc(example['kind']),
-                              context_icon=selection.symbol(context_icon) if context_icon else '',
-                              picture=picture, context=esc(example['context']),
-                              title=esc(example['heading']), text=esc(example['text'])))
+                              copy=copy, zoom=ZOOM,
+                              image=media(root, example['image']), alt=esc(example['alt'])))
     return (selection.heading(section, heading_id) + '\n<div class="service-channels">\n'
-            + selection.lines(rows) + f'\n</div>\n<p class="service-note">{esc(section["note"])}</p>')
+            + selection.lines(rows) + '\n</div>')
 
 
 def item_list(items):
@@ -599,6 +592,8 @@ def asset_groups(spec, sections):
             groups.add('service-seo.css')
         if renderer in (tasks, quality, landing, assessment, channels, folded_steps, reporting, evolution):
             groups.add('service-advertising')
+        if renderer is channels:
+            groups.add('evidence-viewer')
         if 'sc-block' in classes.split() or 'director' in spec[key] or (key == 'team' and 'details' in spec[key]):
             groups.add('service-marketing')
         if renderer in (tasks, landing, selection.scenarios):
