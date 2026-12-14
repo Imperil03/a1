@@ -942,9 +942,12 @@ class ServiceTests(TestCase):
             self.assertIn(f'<strong>{escape(first)} <b>{escape(surname)}</b></strong>', card)
             self.assertIn(f'<span>{escape(people[name]["role"])}</span>', card)
         contact = source.split('id="contact-title"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('в каких регионах', contact)
-        self.assertIn('пришлите ссылку', contact)
-        self.assertIn('Первичная консультация бесплатна.', contact)
+        self.assertIn('Обсудим продвижение вашего сайта?', contact)
+        self.assertEqual(re.findall(r'<p class="contact-copy">(.*?)</p>', contact), [
+            'Расскажите о своём бизнесе или просто пришлите ссылку на сайт. '
+            'Оценим перспективы продвижения, предложим подходящий формат работы и сориентируем по стоимости.'
+        ])
+        self.assertNotIn('Первичная консультация бесплатна', contact)
 
     def test_seo_assessment(self):
         spec = dict(services())[SEO]['potential']
