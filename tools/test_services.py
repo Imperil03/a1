@@ -1022,8 +1022,9 @@ class ServiceTests(TestCase):
         self.assertEqual(re.findall(r'<th scope="col">([^<]+)</th>', block),
                          ['Показатель', 'Июнь', 'Июль', 'Динамика'])
         rows = re.findall(r'<tr>(.*?)</tr>', block.split('<tbody>')[1], re.S)
-        expected = [('Обращения из поиска', '75', '96', '+28%'),
-                    ('Переходы из поиска', '2 000', '2 400', '+20%'),
+        self.assertIn('один раз в месяц', block)
+        expected = [('Обратились в клинику', '75', '96', '+28%'),
+                    ('Посетители из поиска', '2 000', '2 400', '+20%'),
                     ('Запросы в топ-10', '61', '84', '+37,7%')]
         for row, (label, previous, current, growth) in zip(rows, expected, strict=True):
             self.assertIn(f'<th scope="row">{label}</th>', row)
@@ -1031,15 +1032,17 @@ class ServiceTests(TestCase):
             self.assertIn(f'<td>{growth}</td>', row)
         self.assertEqual(re.findall(r'<h4>(.*?)</h4>', block),
                          ['Что сделали', 'Что изменилось', 'План на август'])
-        self.assertEqual(block.count('<li>'), 3)
+        self.assertEqual(block.count('<li>'), 5)
         for task in example['work']['items']:
             self.assertIn(f'<span>{escape(task)}</span>', block)
         self.assertIn(escape(example['summary']['copy']), block)
-        leads, visits = example['metrics'][:2]
-        self.assertIn(f'на {leads["current"] - leads["previous"]} обращение из поиска больше', block)
-        self.assertGreater(leads['current'] / leads['previous'], visits['current'] / visits['previous'])
+        leads, visitors = example['metrics'][:2]
+        self.assertIn(f'на {leads["current"] - leads["previous"]} обращение из поиска больше, чем в июне', block)
+        rates = [100 * leads[key] / visitors[key] for key in ('previous', 'current')]
+        self.assertEqual(rates, [3.75, 4])
+        self.assertIn('выросла с 3,75% до 4%', block)
         self.assertIn(escape(example['plan']['copy']), block)
-        self.assertIn('Проверим, стали ли посетители чаще отправлять форму записи с телефона.', block)
+        self.assertIn('оценим эффективность изменений в форме записи.', block)
 
     def test_seo_report_calculates_months_and_growth(self):
         spec = deepcopy(dict(services())[SEO])
