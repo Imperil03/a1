@@ -52,6 +52,17 @@ async function logo(name) {
 }
 
 async function main() {
+  // В карточке на главной персонаж занимает не более 116 CSS-пикселей.
+  // Полноразмерные иллюстрации остаются у первого экрана услуг.
+  const characters = path.join(assets, 'service-characters');
+  for (const name of ['code', 'lens', 'headphones', 'megaphone']) {
+    await sharp(path.join(characters, name + '.webp'))
+      .resize({width: 264})
+      .webp({quality: 90, alphaQuality: 95, effort: 6})
+      .toFile(path.join(characters, name + '-264.webp'));
+  }
+  if (process.argv.includes('--characters-only')) return;
+
   await logo('lockup');
   await logo('mark');
   const dir = path.join(assets, 'project-led');

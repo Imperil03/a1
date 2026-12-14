@@ -102,9 +102,13 @@ class ServiceTests(TestCase):
         names = ('code', 'lens', 'headphones', 'megaphone')
         self.assertEqual(len(rows), len(names))
         for row, name in zip(rows, names, strict=True):
-            image = f'assets/service-characters/{name}.webp'
+            image = f'assets/service-characters/{name}-264.webp'
             self.assertIn(f'offer-actor--{name}', row)
             self.assertIn(f'src="{image}?v={version(image)}"', row)
+            self.assertIn('loading="lazy"', row)
+            self.assertLess((ROOT / image).stat().st_size,
+                            (ROOT / f'assets/service-characters/{name}.webp').stat().st_size)
+        self.assertNotIn('.hero-facts', read('assets/css/showcase.css'))
 
     def test_service_hero_characters(self):
         pages = dict(services())

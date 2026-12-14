@@ -14,36 +14,40 @@
   const desktop = matchMedia('(min-width: 1000px)');
   const gaze = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
   const data = navigator.connection;
-  // Берём шесть образцов цвета из кадра на событии timeupdate, без отдельного цикла анимации.
-  const light = document.createElement('canvas');
-  light.className = 'film-light';
-  light.setAttribute('aria-hidden', 'true');
-  light.width = 3;
-  light.height = 2;
-  const tint = light.getContext('2d', {alpha: false});
-  if (tint) {
-    origin.closest('.home-hero').prepend(light);
-    light.hidden = true;
-    function sample() {
-      if (reduced.matches || data?.saveData) { light.hidden = true; return; }
-      if (document.hidden || video.readyState < 2 || stage.hasAttribute('data-wide')) return;
-      tint.globalAlpha = light.hidden ? 1 : .42;
-      tint.drawImage(video, 0, 0, light.width, light.height);
-      light.hidden = false;
-    }
-    video.addEventListener('timeupdate', sample);
-    video.addEventListener('loadeddata', sample);
-    reduced.addEventListener('change', sample);
-    data?.addEventListener?.('change', sample);
-  }
+  const automatic = () => !reduced.matches && !data?.saveData;
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
   const px = x => x.toFixed(2) + 'px';
   let geometry;
   let frame = 0;
+  let resizeFrame = 0;
   let previous;
   let intention = 'auto';
   let resumeAt = 0;
+  let tint;
+
+  // Шесть образцов цвета вместо второго видео или непрерывного цикла отрисовки.
+  function sample() {
+    if (!automatic()) {
+      if (tint) tint.canvas.hidden = true;
+      return;
+    }
+    if (document.hidden || video.readyState < 2 || stage.hasAttribute('data-wide')) return;
+    if (tint === undefined) {
+      const light = document.createElement('canvas');
+      light.className = 'film-light';
+      light.setAttribute('aria-hidden', 'true');
+      light.width = 3;
+      light.height = 2;
+      light.hidden = true;
+      tint = light.getContext('2d', {alpha: false});
+      if (tint) origin.closest('.home-hero').prepend(light);
+    }
+    if (!tint) return;
+    tint.globalAlpha = tint.canvas.hidden ? 1 : .42;
+    tint.drawImage(video, 0, 0, 3, 2);
+    tint.canvas.hidden = false;
+  }
 
   function paint() {
     frame = 0;
@@ -103,7 +107,7 @@
     const rect = player.getBoundingClientRect();
     const visible = Math.min(rect.bottom, innerHeight) - Math.max(0, rect.top);
     const inView = visible > 0 && visible >= rect.height * .08;
-    const auto = intention === 'auto' && !reduced.matches && !data?.saveData;
+    const auto = intention === 'auto' && automatic();
     if (!inView || document.hidden || (!auto && intention !== 'play')) video.pause();
     else if (video.paused) video.play().catch(syncLabel);
   }
@@ -117,6 +121,8 @@
   video.setAttribute('role', 'button');
   video.addEventListener('play', syncLabel);
   video.addEventListener('pause', syncLabel);
+  video.addEventListener('timeupdate', sample);
+  video.addEventListener('loadeddata', sample);
   video.addEventListener('click', toggle);
   video.addEventListener('keydown', event => {
     if (![' ', 'Enter'].includes(event.key)) return;
@@ -139,12 +145,16 @@
   // Восстанавливаем только разрешённое воспроизведение, сохраняя ручную паузу.
   video.addEventListener('canplay', playback);
   document.addEventListener('visibilitychange', playback);
+  function preferencesChanged() {
+    sample();
+    playback();
+  }
   reduced.addEventListener('change', () => {
     if (reduced.matches && intention === 'play') intention = 'auto';
     measure();
-    playback();
+    preferencesChanged();
   });
-  data?.addEventListener?.('change', playback);
+  data?.addEventListener?.('change', preferencesChanged);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(playback, {threshold: [0, .08]}).observe(player);
   } else {
@@ -171,15 +181,20 @@
   window.addEventListener('scroll', () => {
     if (geometry && !frame) frame = requestAnimationFrame(paint);
   }, {passive: true});
-  window.addEventListener('resize', () => {
-    measure();
-    playback();
-  }, {passive: true});
-  if ('ResizeObserver' in window) {
-    const sizes = new ResizeObserver(measure);
-    [layout, origin, header].forEach(el => sizes.observe(el));
+  // Смена размеров окна, шрифта и сетки может вызвать несколько уведомлений за кадр.
+  function scheduleMeasure() {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      measure();
+      playback();
+    });
   }
-  document.fonts?.ready.then(measure);
+  window.addEventListener('resize', scheduleMeasure, {passive: true});
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(scheduleMeasure);
+    [layout, origin, header].forEach(el => sizes.observe(el));
+  } else document.fonts?.ready.then(scheduleMeasure);
   measure();
   syncLabel();
 })();

@@ -348,7 +348,7 @@ def build_pages():
             for image in ('director', 'monitor', 'notebook'):
                 source = stamp(source, f'assets/home/{image}.webp')
             for image in ('code', 'lens', 'headphones', 'megaphone'):
-                source = stamp(source, f'assets/service-characters/{image}.webp')
+                source = stamp(source, f'assets/service-characters/{image}-264.webp')
         if path == ABOUT:
             for image in ('northern-lights', 'photographer'):
                 asset = f'assets/about-scenes/{image}.webp'
