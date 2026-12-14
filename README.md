@@ -29,7 +29,16 @@ git clone https://github.com/Imperil03/a1.git
 Set-Location a1
 ```
 
-Если копия уже есть, проверьте `git status -sb`, выполните `git fetch origin main` и сравните `git log --oneline --left-right HEAD...origin/main`. В чистой копии на `main` без собственных коммитов достаточно `git merge --ff-only origin/main`. Сохраните незавершённые изменения в других копиях и ветках.
+Если копия уже есть, проверьте `git status -sb`, выполните `git fetch origin main` и сравните `git log --oneline --left-right HEAD...origin/main`. Сохраните незавершённые изменения в других копиях и ветках.
+
+Если репозиторий клонировали только для одной рабочей ветки, `git fetch origin main` может обновить лишь `FETCH_HEAD`. Сравните `git rev-parse origin/main` с первым полем `git ls-remote origin refs/heads/main`. Если значения расходятся или локальной ссылки нет, получите её явно и повторите сравнение веток.
+
+```powershell
+git fetch origin refs/heads/main:refs/remotes/origin/main
+git log --oneline --left-right HEAD...origin/main
+```
+
+После сверки в чистой копии на `main` без собственных коммитов выполните `git merge --ff-only origin/main`.
 
 ## Сборка и проверка
 
@@ -59,7 +68,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 Адрес услуги совпадает с путём её JSON относительно `tools/services/` без расширения. На GitHub Pages это, например, `/a1/seo/`. Старые адреса четырёх услуг в `preview/` сохраняются как перенаправления. Параметры и якоря переносит [redirect.js](assets/js/redirect.js).
 
-В [tools/assembly.py](tools/assembly.py) список `SERVICE_LINKS` задаёт пункты компактного меню «Услуги» в обеих темах. Для возврата [полного каталога](tools/components/services-full.html.in) установите `FULL_SERVICE_MENU = True` и пересоберите сайт.
+В шапке три услуги, на главной четыре карточки. Комплексный маркетинг убран только из компактного меню. [Порядок работы с меню и сохранённым каталогом](docs/pages/service-template.md#меню-услуг) одинаков для обеих тем.
 
 - [tools/site.py](tools/site.py) — единая точка сборки. [tools/assembly.py](tools/assembly.py) отвечает за пути, данные и версии, [tools/service.py](tools/service.py) за разделы услуг. Новые JSON в [tools/services/](tools/services/) подхватываются автоматически.
 - [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. Для главной и страницы компании границы общих фрагментов в HTML отмечены комментариями. Ручные правки внутри границ сотрутся при сборке.
