@@ -1,8 +1,13 @@
-<details{opened}>
-  <summary>{heading}{plus}</summary>
-  <div class="sc-solution" id="task-solution-{number}">
+<details name="service-tasks">
+  <summary>
     <img src="{image}" width="380" height="380" alt="" loading="lazy" decoding="async">
-    <p>{copy}</p>
-    <a href="#{target}">{link} {arrow}</a>
+    <span>{heading}</span>
+    {plus}
+  </summary>
+  <div class="sc-solution" id="task-solution-{number}">
+    {parts}
+    <div class="task-links">
+      {links}
+    </div>
   </div>
 </details>

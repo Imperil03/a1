@@ -242,14 +242,20 @@ def evolution(section, heading_id, root):
 
 
 def tasks(section, heading_id, root):
+    initial = section.get('initial', 1)
+    if not 1 <= initial <= len(section['items']):
+        raise ValueError('Проверьте номер начальной задачи в tasks.initial')
     rows = []
-    for index, item in enumerate(section['items']):
-        rows.append(component('service-task', opened='' if index else ' open', number=index + 1,
-                              heading=esc(item['heading']), plus=selection.PLUS, image=media(root, item['image']),
-                              copy=esc(item['copy']), target=esc(item['target']), link=esc(item['link']),
-                              arrow=selection.ARROW))
+    for number, item in enumerate(section['items'], 1):
+        parts = [f'<div class="task-part"><h3>{esc(part["heading"])}</h3><p>{esc(part["copy"])}</p></div>'
+                 for part in item['parts']]
+        links = [f'<a href="#{esc(link["target"])}">{esc(link["label"])} {LINK_ARROW}</a>'
+                 for link in item['links']]
+        rows.append(component('service-task', number=number, heading=esc(item['heading']),
+                              plus=selection.PLUS, image=media(root, item['image']),
+                              parts='\n'.join(parts), links='\n'.join(links)))
     return (selection.heading(section, heading_id) + '\n'
-            + f'<div class="sc-needs task-picker" data-needs aria-labelledby="{heading_id}">\n'
+            + f'<div class="sc-needs task-picker" data-needs data-initial-tab="{initial}" aria-labelledby="{heading_id}">\n'
             + selection.lines(rows) + '\n</div>')
 
 

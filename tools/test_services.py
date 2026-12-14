@@ -512,10 +512,6 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('class="landing-view '), 4)
         self.assertEqual(source.count('class="sample-before"'), 4)
         self.assertEqual(source.count('class="sample-after"'), 4)
-        self.assertEqual(len(spec['tasks']['items']), 6)
-        for task in spec['tasks']['items']:
-            self.assertIn(task['target'], page.ids)
-            self.assertIn(BASE + ADVERTISING + '#' + task['target'], page.links)
         assessment = spec['assessment']
         self.assertEqual(len(assessment['criteria']['items']), 7)
         self.assertEqual(len(assessment['outcomes']['items']), 5)
@@ -535,6 +531,35 @@ class ServiceTests(TestCase):
             self.assertIn(BASE + ADVERTISING_URL + '#' + anchor, Page(HOME, full).anchors)
             self.assertIn(anchor, page.ids)
             self.assertIn(BASE + PRICES_URL + '#price-' + anchor, page.links)
+
+    def test_advertising_tasks(self):
+        spec = deepcopy(dict(services())[ADVERTISING])
+        section = spec['tasks']
+        source = read(ADVERTISING)
+        page = Page(ADVERTISING, source)
+        block = source.split('data-source-section="service-tasks-title"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(section['initial'], 2)
+        self.assertIn('data-initial-tab="2"', block)
+        self.assertEqual(len(section['items']), 6)
+        self.assertEqual(block.count('<details name="service-tasks">'), 6)
+        self.assertNotIn(' open>', block)
+        self.assertEqual(block.count('class="task-part"'), 12)
+        self.assertEqual(block.count('<a href="#'), 8)
+        for task, row in zip(section['items'], block.split('<details name="service-tasks">')[1:], strict=True):
+            summary, answer = row.split('</summary>', 1)
+            self.assertIn(escape(task['heading']), summary)
+            self.assertIn(task['image'], summary)
+            self.assertEqual(len(task['parts']), 2)
+            for part in task['parts']:
+                self.assertIn(f'<h3>{escape(part["heading"])}</h3><p>{escape(part["copy"])}</p>', answer)
+            for link in task['links']:
+                target = link['target']
+                self.assertIn(f'<a href="#{target}">{escape(link["label"])} ', answer)
+                self.assertIn(target, page.ids)
+                self.assertIn(BASE + ADVERTISING + '#' + target, page.links)
+        section['initial'] = 7
+        with self.assertRaisesRegex(ValueError, 'tasks.initial'):
+            build_service(ADVERTISING, spec)
 
     def test_advertising_evolution(self):
         section = dict(services())[ADVERTISING]['evolution']

@@ -10,19 +10,34 @@
     list.setAttribute('role', 'tablist');
     list.setAttribute('aria-orientation', 'vertical');
     list.setAttribute('aria-labelledby', container.getAttribute('aria-labelledby'));
-    let selected = 0;
+    const openOnMobile = folds.some(fold => fold.open);
+    let selected = Number(container.dataset.initialTab || 1) - 1;
     const tabs = folds.map((fold, i) => {
       const tab = document.createElement('button');
       tab.type = 'button';
       tab.id = panels[i].id + '-tab';
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', panels[i].id);
-      tab.textContent = fold.querySelector('summary').textContent;
+      const summary = fold.querySelector('summary');
+      const image = summary.querySelector('img');
+      if (image) tab.append(image.cloneNode());
+      tab.append(summary.textContent.trim());
       tab.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
       list.append(tab);
       tab.addEventListener('click', () => select(i));
       fold.addEventListener('toggle', () => {
-        if (!wide.matches && fold.open) selected = i;
+        if (wide.matches || !fold.open) return;
+        selected = i;
+        if (!fold.hasAttribute('name')) return;
+        // При закрытии предыдущего ответа выбранный заголовок может уйти под меню.
+        requestAnimationFrame(() => {
+          if (wide.matches || !fold.open) return;
+          const bounds = fold.getBoundingClientRect();
+          const menu = document.querySelector('[data-section-index]');
+          if (bounds.top < (menu?.offsetHeight || 0) || bounds.bottom > innerHeight) {
+            fold.scrollIntoView({block: 'start', behavior: 'instant'});
+          }
+        });
       });
       return tab;
     });
@@ -34,6 +49,7 @@
         tab.tabIndex = current ? 0 : -1;
         tab.setAttribute('aria-selected', String(current));
         panels[i].setAttribute('aria-hidden', String(!current));
+        panels[i].inert = !current;
         panels[i].tabIndex = current ? 0 : -1;
       });
     }
@@ -63,9 +79,9 @@
         if (hadFocus) tabs[selected].focus({preventScroll: true});
       } else if (list.isConnected) {
         panels.forEach((panel, i) => {
-          for (const attr of ['role','aria-labelledby','aria-hidden','tabindex']) panel.removeAttribute(attr);
+          for (const attr of ['role','aria-labelledby','aria-hidden','tabindex','inert']) panel.removeAttribute(attr);
           folds[i].append(panel);
-          folds[i].open = i === selected;
+          folds[i].open = openOnMobile && i === selected;
         });
         container.replaceChildren(...folds);
         if (hadFocus) folds[selected].querySelector('summary').focus({preventScroll: true});

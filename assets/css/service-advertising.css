@@ -236,21 +236,81 @@
 .direct-work > summary:is(:hover,:focus-visible), .direct-work[open] > summary {
   color: var(--sc-accent);
 }
-/* Шесть ситуаций. Полный ответ и переход к нужному разделу в одном месте. */
-.task-picker .sc-solution {
-  position: relative;
-  background: var(--surface-canvas);
-  padding: clamp(24px, 3.3 * var(--layout-vw), 66px);
-  border-radius: 16px;
-  align-self: stretch;
-  justify-items: start;
-  gap: var(--sc-panel-gap);
+/* Задачи. Все варианты занимают одну ячейку, чтобы ответ менялся без сдвига списка. */
+.task-picker {
+  --task-art: clamp(48px, 4.4 * var(--layout-vw), 78px);
+  --task-pad: clamp(24px, 2.75 * var(--layout-vw), 54px);
+  --task-gap: clamp(20px, 1.6 * var(--layout-vw), 36px);
 }
-.task-picker .sc-solution img {
-  width: clamp(124px, 11 * var(--layout-vw), 202px);
+.service-tasks .task-picker:has([role="tablist"]) {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: 0 clamp(32px, 4 * var(--layout-vw), 80px);
+}
+.task-picker [role="tablist"] {
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-self: stretch;
+}
+/* В единой группе положение строк меняется сразу. Плавно появляется сам ответ. */
+.service-tasks .task-picker details::details-content { transition: none; }
+.service-tasks .task-picker [role="tab"],
+.service-tasks .task-picker summary {
+  display: grid;
+  grid-template-columns: var(--task-art) minmax(0, 1fr) 1.1em;
+  gap: clamp(12px, 1.25 * var(--layout-vw), 26px);
+  padding-block: clamp(9px, .88 * var(--layout-vw), 16px);
+  font-size: clamp(21px, 1.56 * var(--layout-vw), 30px);
+  line-height: 1.22;
+  letter-spacing: -.024em;
+  cursor: pointer;
+}
+.task-picker img {
+  width: 100%;
   height: auto;
-  margin: -.65em 0 0 -.6em;
-  filter: drop-shadow(0 .44em .48em rgb(47 15 42 / 11%));
+  filter: drop-shadow(0 3px 3px rgb(41 9 51 / 8%));
+}
+.service-tasks .task-picker :is([role="tab"], summary) > svg {
+  width: 1.1em;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.service-tasks .task-picker [role="tab"][aria-selected="false"] svg { color: var(--surface-icon); }
+.service-tasks .task-picker [role="tab"][aria-selected="false"]:hover { color: #743861; }
+.service-tasks .task-picker [aria-selected="true"] svg { stroke-width: 2; transform: translateX(-1px); }
+.service-tasks .task-picker .sc-solution {
+  min-width: 0;
+  align-self: stretch;
+  padding: var(--task-pad);
+  border-radius: 16px;
+  background: var(--surface-panel);
+  gap: var(--task-gap);
+}
+.task-picker .task-part + .task-part {
+  border-top: 1px solid var(--surface-line);
+  padding-top: var(--task-gap);
+}
+.task-picker .task-part h3 {
+  font-size: clamp(22px, 1.78 * var(--layout-vw), 35px);
+  font-weight: 570;
+  letter-spacing: -.027em;
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+.task-picker .task-part p {
+  margin-top: .55em;
+  font-size: clamp(17px, 1.21 * var(--layout-vw), 22px);
+  letter-spacing: normal;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+.task-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.55em;
 }
 .task-picker .sc-solution a, .channel-copy a {
   display: inline-flex;
@@ -261,9 +321,24 @@
   font-size: var(--type-card-copy);
   color: var(--sc-accent);
 }
-.task-picker a svg { transform: rotate(90deg); }
-.task-picker a[href="#audit-direct"] svg { transform: rotate(-90deg); }
+.task-picker .task-links a { gap: .38em; font-weight: 560; }
+.task-links svg { flex: none; width: 1em; height: 1em; }
 .task-picker a:is(:focus-visible,:hover), .channel-copy a:is(:hover,:focus-visible) { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .task-picker [role="tab"] img { transition: transform .32s ease-out; }
+  .task-picker [aria-selected="true"] img { transform: rotate(-7deg) scale(1.08); }
+}
+@media (max-width: 960px) {
+  .task-picker { --task-pad: 22px; --task-gap: 18px; }
+  .service-tasks .task-picker summary { min-height: 78px; -webkit-tap-highlight-color: transparent; }
+  .task-picker .sc-solution { margin-bottom: 14px; }
+}
+@media (max-width: 600px) {
+  .task-picker { --task-art: 39px; --task-pad: 19px; --task-gap: 15px; }
+  .service-tasks .task-picker summary { min-height: 74px; padding-block: 14px; gap: 10px; font-size: 18px; }
+  .task-picker .task-part h3 { font-size: 20px; }
+  .task-picker .task-part p { font-size: 16px; }
+}
 .service-content .service-steps details { scroll-margin-top: var(--service-anchor-gap); }
 
 
@@ -675,8 +750,6 @@
   .channel-when { grid-column: 1 / -1; margin-top: .25em; }
   .service-content .service-channels summary > svg:last-child { grid-row: 1; }
   .channel-copy { margin-inline-start: 0; }
-  .task-picker .sc-solution img { width: 108px; }
-  .task-picker .sc-solution { gap: 14px; margin-bottom: 20px; }
 }
 @media (max-width:410px) {
   .service-quality__copy li { grid-template-columns: 1fr; }
