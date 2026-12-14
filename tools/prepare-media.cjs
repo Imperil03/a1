@@ -51,7 +51,20 @@ async function logo(name) {
   }
 }
 
+async function filmstrip() {
+  const dir = path.join(assets, 'case-previews');
+  const {filmstrip: projects} = require('./components/case-gallery.json');
+  for (const name of projects) {
+    const source = path.join(dir, name + '.webp');
+    for (const width of [480, 800]) {
+      await sharp(source).resize({width}).webp({quality: 84, effort: 6})
+        .toFile(path.join(dir, name + '-' + width + '.webp'));
+    }
+  }
+}
+
 async function main() {
+  if (process.argv.includes('--filmstrip-only')) return filmstrip();
   // В карточке на главной персонаж занимает не более 116 CSS-пикселей.
   // Полноразмерные иллюстрации остаются у первого экрана услуг.
   const characters = path.join(assets, 'service-characters');
@@ -63,6 +76,7 @@ async function main() {
   }
   if (process.argv.includes('--characters-only')) return;
 
+  await filmstrip();
   await logo('lockup');
   await logo('mark');
   const dir = path.join(assets, 'project-led');

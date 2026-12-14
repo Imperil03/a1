@@ -91,12 +91,14 @@ python -m http.server 4173 --bind 127.0.0.1
 - [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. На главной и странице компании сборщик заменяет фрагменты между комментариями `shared:…` и `/shared:…`, а также `team:begin` и `team:end`, `reviews:begin` и `reviews:end`. Ручные правки внутри этих границ сотрутся.
 - [offices.json](tools/components/offices.json) — общие контакты для обеих тем. Из него [office_data()](tools/assembly.py) получает адреса, телефон, почту и ссылки на MAX и Telegram. Основной канал для заявки — MAX Эдуарда Буторина. [contact.json](tools/components/contact.json) задаёт текст для каждого варианта блока обсуждения. Изменение текста одной кнопки не требует замены адреса мессенджера.
 - [tools/team.json](tools/team.json) и [tools/reviews.json](tools/reviews.json) — сотрудники, профили, площадки и отзывы. Вывод формируют `tools/team.py` и `tools/reviews.py`. Пересобирайте всё через `tools/site.py`. Логотипы и сертификаты берутся из `tools/components/proof.json`.
-- В [assets/css/](assets/css/) общие переменные и сетка находятся в `base.css`. Главная и услуги используют один [шаблон «Наши кейсы»](tools/components/cases.html.in) и `showcase.css`. Стили обложек в `project-cover.css` общие также для каталога и страниц проектов.
+- В [assets/css/](assets/css/) общие переменные и сетка находятся в `base.css`. Главная и услуги используют один [шаблон «Наши кейсы»](tools/components/cases.html.in) и `showcase.css`. На главной [киноленту](tools/case_gallery.py) оформляют `case-gallery.css` и `case-filmstrip.css`. В услугах, каталоге и на страницах проектов за обложки отвечает `project-cover.css`.
 - Общие стили и сценарии услуг находятся в `service.css` и `service.js`. По составу разделов сборщик добавляет нужные модули. Правила описаны в [шаблоне услуг](docs/pages/service-template.md).
 - [tools/prototype.py](tools/prototype.py) обслуживает прежнюю тему и её навигацию. `prototype/index.html` и `preview/hero/` ведут к главной, `preview/process/` — к `#process`, `prototype/company/about/` и `preview/company/about/` — к `about_us/`, а `prototype/company/careers/` — к [вакансиям](careers/). Сами перенаправления собирает [tools/site.py](tools/site.py).
 - [docs/](docs/) — инструкции, согласованные решения и брифы для будущих страниц. Для городских версий действует [SEO-архитектура](docs/seo-architecture.md).
 
 ## Изображения и видео
+
+В [киноленте главной](docs/pages/cases.md#кинолента-на-главной) браузер выбирает постер шириной 480, 800 или 1280 px. После замены оригиналов в `assets/case-previews/` запустите `node tools/prepare-media.cjs --filmstrip-only` и `python -B tools/site.py`.
 
 Шапка подбирает версию логотипа по ширине окна и плотности экрана. Исходники `assets/a1-test-mark.svg` и `assets/a1-test-lockup.svg` остаются для сильного увеличения. У составных обложек в `assets/project-led/` исходный передний план имеет размер 1080 × 720. Для маленьких карточек браузер может выбрать копию шириной 270 px. Фоны сохраняют исходную геометрию.
 

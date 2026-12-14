@@ -9,7 +9,7 @@ import re
 
 import blog
 import cases
-import case_previews
+import case_gallery
 from assembly import (ABOUT, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL, CONTACTS, CONTACTS_URL,
                       HOME, PRICES, REVIEWS, REVIEWS_URL, ROOT, data, read, services)
 
@@ -17,10 +17,10 @@ BASE = 'https://imperil03.github.io/a1/'
 SERVICES = dict(services())
 CASE_DETAILS = {page for page, _, _ in cases.detail_pages()}
 DESIGNED = {HOME, ABOUT, CAREERS, CASES, CONTACTS, PRICES, REVIEWS, *SERVICES, cases.DEMO_PAGE,
-            *CASE_DETAILS, *case_previews.PAGES, *blog.pages()}
+            *CASE_DETAILS, *case_gallery.PREVIEWS, *blog.pages()}
 FOLDERS = {'assets', 'prototype', 'preview', 'about_us', 'prices', CASES_URL, CONTACTS_URL,
            CAREERS_URL, BLOG_URL, REVIEWS_URL, *(path.split('/')[0] for path in SERVICES)}
-FOLDERS.update(page.split('/')[0] for page in case_previews.PAGES)
+FOLDERS.update(page.split('/')[0] for page in case_gallery.PREVIEWS)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}

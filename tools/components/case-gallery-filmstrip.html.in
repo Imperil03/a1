@@ -1,4 +1,4 @@
-<div class="case-preview">
+<div class="case-gallery{title_style}">
   <div class="panels" style="--total:{count}">
     {stories}
   </div>

@@ -15,7 +15,8 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=86b1281073">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/home.css?v=c1f5edf5ec">
-    <link rel="stylesheet" href="../assets/css/case-preview.css?v=6ecdca25fa">
+    <link rel="stylesheet" href="../assets/css/case-gallery.css?v=0f8f7b60a8">
+    <link rel="stylesheet" href="../assets/css/case-screens.css?v=512dd8055e">
     <link rel="stylesheet" href="../assets/css/proof.css?v=59a8d98fce">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
@@ -26,7 +27,8 @@
     <script defer src="../assets/js/anchor-scroll.js?v=05da29e262"></script>
     <script defer src="../assets/js/heading-reveal.js?v=60763d2d19"></script>
     <script defer src="../assets/js/home.js?v=e7e184022d"></script>
-    <script defer src="../assets/js/case-preview.js?v=0109df60cb"></script>
+    <script defer src="../assets/js/case-gallery.js?v=badfe51e52"></script>
+    <script defer src="../assets/js/case-screens.js?v=5dfd7647fb"></script>
     <script defer src="../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/home-journey.js?v=477d9a5de1"></script>
@@ -164,14 +166,14 @@
            </header>
            <a class="case-more" href="../cases/">Смотреть все кейсы<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
            <div class="case-grid">
-             <div class="case-preview presentation">
+             <div class="case-gallery presentation">
                <div class="spread" aria-live="polite">
                  <a id="story-market" href="../cases/demo/" data-key="market" class="device-story">
                    <div class="location" aria-hidden="true">
                      <img alt="" class="set" width="1672" height="941" loading="lazy" decoding="async" src="../assets/case-previews/set-market.webp?v=8919a6a1af">
                      <div class="glass" style="left:19.08%;top:18.07%;width:61.24%;height:61.21%">
                        <span class="scene" aria-hidden="true">
-                         <img src="../assets/case-previews/site-market.webp?v=71b42b0f1e" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                         <img src="../assets/case-previews/site-market.webp?v=71b42b0f1e" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
                          <video data-case-video-src="../assets/case-previews/site-market.mp4?v=b4e12525dc" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                        </span>
                      </div>
@@ -189,7 +191,7 @@
                      <img alt="" class="set" width="1672" height="941" loading="lazy" decoding="async" src="../assets/case-previews/set-ski.webp?v=50cf93bc19">
                      <div class="glass" style="left:19.56%;top:18.28%;width:60.83%;height:60.79%">
                        <span class="scene" aria-hidden="true">
-                         <img src="../assets/case-previews/site-ski.webp?v=f38ce623bb" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                         <img src="../assets/case-previews/site-ski.webp?v=f38ce623bb" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
                          <video data-case-video-src="../assets/case-previews/site-ski.mp4?v=8d9aeb6123" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                        </span>
                      </div>
@@ -207,7 +209,7 @@
                      <img alt="" class="set" width="1672" height="941" loading="lazy" decoding="async" src="../assets/case-previews/set-helix.webp?v=5661921c74">
                      <div class="glass" style="left:19.2%;top:17.53%;width:61.48%;height:61.42%">
                        <span class="scene" aria-hidden="true">
-                         <img src="../assets/case-previews/site-helix.webp?v=23264d1947" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                         <img src="../assets/case-previews/site-helix.webp?v=23264d1947" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
                          <video data-case-video-src="../assets/case-previews/site-helix.mp4?v=89cd0be9fd" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                        </span>
                      </div>
@@ -225,7 +227,7 @@
                      <img alt="" class="set" width="1672" height="941" loading="lazy" decoding="async" src="../assets/case-previews/set-apparelboats.webp?v=15060004b9">
                      <div class="glass" style="left:19.02%;top:17.85%;width:61.78%;height:62.27%">
                        <span class="scene" aria-hidden="true">
-                         <img src="../assets/case-previews/site-apparelboats.webp?v=0a891389c5" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                         <img src="../assets/case-previews/site-apparelboats.webp?v=0a891389c5" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
                          <video data-case-video-src="../assets/case-previews/site-apparelboats.mp4?v=1cf1defed8" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                        </span>
                      </div>
@@ -243,7 +245,7 @@
                      <img alt="" class="set" width="1672" height="941" loading="lazy" decoding="async" src="../assets/case-previews/set-kozha.webp?v=77a2a63c51">
                      <div class="glass" style="left:19.38%;top:17.22%;width:61.24%;height:61.64%">
                        <span class="scene" aria-hidden="true">
-                         <img src="../assets/case-previews/site-kozha.webp?v=83d8054773" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                         <img src="../assets/case-previews/site-kozha.webp?v=83d8054773" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
                          <video data-case-video-src="../assets/case-previews/site-kozha.mp4?v=28e531bc50" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                        </span>
                      </div>
@@ -260,11 +262,11 @@
                <div class="navigation" hidden>
                  <button type="button" class="prior" aria-label="Предыдущий проект"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
                  <div class="chapters" role="group" aria-label="Выбрать проект">
-                   <button type="button" aria-label="Сургутнефтегаз Маркет" aria-controls="story-market"><img src="../assets/case-previews/market.webp?v=8315a9c7e0" alt="" width="160" height="90" loading="lazy"><span>Сургутнефтегаз Маркет</span></button>
-                   <button type="button" aria-label="Горнолыжный комплекс «Каменный мыс»" aria-controls="story-ski"><img src="../assets/case-previews/ski.webp?v=aee6f46908" alt="" width="160" height="90" loading="lazy"><span>Каменный мыс</span></button>
-                   <button type="button" aria-label="Лабораторная служба «Хеликс»" aria-controls="story-helix"><img src="../assets/case-previews/helix.webp?v=e2b0a55e6a" alt="" width="160" height="90" loading="lazy"><span>Хеликс</span></button>
-                   <button type="button" aria-label="ApparelBoats — производитель катеров" aria-controls="story-apparelboats"><img src="../assets/case-previews/apparelboats.webp?v=49f1310040" alt="" width="160" height="90" loading="lazy"><span>ApparelBoats</span></button>
-                   <button type="button" aria-label="Клиника косметологии «Кожа»" aria-controls="story-kozha"><img src="../assets/case-previews/kozha.webp?v=53a292d4e2" alt="" width="160" height="90" loading="lazy"><span>Кожа</span></button>
+                   <button type="button" aria-label="Сургутнефтегаз Маркет" aria-controls="story-market"><img src="../assets/case-previews/market-480.webp?v=30569d15b8" alt="" width="160" height="90" loading="lazy"><span>Сургутнефтегаз Маркет</span></button>
+                   <button type="button" aria-label="Горнолыжный комплекс «Каменный мыс»" aria-controls="story-ski"><img src="../assets/case-previews/ski-480.webp?v=0ffbdd2822" alt="" width="160" height="90" loading="lazy"><span>Каменный мыс</span></button>
+                   <button type="button" aria-label="Лабораторная служба «Хеликс»" aria-controls="story-helix"><img src="../assets/case-previews/helix-480.webp?v=c384a6da76" alt="" width="160" height="90" loading="lazy"><span>Хеликс</span></button>
+                   <button type="button" aria-label="ApparelBoats — производитель катеров" aria-controls="story-apparelboats"><img src="../assets/case-previews/apparelboats-480.webp?v=45ffe26943" alt="" width="160" height="90" loading="lazy"><span>ApparelBoats</span></button>
+                   <button type="button" aria-label="Клиника косметологии «Кожа»" aria-controls="story-kozha"><img src="../assets/case-previews/kozha-480.webp?v=50001726b3" alt="" width="160" height="90" loading="lazy"><span>Кожа</span></button>
                  </div>
                  <button type="button" class="after" aria-label="Следующий проект"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
                </div>

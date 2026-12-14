@@ -1,4 +1,4 @@
-<a id="story-{key}" href="{href}" data-key="{key}" class="device-story">
+<a id="story-{key}" href="{href}"{target} data-key="{key}" class="device-story">
   <div class="location" aria-hidden="true">
     <img alt="" class="set" width="1672" height="941" loading="lazy" decoding="async" src="{background}">
     <div class="glass" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%">

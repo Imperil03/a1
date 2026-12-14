@@ -1,0 +1,308 @@
+/* Внутри проекта. Для каждого проекта у ноутбука своё окружение и отдельная запись интерфейса. */
+@media (scripting: none) {
+  .presentation .device-story {
+    row-gap: 20px;
+  }
+}
+.spread {
+  display: grid;
+  gap: var(--section-heading-gap);
+}
+.presentation {
+  --device-gap: clamp(32px, 4 * var(--layout-vw), 76px);
+}
+.device-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62.3%;
+  gap: var(--device-gap);
+  align-items: center;
+}
+.device-story .location {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1672/941;
+  border-radius: clamp(14px, 1.35vw, 25px);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.location .set {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.location .glass {
+  position: absolute;
+  border-radius: 1.35% / 2.39%;
+  overflow: hidden;
+}
+.location .glass .scene :is(img, video) {
+  object-fit: fill;
+}
+.story-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(19px, 2.3 * var(--layout-vw), 40px);
+  padding-block: 12px;
+}
+.story-copy h3 {
+  font-size: clamp(36px, 3.72 * var(--layout-vw), 70px);
+  font-weight: 540;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.story-copy p {
+  color: var(--text-body);
+  font-weight: 450;
+  font-size: var(--type-copy);
+  line-height: 1.53;
+  max-width: 38ch;
+  margin: clamp(17px, 1.7vw, 29px) 0 0;
+  text-wrap: pretty;
+}
+.story-copy .outcome {
+  margin-top: clamp(18px, 1.8vw, 32px);
+}
+.story-copy .outcome span {
+  max-width: 16ch;
+}
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-size: var(--type-copy);
+  font-weight: 560;
+  color: var(--case-orange);
+  width: max-content;
+}
+.detail-link svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.device-story:is(:hover, :focus-visible) .detail-link {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.presentation .navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 56px);
+  margin-top: clamp(32px, 3.16 * var(--layout-vw), 56px);
+}
+.navigation :is(.prior, .after) {
+  flex: none;
+  width: clamp(52px, 4vw, 70px);
+  height: auto;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 50%;
+  border: 1px solid var(--surface-line);
+  padding: 0;
+  background: transparent;
+  transition:
+    background-color 0.23s,
+    color 0.23s;
+}
+.navigation :is(.prior, .after):is(:hover, :focus-visible) {
+  background: var(--action);
+  border-color: var(--action);
+  color: #fff;
+}
+.navigation .prior svg {
+  transform: rotate(180deg);
+}
+.chapters {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.75 * var(--layout-vw), 32px);
+}
+.chapters button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--surface-line);
+  background: none;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: clamp(15px, 1.08 * var(--layout-vw), 20px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  padding: 16px 0;
+  position: relative;
+}
+.chapters button::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--action);
+  transition: transform 0.33s var(--case-ease);
+}
+.chapters button[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+.chapters button[aria-pressed="true"],
+.chapters button:hover {
+  color: var(--case-orange);
+}
+.chapters img {
+  width: clamp(50px, 4.65vw, 81px);
+  height: auto;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 7px;
+}
+.chapters button:not([aria-pressed="true"]) img {
+  opacity: 0.76;
+}
+@media (min-width: 940px) and (max-width: 1280px) {
+  .device-story {
+    grid-template-columns: minmax(0, 1fr) 58%;
+    gap: 3vw;
+    min-height: 364px;
+  }
+  .story-copy h3 {
+    font-size: clamp(33px, 3.5vw, 44px);
+  }
+  .story-copy p {
+    font-size: 17px;
+    line-height: 1.44;
+  }
+  .story-copy .outcome {
+    margin-top: 17px;
+  }
+  .story-copy .outcome strong {
+    font-size: 36px;
+  }
+  .story-copy .outcome span {
+    font-size: 17px;
+  }
+  .story-copy {
+    padding: 0;
+    gap: 19px;
+  }
+  .chapters button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+@media (max-width: 939px) {
+  .cases-section[data-view="screens"] .case-grid {
+    container-type: inline-size;
+  }
+  .presentation {
+    position: relative;
+  }
+  .device-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(82px + min(9cqw, 49px));
+  }
+  .device-story .location {
+    grid-area: 1/1;
+  }
+  .chapters button {
+    min-height: 45px;
+  }
+  .story-copy {
+    grid-area: 2/1;
+    gap: 16px;
+    padding-block: 0;
+  }
+  .story-copy h3 {
+    font-size: clamp(30px, 6vw, 50px);
+  }
+  .story-copy p {
+    max-width: 57ch;
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .story-copy .outcome {
+    margin-top: 15px;
+  }
+  .presentation .navigation {
+    position: absolute;
+    top: calc(56.28cqw + 11px);
+    inset-inline: 0;
+    margin-top: 0;
+    gap: 16px;
+    z-index: 1;
+  }
+  .chapters span {
+    display: none;
+  }
+  .chapters {
+    gap: 7px;
+  }
+  .chapters button {
+    padding: 9px 0;
+    border-top: 0;
+  }
+  .chapters button::before {
+    top: auto;
+    bottom: 0;
+  }
+  .chapters img {
+    width: 100%;
+    height: min(9cqw, 49px);
+    min-height: 32px;
+    object-fit: cover;
+  }
+  .navigation :is(.after, .prior) {
+    width: 45px;
+  }
+  .navigation svg {
+    width: 23px;
+  }
+}
+@media (max-width: 460px) {
+  .presentation .navigation {
+    gap: 10px;
+  }
+  .chapters {
+    gap: 5px;
+  }
+  .chapters img {
+    height: 38px;
+  }
+  .story-copy h3 {
+    font-size: clamp(27px, 7.4vw, 33px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-copy > div {
+    animation: story-come 0.47s var(--case-ease);
+  }
+  .device-story .location {
+    animation: device-come 0.59s var(--case-ease);
+  }
+  @keyframes device-come {
+    from {
+      clip-path: inset(0 0 0 8% round 18px);
+      opacity: 0.5;
+    }
+    to {
+      clip-path: inset(0 round 18px);
+      opacity: 1;
+    }
+  }
+}

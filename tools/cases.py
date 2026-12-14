@@ -6,7 +6,7 @@ import re
 from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW, ROOT,
                       MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, service_link, version)
 
-# Подборки на главной и в услугах сохраняют согласованный объём.
+# Сетка на страницах услуг сохраняет согласованный объём. У главной своя кинолента.
 FEATURED_LIMIT = 6
 DEMO_URL = CASES_URL + 'demo/'
 DEMO_PAGE = DEMO_URL + 'index.html'
@@ -28,6 +28,9 @@ def destination(project, page):
         return prefix(page) + DEMO_URL, ''
     if project.get('url'):
         return escape(project['url']), ' rel="noopener" target="_blank"'
+    if 'id' not in project:
+        # Проекты только из шоурила пока не имеют отдельных страниц в каталоге.
+        return prefix(page) + CASES_URL, ''
     return prefix(page) + detail_url(project), ''
 
 

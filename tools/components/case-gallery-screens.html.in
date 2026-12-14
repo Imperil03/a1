@@ -1,4 +1,4 @@
-<div class="case-preview presentation">
+<div class="case-gallery presentation">
   <div class="spread" aria-live="polite">
     {stories}
   </div>

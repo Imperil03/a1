@@ -9,7 +9,7 @@ import blog
 import careers
 import cases
 import case_demo
-import case_previews
+import case_gallery
 import prices
 import prototype
 import reviews
@@ -31,8 +31,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     root = prefix(page)
     is_case = page.startswith(CASES_URL)
     is_service = service_groups is not None
-    preview = page in case_previews.PAGES
-    is_home = page == HOME or preview
+    is_home = page in case_gallery.VIEWS
     showcase = is_home or is_service
     css = ['base']
     js = ['navigation', 'anchor-scroll', 'heading-reveal']
@@ -42,14 +41,13 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     if page == PRICES:
         css.append('prices')
         js.append('prices')
-    if (showcase and not preview) or is_case:
+    if is_service or is_case:
         css.append('project-cover')
     # Сначала шоурил занимает своё место. Только затем измеряем близость кейсов.
     if is_home:
-        js.append('home')
-    if preview:
-        js.append('case-preview')
-    elif showcase or page == CASES or case_video:
+        gallery = 'case-' + case_gallery.VIEWS[page]
+        js += ['home', 'case-gallery', gallery]
+    elif is_service or page == CASES or case_video:
         js.append('home-cases')
     if showcase:
         css.append('showcase')
@@ -59,10 +57,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
         css.append('team')
         js.append('team-entrance')
     if is_home:
-        css += ['home']
+        css += ['home', 'case-gallery', gallery]
         js += ['home-journey', 'home-process']
-        if preview:
-            css.append('case-preview')
     if is_service:
         # Парные модули подключаем целиком. Отдельные ресурсы зависят от состава разделов.
         modules = sorted(service_groups - {'offers'})
@@ -76,7 +72,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     elif page == CAREERS:
         css += ['team', 'careers']
         js += ['team-entrance', 'galleries', 'careers']
-    elif page in PAGES or preview:
+    elif page in PAGES or is_home:
         css.append('proof')
         js.append('marquee')
     if page == ABOUT:
@@ -154,6 +150,8 @@ def messenger_icons(root):
 
 
 def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
+    if name == 'cases' and page in case_gallery.VIEWS:
+        return case_gallery.section(page)
     root = prefix(page)
     dev = '' if page == DEVELOPMENT else root + DEVELOPMENT_URL
     seo = '' if page == SEO else root + SEO_URL
@@ -374,10 +372,10 @@ def build_pages():
             source = insert(source, name, proof_list(path, name))
         source = team.assemble(teams[path], team_info['people'], source)
         result[path] = reviews.assemble(source, ratings[path], review_info)
-    for path in case_previews.PAGES:
-        source = case_previews.rebase(result[HOME], path)
+    for path in case_gallery.PREVIEWS:
+        source = case_gallery.rebase(result[HOME], path)
         source = insert(source, 'assets', styles_and_scripts(path))
-        result[path] = insert(source, 'cases', case_previews.section(path))
+        result[path] = insert(source, 'cases', layout(path, 'cases'))
     result[CASES] = cases.render_catalog(styles_and_scripts(CASES),
                                          {name: layout(CASES, name) for name in COMMON})
     result[cases.DEMO_PAGE] = case_demo.render(

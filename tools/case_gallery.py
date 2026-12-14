@@ -1,11 +1,12 @@
-"""Тестовые главные. Варианты подменяют только общую подборку кейсов."""
+"""Кинолента главной и две страницы сравнения на общих данных шоурила."""
 from html import escape
 import re
 
-from assembly import CASES_URL, LINK_ARROW, component, data, prefix, version
-from cases import DEMO_URL
+import cases
+from assembly import CASES_URL, HOME, LINK_ARROW, component, data, prefix, version
 
-PAGES = {'test1/index.html': 'filmstrip', 'test2/index.html': 'screens'}
+PREVIEWS = {'test1/index.html': 'filmstrip', 'test2/index.html': 'screens'}
+VIEWS = {HOME: 'filmstrip', **PREVIEWS}
 FORWARD = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>'
 
 
@@ -17,8 +18,8 @@ def rebase(source, page):
 
 
 def section(page):
-    variant = PAGES[page]
-    spec = data('components/cases-preview')
+    variant = VIEWS[page]
+    spec = data('components/case-gallery')
     catalog = {p['id']: p for p in data('components/cases')['projects']}
     root = prefix(page)
     links, labels = [], []
@@ -28,7 +29,16 @@ def section(page):
         return f'{root}{path}?v={version(path)}'
 
     def scene(key):
-        return component('case-preview-video', poster=asset(key + '.webp'), movie=asset(key + '.mp4'))
+        poster = asset(key + '.webp')
+        responsive = ''
+        if variant == 'filmstrip':
+            # Даже узкая панель может раскрыться до ширины кадра без второго запроса.
+            sources = [f'{asset(f"{key}-{w}.webp")} {w}w' for w in (480, 800)]
+            sources.append(f'{poster} 1280w')
+            sizes = ('(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, '
+                     '(min-width: 1932px) 990px, 51.26vw')
+            responsive = f' srcset="{", ".join(sources)}" sizes="{sizes}"'
+        return component('case-gallery-video', poster=poster, movie=asset(key + '.mp4'), responsive=responsive)
 
     for slug in spec[variant]:
         info = {**catalog.get(slug, {}), **spec['projects'][slug]}
@@ -38,26 +48,27 @@ def section(page):
         if info.get('result'):
             outcome = (f'<div class="outcome"><strong>{escape(info["result"])}</strong>'
                        f'<span>{escape(info["caption"])}</span></div>')
-        common = dict(key=slug, href=root + DEMO_URL, title=title, short=short, arrow=LINK_ARROW)
+        href, target = cases.destination(info, page)
+        common = dict(key=slug, href=href, target=target, title=title, short=short, arrow=LINK_ARROW)
         if variant == 'filmstrip':
-            active = ' open' if slug == 'helix' else ''
+            active = ' open' if slug == spec['initial'] else ''
             if not outcome:
                 outcome = f'<div class="outcome focus-copy"><span>{escape(info["focus"])}</span></div>'
-            links.append(component('case-preview-strip', **common, active=active, scene=scene(slug)))
-            labels.append(f'<a href="{root}{DEMO_URL}" class="panel-caption">'
+            links.append(component('case-gallery-strip', **common, active=active, scene=scene(slug)))
+            labels.append(f'<a href="{href}"{target} class="panel-caption{active}">'
                           f'<div class="credit"><h3>{title}</h3>{outcome}'
                           f'<span class="go">{LINK_ARROW}</span></div></a>')
         else:
             # Рамки дисплея заданы для каждого окружения в процентах от его изображения.
             x, y, w, h = info['screen']
-            links.append(component('case-preview-device', **common, outcome=outcome,
+            links.append(component('case-gallery-device', **common, outcome=outcome,
                                    background=asset(f'set-{slug}.webp'), scene=scene('site-' + slug),
                                    detail=escape(info['detail']), x=x, y=y, w=w, h=h))
             labels.append(f'<button type="button" aria-label="{title}" aria-controls="story-{slug}">'
-                          f'<img src="{asset(slug + ".webp")}" alt="" width="160" height="90" loading="lazy">'
+                          f'<img src="{asset(slug + "-480.webp")}" alt="" width="160" height="90" loading="lazy">'
                           f'<span>{short}</span></button>')
 
-    cards = component('case-preview-' + variant, stories='\n'.join(links), labels='\n'.join(labels),
-                      forward=FORWARD, count=len(links))
+    cards = component('case-gallery-' + variant, stories='\n'.join(links), labels='\n'.join(labels),
+                      forward=FORWARD, count=len(links), title_style=' large-titles' if page in PREVIEWS else '')
     return component('cases', case_section=f' data-view="{variant}"', case_heading='',
                      cases_url=root + CASES_URL, cards=cards)

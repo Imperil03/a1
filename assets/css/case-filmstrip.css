@@ -1,0 +1,258 @@
+/* Кинолента. Проект раскрывается из вертикального постера. */
+.case-gallery :is(.go, .strip-arrow) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.case-gallery .go {
+  align-self: center;
+  color: var(--ink);
+}
+.strip[data-key="kozha"] {
+  --focal: 68% 45%;
+}
+.strip[data-key="ski"] {
+  --focal: 75% 38%;
+}
+.strip[data-key="helix"] {
+  --focal: 79% 54%;
+}
+.strip[data-key="market"] {
+  --focal: 59% 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-gallery a:hover .go {
+    color: var(--case-orange);
+    transform: translate(2px, -2px);
+  }
+}
+
+.panels {
+  --case-pad: clamp(17px, 1.6 * var(--layout-vw), 30px);
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
+  --panel-gap: clamp(7px, 0.86 * var(--layout-vw), 16px);
+  gap: var(--panel-gap);
+}
+.strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 0 0 calc(45% / (var(--total) - 1) - var(--panel-gap));
+  min-width: 0;
+  height: 30.94cqw;
+  border-radius: clamp(11px, 1.34 * var(--layout-vw), 23px);
+  cursor: pointer;
+  transition: flex-basis 0.68s var(--case-ease);
+}
+.strip.open {
+  flex: 0 0 55%;
+}
+.strip .scene {
+  position: absolute;
+  inset: 0;
+}
+.strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(22, 8, 29, 0.91),
+    rgba(17, 9, 24, 0.49) 66%,
+    rgba(17, 9, 24, 0.24)
+  );
+  transition: opacity 0.34s;
+}
+.strip.open::after {
+  opacity: 0;
+}
+.strip .spine {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(21px, 2.1vw, 40px);
+  left: 50%;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  font-size: clamp(19px, 1.96cqw, 36px);
+  color: white;
+  letter-spacing: -0.025em;
+  font-weight: 565;
+  white-space: nowrap;
+  line-height: 1.24;
+  transition: opacity 0.15s ease 0.23s;
+}
+.strip[data-key="market"] .spine {
+  font-size: clamp(17px, 1.79cqw, 33px);
+}
+.strip.open .spine {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.strip .strip-arrow {
+  width: clamp(36px, 3.45cqw, 60px);
+  height: clamp(36px, 3.45cqw, 60px);
+  position: absolute;
+  z-index: 2;
+  top: var(--case-pad);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #ffffffa3;
+  color: #fff;
+  border-radius: 50%;
+  transition: opacity 0.23s ease 0.19s;
+}
+.strip .strip-arrow svg {
+  width: 53%;
+  height: 53%;
+  transform: rotate(45deg);
+}
+.strip.open .strip-arrow {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.strip:focus-visible {
+  outline-offset: 3px;
+}
+.panel-caption {
+  display: block;
+  margin-top: clamp(21px, 2.12 * var(--layout-vw), 39px);
+}
+.credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 3vw;
+}
+.credit h3 {
+  font-size: var(--type-subheading);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.credit .outcome span {
+  max-width: 20ch;
+}
+.credit .focus-copy span {
+  max-width: 23ch;
+  color: var(--muted);
+  font-size: var(--type-item-title);
+}
+.credit .go {
+  width: clamp(55px, 4.6vw, 82px);
+  aspect-ratio: 1;
+  border: 1px solid var(--surface-line);
+  border-radius: 50%;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.3s var(--case-ease);
+}
+.credit .go svg {
+  width: 48%;
+  height: 48%;
+}
+.case-gallery .panel-caption:is(:hover, :focus-visible) .go {
+  color: white;
+  border-color: var(--action);
+  background: var(--action);
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .strip .spine {
+    font-size: 1.96cqw;
+    bottom: 18px;
+  }
+  .strip .strip-arrow {
+    top: 14px;
+    width: 29px;
+    height: 29px;
+  }
+  .credit .outcome span {
+    max-width: 16ch;
+  }
+}
+@media (max-width: 900px) {
+  .panels {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .panels .strip {
+    width: 100%;
+    flex: auto;
+    height: clamp(53px, 8vw, 65px);
+    transition: height 0.55s var(--case-ease);
+  }
+  .panels .strip.open {
+    height: 56.25cqw;
+  }
+  .strip[data-key="market"] .spine {
+    font-size: clamp(16px, 4.1vw, 21px);
+  }
+  .strip .spine {
+    writing-mode: horizontal-tb;
+    transform: translateY(50%);
+    left: 17px;
+    bottom: 50%;
+    font-size: clamp(18px, 3.85vw, 23px);
+  }
+  .strip::after {
+    background: linear-gradient(90deg, #140a21da, #140a2161);
+  }
+  .strip .strip-arrow {
+    top: 50%;
+    left: auto;
+    right: 14px;
+    transform: translateY(-50%);
+    width: 29px;
+    height: 29px;
+  }
+  .strip .strip-arrow svg {
+    transform: rotate(135deg);
+  }
+  .credit {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 13px;
+  }
+  .credit .go {
+    grid-area: 1/2;
+    width: 43px;
+  }
+  .credit .outcome {
+    grid-area: 2/1/3/3;
+  }
+  .credit .outcome span {
+    max-width: none;
+  }
+  .credit .focus-copy span {
+    font-size: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .credit h3 {
+    font-size: var(--type-item-title);
+  }
+}
+
+/* У исходного варианта на /test1/ сохранён прежний кегль. */
+.large-titles .credit h3 {
+  font-size: clamp(29px, 2.68 * var(--layout-vw), 52px);
+  font-weight: 535;
+}
+@media (max-width: 900px) {
+  .large-titles .credit h3 {
+    font-size: clamp(23px, 5.1vw, 32px);
+  }
+}
+
+@media (scripting: enabled) {
+  .panel-caption:not(.open) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel-caption.open .credit {
+    animation: story-come 0.39s var(--case-ease);
+  }
+}

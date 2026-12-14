@@ -13,7 +13,7 @@ import zlib
 
 import blog
 import cases
-import case_previews
+import case_gallery
 import prototype
 import reviews
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
@@ -143,26 +143,63 @@ class ServiceTests(TestCase):
 
     def test_case_previews_share_home(self):
         home = read(HOME)
-        self.assertNotIn('case-preview', home)
-        for path, variant in case_previews.PAGES.items():
+        for path in case_gallery.PREVIEWS:
             with self.subTest(path=path):
                 source = read(path)
-                expected = case_previews.rebase(home, path)
+                expected = case_gallery.rebase(home, path)
                 without_preview = source
                 # За пределами этих двух вставок обе страницы повторяют главную.
                 for name in ('assets', 'cases'):
                     expected = site_builder['insert'](expected, name, '')
                     without_preview = site_builder['insert'](without_preview, name, '')
                 self.assertTrue(expected == without_preview, 'Вне блока кейсов есть отличия от главной')
+
+    def test_home_case_gallery(self):
+        spec = data('components/case-gallery')
+        for path, variant in case_gallery.VIEWS.items():
+            with self.subTest(path=path):
+                source = read(path)
                 project_block = source.split('<!-- shared:cases -->')[1].split('<!-- /shared:cases -->')[0]
+                self.assertEqual(project_block.count('>Наши кейсы</h2>'), 1)
+                self.assertEqual(project_block.count('class="case-more"'), 1)
                 self.assertIn(f'data-view="{variant}"', project_block)
+                self.assertEqual(re.findall(r'data-key="([^"]+)"', project_block), spec[variant])
                 self.assertEqual(project_block.count('data-case-video-src='), 5)
+                self.assertEqual(project_block.count('muted playsinline preload="none"'), 5)
+                self.assertNotRegex(project_block, r'<video[^>]*\s(?:src=|autoplay)')
                 self.assert_fast_start(project_block, 5)
-                self.assertIn(f'href="../{cases.DEMO_URL}"', project_block)
-                for asset in ('css/case-preview.css', 'js/case-preview.js', 'js/heading-reveal.js'):
-                    self.assertEqual(source.count(f'../assets/{asset}?v='), 1)
-                self.assertNotIn('home-cases.js', source)
+                if data('components/cases').get('demo'):
+                    count = 10 if variant == 'filmstrip' else 5
+                    self.assertEqual(Page(path, project_block).anchors.count(BASE + cases.DEMO_URL), count)
+                for ext in ('css', 'js'):
+                    for name in ('case-gallery', 'case-' + variant, 'heading-reveal'):
+                        self.assertEqual(source.count(f'assets/{ext}/{name}.{ext}?v='), 1)
+                other = 'case-screens' if variant == 'filmstrip' else 'case-filmstrip'
+                for unused in ('home-cases.js', 'project-cover.css', other, 'assets/project-led/'):
+                    self.assertNotIn(unused, source)
                 self.assertNotIn('.tmp/', source)
+                self.assertEqual('large-titles' in project_block, path == 'test1/index.html')
+                if variant == 'filmstrip':
+                    self.assertIn(f'class="strip open" data-key="{spec["initial"]}"', project_block)
+                    self.assertEqual(project_block.count('class="strip open"'), 1)
+                    self.assertEqual(project_block.count('class="panel-caption open"'), 1)
+                    self.assertEqual(project_block.count('loading="lazy"'), 5)
+                    for project in data('components/cases')['projects']:
+                        if project['id'] in spec[variant]:
+                            for field in ('title', 'result', 'caption'):
+                                self.assertIn(escape(project[field]), project_block)
+
+    def test_filmstrip_covers(self):
+        block = case_gallery.section(HOME)
+        for name in data('components/case-gallery')['filmstrip']:
+            stem = 'assets/case-previews/' + name
+            last_size = 0
+            for width in (480, 800, 1280):
+                asset = stem + (f'-{width}' if width < 1280 else '') + '.webp'
+                self.assertIn(f'{asset}?v={version(asset)} {width}w', block)
+                size = (ROOT / asset).stat().st_size
+                self.assertGreater(size, last_size)
+                last_size = size
 
     def test_home_service_characters_and_stack(self):
         source = read(HOME)
@@ -657,7 +694,9 @@ class ServiceTests(TestCase):
                 self.assertEqual(source.count(f'rel="preload" as="image" href="{href}" fetchpriority="high"'), 1)
                 self.assertNotIn('as="video"', source)
                 self.assertIn('preload="none"', source.split('<video ', 1)[1].split('>', 1)[0])
-        self.assertLess(read(HOME).index('assets/js/home.js?'), read(HOME).index('assets/js/home-cases.js?'))
+        home = read(HOME)
+        self.assertLess(home.index('assets/js/home.js?'), home.index('assets/js/case-gallery.js?'))
+        self.assertLess(home.index('assets/js/case-gallery.js?'), home.index('assets/js/case-filmstrip.js?'))
 
     def test_development_media(self):
         source = read(DEVELOPMENT)
@@ -1857,7 +1896,7 @@ class ServiceTests(TestCase):
         self.assertNotIn('<img', game)
         self.assertNotIn('<video', game)
         self.assertNotIn('Чей результат?', catalog)
-        for path in (HOME, CASES, *dict(services())):
+        for path in (CASES, *dict(services())):
             with self.subTest(path=path):
                 source = read(path)
                 block = source.split('id="cases"', 1)[1].split('</section>', 1)[0]
@@ -1927,7 +1966,7 @@ class ServiceTests(TestCase):
             if not (ROOT / small).is_file():
                 continue
             self.assertLess((ROOT / small).stat().st_size, (ROOT / (file + '.webp')).stat().st_size)
-            for path in (HOME, CASES, *SERVICES):
+            for path in (CASES, *SERVICES):
                 with self.subTest(path=path, project=project['id']):
                     markup = cases.media(project, path)
                     self.assertIn(f'{small}?v={version(small)} 270w', markup)
@@ -1992,7 +2031,7 @@ class ServiceTests(TestCase):
     def test_switch_case_destinations(self):
         collection = deepcopy(data('components/cases'))
         with patch.object(cases, 'data', return_value=collection):
-            for path in (HOME, CASES, DEVELOPMENT):
+            for path in (CASES, DEVELOPMENT):
                 projects = collection['projects']
                 if path != CASES:
                     projects = projects[:cases.FEATURED_LIMIT]
@@ -2005,12 +2044,25 @@ class ServiceTests(TestCase):
                 self.assertEqual(Page(path, cards).anchors, [
                     row.get('url') or BASE + CASES_URL + row['id'] + '/' for row in projects
                 ])
+            catalog = {row['id']: row for row in collection['projects']}
+            for demo in (True, False):
+                collection['demo'] = demo
+                links = Page(HOME, case_gallery.section(HOME)).anchors
+                expected = []
+                for slug in data('components/case-gallery')['filmstrip']:
+                    if demo:
+                        expected.append(BASE + cases.DEMO_URL)
+                    elif slug in catalog:
+                        expected.append(catalog[slug].get('url') or BASE + CASES_URL + slug + '/')
+                    else:
+                        expected.append(BASE + CASES_URL)
+                self.assertEqual(links, [BASE + CASES_URL, *expected, *expected])
 
     def test_cases_catalog_growth(self):
         collection = deepcopy(data('components/cases'))
         projects = collection['projects'][:6]
         collection['projects'] = projects
-        featured = cases.render_projects(HOME)
+        featured = cases.render_projects(DEVELOPMENT)
         with patch.object(cases, 'data', return_value=collection):
             for count in (7, 8, 10, 11, 21):
                 with self.subTest(count=count):
@@ -2026,7 +2078,7 @@ class ServiceTests(TestCase):
                         self.assertIn(f'href="../cases/test-{count}/"', cards)
                     self.assertNotRegex(cards, r'<a class="work"[^>]*\bhidden\b')
                     self.assertEqual(cards.count('src="../assets/project-led/case-estee-poster.webp"'), count - 6)
-                    self.assertEqual(cases.render_projects(HOME), featured)
+                    self.assertEqual(cases.render_projects(DEVELOPMENT), featured)
                     self.assertNotIn('test-7', cases.render_projects(DEVELOPMENT))
 
     def test_careers(self):
