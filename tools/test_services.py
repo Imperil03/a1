@@ -62,13 +62,14 @@ class ServiceTests(TestCase):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
 
     def test_service_resources_follow_sections(self):
-        for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection'}),
+        for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
                               (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation'})):
             with self.subTest(page=path):
                 source = read(path)
-                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation'):
+                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants'):
                     for ext in ('css', 'js'):
-                        self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(name in modules))
+                        needed = name in modules and not (path == ADVERTISING and name == 'selection' and ext == 'js')
+                        self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(needed))
                 for asset in ('css/services-list.css', 'js/offer-stack.js'):
                     self.assertEqual(f'assets/{asset}?' in source, 'offers-grid' in source)
 
@@ -78,6 +79,18 @@ class ServiceTests(TestCase):
         source = build_service('mixed/index.html', spec)
         for name in ('delivery', 'advertising', 'selection'):
             self.assertEqual(source.count(f'assets/css/service-{name}.css?'), 1)
+
+        self.assertNotIn('assets/js/service-selection.js', source)
+
+        self.assertIn('assets/js/service-variants.js', source)
+        # Отдельный блок преимуществ использует только стили, без сценария вкладок.
+        del spec['tasks']
+        spec['benefits'] = {'nav': 'Опыт', 'heading': 'Опыт', 'year': '2013',
+                            'items': [{'title': 'Работаем с 2013 года', 'copy': 'Пример'}]}
+        source = build_service('mixed/index.html', spec)
+        self.assertEqual(source.count('assets/css/service-variants.css?'), 1)
+        self.assertNotIn('assets/js/service-variants.js', source)
+        self.assertIn('benefit-proof-year', source)
 
     def test_another_service_at_a_different_depth(self):
         path = 'group/example/index.html'
@@ -675,7 +688,12 @@ class ServiceTests(TestCase):
         self.assertNotIn('data-search-example', source)
         story = source.split('class="sc-search-story"', 1)[1].split('</section>', 1)[0]
         journey = dict(services())[SEO]['journey']
-        self.assertIn('с 20-го места на 1-е', opening)
+        self.assertIn('с 12-го места на 1-е', opening)
+        self.assertIn('preload="none" data-wait-for-view', opening)
+        self.assertEqual(source.count('<video '), 2)
+        self.assertEqual(source.count('data-case-video-src='), 1)
+        self.assertNotIn('assets/js/service-advertising.js', source)
+        self.assertNotIn('assets/css/service-advertising.css', source)
         self.assertIn('угловые кухни на заказ', opening)
         self.assertIn(escape(journey['intro']), story)
         self.assertIn('data-search-flow', story)

@@ -69,7 +69,13 @@
         scene.style.setProperty('--progress', (step + 1) / tasks.length);
       }
       if (phase < .7) {
-        frame = requestAnimationFrame(draw);
+        if (length) {
+          frame = requestAnimationFrame(draw);
+        } else {
+          // На телефоне линия скрыта. Достаточно двух моментов смены состояния задачи.
+          const next = applied ? .7 : .49;
+          timer = setTimeout(() => draw(performance.now()), Math.ceil((next - phase) * stepTime));
+        }
         return;
       }
       wire.style.opacity = 0;
@@ -81,7 +87,8 @@
         else timer = setTimeout(begin, holdTime);
       }, Math.max(0, (1 - phase) * stepTime));
     }
-    frame = requestAnimationFrame(draw);
+    if (length) frame = requestAnimationFrame(draw);
+    else draw(start);
   }
 
   function reset() {

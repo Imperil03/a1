@@ -1,5 +1,5 @@
 // node tools/seo-film/render.cjs, нужны Playwright с Chromium и ffmpeg с libx264.
-// Для блока «Как работает SEO» укажите --process. Без --encode сохраняются только контрольные кадры.
+// Без --encode сохраняются только контрольные кадры главного ролика.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -8,31 +8,18 @@ const { once } = require('node:events');
 
 const root = path.resolve(__dirname, '../..');
 const assets = path.join(root, 'assets/service-seo');
-const processFilm = process.argv.includes('--process');
-const film = processFilm
-  ? {
-      name: 'search-process',
-      script: 'process.js',
-      width: 1080,
-      height: 900,
-      poster: 5.55,
-      frames: [
-        0, 1.3, 2.6, 3.25, 4.2, 5.55, 6.55, 7.7, 8.55, 9.85, 10.6, 11.8, 13.64, 14.55, 15.26, 16.08, 16.75,
-        17.65, 18.8, 19.85, 20.7, 21.85, 23.45,
-      ],
-    }
-  : {
-      name: 'hero-search',
-      script: 'scene.js',
-      width: 960,
-      height: 1200,
-      poster: 11.14,
-      frames: [
-        0.35, 1.9, 3.85, 5.7, 6.9, 7.94, 8.7, 9.55, 10.4, 11.14, 12.47, 14.5, 16.45, 18.3, 20.2, 21.75, 23.15,
-        24.7,
-      ],
-    };
-const frames = path.join(root, processFilm ? '.tmp/seo-process' : '.tmp/seo-frames');
+if (process.argv.slice(2).some(flag => flag !== '--encode')) {
+  throw Error('Для сборки видео используйте node tools/seo-film/render.cjs --encode');
+}
+const film = {
+  width: 960,
+  height: 1200,
+  poster: 9.14,
+  frames: [
+    0, 1.9, 3.85, 5.7, 6.9, 7.62, 8.4, 9.14, 10.47, 12.5, 14.45, 16.3, 18.2, 19.75, 21.15, 22.7, 23.98,
+  ],
+};
+const frames = path.join(root, '.tmp/seo-frames');
 const data = (file) => fs.readFileSync(path.join(root, file)).toString('base64');
 
 async function render() {
@@ -49,7 +36,7 @@ async function render() {
         '">'
     );
     await page.addScriptTag({ path: path.join(__dirname, 'drawing.js') });
-    await page.addScriptTag({ path: path.join(__dirname, film.script) });
+    await page.addScriptTag({ path: path.join(__dirname, 'scene.js') });
     const seconds = await page.evaluate(async () => {
       await document.fonts.load('600 44px Onest');
       await img.decode();
@@ -65,7 +52,8 @@ async function render() {
     }
     if (!process.argv.includes('--encode')) return;
     const fps = 30;
-    const tmp = path.join(frames, film.name + '.mp4');
+    const tmp = path.join(frames, 'hero-search.mp4');
+    // Кадры из canvas передаём без промежуточного JPEG. Одно преобразование RGB → YUV в BT.709.
     const encoder = spawn(
       process.env.FFMPEG || 'ffmpeg',
       [
@@ -77,11 +65,12 @@ async function render() {
         '-f',
         'image2pipe',
         '-c:v',
-        'mjpeg',
+        'png',
         '-i',
         '-',
         '-vf',
-        `scale=${film.width}:${film.height}:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709`,
+        `scale=${film.width}:${film.height}:in_range=pc:out_range=tv:out_color_matrix=bt709,` +
+          'format=yuv420p,setparams=range=limited:colorspace=bt709:color_primaries=bt709:color_trc=bt709',
         '-pix_fmt',
         'yuv420p',
         '-c:v',
@@ -89,17 +78,20 @@ async function render() {
         '-threads',
         '4',
         '-preset',
-        'medium',
+        'veryslow',
+        '-refs',
+        '4',
+        '-level:v',
+        '4.0',
         '-crf',
-        '18',
+        '18.5',
+        '-tune',
+        'ssim',
+        // Сохраняем цвет у мелких подписей и границ интерфейса.
+        '-chromaoffset',
+        '-6',
         '-movflags',
         '+faststart',
-        '-colorspace',
-        'bt709',
-        '-color_trc',
-        'bt709',
-        '-color_primaries',
-        'bt709',
         '-metadata',
         'comment=A1. Пример SEO-продвижения мастерской кухонь.',
         tmp,
@@ -108,13 +100,13 @@ async function render() {
     );
     const done = once(encoder, 'exit');
     for (let i = 0; i < seconds * fps; i++) {
-      if (!encoder.stdin.write(await frame(i / fps))) await once(encoder.stdin, 'drain');
+      if (!encoder.stdin.write(await frame(i / fps, 'image/png'))) await once(encoder.stdin, 'drain');
     }
     encoder.stdin.end();
     const [code] = await done;
     if (code) throw Error('Ошибка кодирования');
-    fs.copyFileSync(tmp, path.join(assets, film.name + '.mp4'));
-    fs.writeFileSync(path.join(assets, film.name + '.webp'), await frame(film.poster, 'image/webp'));
+    fs.copyFileSync(tmp, path.join(assets, 'hero-search.mp4'));
+    fs.writeFileSync(path.join(assets, 'hero-search.webp'), await frame(film.poster, 'image/webp'));
     console.log(seconds + ' с, ' + fs.statSync(tmp).size + ' байт');
   } finally {
     await browser.close();

@@ -56,9 +56,12 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
         css += ['home']
         js += ['home-journey', 'home-process']
     if is_service:
-        modules = ['service', *sorted(service_groups - {'offers'})]
-        css.extend(modules)
-        js.extend(modules)
+        # Парные модули подключаем целиком. Отдельные ресурсы зависят от состава разделов.
+        modules = sorted(service_groups - {'offers'})
+        css.append('service')
+        js.append('service')
+        css.extend(name.removesuffix('.css') for name in modules if not name.endswith('.js'))
+        js.extend(name.removesuffix('.js') for name in modules if not name.endswith('.css'))
     elif page == CONTACTS:
         css.append('contacts')
         js.append('contacts')

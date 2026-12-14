@@ -1,16 +1,12 @@
 /* Преимущества следуют общей сетке первого экрана услуг. */
-.service-page #hero .hero-facts dt {
-  font-size: var(--type-card-title);
-  white-space: normal;
-  line-height: 1.17;
-}
-.service-page #hero .hero-facts dd { margin-top: .55em; text-wrap: pretty; }
+.service-page #hero .hero-facts dt { line-height: 1.17; }
+.service-page #hero .hero-facts dd { margin-top: .55em; }
 @media (min-width: 600px) {
   .service-page #hero .hero-facts { grid-template-columns: 26fr 33fr 41fr; column-gap: clamp(12px, 1.55 * var(--layout-vw), 32px); }
 }
 @media (max-width: 599px) {
   .service-page #hero .hero-facts { gap: 13px; }
-  .service-page #hero .hero-facts > div { display: block; padding-block: 0 13px; }
+  .service-page #hero .hero-facts > div { padding-block: 0 13px; }
   .service-page #hero .hero-facts dt { font-size: clamp(20px, 5.35 * var(--layout-vw), 25px); margin-bottom: 0; }
   .service-page #hero .hero-facts dd { margin-top: .25em; }
 }
@@ -38,8 +34,8 @@
   width: 1.2em;
   height: 1.2em;
   transform: rotate(90deg);
+  color: var(--action);
 }
-.sc-price-jump svg { color: var(--action); }
 .sc-price-jump:is(:hover,:focus-visible) {
   text-decoration: underline;
   text-underline-offset: .22em;
@@ -73,11 +69,6 @@
   stroke-width: 2;
 }
 .sc-choice .offer-symbol-accent { stroke: var(--choice-accent); }
-.sc-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px var(--sc-gap);
-}
 .sc-checklist { margin-top: var(--choice-space); }
 .sc-checklist li {
   display: grid;
@@ -96,7 +87,7 @@
   stroke-width: 2;
   color: var(--choice-accent);
 }
-.sc-choice :is(details, li[id], summary), .sc-choice [role="tab"] {
+.sc-choice :is(details, li[id], summary) {
   scroll-margin-top: var(--service-anchor-gap);
 }
 
@@ -213,19 +204,18 @@
   .sc-search-story { gap: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes sc-answer { from { transform: translateY(7px); opacity: .35; } }
   @keyframes sc-come-in { from { opacity: .3; transform: translateY(9px); } }
 }
 
 /* Общая строка услуги с ценой, без срока и повторного прайса. */
-.sc-models .service-content__title, .sc-benefits .service-content__title,
-.sc-choice-scenarios .service-content__title { max-width: none; }
+.sc-models .service-content__title { max-width: none; }
 .sc-models .services-list {
   --offer-stack-rest: calc(var(--service-anchor-gap) + 8px);
   --service-icon-size: var(--choice-icon);
   --svc-accent: var(--choice-accent);
   --line: var(--choice-line);
 }
-.sc-models .offer-title { font-size: var(--type-item-title); }
 .sc-models .offer-price { min-inline-size: 0; }
 .sc-models .offer:is(:target, :has(.offer-price:target)) .offer-title { color: var(--choice-accent); }
 .sc-models #seo-pricing-title, .sc-models .offer-price { scroll-margin-top: var(--service-anchor-gap); }
@@ -261,14 +251,6 @@
 .sc-factors summary:is(:hover, :focus-visible), .sc-factors[open] summary { color: var(--choice-accent); }
 .sc-factors .sc-checklist { margin-block: 1em; }
 .sc-factors li { border-top: 0; padding: .3em 0; }
-.sc-choice-scope .sc-container {
-  display: grid;
-  gap: 0 var(--sc-gap);
-  align-items: start;
-}
-.sc-choice-scope .service-content__title { text-wrap: pretty; }
-.sc-choice-scope .sc-intro-copy { font-size: var(--choice-size); }
-
 /* Решение до старта: выводы на листе, подробности проверки по желанию. */
 .service-content > .sc-assessment { background: var(--surface-canvas); }
 .sc-assessment .sc-container {
@@ -482,83 +464,17 @@
   .sc-models__extra .offer-price { font-size: 20px; }
 }
 
-/* Сценарии с иллюстрациями для услуг с отдельным выбором задачи. */
-.sc-choice-scenarios { background: var(--surface-canvas); }
-.sc-needs:has([role="tablist"]) {
-  display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  gap: var(--sc-gap);
-  align-items: center;
-}
-.sc-needs [role="tablist"], .sc-needs details:last-child { border-bottom: 1px solid var(--choice-line); }
-.sc-needs [role="tab"], .sc-needs summary {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border: none;
-  padding: .93em 0;
-  border-top: 1px solid var(--choice-line);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  color: var(--ink);
-  font-weight: 530;
-  line-height: 1.21;
-  letter-spacing: -.022em;
-  font-size: var(--type-item-title);
-  text-wrap: pretty;
-}
-.sc-needs [role="tab"] svg { flex: none; width: 1.24em; height: auto; color: var(--surface-control); }
-.sc-needs [role="tab"]:is([aria-selected="true"],:hover,:focus-visible),
-.sc-needs [role="tab"][aria-selected="true"] svg, .sc-needs details[open] summary { color: var(--choice-accent); }
-.sc-solution {
-  display: grid;
-  align-content: center;
-  gap: var(--choice-space);
-}
-.sc-solution[role="tabpanel"] { grid-column: 2; grid-row: 1; }
-.sc-solution[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
-.sc-solution p {
-  font-size: var(--type-emphasis);
-  letter-spacing: -.014em;
-  line-height: 1.42;
-  max-width: 55ch;
-  color: var(--ink);
-}
-.sc-needs details .sc-solution { padding-bottom: 2em; }
-.sc-needs details .sc-diagram { max-width: 470px; }
-.sc-diagram {
-  display: block;
-  width: 94%;
-  height: auto;
-  margin-inline: auto;
-  color: var(--ink);
-  stroke-width: 2.6;
-}
-.sc-diagram .art-grid { color: var(--surface-strong); stroke: currentColor; stroke-width: 2; }
-.sc-diagram .art-accent { stroke: var(--action); stroke-width: 3; }
-.sc-diagram .art-muted { stroke: var(--surface-control); }
-.sc-diagram .art-motion { stroke-width: 4; }
-@media (prefers-reduced-motion: no-preference) {
-  .sc-solution[aria-hidden="false"], .sc-needs details[open] .sc-solution {
-    animation: sc-answer .32s cubic-bezier(.16, 1, .3, 1);
-  }
-  .sc-solution[aria-hidden="false"] .art-motion, .sc-needs details[open] .art-motion {
-    stroke-dasharray: 1;
-    animation: sc-draw .68s cubic-bezier(.25, .6, .3, 1) both;
-  }
-  .sc-needs [role="tab"] svg { transition: transform .23s ease-out; }
-  .sc-needs [role="tab"][aria-selected="true"] svg { transform: translateX(5px); }
-  @keyframes sc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes sc-answer { from { transform: translateY(7px); opacity: .35; } }
-}
-
 /* Независимые раскрытия направлений работ. */
 .sc-choice-scope { background: var(--surface-canvas); }
 .sc-choice-scope .sc-service-section-intro { margin: 0; }
-.sc-choice-scope .sc-container { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); }
+.sc-choice-scope .sc-container {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  gap: 0 var(--sc-gap);
+  align-items: start;
+}
+.sc-choice-scope .service-content__title { text-wrap: pretty; }
+.sc-choice-scope .sc-intro-copy { font-size: var(--choice-size); }
 @media (min-width: 1100px) and (min-height: 820px) {
   .sc-choice-scope .sc-service-section-intro {
     position: sticky;
@@ -612,18 +528,6 @@
 .sc-work-body li + li { margin-top: .3em; }
 .sc-work-body li::marker { color: var(--choice-accent); }
 .sc-work-body strong { font-weight: 590; }
-.sc-work-body .sc-work-result {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .7em;
-  margin-top: 1.2em;
-  padding: 1em 1.22em;
-  border-radius: 12px;
-  background: var(--surface-panel);
-  color: var(--ink);
-  line-height: 1.42;
-}
-.sc-work-result strong { color: var(--choice-accent); }
 @media (prefers-reduced-motion: no-preference) {
   .sc-choice summary > svg { transition: border-color .2s ease-out; }
   .sc-choice summary > svg path { transition: transform .25s ease-out; }
@@ -852,56 +756,6 @@
   .sc-report-plan { padding-top: .68em; }
 }
 
-/* Как в преимуществах главной: год слева и аргументы на открытом фоне. */
-.sc-benefits .benefit-layout {
-  display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.42fr);
-  gap: var(--section-heading-gap) var(--sc-gap);
-  align-items: start;
-}
-.service-page .sc-benefits .benefit-proof {
-  border-radius: 16px;
-  background: var(--action);
-  color: #fffdf9;
-  padding: clamp(28px, 3 * var(--layout-vw), 68px);
-  container-type: inline-size;
-}
-.sc-benefits .benefit-proof h3 {
-  font-size: clamp(21px, 1.4 * var(--layout-vw), 26px);
-  font-weight: 500;
-  text-wrap: pretty;
-}
-.sc-benefits .benefit-proof-year {
-  display: block;
-  font-size: min(39cqw,196px);
-  line-height: .95;
-  letter-spacing: -.04em;
-  font-weight: 650;
-  margin-block: 12px 16px;
-}
-.sc-benefits .benefit-proof p { color: inherit; margin-top: 1.3em; }
-.sc-benefits .benefit-reason {
-  position: relative;
-  padding-block: var(--choice-space);
-  border-top: 1px solid var(--choice-line);
-}
-.sc-benefits .benefit-reason:last-child { padding-bottom: 0; }
-.sc-benefits .benefit-reason p { margin-top: .7em; max-width: 62ch; }
-.sc-benefits .benefit-reason h3 { font-size: calc(var(--type-item-title) + 2px); }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .sc-benefits .benefit-reason::before {
-    position: absolute;
-    content: "";
-    inset: -1px 0 auto;
-    height: 2px;
-    background: var(--action);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .24s cubic-bezier(.16,1,.3,1);
-  }
-  .sc-benefits .benefit-reason:hover::before { transform: scaleX(1); }
-}
-
 @media (max-width: 1099px) {
   .sc-choice-scope .sc-container { display: block; }
   .sc-choice-scope .sc-service-section-intro {
@@ -910,19 +764,14 @@
   .sc-choice .service-content__title { max-width: none; }
   .sc-models .sc-models__list .offer-link { padding-inline: 0; }
 }
-@media (max-width: 960px) {
-  .sc-benefits .benefit-layout { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
-}
 @media (max-width: 759px) {
-  .sc-pair, .sc-benefits .benefit-layout { grid-template-columns: minmax(0, 1fr); }
-  .sc-choice .sc-pair p { max-width: 66ch; }
   .sc-choice .services-list .offer-link { gap: 16px; padding-block: var(--choice-space); }
   .sc-choice .services-list .offer-title { text-wrap: pretty; }
   .sc-choice .services-list .offer-arrow { align-self: center; }
   .sc-models__estimate { grid-template-columns: minmax(0, 1fr); }
   .sc-models__estimate .service-action { justify-self: start; }
   .sc-models .offer-price strong { white-space: normal; }
-  .sc-benefits .benefit-proof-year { font-size: min(37cqi, 130px); }
+
 }
 @media (max-width: 620px) {
   .service-content > .sc-choice {
@@ -934,16 +783,13 @@
   .sc-choice h3 { text-wrap: pretty; }
   .sc-models .services-list .offer-link { column-gap: 11px; }
   .sc-models .services-list .offer-title { font-size: clamp(19px, 5.1 * var(--layout-vw), 24px); }
-  .sc-needs summary { gap: 14px; font-size: 20px; }
-  .sc-needs .sc-solution p { font-size: 18px; }
   .sc-work summary { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
   .sc-work-title { font-size: clamp(19px, 5 * var(--layout-vw), 22px); }
   .sc-work-number { font-size: 1.05em; line-height: 1.3; }
   .sc-work-body { margin: 0; }
-  .sc-work-body .sc-work-result { padding: 16px; gap: 10px; }
   .sc-work summary > svg { width: 32px; }
 }
 @media print {
-  .sc-work details::details-content, .sc-needs details::details-content { height: auto; content-visibility: visible; }
+  .sc-work details::details-content { height: auto; content-visibility: visible; }
   .sc-choice summary > svg { display: none; }
 }

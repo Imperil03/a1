@@ -1,95 +1,6 @@
-/* Интерактивные примеры для услуг. Без JS задачи читаются в обычных details. */
+/* Поток из поиска и появление иллюстраций при прокрутке. */
 (() => {
   'use strict';
-
-  function solutions(container) {
-    const wide = matchMedia('screen and (min-width: 961px)');
-    const folds = [...container.querySelectorAll('details')];
-    const panels = folds.map(fold => fold.querySelector('.sc-solution'));
-    const list = document.createElement('div');
-    list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-orientation', 'vertical');
-    list.setAttribute('aria-labelledby', container.getAttribute('aria-labelledby'));
-    const openOnMobile = folds.some(fold => fold.open);
-    let selected = Number(container.dataset.initialTab || 1) - 1;
-    const tabs = folds.map((fold, i) => {
-      const tab = document.createElement('button');
-      tab.type = 'button';
-      tab.id = panels[i].id + '-tab';
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-controls', panels[i].id);
-      const summary = fold.querySelector('summary');
-      const image = summary.querySelector('img');
-      if (image) tab.append(image.cloneNode());
-      tab.append(summary.textContent.trim());
-      tab.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>');
-      list.append(tab);
-      tab.addEventListener('click', () => select(i));
-      fold.addEventListener('toggle', () => {
-        if (wide.matches || !fold.open) return;
-        selected = i;
-        if (!fold.hasAttribute('name')) return;
-        // При закрытии предыдущего ответа выбранный заголовок может уйти под меню.
-        requestAnimationFrame(() => {
-          if (wide.matches || !fold.open) return;
-          const bounds = fold.getBoundingClientRect();
-          const menu = document.querySelector('[data-section-index]');
-          if (bounds.top < (menu?.offsetHeight || 0) || bounds.bottom > innerHeight) {
-            fold.scrollIntoView({block: 'start', behavior: 'instant'});
-          }
-        });
-      });
-      return tab;
-    });
-
-    function select(index) {
-      selected = index;
-      tabs.forEach((tab, i) => {
-        const current = i === index;
-        tab.tabIndex = current ? 0 : -1;
-        tab.setAttribute('aria-selected', String(current));
-        panels[i].setAttribute('aria-hidden', String(!current));
-        panels[i].inert = !current;
-        panels[i].tabIndex = current ? 0 : -1;
-      });
-    }
-
-    list.addEventListener('keydown', event => {
-      const next = {
-        ArrowUp: (selected + tabs.length - 1) % tabs.length,
-        ArrowDown: (selected + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      select(next);
-      tabs[next].focus();
-    });
-
-    function layout() {
-      const hadFocus = container.contains(document.activeElement);
-      if (wide.matches) {
-        panels.forEach((panel, i) => {
-          panel.setAttribute('role', 'tabpanel');
-          panel.setAttribute('aria-labelledby', tabs[i].id);
-        });
-        select(selected);
-        container.replaceChildren(list, ...panels);
-        if (hadFocus) tabs[selected].focus({preventScroll: true});
-      } else if (list.isConnected) {
-        panels.forEach((panel, i) => {
-          for (const attr of ['role','aria-labelledby','aria-hidden','tabindex','inert']) panel.removeAttribute(attr);
-          folds[i].append(panel);
-          folds[i].open = openOnMobile && i === selected;
-        });
-        container.replaceChildren(...folds);
-        if (hadFocus) folds[selected].querySelector('summary').focus({preventScroll: true});
-      }
-    }
-    wide.addEventListener('change', layout);
-    layout();
-  }
 
   // Все страницы и маршруты доступны без JavaScript. Этот слой добавляет
   // движение по кривым SVG и даёт выделить один источник трафика.
@@ -135,8 +46,8 @@
         const curve = extra ? route.path.dataset.tall : route.normal;
         route.path.setAttribute('d', curve);
         route.light.setAttribute('d', curve);
-        route.length = route.path.getTotalLength();
       }
+      for (const route of routes) route.length = route.path.getTotalLength();
       sync();
     }
 
@@ -145,16 +56,22 @@
       const pulse = [0, 0, 0];
       px += (dx - px) * .075;
       py += (dy - py) * .075;
-      for (const {source, page, visitor, path, light, delay, length, still: position} of routes) {
-        const active = chosen < 0 || source === chosen;
-        const interval = chosen < 0 ? 3000 : 2200;
-        const age = elapsed - delay;
-        const phase = still ? position : clamp(((age + 2 * interval) % interval) / (interval * .79));
-        const shown = active && (still || age >= 0 || chosen >= 0);
-        const point = path.getPointAtLength(length * (.09 + .84 * phase));
-        visitor.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') scale(1.05)');
-        visitor.style.opacity = shown ? Math.min(1, phase * 10, (1 - phase) * 10) : 0;
-        light.setAttribute('stroke-dashoffset', .16 - phase * 1.16);
+      // Сначала читаем геометрию, затем применяем все трансформации одним проходом.
+      const interval = chosen < 0 ? 3000 : 2200;
+      for (const route of routes) {
+        const age = elapsed - route.delay;
+        const active = chosen < 0 || route.source === chosen;
+        const phase = still ? route.still : clamp(((age + 2 * interval) % interval) / (interval * .79));
+        route.phase = phase;
+        route.shown = active && (still || age >= 0 || chosen >= 0);
+        route.point = route.shown && phase < 1
+          ? route.path.getPointAtLength(route.length * (.09 + .84 * phase))
+          : null;
+      }
+      for (const {page, visitor, light, phase, shown, point} of routes) {
+        if (point) visitor.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') scale(1.05)');
+        visitor.style.opacity = point ? Math.min(1, phase * 10, (1 - phase) * 10) : 0;
+        if (shown && !still) light.setAttribute('stroke-dashoffset', .16 - phase * 1.16);
         light.style.opacity = shown && !still ? .55 : 0;
         if (shown) {
           const arrival = still ? .55 : Math.sin(Math.PI * clamp((phase - .78) / .22));
@@ -238,8 +155,8 @@
     reduced.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
+      new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
         sync();
       }).observe(figure);
     }
@@ -247,7 +164,8 @@
 
   // Примеры полностью читаются без движения. Анимация один раз при входе в экран.
   function initExamples() {
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const examples = document.querySelectorAll('[data-seo-reveal]');
+    if (!examples.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.intersectionRatio < .18) continue;
@@ -255,10 +173,9 @@
         observer.unobserve(entry.target);
       }
     }, {threshold: .18});
-    document.querySelectorAll('[data-seo-reveal]').forEach(el => observer.observe(el));
+    examples.forEach(el => observer.observe(el));
   }
 
   document.querySelectorAll('[data-search-flow]').forEach(searchFlow);
   initExamples();
-  document.querySelectorAll('[data-needs]').forEach(solutions);
 })();

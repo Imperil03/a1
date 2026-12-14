@@ -562,8 +562,15 @@ def asset_groups(spec, sections):
             groups.add('service-advertising')
         if 'sc-block' in classes.split() or 'director' in spec[key] or (key == 'team' and 'details' in spec[key]):
             groups.add('service-marketing')
+        if renderer in (tasks, landing, selection.scenarios):
+            groups.update(('service-variants.css', 'service-variants.js'))
+        if renderer is selection.benefits or (
+                renderer is selection.scope and any(item.get('result') for item in spec[key]['items'])):
+            groups.add('service-variants.css')
         if 'sc-choice' in classes.split():
-            groups.add('service-selection')
+            groups.add('service-selection.css')
+        if renderer in (selection.journey, selection.assessment, selection.report):
+            groups.add('service-selection.js')
     return groups
 
 

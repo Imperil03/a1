@@ -1,0 +1,159 @@
+/* Выбор задачи или примера. На телефоне вкладки становятся раскрывающимся списком. */
+.sc-needs [role="tab"] { scroll-margin-top: var(--service-anchor-gap); }
+.sc-needs:has([role="tablist"]) {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: var(--sc-gap);
+  align-items: center;
+}
+.sc-needs [role="tablist"], .sc-needs details:last-child { border-bottom: 1px solid var(--choice-line); }
+.sc-needs [role="tab"], .sc-needs summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: none;
+  padding: .93em 0;
+  border-top: 1px solid var(--choice-line);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  font-weight: 530;
+  line-height: 1.21;
+  letter-spacing: -.022em;
+  font-size: var(--type-item-title);
+  text-wrap: pretty;
+}
+.sc-needs [role="tab"] svg { flex: none; width: 1.24em; height: auto; color: var(--surface-control); }
+.sc-needs [role="tab"]:is([aria-selected="true"],:hover,:focus-visible),
+.sc-needs [role="tab"][aria-selected="true"] svg, .sc-needs details[open] summary { color: var(--choice-accent); }
+.sc-solution {
+  display: grid;
+  align-content: center;
+  gap: var(--choice-space);
+}
+.sc-solution[role="tabpanel"] { grid-column: 2; grid-row: 1; }
+.sc-solution[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.sc-solution p {
+  font-size: var(--type-emphasis);
+  letter-spacing: -.014em;
+  line-height: 1.42;
+  max-width: 55ch;
+  color: var(--ink);
+}
+.sc-needs details .sc-solution { padding-bottom: 2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-solution[aria-hidden="false"], .sc-needs details[open] .sc-solution {
+    animation: sc-answer .32s cubic-bezier(.16, 1, .3, 1);
+  }
+  .sc-needs [role="tab"] svg { transition: transform .23s ease-out; }
+  .sc-needs [role="tab"][aria-selected="true"] svg { transform: translateX(5px); }
+}
+
+@media (max-width: 620px) {
+  .sc-needs summary { gap: 14px; font-size: 20px; }
+  .sc-needs .sc-solution p { font-size: 18px; }
+}
+@media print {
+  .sc-needs details::details-content { height: auto; content-visibility: visible; }
+}
+
+/* Дополнительные иллюстрации, преимущества и результаты этапов. */
+.sc-choice-scenarios { background: var(--surface-canvas); }
+.sc-benefits .service-content__title, .sc-choice-scenarios .service-content__title { max-width: none; }
+.sc-needs details .sc-diagram { max-width: 470px; }
+.sc-diagram {
+  display: block;
+  width: 94%;
+  height: auto;
+  margin-inline: auto;
+  color: var(--ink);
+  stroke-width: 2.6;
+}
+.sc-diagram .art-grid { color: var(--surface-strong); stroke: currentColor; stroke-width: 2; }
+.sc-diagram .art-accent { stroke: var(--action); stroke-width: 3; }
+.sc-diagram .art-muted { stroke: var(--surface-control); }
+.sc-diagram .art-motion { stroke-width: 4; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-solution[aria-hidden="false"] .art-motion, .sc-needs details[open] .art-motion {
+    stroke-dasharray: 1;
+    animation: sc-draw .68s cubic-bezier(.25, .6, .3, 1) both;
+  }
+  @keyframes sc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+
+/* Как в преимуществах главной: год слева и аргументы на открытом фоне. */
+.sc-benefits .benefit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.42fr);
+  gap: var(--section-heading-gap) var(--sc-gap);
+  align-items: start;
+}
+.service-page .sc-benefits .benefit-proof {
+  border-radius: 16px;
+  background: var(--action);
+  color: #fffdf9;
+  padding: clamp(28px, 3 * var(--layout-vw), 68px);
+  container-type: inline-size;
+}
+.sc-benefits .benefit-proof h3 {
+  font-size: clamp(21px, 1.4 * var(--layout-vw), 26px);
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.sc-benefits .benefit-proof-year {
+  display: block;
+  font-size: min(39cqw,196px);
+  line-height: .95;
+  letter-spacing: -.04em;
+  font-weight: 650;
+  margin-block: 12px 16px;
+}
+.sc-benefits .benefit-proof p { color: inherit; margin-top: 1.3em; }
+.sc-benefits .benefit-reason {
+  position: relative;
+  padding-block: var(--choice-space);
+  border-top: 1px solid var(--choice-line);
+}
+.sc-benefits .benefit-reason:last-child { padding-bottom: 0; }
+.sc-benefits .benefit-reason p { margin-top: .7em; max-width: 62ch; }
+.sc-benefits .benefit-reason h3 { font-size: calc(var(--type-item-title) + 2px); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .sc-benefits .benefit-reason::before {
+    position: absolute;
+    content: "";
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--action);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .24s cubic-bezier(.16,1,.3,1);
+  }
+  .sc-benefits .benefit-reason:hover::before { transform: scaleX(1); }
+}
+
+@media (max-width: 960px) {
+  .sc-benefits .benefit-layout { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
+}
+@media (max-width: 759px) {
+  .sc-benefits .benefit-layout { grid-template-columns: minmax(0, 1fr); }
+  .sc-benefits .benefit-proof-year { font-size: min(37cqi, 130px); }
+}
+
+.sc-work-body .sc-work-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .7em;
+  margin-top: 1.2em;
+  padding: 1em 1.22em;
+  border-radius: 12px;
+  background: var(--surface-panel);
+  color: var(--ink);
+  line-height: 1.42;
+}
+.sc-work-result strong { color: var(--choice-accent); }
+@media (max-width: 620px) {
+  .sc-work-body .sc-work-result { padding: 16px; gap: 10px; }
+}

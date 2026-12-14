@@ -1,7 +1,8 @@
 // Первый экран SEO. Общие функции рисования загружаются из drawing.js.
-const duration = 26;
+const duration = 24;
+const initialRank = 12;
 const plum = '#695375';
-function back(t) {
+function back() {
   c.fillStyle = lin(100, 200, 840, 980, '#35184b', '#4e2565', '#321944');
   c.fillRect(0, 0, 960, 1200);
   c.fillStyle = rad(780, 155, 851, '#9769e1b8', '#8a61e36f', '#593b9c00');
@@ -98,16 +99,19 @@ const query = 'угловые кухни на заказ';
 const peach = '#ffac72';
 const scenes = [
   [0, 'Покупатель вводит', 'запрос в поиске'],
-  [4.55, 'Сайт мастерской', 'на 20-м месте'],
+  [4.55, 'Сайт мастерской', `на ${initialRank}-м месте`],
   [6.32, 'С помощью SEO выводим', 'сайт на первое место'],
-  [12.05, 'Покупатель открывает', 'сайт мастерской'],
-  [16.9, 'Оставляет заявку', 'на расчёт стоимости'],
-  [22.45, 'Мастерская получает', 'заявку из поиска'],
+  [10.05, 'Покупатель открывает', 'сайт мастерской'],
+  [14.9, 'Оставляет заявку', 'на расчёт стоимости'],
+  [20.45, 'Мастерская получает', 'заявку из поиска'],
 ];
 
+// Исходная позиция и подъём в выдаче — две подписи одного этапа.
+const cuts = [0, scenes[1][0], scenes[3][0], scenes[4][0], scenes[5][0], duration];
+const captions = scenes.concat([[duration - 0.28, ...scenes[0].slice(1)]]);
+
 function caption(t) {
-  const cuts = [0, 4.55, 12.05, 16.9, 22.45, duration];
-  const reset = ease(t, 25.25, 25.95);
+  const reset = ease(t, duration - 0.75, duration - 0.05);
   txt('Пример', 65, 80, 32, '#f4e6f5', 560);
   for (let i = 0; i < 5; i++) {
     const x = 224 + i * 138;
@@ -115,7 +119,6 @@ function caption(t) {
     rect(x, 63, 122, 7, 4, '#ffffff46');
     if (part > 0.03) rect(x, 63, 122 * part, 7, 4, peach);
   }
-  const captions = scenes.concat([[25.72, ...scenes[0].slice(1)]]);
   captions.forEach(([start, a, b], i) => {
     const incoming = i === 0 ? 1 : ease(t, start - 0.07, start + 0.2);
     const outgoing =
@@ -189,7 +192,8 @@ const otherSites = [
 ];
 
 function competitor(t, site, position, y, moving) {
-  const appear = ease(t, 4.29 + 0.18 * (site - 18), 4.74 + 0.18 * (site - 18));
+  const delay = 0.18 * (site - (initialRank - 2));
+  const appear = ease(t, 4.29 + delay, 4.74 + delay);
   if (!appear || y < 424 || y > 1185) return;
   const depth = ease(t, 5, 5.66);
   const fade = 1 - 0.19 * depth - 0.43 * moving;
@@ -213,7 +217,7 @@ function workshop(t, rank, slot, moving) {
   const appear = ease(t, 4.65, 5.14);
   if (!appear) return;
   const focus = ease(t, 4.88, 5.44);
-  const landing = sin(pi * cl((t - 10.8) / 0.46));
+  const landing = sin(pi * cl((t - 8.8) / 0.46));
   const size = 0.96 + 0.04 * appear + 0.045 * focus + 0.03 * moving + 0.017 * landing;
   layer(480 - 10 * moving, 606 + 186 * slot + 30 * (1 - appear), -0.025 * moving, size, appear);
   shadow(8 + 20 * focus, 12 + 30 * focus, '#15092277');
@@ -234,33 +238,31 @@ function workshop(t, rank, slot, moving) {
 function results(t) {
   search(t);
   if (t < 4.29) return;
-  // На 20-й позиции сайт внизу видимого окна, на 12-й и 6-й в центре,
-  // на 1-й вверху. Оставляем время прочитать каждую остановку.
-  const a = ease(t, 6.43, 7.75);
-  const b = ease(t, 8.25, 9.3);
-  const d = ease(t, 9.79, 10.92);
-  const rank = 20 - 8 * a - 6 * b - 5 * d;
-  const slot = 2 - a - d;
-  const moving = sin(pi * a) + sin(pi * b) + sin(pi * d);
+  // Два подъёма с остановкой на 6-м месте. Строка меняет и номер, и положение в окне.
+  const middle = ease(t, 6.38, 7.4);
+  const top = ease(t, 7.89, 8.92);
+  const rank = initialRank - (initialRank - 6) * middle - 5 * top;
+  const slot = 2 - middle - top;
+  const moving = sin(pi * middle) + sin(pi * top);
   const first = rank - slot;
   c.save();
   rect(78, 503, 804, 568, 26);
   c.clip();
-  for (let site = 1; site < 20; site++) {
+  for (let site = 1; site < initialRank; site++) {
     const offset = ease(site, rank - 1, rank);
     const y = 606 + 186 * (site + offset - first);
     competitor(t, site, site + Math.round(offset), y, moving);
   }
   pop();
   workshop(t, Math.round(rank), slot, moving);
-  const hover = ease(t, 11.16, 12.11);
-  clickRing(t, 12.52, 564, 653);
-  if (t >= 11.16)
+  const hover = ease(t, 9.16, 10.11);
+  clickRing(t, 10.52, 564, 653);
+  if (t >= 9.16)
     pointer(
       755 - 191 * hover,
       879 - 222 * hover,
-      hover - ease(t, 12.49, 12.98),
-      0.92 - 0.14 * press(t, 12.52)
+      hover - ease(t, 10.49, 10.98),
+      0.92 - 0.14 * press(t, 10.52)
     );
 }
 
@@ -282,16 +284,16 @@ function form(t, v) {
   txt('Угловая', 166, 709, 40, ink, 530);
   path('M757 688l14 14 14 -14', ink, 4);
   txt('Ваш телефон', 136, 810, 35, '#71647a', 460);
-  rect(135, 834, 690, 92, 16, '#fff', t > 18.24 && t < 20.94 ? orange : '#cbbfd3', 3);
-  const count = Math.round(2 + cl((t - 18.4) / 2.07) * (phone.length - 2));
+  rect(135, 834, 690, 92, 16, '#fff', t > 16.24 && t < 18.94 ? orange : '#cbbfd3', 3);
+  const count = Math.round(2 + cl((t - 16.4) / 2.07) * (phone.length - 2));
   txt(phone.slice(0, count), 166, 894, 43, ink, 520);
   const w = c.measureText(phone.slice(0, count)).width;
-  if (t > 18.24 && t < 20.94) rect(172 + w, 858, 3, 46, 1, orange);
-  button(1014, 'Отправить заявку', press(t, 21.74));
+  if (t > 16.24 && t < 18.94) rect(172 + w, 858, 3, 46, 1, orange);
+  button(1014, 'Отправить заявку', press(t, 19.74));
   pop();
 }
 function shop(t) {
-  const f = ease(t, 17.12, 17.83);
+  const f = ease(t, 15.12, 15.83);
   emblem(164, 417, 1.12);
   txt('Мастерская кухонь', 216, 431, 42, ink, 640);
   path('M766 403h52m-52 16h52m-52 16h52', ink, 4);
@@ -299,25 +301,25 @@ function shop(t) {
     layer(0, -40 * f, 0, 1, 1 - f);
     photo(134, 483, 692, 300, 22);
     txt('Угловые кухни на заказ', 133, 889, 58, ink, 640);
-    button(1014, 'Получить расчёт', press(t, 16.95));
+    button(1014, 'Получить расчёт', press(t, 14.95));
     pop();
   }
   form(t, f);
-  const q = ease(t, 15.15, 16.55);
-  const u = ease(t, 20.72, 21.41);
-  const vis = q - ease(t, 17.1, 17.5) + u - ease(t, 21.92, 22.26);
-  clickRing(t, 16.95, 655, 1029);
-  clickRing(t, 21.74, 655, 1029);
+  const q = ease(t, 13.15, 14.55);
+  const u = ease(t, 18.72, 19.41);
+  const vis = q - ease(t, 15.1, 15.5) + u - ease(t, 19.92, 20.26);
+  clickRing(t, 14.95, 655, 1029);
+  clickRing(t, 19.74, 655, 1029);
   if (vis > 0)
     pointer(
-      802 - 147 * (q + u) + 147 * ease(t, 17.53, 18.53),
-      806 + 223 * (q + u) - 223 * ease(t, 17.53, 18.53),
+      802 - 147 * (q + u) + 147 * ease(t, 15.53, 16.53),
+      806 + 223 * (q + u) - 223 * ease(t, 15.53, 16.53),
       vis,
-      0.81 - 0.11 * (press(t, 16.95) + press(t, 21.74))
+      0.81 - 0.11 * (press(t, 14.95) + press(t, 19.74))
     );
 }
 function receipt(t) {
-  const tick = ease(t, 22.44, 22.94);
+  const tick = ease(t, 20.44, 20.94);
   layer(480, 517, 0, 0.83 + 0.17 * tick);
   disk(0, 0, 78, '#e1f0e4');
   c.setLineDash([125 * tick, 188]);
@@ -333,8 +335,8 @@ function receipt(t) {
 }
 
 function browser(t) {
-  const page = ease(t, 12.68, 13.39);
-  const received = ease(t, 21.99, 22.56);
+  const page = ease(t, 10.68, 11.39);
+  const received = ease(t, 19.99, 20.56);
   const bg = lin(40, 270, 850, 1125, '#4a345f', '#251633', '#3c264e');
   shadow(40, 60, '#10072585', 11);
   rect(76, 307, 822, 815, 46, '#896e9a');
@@ -372,9 +374,9 @@ function browser(t) {
 function draw(t, type) {
   c.lineJoin = 'round';
   c.lineCap = 'round';
-  back(t);
+  back();
   caption(t);
-  const reset = ease(t, 25.44, duration);
+  const reset = ease(t, duration - 0.56, duration);
   if (reset < 1) {
     layer(0, -45 * reset, 0, 1, 1 - reset);
     browser(t);
