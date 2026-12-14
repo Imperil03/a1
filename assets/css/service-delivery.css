@@ -270,24 +270,21 @@
 .process-view .work {max-width:53ch;line-height:1.55}
 .process-view .chapter .outcome {
   max-width: 60ch;
-  margin-top: .76em;
+  margin-top: .95em;
   font-size: var(--type-copy);
   line-height: 1.48;
-  font-weight: 400;
+  font-weight: 480;
 }
 .process-view .result-label {
+  display: block;
+  margin-bottom: .21em;
   color: var(--sc-accent);
-  font-weight: 560;
-  white-space: nowrap;
+  font-size: var(--type-caption);
+  font-weight: 550;
+  line-height: 1.32;
 }
-.process-view .result-label::after {
-  content: "";
-  display: inline-block;
-  width: .8em;
-  height: 1.5px;
-  margin-inline: .38em .13em;
-  vertical-align: .3em;
-  background-color: currentColor;
+@media (max-width: 620px) {
+  .process-view .result-label { font-size: 16px; }
 }
 .process-view .exhibit {min-width:0;margin-top:24px;align-self:start}
 .process-view .hero-image {
