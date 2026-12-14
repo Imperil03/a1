@@ -2,9 +2,13 @@
 
 Статический сайт агентства. Публикуется из корня ветки `main` репозитория [Imperil03/a1](https://github.com/Imperil03/a1) на GitHub Pages. Текущие страницы сохраняют `noindex, nofollow`. Перенос на коммерческий домен, подключение CMS и открытие для поиска требуют отдельного решения.
 
+**Если открываете проект впервые**, начните с [AGENTS.md](AGENTS.md) и [инструкции для другого компьютера](#продолжение-работы-на-другом-компьютере). [PRODUCT.md](PRODUCT.md) описывает аудиторию, [DESIGN.md](DESIGN.md) — общие правила интерфейса. Готовые страницы и медиа уже в Git. Для локального просмотра и проверки достаточно Python 3.10 или новее.
+
+## Карта исходников
+
 | Страница | Где редактировать |
 |---|---|
-| [Главная](https://imperil03.github.io/a1/) | [index.html](index.html) вне границ общих блоков и [home.css](assets/css/home.css) |
+| [Главная](https://imperil03.github.io/a1/) | [Решения по блокам и проверка](docs/pages/home.md), [index.html](index.html) вне вставок сборщика, [home.css](assets/css/home.css), [home.js](assets/js/home.js) |
 | [О компании](https://imperil03.github.io/a1/about_us/) | [about_us/index.html](about_us/index.html) вне границ общих блоков и [about-scenes.css](assets/css/about-scenes.css) |
 | [Отзывы](reviews/index.html) | [Письма](tools/review-letters.json), [площадки и отзывы](tools/reviews.json), [шаблон](tools/components/reviews-page.html.in) и [правила раздела](docs/pages/reviews.md). HTML собирается через `tools/site.py`. |
 | [Вакансии](careers/index.html) | [Открытые позиции](tools/careers.json), [шаблон](tools/components/careers.html.in), [профили команды](tools/team.json) и [особенности отклика](docs/pages/careers.md). HTML собирается через `tools/site.py`. |
@@ -20,16 +24,24 @@
 
 ## Продолжение работы на другом компьютере
 
-Прочитайте [AGENTS.md](AGENTS.md) и [DESIGN.md](DESIGN.md). Для новой услуги начните с [правил шаблона](docs/pages/service-template.md) и [решений по разработке сайтов](docs/pages/web-development.md). История переписки и рабочие папки с другого компьютера для сборки не требуются.
+Работайте из корня Git-репозитория, где рядом находятся `AGENTS.md`, `index.html`, `assets/` и `tools/site.py`. Для главной есть [карта блоков](docs/pages/home.md). Для услуги начните с [правил шаблона](docs/pages/service-template.md) и [решений по разработке сайтов](docs/pages/web-development.md). История переписки, локальные макеты и папки с другого компьютера для сборки не требуются.
 
 Для первого запуска склонируйте репозиторий и перейдите в него.
 
 ```powershell
-git clone https://github.com/Imperil03/a1.git
+git clone --branch main https://github.com/Imperil03/a1.git
 Set-Location a1
 ```
 
-Если копия уже есть, проверьте `git status -sb`, выполните `git fetch origin main` и сравните `git log --oneline --left-right HEAD...origin/main`. Сохраните незавершённые изменения в других копиях и ветках.
+Если копия уже есть, сначала проверьте её состояние. Параллельно могут обновляться страницы и общие компоненты.
+
+```powershell
+git status -sb
+git fetch origin main
+git rev-parse origin/main
+git ls-remote origin refs/heads/main
+git log --oneline --left-right HEAD...origin/main
+```
 
 Если репозиторий клонировали только для одной рабочей ветки, `git fetch origin main` может обновить лишь `FETCH_HEAD`. Сравните `git rev-parse origin/main` с первым полем `git ls-remote origin refs/heads/main`. Если значения расходятся или локальной ссылки нет, получите её явно и повторите сравнение веток.
 
@@ -38,23 +50,28 @@ git fetch origin refs/heads/main:refs/remotes/origin/main
 git log --oneline --left-right HEAD...origin/main
 ```
 
-После сверки в чистой копии на `main` без собственных коммитов выполните `git merge --ff-only origin/main`.
+В выводе `git log` знак `<` отмечает собственные коммиты текущей ветки, `>` — новые коммиты в `origin/main`. Пустой вывод означает совпадение коммитов. Незакоммиченные изменения видны отдельно в `git status -sb`.
+
+- В чистой ветке `main`, которая только отстаёт, выполните `git merge --ff-only origin/main`.
+- Если есть свои правки или коммиты, сохраните их в своей ветке. Для отдельной задачи можно начать чистую рабочую ветку от `origin/main`. Не откатывайте чужие изменения ради совпадения с более старой копией.
+- Перед первой правкой выполните `python -B tools/site.py --check`. Так можно отличить исходное расхождение сборки от последствий своих изменений.
 
 ## Сборка и проверка
 
-Достаточно Python 3.10 или новее со стандартной библиотекой. Команды выполняются из корня. Для первого знакомства с готовой копией можно начать со второй команды.
+Команды выполняются из корня. В Windows вместо `python` можно использовать `py -3`, в macOS и Linux — `python3`. Для проверки готовой копии без перезаписи HTML начните со второй команды.
 
 ```powershell
 python -B tools/site.py
 python -B tools/site.py --check
 python -B tools/check_site.py
 python -B tools/test_services.py
+git diff --check
 ```
 
 1. Сборщик обновляет HTML, общие компоненты, версии ресурсов и палитру старой темы. В Git входят и исходные данные, и результат сборки. GitHub Pages отдаёт готовые файлы.
 2. `--check` выявляет расхождения без записи.
 3. Проверка сайта находит битые локальные ссылки, якоря, ссылки на SVG, повторы идентификаторов, подключений и одинаковых файлов. Отдельно проверяются забытые файлы в каталогах стилей и скриптов. Для услуг проверяются H1, слоган, меню, разделы и подписи иллюстраций.
-4. Тесты собирают услуги по данным проекта и отдельно проверяют вложенный адрес, другое число этапов, необязательные блоки и ошибки входных данных.
+4. Несмотря на название, `tools/test_services.py` проверяет также главную, меню, контакты, кейсы, прайс и другие общие компоненты. Для услуг проверяются вложенные адреса, разное число этапов, необязательные блоки и ошибки входных данных.
 
 ## Локальный просмотр
 
@@ -71,11 +88,12 @@ python -m http.server 4173 --bind 127.0.0.1
 В шапке три услуги, на главной четыре карточки. Комплексный маркетинг убран только из компактного меню. [Порядок работы с меню и сохранённым каталогом](docs/pages/service-template.md#меню-услуг) одинаков для обеих тем.
 
 - [tools/site.py](tools/site.py) — единая точка сборки. [tools/assembly.py](tools/assembly.py) отвечает за пути, данные и версии, [tools/service.py](tools/service.py) за разделы услуг. Новые JSON в [tools/services/](tools/services/) подхватываются автоматически.
-- [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. Для главной и страницы компании границы общих фрагментов в HTML отмечены комментариями. Ручные правки внутри границ сотрутся при сборке.
+- [tools/components/](tools/components/) — шапка, подвал, кейсы, контакты и шаблоны услуг. На главной и странице компании сборщик заменяет фрагменты между комментариями `shared:…` и `/shared:…`, а также `team:begin` и `team:end`, `reviews:begin` и `reviews:end`. Ручные правки внутри этих границ сотрутся.
+- [offices.json](tools/components/offices.json) — общие контакты для обеих тем. Из него [office_data()](tools/assembly.py) получает адреса, телефон, почту и ссылки на MAX и Telegram. Основной канал для заявки — MAX Эдуарда Буторина. [contact.json](tools/components/contact.json) задаёт текст для каждого варианта блока обсуждения. Изменение текста одной кнопки не требует замены адреса мессенджера.
 - [tools/team.json](tools/team.json) и [tools/reviews.json](tools/reviews.json) — сотрудники, профили, площадки и отзывы. Вывод формируют `tools/team.py` и `tools/reviews.py`. Пересобирайте всё через `tools/site.py`. Логотипы и сертификаты берутся из `tools/components/proof.json`.
 - В [assets/css/](assets/css/) общие переменные и сетка находятся в `base.css`. Главная и услуги используют один [шаблон «Наши кейсы»](tools/components/cases.html.in) и `showcase.css`. Стили обложек в `project-cover.css` общие также для каталога и страниц проектов.
 - Общие стили и сценарии услуг находятся в `service.css` и `service.js`. По составу разделов сборщик добавляет нужные модули. Правила описаны в [шаблоне услуг](docs/pages/service-template.md).
-- [tools/prototype.py](tools/prototype.py) обслуживает прежнюю тему и её навигацию. `prototype/index.html` ведёт к главной, `prototype/company/about/` и `preview/company/about/` — к `about_us/`, а `prototype/company/careers/` — к [вакансиям](http://127.0.0.1:4173/careers/). Старые адреса сохраняются для действующих ссылок.
+- [tools/prototype.py](tools/prototype.py) обслуживает прежнюю тему и её навигацию. `prototype/index.html` и `preview/hero/` ведут к главной, `preview/process/` — к `#process`, `prototype/company/about/` и `preview/company/about/` — к `about_us/`, а `prototype/company/careers/` — к [вакансиям](careers/). Сами перенаправления собирает [tools/site.py](tools/site.py).
 - [docs/](docs/) — инструкции, согласованные решения и брифы для будущих страниц. Для городских версий действует [SEO-архитектура](docs/seo-architecture.md).
 
 ## Изображения и видео
@@ -100,4 +118,8 @@ python -B tools/site.py
 
 ## Проверка выпуска
 
-Проверьте тексты, переходы, мобильное меню, видео, клавиатуру, ограничение движения, галереи, раскрытия и подвал. Для общих компонентов откройте все затронутые страницы. До отправки проверьте `git diff --check`, состав коммита и свежесть `origin/main`. После отправки сверьте коммит на GitHub и содержимое опубликованных адресов, включая версии CSS, JS и SVG. Укажите в отчёте, что проверено локально и что подтверждено на Pages.
+1. Проверьте тексты, переходы, мобильное меню, видео, клавиатуру, ограничение движения, галереи, раскрытия и подвал. Для общих компонентов откройте все затронутые страницы.
+2. Просмотрите `git status -sb`, `git diff --check`, `git diff --cached --check` и `git diff --cached --stat`. Включите исходники и связанные результаты сборки. Исключите локальные сравнения, временные проверки, мастер-файлы видео и журналы.
+3. Перед публикацией по запросу пользователя снова получите `origin/main`. Если в ветке появились параллельные правки, сохраните их и повторите сборку. Для публикации из рабочей ветки сверьте весь список `git log --oneline origin/main..HEAD` и `git diff --stat origin/main...HEAD`. Каждый отправляемый коммит должен относиться к согласованным изменениям.
+4. После отправки сверьте `git rev-parse HEAD` и `git ls-remote origin refs/heads/main`. Если ветка уже ушла вперёд, проверьте, что она содержит отправленный коммит. Дождитесь успешного запуска [pages build and deployment](https://github.com/Imperil03/a1/actions) для нужной версии.
+5. Откройте [опубликованный сайт](https://imperil03.github.io/a1/) и проверьте затронутые адреса, ссылки, версии CSS, JS, SVG и медиа по фактическому HTML. В отчёте разделите локальные проверки и результат на Pages.
