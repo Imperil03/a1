@@ -804,6 +804,7 @@ class ServiceTests(TestCase):
         spec = deepcopy(dict(services())[ADVERTISING])
         section = spec['quality']
         block = read(ADVERTISING).split('data-source-section="service-quality-title"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Оцениваем рекламу по стоимости <em>целевой заявки</em>', block.replace('\u00a0', ' '))
         self.assertLess(block.index('class="quality-intro"'), block.index('<table'))
         self.assertEqual(len(section['intro']), 1)
         self.assertIn('<table class="quality-table">', block)
@@ -821,8 +822,7 @@ class ServiceTests(TestCase):
         self.assertEqual([(s.count('</i>'), s.count('is-qualified')) for s in dots], [(20, 4), (10, 8)])
         caption = block.split('<figcaption>')[1].split('</figcaption>')[0]
         a, b = section['items']
-        self.assertEqual(re.findall(r'<em>(.*?)</em>', caption.replace('\u00a0', ' ')),
-                         [f"{b['qualified']} целевых заявок вместо {a['qualified']}"])
+        self.assertEqual(re.findall(r'<em>(.*?)</em>', caption.replace('\u00a0', ' ')), ['Вдвое больше целевых заявок'])
         self.assertEqual(b['qualified'], a['qualified'] * 2)
         self.assertEqual(re.sub(r'</?em>', '', caption), escape(section['result']))
         for line in [*section['intro'], section['note']]:
