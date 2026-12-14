@@ -12,7 +12,7 @@
       <ul class="copy-facts" role="list" hidden>
         {facts}
       </ul>
-      <span class="copy-cliche" hidden><span>{cliche}</span></span>
+      <span class="copy-cliche" data-stamp="{stamp}" hidden><span>{cliche}</span></span>
     </div>
   </div>
   <div class="scene-foot">

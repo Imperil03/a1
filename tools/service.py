@@ -23,11 +23,15 @@ def hero_character(hero, root):
     if not re.fullmatch('[a-z0-9-]+', name):
         raise ValueError('Проверьте имя персонажа услуги')
     src = media(root, f'assets/service-characters/{name}.webp')
-    if hero.get('lens_label'):
+    if hero.get('lens_label') or hero.get('inspect_label'):
+        lens = hero.get('lens_label')
+        effect = 'lens' if lens else 'inspect'
+        label = lens or hero['inspect_label']
+        glass = '<canvas width="220" height="220" aria-hidden="true"></canvas>' if lens else ''
         return (f'<button type="button" class="service-listener service-listener--{name}" '
-                f'data-service-lens disabled aria-label="{esc(hero["lens_label"])}" '
+                f'data-service-{effect} disabled aria-label="{esc(label)}" '
                 f'style="background-image: url(\'{src}\')"><span aria-hidden="true"></span>'
-                '<canvas width="220" height="220" aria-hidden="true"></canvas></button>')
+                f'{glass}</button>')
     return (f'<div class="service-listener service-listener--{name}" aria-hidden="true" '
             f'style="background-image: url(\'{src}\')"><span></span></div>')
 
@@ -127,6 +131,7 @@ def stage_scene(scene, spec, root):
             f'<div class="route-place route-{key}">{esc(label)}</div>'
             for key, label in zip(('home', 'nav', 'service'), scene['sections'], strict=True))
     elif name == 'editor':
+        slots.setdefault('stamp', '')
         slots['facts'] = '\n'.join(
             f'<li><b>{esc(label)}</b> {esc(detail)}</li>'
             for label, detail in scene['facts'])
@@ -177,9 +182,14 @@ def handover(section, heading_id, root):
 </li>''' for i in section['items']]
     warranty = ''
     if note := section.get('warranty'):
+        image = (f'<img src="{media(root, note["image"])}" width="560" height="560" '
+                 'alt="" loading="lazy" decoding="async">')
+        if note.get('bug_label'):
+            image = (f'<button type="button" data-warranty-bug disabled '
+                     f'aria-label="{esc(note["bug_label"])}">{image}</button>')
         warranty = f'''<div class="delivery-warranty">
   <h3>{note["heading_html"]}</h3>
-  <img src="{media(root, note["image"])}" width="560" height="560" alt="" loading="lazy" decoding="async">
+  {image}
   <p>{esc(note["copy"])}</p>
 </div>'''
     articles = []
@@ -580,6 +590,13 @@ def sections_for(spec):
     return sections
 
 
+def has_bug(spec):
+    hero = spec['hero']
+    inspect = hero.get('character') and hero.get('inspect_label') and not hero.get('lens_label')
+    warranty = (spec.get('handover') or {}).get('warranty') or {}
+    return bool(inspect or warranty.get('bug_label'))
+
+
 def asset_groups(spec, sections):
     """Набор ресурсов зависит от компонентов, в том числе в смешанных услугах."""
     groups = set()
@@ -587,6 +604,8 @@ def asset_groups(spec, sections):
     movie = hero['video']
     if hero.get('character') and hero.get('lens_label'):
         groups.add('service-lens')
+    if has_bug(spec):
+        groups.add('service-bug')
     if movie.get('duration') and movie.get('controls', True):
         groups.add('service-marketing')
     for key, _, classes, renderer in sections:
@@ -710,6 +729,7 @@ def render(page, spec, *, plan, assets, shared, video_control):
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      listener=hero_character(hero, root),
+                     bug='\n' + indent(component('service-bug'), '    ') if has_bug(spec) else '',
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
                      film_width=int(movie['width']), film_height=int(movie['height']),
                      video_control='\n' + indent(video_control, '                  ') if controls else '',

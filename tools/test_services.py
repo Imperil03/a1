@@ -104,6 +104,10 @@ class ServiceTests(TestCase):
                     self.assertIn('class="service-listener service-listener--lens" data-service-lens', opening)
                     self.assertIn(f'aria-label="{pages[path]["hero"]["lens_label"]}"', opening)
                     self.assertIn('<canvas ', opening)
+                elif path == DEVELOPMENT:
+                    self.assertIn('class="service-listener service-listener--code" data-service-inspect', opening)
+                    self.assertIn(f'aria-label="{pages[path]["hero"]["inspect_label"]}"', opening)
+                    self.assertNotIn('data-service-lens', opening)
                 else:
                     self.assertIn(f'service-listener--{character}" aria-hidden="true"', opening)
                     self.assertNotIn('data-service-lens', opening)
@@ -114,12 +118,29 @@ class ServiceTests(TestCase):
         with self.assertRaisesRegex(ValueError, 'персонажа'):
             build_service(DEVELOPMENT, self.spec)
 
+    def test_development_bug_controls(self):
+        """Персонаж и гарантия могут использовать общий рисунок вместе или по отдельности."""
+        for inspect, seal in ((True, True), (False, True), (True, False), (False, False)):
+            with self.subTest(inspect=inspect, seal=seal):
+                spec = deepcopy(self.spec)
+                if not inspect:
+                    del spec['hero']['inspect_label']
+                if not seal:
+                    del spec['handover']['warranty']['bug_label']
+                source = build_service(DEVELOPMENT, spec)
+                self.assertEqual(source.count('data-service-inspect disabled'), int(inspect))
+                self.assertEqual(source.count('data-warranty-bug disabled aria-label="Поймать баг"'), int(seal))
+                self.assertEqual(source.count('<template id="service-bug">'), int(inspect or seal))
+                self.assertEqual(source.count('assets/service-development/warranty.webp?'), 1)
+                for ext in ('css', 'js'):
+                    self.assertEqual(source.count(f'assets/{ext}/service-bug.{ext}?'), int(inspect or seal))
+
     def test_service_resources_follow_sections(self):
-        for path, modules in ((DEVELOPMENT, {'delivery', 'strip'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
+        for path, modules in ((DEVELOPMENT, {'delivery', 'strip', 'bug'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
                               (MARKETING, {'marketing'}), (SEO, {'selection', 'implementation', 'lens', 'strip'})):
             with self.subTest(page=path):
                 source = read(path)
-                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants', 'lens', 'strip'):
+                for name in ('delivery', 'advertising', 'marketing', 'selection', 'implementation', 'variants', 'lens', 'strip', 'bug'):
                     for ext in ('css', 'js'):
                         needed = name in modules and not (path == ADVERTISING and name == 'selection' and ext == 'js')
                         self.assertEqual(source.count(f'assets/{ext}/service-{name}.{ext}?'), int(needed))
@@ -253,6 +274,7 @@ class ServiceTests(TestCase):
         self.assertNotIn('объявлени', route.lower())
         self.assertIn('Аренда проекторов', route)
         self.assertIn('Вернуть штамп', editor)
+        self.assertIn('data-stamp="ВОДА"', editor)
         copy = steps[2]['scene']
         self.assertIn(escape(copy['draft']), editor)
         self.assertIn(escape(copy['result']), editor)

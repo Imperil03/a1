@@ -495,6 +495,54 @@
   font-weight: 520;
   rotate: -2deg;
 }
+/* Третья попытка вернуть штамп. Оттиск остаётся на записке, факты под ней не меняются. */
+.copy-cliche.is-stamped::after {
+  content: attr(data-stamp);
+  position: absolute;
+  right: 6%;
+  bottom: -.74em;
+  rotate: -11deg;
+  padding: .08em .32em;
+  border: .15em double currentColor;
+  border-radius: .19em;
+  font-size: clamp(19px, 4.6cqi, 48px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .07em;
+  color: #ac211d;
+  background: #fff0c7ed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy-cliche.is-stamped::before {
+    content: "";
+    position: absolute;
+    right: 6%;
+    bottom: -.4em;
+    z-index: 1;
+    width: 4.2em;
+    height: 3.6em;
+    font-size: clamp(19px, 4.6cqi, 48px);
+    transform-origin: center bottom;
+    rotate: -11deg;
+    background: radial-gradient(ellipse at 50% 19%, #82579b 0%, #422054 22%, transparent 23%),
+      linear-gradient(90deg, #30143f, #67437a 45%, #321440) center 54% / 23% 60% no-repeat,
+      linear-gradient(#764988, #291537 72%, #b22920 73%) center bottom / 100% 25% no-repeat;
+    border-radius: .15em;
+    animation: copy-stamp .73s .12s both;
+  }
+  .copy-cliche.is-stamped::after { animation: copy-imprint .22s .49s both; }
+  @keyframes copy-stamp {
+    0% { opacity: 0; transform: translateY(-85%) rotate(10deg); }
+    16% { opacity: 1; }
+    50%, 62% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-70%) rotate(-8deg); }
+  }
+  @keyframes copy-imprint {
+    0% { opacity: 0; transform: scale(1.07); }
+    18% { opacity: 1; transform: scale(.94); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}
 @container scene (max-width: 430px) {
   .copy-page { padding: 12px; min-height: 178px; }
   .copy-facts li { display: block; padding: 8px 0; font-size: 15px; line-height: 1.3; }

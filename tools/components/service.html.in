@@ -49,7 +49,7 @@
       </nav>
       {sections}
       {contact}
-    </main>
+    </main>{bug}
     {footer}
   </body>
 </html>

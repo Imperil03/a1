@@ -1,0 +1,15 @@
+<template id="service-bug">
+  <svg class="service-bug" viewBox="0 0 40 32" aria-hidden="true" shape-rendering="crispEdges">
+    <rect width="40" height="32" fill="transparent"/>
+    <g fill="#291537">
+      <path d="M9 2h4v3h3v5h-3V7H9zm18 0h4v5h-4v3h-3V5h3z"/>
+      <g class="bug-feet"><path d="M8 13H3V9H0v7h8zm0 6H0v3h8zm4 6H4v6h4v-3h4zm20-12h5V9h3v7h-8zm0 6h8v3h-8zm-4 6h8v6h-4v-3h-4z"/></g>
+      <path d="M14 7h12v2h5v4h3v12h-4v3h-5v2H15v-2h-5v-3H6V13h3V9h5z"/>
+    </g>
+    <path fill="#ff8132" d="M10 17h9v10h-5v-2h-4v-3H9v-5zm11 0h10v5h-1v3h-4v2h-5z"/>
+    <path fill="#291537" d="M12 20h3v3h-3zm13 0h3v3h-3z"/>
+    <path fill="white" d="M11 10h7v6h-7zm11 0h7v6h-7z"/>
+    <path fill="#291537" d="M11 12h3v4h-3zm11 0h3v4h-3z"/>
+    <g class="bug-helmet" transform="translate(-2 -2) scale(1.1)"><path fill="#301634" d="M12 -3h5v-2h6v2h5v3h4v5h3v5H5V5h3V0h4z"/><path fill="#ffcc34" d="M13 -1h5v-2h4v2h5v3h3v4h3v2H7V6h3V2h3z"/><path fill="#e78700" d="M17 -1h2v6h-2zm5 0h2v6h-2z"/></g>
+  </svg>
+</template>

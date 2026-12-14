@@ -16,8 +16,9 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=be480f8300">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=a7b0dc3bc5">
+    <link rel="stylesheet" href="../assets/css/service-bug.css?v=59c5e98a6c">
     <link rel="stylesheet" href="../assets/css/service-delivery.css?v=00dfddfe3d">
-    <link rel="stylesheet" href="../assets/css/service-scenes.css?v=3ad63898ac">
+    <link rel="stylesheet" href="../assets/css/service-scenes.css?v=1991238a7e">
     <link rel="stylesheet" href="../assets/css/service-strip.css?v=4f15767548">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
@@ -31,8 +32,9 @@
     <script defer src="../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=bf9a89ac60"></script>
+    <script defer src="../assets/js/service-bug.js?v=130b78d85b"></script>
     <script defer src="../assets/js/service-delivery.js?v=09fe13d7ad"></script>
-    <script defer src="../assets/js/service-scenes.js?v=1a4e749b4f"></script>
+    <script defer src="../assets/js/service-scenes.js?v=01a7ad11ee"></script>
     <script defer src="../assets/js/service-strip.js?v=1c6da26dc9"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -131,7 +133,7 @@
                 </div>
               </div>
               <div class="hero-reel-slot">
-                <div class="service-listener service-listener--code" aria-hidden="true" style="background-image: url('../assets/service-characters/code.webp?v=53cc54c51e')"><span></span></div>
+                <button type="button" class="service-listener service-listener--code" data-service-inspect disabled aria-label="Включить режим разработчика" style="background-image: url('../assets/service-characters/code.webp?v=53cc54c51e')"><span aria-hidden="true"></span></button>
                 <div class="showreel-player service-reel">
                   <video aria-label="Из кода собирается форма, которая передаёт заявку в CRM и аналитику" controls muted loop playsinline preload="none"
                          width="960" height="1200" poster="../assets/service-development/hero-development.webp?v=41361e3a85" src="../assets/service-development/hero-development.mp4?v=b261de8a5c"></video>
@@ -428,7 +430,7 @@
                           <li><b>36 проекторов</b> в нашем парке. Начинали с двух.</li>
                           <li><b>3 инженера</b> проверяют технику перед каждой выдачей.</li>
                         </ul>
-                        <span class="copy-cliche" hidden><span>Мы — динамично развивающаяся компания.</span></span>
+                        <span class="copy-cliche" data-stamp="ВОДА" hidden><span>Мы — динамично развивающаяся компания.</span></span>
                       </div>
                     </div>
                     <div class="scene-foot">
@@ -674,7 +676,7 @@
               </div>
               <div class="delivery-warranty">
                 <h3>Гарантия — <strong>6 месяцев</strong></h3>
-                <img src="../assets/service-development/warranty.webp?v=c266cc675a" width="560" height="560" alt="" loading="lazy" decoding="async">
+                <button type="button" data-warranty-bug disabled aria-label="Поймать баг"><img src="../assets/service-development/warranty.webp?v=c266cc675a" width="560" height="560" alt="" loading="lazy" decoding="async"></button>
                 <p>Бесплатно исправляем технические ошибки в разработанных нами функциях сайта. Условия гарантии закрепляем в договоре.</p>
               </div>
             </div>
@@ -932,6 +934,21 @@
         </div>
       </section>
     </main>
+    <template id="service-bug">
+      <svg class="service-bug" viewBox="0 0 40 32" aria-hidden="true" shape-rendering="crispEdges">
+        <rect width="40" height="32" fill="transparent"/>
+        <g fill="#291537">
+          <path d="M9 2h4v3h3v5h-3V7H9zm18 0h4v5h-4v3h-3V5h3z"/>
+          <g class="bug-feet"><path d="M8 13H3V9H0v7h8zm0 6H0v3h8zm4 6H4v6h4v-3h4zm20-12h5V9h3v7h-8zm0 6h8v3h-8zm-4 6h8v6h-4v-3h-4z"/></g>
+          <path d="M14 7h12v2h5v4h3v12h-4v3h-5v2H15v-2h-5v-3H6V13h3V9h5z"/>
+        </g>
+        <path fill="#ff8132" d="M10 17h9v10h-5v-2h-4v-3H9v-5zm11 0h10v5h-1v3h-4v2h-5z"/>
+        <path fill="#291537" d="M12 20h3v3h-3zm13 0h3v3h-3z"/>
+        <path fill="white" d="M11 10h7v6h-7zm11 0h7v6h-7z"/>
+        <path fill="#291537" d="M11 12h3v4h-3zm11 0h3v4h-3z"/>
+        <g class="bug-helmet" transform="translate(-2 -2) scale(1.1)"><path fill="#301634" d="M12 -3h5v-2h6v2h5v3h4v5h3v5H5V5h3V0h4z"/><path fill="#ffcc34" d="M13 -1h5v-2h4v2h5v3h3v4h3v2H7V6h3V2h3z"/><path fill="#e78700" d="M17 -1h2v6h-2zm5 0h2v6h-2z"/></g>
+      </svg>
+    </template>
     <footer class="onest-footer a1-footer" id="footer">
       <div class="footer-inner">
         <div class="footer-overview">

@@ -98,6 +98,7 @@
     const cliche = scene.querySelector('.copy-cliche');
     const action = scene.querySelector('.scene-act');
     const undo = scene.querySelector('.copy-undo');
+    let returns = 0;
     let timer;
     function settle() {
       if (timer) {
@@ -113,6 +114,7 @@
         update(scene, 1, 1);
       }
       cliche.hidden = true;
+      cliche.classList.remove('is-stamped');
     }
     function edit() {
       if (!draft.hidden) {
@@ -126,15 +128,18 @@
         // Редактор снова вычёркивает штамп, если его пытаются вернуть.
         settle();
         update(scene, 2, 1);
+        const stamped = cliche.dataset.stamp && ++returns % 3 === 0;
+        cliche.classList.toggle('is-stamped', !!stamped);
         cliche.hidden = false;
         if (motion()) {
-          timer = cliche.animate([], 1650);
+          timer = cliche.animate([], stamped ? 2350 : 1650);
           timer.onfinish = settle;
         }
       }
     }
     function reset() {
       settle();
+      returns = 0;
       facts.hidden = true;
       draft.hidden = false;
       undo.disabled = true;
