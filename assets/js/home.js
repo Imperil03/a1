@@ -14,6 +14,28 @@
   const desktop = matchMedia('(min-width: 1000px)');
   const gaze = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
   const data = navigator.connection;
+  // Берём шесть образцов цвета из кадра на событии timeupdate, без отдельного цикла анимации.
+  const light = document.createElement('canvas');
+  light.className = 'film-light';
+  light.setAttribute('aria-hidden', 'true');
+  light.width = 3;
+  light.height = 2;
+  const tint = light.getContext('2d', {alpha: false});
+  if (tint) {
+    origin.closest('.home-hero').prepend(light);
+    light.hidden = true;
+    function sample() {
+      if (reduced.matches || data?.saveData) { light.hidden = true; return; }
+      if (document.hidden || video.readyState < 2 || stage.hasAttribute('data-wide')) return;
+      tint.globalAlpha = light.hidden ? 1 : .42;
+      tint.drawImage(video, 0, 0, light.width, light.height);
+      light.hidden = false;
+    }
+    video.addEventListener('timeupdate', sample);
+    video.addEventListener('loadeddata', sample);
+    reduced.addEventListener('change', sample);
+    data?.addEventListener?.('change', sample);
+  }
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
   const px = x => x.toFixed(2) + 'px';
@@ -31,12 +53,12 @@
     if (offset === previous) return;
     previous = offset;
     const t = clamp(offset / g.length);
-    const k = ease(1 - (1 - clamp((t - .1) / .9)) ** 1.36);
+    const k = ease(1 - (1 - t) ** 1.26);
     const scale = g.ratio + (1 - g.ratio) * k;
     stage.toggleAttribute('data-wide', offset > 0);
     stage.toggleAttribute('data-moving', t > 0 && t < 1);
     stage.style.setProperty('--copy-alpha', 1 - ease(t / .196));
-    stage.style.setProperty('--cinema', ease((t - .114) / .34));
+    stage.style.setProperty('--cinema', ease((t - .02) / .36));
     player.style.setProperty('--film-scale', scale.toFixed(6));
     player.style.setProperty('--film-x', px(g.x * k));
     player.style.setProperty('--film-y', px(offset + g.y * k));
@@ -48,6 +70,7 @@
     stage.style.setProperty('--mast-size', mast + 'px');
     const rect = origin.getBoundingClientRect();
     const box = layout.getBoundingClientRect();
+    stage.style.setProperty('--opening-depth', px(box.height));
     const width = Math.min(box.width, (innerHeight - 40) * 16 / 9);
     if (!desktop.matches || reduced.matches || width < rect.width + 160) {
       geometry = null;

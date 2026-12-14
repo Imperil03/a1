@@ -2,6 +2,17 @@
 .studio-reel {
   --film-ratio: 16 / 9;
   --film-radius: clamp(16px, 1.45 * var(--layout-vw), 28px);
+  --film-tint: .28;
+}
+
+.studio-reel .film-light {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: max(var(--opening-depth, 100svh), 100svh - var(--mast-size, 120px));
+  opacity: calc(var(--film-tint) * var(--copy-alpha, 1));
+  mask-image: radial-gradient(ellipse 74% 51% at 84% 56%, #000 15%, transparent 98%);
 }
 
 .studio-reel .home-hero--flow::before {
@@ -24,13 +35,12 @@
 }
 
 .studio-reel .hero-title {
-  container-type: inline-size;
   width: 100%;
-  max-width: calc(var(--page-title-size) * 10.02);
+  max-width: none;
 }
 
 .type-study .studio-reel .hero-title .hero-statement {
-  font-size: min(var(--page-title-size), 10.06cqi);
+  font-size: var(--page-title-size);
 }
 
 .type-study .studio-reel .hero-copy {
@@ -38,7 +48,7 @@
 }
 
 .type-study .studio-reel .hero-description {
-  max-width: 56ch;
+  max-width: 47ch;
   text-wrap: pretty;
 }
 
@@ -49,9 +59,9 @@
 /* Режиссёр — часть заголовочной композиции. У него нет отдельного действия. */
 .hero-director {
   position: absolute;
-  left: 66.5%;
-  bottom: -4.1cqi;
-  width: 15.6%;
+  left: calc(6.55 * var(--page-title-size));
+  bottom: calc(-.44 * var(--page-title-size));
+  width: calc(1.46 * var(--page-title-size));
   aspect-ratio: 420 / 384;
   pointer-events: none;
   filter: drop-shadow(0 5px 4px rgb(87 36 4 / 13%));
@@ -127,29 +137,50 @@
 .studio-reel[data-moving] .showreel-player { will-change: transform; }
 
 @media (min-width: 1000px) {
-  .type-study .studio-reel .hero-layout {
-    grid-template-columns: 49% minmax(0, 1fr);
-    column-gap: 3.5%;
-    align-content: center;
-    min-height: min(100svh - var(--mast-size, 120px), 62 * var(--layout-vw));
-    padding-block: clamp(32px, 4svh, 72px) clamp(70px, 10svh, 144px);
+  .type-study .studio-reel .hero-title .hero-category {
+    font-size: clamp(17px, 1.25 * var(--layout-vw), 22px);
   }
-  .type-study .studio-reel .hero-title { grid-column: 1; align-self: end; }
-  .type-study .studio-reel .hero-copy { align-self: start; }
-  .type-study .studio-reel .hero-reel-slot { grid-column: 2; grid-row: 1 / 3; }
+  .type-study .studio-reel .hero-layout {
+    grid-template-columns: 41% minmax(0, 1fr);
+    column-gap: 4%;
+    align-content: center;
+    min-height: min(100svh - var(--mast-size, 120px), 64 * var(--layout-vw));
+    padding-block: clamp(28px, 4svh, 66px) clamp(48px, 6svh, 100px);
+  }
+  .type-study .studio-reel .hero-title { grid-column: 1 / -1; align-self: end; }
+  .type-study .studio-reel .hero-copy {
+    align-self: start;
+    margin-top: clamp(40px, 3.55 * var(--layout-vw), 68px);
+  }
+  .type-study .studio-reel .hero-reel-slot {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin-top: calc(-.85 * var(--page-title-size));
+  }
+  .studio-reel .hero-director {
+    left: auto;
+    right: 5%;
+    bottom: calc(.47 * var(--page-title-size));
+    width: calc(1.94 * var(--page-title-size));
+    transform: rotate(6deg);
+  }
   .type-study .studio-reel + #cases > .section-inner {
     padding-top: clamp(56px, 4.3 * var(--layout-vw), 84px);
   }
 }
 
+@media (min-width: 1000px) and (min-aspect-ratio: 5/3) {
+  .type-study .studio-reel .hero-layout { grid-template-columns: 46% minmax(0, 1fr); }
+}
 @media (max-width: 999px) {
   .type-study #cases > .section-inner { padding-top: clamp(48px, 6.6vw, 66px); }
 }
 
 @media (min-width: 760px) and (max-width: 999px) {
   .type-study .studio-reel .hero-layout {
-    grid-template-columns: 51% minmax(0, 1fr);
-    column-gap: 5%;
+    grid-template-columns: calc(9.93 * var(--page-title-size)) minmax(0, 1fr);
+    column-gap: 3%;
     row-gap: 40px;
     padding-block: 32px 52px;
   }
@@ -159,6 +190,7 @@
     align-self: end;
     margin: 0;
   }
+  .type-study .studio-reel .hero-description { font-size: 17px; line-height: 1.5; }
   .type-study .studio-reel .hero-reel-slot {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -171,6 +203,13 @@
   .type-study .studio-reel .hero-title .hero-category { margin-bottom: 18px; }
   .type-study .studio-reel .hero-copy { margin-top: clamp(24px, 5vw, 32px); }
   .type-study .studio-reel .hero-reel-slot { margin-top: 24px; }
+  .studio-reel .film-light {
+    opacity: .18;
+    mask-image: radial-gradient(ellipse 100% 50% at 75% 86%, #000, transparent);
+  }
+}
+@media (max-width: 339px) {
+  .type-study .studio-reel .hero-inner { padding-inline: 16px; }
 }
 
 @media print {
@@ -222,6 +261,56 @@
 
 .services-lab > .svc-root {
   padding-block: var(--section-pad);
+}
+
+/* Персонажи занимают колонку значка. Наложение задаёт общий services-list.css. */
+#services .services-list {
+  --service-icon-size: clamp(76px, 6.4 * var(--layout-vw), 116px);
+}
+
+#services .offer-actor {
+  grid-area: symbol;
+  position: relative;
+  width: var(--service-icon-size);
+  display: block;
+  pointer-events: none;
+}
+.offer-actor img { width: 100%; height: auto; }
+.offer-actor span {
+  position: absolute;
+  width: 20%;
+  height: 16%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  left: 38%;
+  top: 44%;
+}
+.offer-actor--lens span { left: 35%; top: 38%; width: 30%; }
+.offer-actor--code span { left: 35%; top: 39%; width: 18%; }
+.offer-actor--megaphone span { left: 48%; top: 43%; width: 16%; height: 14%; }
+.offer-actor span::before, .offer-actor span::after {
+  content: "";
+  width: 32%;
+  height: 100%;
+  border-radius: 100px;
+  background: #fff;
+  box-shadow: 0 1px 3px #2915373b;
+}
+.offer-actor--lens span::before { width: 27%; height: 124%; }
+.offer-actor--lens span::after { width: 18%; height: 88%; }
+
+@media (max-width: 759px) {
+  #services .services-list { --service-icon-size: 58px; --service-column-gap: 10px; }
+}
+@media (max-width: 370px) {
+  #services .services-list { --service-icon-size: 46px; --service-column-gap: 7px; }
+  #services .offer-title { font-size: 19px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offer-actor { transition: transform .26s cubic-bezier(.16,1,.3,1); }
+  .offer-link:is(:hover,:focus-visible) .offer-actor { transform: rotate(-7deg); }
+  .offer-link:is(:hover,:focus-visible) .offer-actor span { animation: director-blink 260ms ease-in-out; }
 }
 
 /* Подборка и список услуг стоят на общем белом фоне. */

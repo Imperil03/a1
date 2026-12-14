@@ -90,6 +90,22 @@ class ServiceTests(TestCase):
         self.assertIn('rel="canonical" href="../../"', old)
         self.assertIn('assets/js/redirect.js?v=', old)
 
+    def test_home_service_characters_and_stack(self):
+        source = read(HOME)
+        self.assertIn('data-services-layout="list" id="services"', source)
+        self.assertIn('assets/js/offer-stack.js?v=', source)
+        offers = source.split('id="services"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('service-next', offers)
+        self.assertNotIn('Обсудить проект', offers)
+        self.assertNotIn('Посмотреть ориентировочные цены', offers)
+        rows = offers.split('<article class="offer">')[1:]
+        names = ('code', 'lens', 'headphones', 'megaphone')
+        self.assertEqual(len(rows), len(names))
+        for row, name in zip(rows, names, strict=True):
+            image = f'assets/service-characters/{name}.webp'
+            self.assertIn(f'offer-actor--{name}', row)
+            self.assertIn(f'src="{image}?v={version(image)}"', row)
+
     def test_service_hero_characters(self):
         pages = dict(services())
         for path, character in ((SEO, 'lens'), (ADVERTISING, 'headphones'),
