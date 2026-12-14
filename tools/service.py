@@ -16,13 +16,6 @@ def media(root, path):
     return f'{root}{path}?v={version(path)}'
 
 
-def fact(item):
-    value = esc(item["value"])
-    if item.get("nowrap"):
-        value = f'<span class="nowrap">{value}</span>'
-    return f'<div><dt>{value}</dt><dd>{esc(item["description"])}</dd></div>'
-
-
 def hero_title(hero):
     accent, continuation = map(esc, hero['slogan'])
     statement = (f'<span class="type-line type-line--accent">{accent}</span> '
@@ -31,12 +24,6 @@ def hero_title(hero):
         return f'<h1 class="hero-statement" id="service-hero-title">{statement}</h1>'
     return (f'<h1 class="hero-category" id="service-hero-title">{esc(hero["heading"])}</h1>\n'
             f'<p class="hero-statement">{statement}</p>')
-
-
-def hero_lead(text):
-    # Пробел перед продолжением остаётся в тексте для строчного набора на телефоне.
-    parts = re.split(r'(?<=[.!?…])(?=\s+\S)', text, maxsplit=1)
-    return ''.join(f'<span>{esc(part)}</span>' for part in parts)
 
 
 def intro(section, heading_id):
@@ -696,12 +683,10 @@ def render(page, spec, *, plan, assets, shared, video_control):
                      hero_variant=' service-opening--compact' if hero.get('compact') else '',
                      short_name=esc(short_name), hero_title=hero_title(hero),
                      controls=' controls' if controls else '',
-                     facts_variant=' hero-facts--long' if hero.get('long_facts') else '',
-                     price_link=price_link, lead=hero_lead(hero['lead']),
+                     price_link=price_link, lead=esc(hero['lead']),
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
                      film_width=int(movie['width']), film_height=int(movie['height']),
                      video_control='\n' + indent(video_control, '                  ') if controls else '',
-                     facts='\n'.join(fact(item) for item in hero['facts']),
                      links=''.join(links), sections='\n'.join(groups)) + '\n'

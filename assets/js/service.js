@@ -119,6 +119,8 @@
   function initIndex() {
     const index = document.querySelector('[data-section-index]');
     if (!index) return;
+    const header = document.querySelector('.site-header');
+    const opening = document.querySelector('.service-opening');
     const track = index.querySelector('#service-index-links');
     const button = index.querySelector('button[aria-controls]');
     const caption = button.querySelector('span');
@@ -128,6 +130,7 @@
     const headings = links.map(link => document.getElementById(link.hash.slice(1)));
     const sections = headings.map(heading => heading.closest('[data-source-section]'));
     let offsets = [];
+    let headerHeight = 0;
     let guide = 0;
     let current = -1;
     let destination = null;
@@ -152,6 +155,11 @@
       }
     }
     function measure() {
+      // Двухрядная шапка меняет высоту первого экрана и координаты всех якорей.
+      if (header && opening && header.offsetHeight !== headerHeight) {
+        headerHeight = header.offsetHeight;
+        opening.style.setProperty('--service-header-height', headerHeight + 'px');
+      }
       guide = index.offsetHeight + Math.min(150, innerHeight * .22);
       offsets = sections.map(section => {
         const rect = section.getBoundingClientRect();
@@ -243,6 +251,7 @@
     if ('ResizeObserver' in window) {
       const sizes = new ResizeObserver(measure);
       sizes.observe(index);
+      if (header) sizes.observe(header);
       sizes.observe(document.querySelector('main'));
     }
     document.fonts?.ready.then(measure);

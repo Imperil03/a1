@@ -63,45 +63,31 @@
 
 @media (min-width: 1000px) {
   .service-opening { --service-action-gap: clamp(28px, 2.4 * var(--layout-vw), 46px); }
-  .service-page .service-opening .hero-inner { min-height: 0; }
-  /* Правая колонка равна ширине ролика. Остаток доступен заголовку. */
-  .service-page .service-opening .hero-layout {
-    grid-template-columns: minmax(0, 1fr) min(35.55556%, 56svh, 560px);
-    grid-template-rows: max-content 1fr;
-    column-gap: 4%;
+  /* Минимальная высота учитывает шапку. Длинный текст может растянуть блок. */
+  .service-page .service-opening .hero-inner {
+    min-height: min(100svh - var(--service-header-height, 120px) - 20px, 1120px);
   }
+  .service-page .service-opening .hero-layout {
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 1fr) min(35.55556%, 56svh, 560px);
+    grid-template-rows: .85fr auto 1.15fr;
+    column-gap: 4%;
+    padding-bottom: clamp(32px, 20svh - 120px, 112px);
+  }
+  /* Делим свободное место так, чтобы текст был чуть выше центра ролика. */
+  .service-opening .service-hero-lead { grid-row: 2; }
   .service-page .service-opening .hero-title { grid-column: 1; }
   .service-page .service-opening .hero-title .hero-statement {
     font-size: min(var(--page-title-size), 8.05cqi, 98px);
   }
   .service-page .service-opening .hero-copy { margin-top: clamp(22px, 1.85 * var(--layout-vw), 36px); }
-  .service-page .service-opening .hero-description { max-width: none; }
-  .service-opening .hero-description > span:first-child {
-    display: block;
-    max-width: 40em;
-    color: var(--ink);
-    font-size: clamp(21px, 1.55 * var(--layout-vw), 29px);
-    font-weight: 525;
-    line-height: 1.24;
-    letter-spacing: -.022em;
-    text-wrap: balance;
-  }
-  .service-opening .hero-description > span + span {
-    display: block;
-    max-width: 65ch;
-    margin-top: .72em;
-  }
   .service-page .service-opening .hero-reel-slot {
     grid-column: 2;
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     align-self: center;
     width: 100%;
     margin: 0;
   }
-  .service-page .service-opening .hero-facts { grid-row: 2; margin-top: clamp(30px, 4 * var(--layout-vw), 68px); }
-}
-@media (max-width: 999px) {
-  .service-page .service-opening .hero-facts { grid-row: 3; }
 }
 @media (max-width: 600px) {
   .service-page { --service-action-height: 56px; }
@@ -115,7 +101,6 @@
     gap: 20px;
   }
   .service-action svg { width: 20px; height: 20px; }
-  .service-page .service-opening .hero-facts { margin-top: 31px; }
 }
 
 .service-index {
@@ -261,31 +246,6 @@
 .delivery-process .sc-intro-copy {
   max-width: 72ch;
   line-height: 1.5;
-}
-
-/* Показатели с длинными текстовыми подписями. */
-.service-opening .hero-facts.hero-facts--long > div { min-width: 0; }
-.type-study .service-opening .hero-facts.hero-facts--long dt {
-  font-size: var(--type-card-title);
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.service-opening .hero-facts.hero-facts--long dd { text-wrap: pretty; }
-@media (min-width: 600px) {
-  .service-opening .hero-facts.hero-facts--long {
-    grid-template-columns: .87fr 1.07fr 1.06fr;
-  }
-}
-@media (max-width: 599px) {
-  .service-opening .hero-facts.hero-facts--long > div {
-    display: block;
-    padding-block: 14px;
-  }
-  .type-study .service-opening .hero-facts.hero-facts--long dt {
-    font-size: clamp(24px, 6.7 * var(--layout-vw), 30px);
-    margin-bottom: 6px;
-  }
-  .service-opening .hero-facts.hero-facts--long { gap: 0; }
 }
 
 /* Учитываем закреплённую навигацию при переходе к вопросу. */

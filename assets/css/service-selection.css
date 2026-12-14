@@ -1,20 +1,3 @@
-/* Преимущества следуют общей сетке первого экрана услуг. */
-.service-page #hero .hero-facts dt { line-height: 1.17; }
-.service-page #hero .hero-facts dd { margin-top: .55em; }
-@media (min-width: 600px) {
-  .service-page #hero .hero-facts { grid-template-columns: 26fr 33fr 41fr; column-gap: clamp(12px, 1.55 * var(--layout-vw), 32px); }
-}
-@media (max-width: 599px) {
-  .service-page #hero .hero-facts { gap: 13px; }
-  .service-page #hero .hero-facts > div { padding-block: 0 13px; }
-  .service-page #hero .hero-facts dt { font-size: clamp(20px, 5.35 * var(--layout-vw), 25px); margin-bottom: 0; }
-  .service-page #hero .hero-facts dd { margin-top: .25em; }
-}
-
-@media (min-width: 1000px) and (max-width: 1159px) {
-  .service-page #hero .hero-facts dt { font-size: 20px; }
-}
-
 /* Первый экран и быстрый переход от предложения к ценам. */
 .sc-price-jump {
   display: inline-flex;

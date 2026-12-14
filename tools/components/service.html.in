@@ -35,9 +35,6 @@
                          width="{film_width}" height="{film_height}" poster="{poster}" src="{film}"></video>{video_control}
                 </div>
               </div>
-              <dl aria-label="Ключевые показатели" class="hero-facts{facts_variant}">
-                {facts}
-              </dl>
             </div>
           </div>
         </div>

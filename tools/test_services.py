@@ -18,7 +18,7 @@ from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREE
                       CONTACTS, CONTACTS_URL, DEVELOPMENT, DEVELOPMENT_URL, HOME, MARKETING, MARKETING_URL, PRICES,
                       PRICES_URL, REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, data, read, services, unique_keys, version)
 from check_site import BASE, CASE_DETAILS, DESIGNED, SERVICES, Page
-from service import hero_lead, sections_for
+from service import sections_for
 
 # site — также имя встроенного модуля Python.
 site_builder = run_path(str(ROOT / 'tools/site.py'))
@@ -61,19 +61,15 @@ class ServiceTests(TestCase):
                 for asset in ('css/service.css', 'js/service.js', 'js/galleries.js', 'js/heading-reveal.js'):
                     self.assertEqual(source.count(f'assets/{asset}?v='), 1)
 
-    def test_hero_lead(self):
+    def test_service_opening_without_facts(self):
         for path, spec in services():
             with self.subTest(path=path):
-                lead = spec['hero']['lead']
-                markup = read(path).split('<p class="hero-description">', 1)[1].split('</p>', 1)[0]
-                parts = re.findall(r'<span>(.*?)</span>', markup)
-                self.assertEqual(''.join(parts), escape(lead))
-                self.assertIn(len(parts), (1, 2))
-                self.assertEqual(markup, hero_lead(lead))
-        self.assertEqual(hero_lead('Одно. Два. Три.'), '<span>Одно.</span><span> Два. Три.</span>')
-        self.assertEqual(hero_lead('A & B'), '<span>A &amp; B</span>')
-        self.assertEqual(hero_lead('Что в Яндекс.Директе? Заявки < 100 ₽. Дальше.'),
-                         '<span>Что в Яндекс.Директе?</span><span> Заявки &lt; 100 ₽. Дальше.</span>')
+                opening = read(path).split('class="service-opening', 1)[1].split('</section>', 1)[0]
+                self.assertIn(f'<p class="hero-description">{escape(spec["hero"]["lead"])}</p>', opening)
+                self.assertNotIn('hero-facts', opening)
+                self.assertNotIn('Ключевые показатели', opening)
+                self.assertIn('class="hero-reel-slot"', opening)
+        self.assertIn('class="hero-facts', read(HOME))
 
     def test_service_resources_follow_sections(self):
         for path, modules in ((DEVELOPMENT, {'delivery'}), (ADVERTISING, {'advertising', 'selection', 'variants'}),
@@ -214,7 +210,7 @@ class ServiceTests(TestCase):
     def test_stage_examples_support_shorter_process_and_independent_copy(self):
         steps = self.spec['process']['items']
         del steps[4:]
-        self.spec['hero']['facts'][0]['value'] = 'A & B'
+        self.spec['hero']['lead'] = 'A & B'
         steps[2]['scene']['facts'][0][1] = 'Залы A & B'
         source = build_service('group/example/index.html', self.spec)
         self.assertEqual(source.count('>A &amp; B<'), 1)
@@ -619,7 +615,7 @@ class ServiceTests(TestCase):
         self.assertEqual(len(assessment['outcomes']['items']), 5)
         self.assertNotIn('data-service-map', source)
         self.assertEqual(len(spec['faq']['items']), 9)
-        self.assertIn('<dt>Отчёт без воды</dt><dd>Какая реклама дала заявки</dd>', opening)
+        self.assertNotIn('Отчёт без воды', opening)
         self.assertEqual([row['price'] for row in spec['pricing']['items']],
                          ['От 25 000 ₽', 'От 30 000 ₽', 'От 30 000 ₽/мес.', 'От 30 000 ₽'])
         for i in range(1, 6):
