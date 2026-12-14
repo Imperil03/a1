@@ -538,8 +538,8 @@ class ServiceTests(TestCase):
         source = read(ADVERTISING)
         page = Page(ADVERTISING, source)
         block = source.split('data-source-section="service-tasks-title"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(section['initial'], 2)
-        self.assertIn('data-initial-tab="2"', block)
+        self.assertEqual(section['initial'], 1)
+        self.assertIn('data-initial-tab="1"', block)
         self.assertEqual(len(section['items']), 6)
         self.assertEqual(block.count('<details name="service-tasks">'), 6)
         self.assertNotIn(' open>', block)
