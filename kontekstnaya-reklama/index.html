@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=be480f8300">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=250d349226">
-    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=fe2692cf96">
+    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=badde3c6ac">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=5be85120f4">
     <link rel="stylesheet" href="../assets/css/service-variants.css?v=1234f924a0">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
@@ -779,35 +779,42 @@
           <div class="sc-container">
             <header class="sc-service-section-intro">
               <h2 class="service-content__title" id="service-reporting-title">Что вы увидите <em>в отчёте за месяц</em></h2>
-              <p class="sc-intro-copy">Каждый месяц предоставляем отчёт, в котором показываем результаты рекламы, объясняем изменения показателей, рассказываем о выполненных работах и предлагаем дальнейший план действий.</p>
+              <p class="sc-intro-copy">Покажем, на что ушёл бюджет, что изменилось за месяц и как улучшить результат.</p>
             </header>
             <div class="monthly-report">
-              <dl>
-                <div><dt>Сколько потратили и сколько обращений получили?</dt><dd>Показываем рекламные расходы, количество заявок и звонков, стоимость обращений и результаты по отдельным рекламным кампаниям и направлениям бизнеса.</dd></div>
-                <div><dt>Сколько среди них целевых заявок?</dt><dd>При наличии данных CRM или обратной связи от ваших сотрудников показываем количество, долю и стоимость целевых обращений. Это помогает оценивать рекламу с учётом качества поступающих заявок.</dd></div>
-                <div><dt>Сколько заявок превратились в продажи?</dt><dd>Если доступны необходимые данные о продажах, показываем количество сделок, стоимость привлечения клиента и выручку, полученную от рекламы.</dd></div>
-                <div><dt>Что будем делать дальше?</dt><dd>Объясняем, какие кампании стоит развивать, где необходимо изменить настройки рекламы и какие дополнительные работы могут повысить её эффективность.</dd></div>
-              </dl>
               <figure class="monthly-example">
-                <img src="../assets/service-advertising/report.webp?v=9e94f75ac4" width="820" height="820" alt="" loading="lazy" decoding="async">
                 <figcaption>
-                  <span>Условный пример · Кампания Б</span>
-                  <span class="monthly-division">10 000 ₽ ÷ 8 целевых заявок</span>
-                  <strong><em>1 250 ₽</em> за целевую заявку</strong>
-                  <a href="#service-quality-title">Сравнить две кампании <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                  <img src="../assets/service-advertising/report.webp?v=9e94f75ac4" width="820" height="820" alt="" loading="lazy" decoding="async">
+                  <h3>Стоимость целевой заявки</h3>
+                  <p>Условный пример. Бюджет каждой кампании — 10 000 ₽.</p>
                 </figcaption>
+                <div class="monthly-campaign">
+                  <div><strong>Кампания А</strong><b>2 500 ₽</b></div>
+                  <div class="monthly-track" aria-hidden="true"><span style="width: 100%"></span></div>
+                  <p>4 из 20 заявок — целевые</p>
+                </div>
+                <div class="monthly-campaign">
+                  <div><strong>Кампания Б</strong><b>1 250 ₽</b></div>
+                  <div class="monthly-track" aria-hidden="true"><span style="width: 50%"></span></div>
+                  <p>8 из 10 заявок — целевые</p>
+                </div>
               </figure>
+              <div class="monthly-findings">
+                <div><h3>Что видно по заявкам?</h3><p>При одинаковом бюджете кампания Б принесла вдвое больше целевых заявок.</p></div>
+                <div><h3>А что с продажами?</h3><p>Если есть данные о сделках, сравним число продаж и стоимость привлечения покупателя в каждой кампании.</p></div>
+                <div><h3>Что предлагаем дальше?</h3><p>В кампании А 16 из 20 заявок оказались нецелевыми. Проверим, какие объявления их привели и где стоит уточнить условия.</p></div>
+              </div>
             </div>
             <details class="direct-work">
               <summary>Все показатели отчёта<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></summary>
               <div class="report-details">
-                <div><h3>Основные показатели</h3><ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Расход рекламного бюджета.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество заявок и звонков.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Средняя стоимость обращения.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Результаты по отдельным рекламным кампаниям и направлениям бизнеса.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Динамика показателей за отчётный период.</span></li></ul></div>
-                <div><h3>При наличии данных о качестве обращений</h3><ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество целевых заявок.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Доля целевых заявок.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Стоимость целевой заявки.</span></li></ul></div>
-                <div><h3>При наличии данных о продажах</h3><ul class="sc-checklist"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Количество продаж.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Стоимость привлечения клиента.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Выручка от рекламы.</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>Соотношение выручки и рекламных расходов (ДРР или ROAS).</span></li></ul></div>
+                <div><h3>Основные показатели</h3><ul class="sc-list" role="list"><li>Расход рекламного бюджета.</li> <li>Количество заявок и звонков.</li> <li>Средняя стоимость обращения.</li> <li>Результаты по отдельным рекламным кампаниям и направлениям бизнеса.</li> <li>Динамика показателей за отчётный период.</li></ul></div>
+                <div><h3>При наличии данных о качестве обращений</h3><ul class="sc-list" role="list"><li>Количество целевых заявок.</li> <li>Доля целевых заявок.</li> <li>Стоимость целевой заявки.</li></ul></div>
+                <div><h3>При наличии данных о продажах</h3><ul class="sc-list" role="list"><li>Количество продаж.</li> <li>Стоимость привлечения клиента.</li> <li>Выручка от рекламы.</li> <li>Соотношение выручки и рекламных расходов (ДРР или ROAS).</li></ul></div>
               </div>
             </details>
             <div class="report-access">
-              <p>У вас сохраняется доступ к рекламному кабинету и его статистике. Вы можете в любой момент самостоятельно посмотреть результаты рекламных кампаний и проверить расходы.</p>
+              <p>Доступ к рекламному кабинету остаётся у вас. Проверить расходы можно в любой момент.</p>
             </div>
           </div>
         </section>

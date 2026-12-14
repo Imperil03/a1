@@ -607,16 +607,23 @@ class ServiceTests(TestCase):
         self.assertEqual(source.count('class="channel-example '), 4)
         report = source.split('data-source-section="service-reporting-title"', 1)[1].split('</section>', 1)[0]
         visible, extra = report.split('<details', 1)
-        self.assertEqual(visible.count('<dt>'), 4)
-        self.assertIn('href="#service-quality-title"', visible)
-        self.assertEqual(extra.count('class="sc-checklist"'), 3)
+        self.assertEqual(visible.count('class="monthly-campaign"'), 2)
+        self.assertEqual(visible.count('class="monthly-track"'), 2)
+        self.assertEqual(re.findall(r'style="width: (\d+)%"', visible), ['100', '50'])
+        self.assertIn('4 из 20 заявок — целевые', visible)
+        self.assertIn('8 из 10 заявок — целевые', visible)
+        self.assertIn('16 из 20 заявок оказались нецелевыми', visible)
+        self.assertNotIn('href="#service-quality-title"', visible)
+        self.assertEqual(visible.split('class="monthly-findings"')[1].count('<h3>'), 3)
+        self.assertEqual(extra.count('class="sc-list"'), 3)
         self.assertEqual(extra.count('<li>'), 12)
         self.assertIn('Обсудим рекламу вашего бизнеса?', source)
         self.assertIn('aria-label="Обсудить рекламу в Telegram"', source)
         # Пример в отчёте и исходная таблица должны использовать один бюджет.
         spec['quality']['budget'] = 16000
         updated = build_service(ADVERTISING, spec).split('class="monthly-example"', 1)[1].split('</figure>', 1)[0]
-        self.assertIn('16 000 ₽ ÷ 8 целевых заявок', updated.replace('\u00a0', ' '))
+        self.assertIn('Бюджет каждой кампании — 16 000 ₽.', updated.replace('\u00a0', ' '))
+        self.assertIn('4 000 ₽', updated.replace('\u00a0', ' '))
         self.assertIn('2 000 ₽', updated.replace('\u00a0', ' '))
 
     def test_advertising_tasks(self):

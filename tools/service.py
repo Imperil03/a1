@@ -345,20 +345,30 @@ def assessment(section, heading_id, root):
 
 
 def reporting(section, heading_id, root, comparison):
-    summary = [f'<div><dt>{esc(row["question"])}</dt><dd>{esc(row["answer"])}</dd></div>'
-               for row in section['summary']]
-    groups = [f'<div><h3>{esc(group["heading"])}</h3>{selection.checklist(group["items"])}</div>'
-              for group in section['groups']]
-    # Одна и та же условная кампания в таблице выше и в пояснении к отчёту.
+    # Таблица и диаграмма берут одни и те же данные. Длина полосы пропорциональна цене.
     example = section['example']
-    campaign = comparison['items'][example['campaign']]
-    budget, qualified = comparison['budget'], campaign['qualified']
+    budget, campaigns = comparison['budget'], comparison['items']
+    costs = [budget / item['qualified'] for item in campaigns]
+    bars = []
+    for campaign, cost in zip(campaigns, costs, strict=True):
+        width = cost / max(costs) * 100
+        note = example['note'].format(**campaign)
+        bars.append(f'''<div class="monthly-campaign">
+  <div><strong>{esc(campaign["name"])}</strong><b>{rubles(cost)}</b></div>
+  <div class="monthly-track" aria-hidden="true"><span style="width: {width:g}%"></span></div>
+  <p>{esc(note)}</p>
+</div>''')
+    leads = campaigns[0]['leads']
+    summary = []
+    for row in section['summary']:
+        answer = row['answer'].format(leads=leads, unqualified=leads - campaigns[0]['qualified'])
+        summary.append(f'<div><h3>{esc(row["question"])}</h3><p>{esc(answer)}</p></div>')
+    groups = [f'<div><h3>{esc(group["heading"])}</h3>{item_list(group["items"])}</div>'
+              for group in section['groups']]
     return component('service-monthly', intro=selection.heading(section, heading_id),
                      summary='\n'.join(summary), image=media(root, section['image']),
-                     label=esc(example['label']), campaign=esc(campaign['name']), budget=rubles(budget),
-                     qualified=qualified, total_unit=esc(example['total_unit']),
-                     cost=rubles(budget / qualified), unit=esc(example['unit']),
-                     link=esc(example['link']), arrow=selection.ARROW, details=esc(section['details']),
+                     metric=esc(comparison['labels']['qualified_cost']), campaigns='\n'.join(bars),
+                     caption=esc(example['caption'].format(budget=rubles(budget))), details=esc(section['details']),
                      plus=selection.PLUS, groups='\n'.join(groups), closing=paragraphs(section['closing']))
 
 
