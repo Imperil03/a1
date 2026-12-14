@@ -260,14 +260,45 @@ def tasks(section, heading_id, root):
 
 
 def quality(section, heading_id, root):
-    items = [f'<li><h3>{esc(item["heading"])}</h3><p>{esc(item["copy"])}</p></li>'
-             for item in section['items']]
+    # Цены, проценты и точки строятся из одних и тех же двух наборов данных.
+    budget = section['budget']
+    campaigns = section['items']
+    if budget <= 0 or len(campaigns) != 2:
+        raise ValueError('Для сравнения нужны две кампании с одинаковым положительным бюджетом')
+
+    def rubles(amount):
+        return f'{amount:,.0f}'.replace(',', '\u00a0') + '\u00a0₽'
+
+    columns = []
+    for campaign in campaigns:
+        count, qualified = campaign['leads'], campaign['qualified']
+        if not 0 < qualified <= count:
+            raise ValueError('Проверьте количество целевых заявок')
+        share = f'{qualified / count:.0%}'
+        dots = '<i class="is-qualified"></i>' * qualified + '<i></i>' * (count - qualified)
+        columns.append({
+            'leads': str(count),
+            'cost': rubles(budget / count),
+            'qualified': (f'{qualified} <span class="quality-share">({share})</span>'
+                          f'<span class="quality-dots" aria-hidden="true">{dots}</span>'),
+            'qualified_cost': rubles(budget / qualified),
+        })
+    rows = []
+    for key in ('leads', 'cost', 'qualified', 'qualified_cost'):
+        cells = ''.join(f'<td>{col[key]}</td>' for col in columns)
+        rows.append(f'<tr><th scope="row">{esc(section["labels"][key])}</th>{cells}</tr>')
+
+    result = esc(section['result'])
+    for phrase in section['highlights']:
+        highlight = esc(phrase)
+        result = result.replace(highlight, f'<em>{highlight}</em>', 1)
     flow = section['flow']
     return component('service-quality', heading=section_heading(section, heading_id),
-                     intro=esc(section['intro']), copy=paragraphs(section['copy']),
-                     inputs=''.join(f'<span>{esc(label)}</span>' for label in flow['inputs']),
-                     back=media(root, flow['back']), front=media(root, flow['front']),
-                     output=esc(flow['output']), items='\n'.join(items), note=esc(section['note']))
+                     intro=paragraphs(section['intro']), label=esc(section['label']),
+                     caption=esc(section['caption'].format(budget=rubles(budget))),
+                     names=''.join(f'<th scope="col">{esc(item["name"])}</th>' for item in campaigns),
+                     rows='\n'.join(rows), result=result, note=esc(section['note']),
+                     back=media(root, flow['back']), front=media(root, flow['front']))
 
 
 def sample_screen(layout, data, image):

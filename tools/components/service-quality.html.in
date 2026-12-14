@@ -1,42 +1,29 @@
 <header class="service-quality__heading">
   {heading}
-  <p>{intro}</p>
+  <div class="quality-intro">
+    {intro}
+  </div>
 </header>
 <div class="service-quality__body">
-  <div class="service-quality__copy">
-    {copy}
-    <ol role="list">
-      {items}
-    </ol>
-    <p class="service-note">{note}</p>
-  </div>
-  <figure class="lead-flow" aria-hidden="true">
-    <div class="lead-flow__inputs">{inputs}</div>
-    <svg viewBox="0 0 480 420" class="flow-scene">
-      <defs>
-        <radialGradient id="ball-orange" cx=".32" cy=".24" r=".8">
-          <stop stop-color="#fff2ca"/><stop offset=".28" stop-color="#ff9b45"/><stop offset=".75" stop-color="#f35411"/><stop offset="1" stop-color="#ab3009"/>
-        </radialGradient>
-        <radialGradient id="ball-ivory" cx=".32" cy=".24" r=".78">
-          <stop stop-color="white"/><stop offset=".55" stop-color="#fff6e8"/><stop offset="1" stop-color="#c3a995"/>
-        </radialGradient>
-        <radialGradient id="ball-violet" cx=".32" cy=".24" r=".78">
-          <stop stop-color="#fff6ff"/><stop offset=".3" stop-color="#c1a5fa"/><stop offset="1" stop-color="#6f44b4"/>
-        </radialGradient>
-      </defs>
-      <path class="flow-guides" d="M76 0V28Q76 61 137 81T196 161M240 0V158M404 0V28Q404 61 343 81T284 161M240 310V420"/>
-      <image x="68" y="38" width="344" height="344" href="{back}"/>
-      <g class="flow-balls">
-        <circle class="lead-ball" r="17" fill="url(#ball-orange)"/>
-        <circle class="lead-ball" r="16" fill="url(#ball-ivory)"/>
-        <circle class="lead-ball" r="18" fill="url(#ball-violet)"/>
-      </g>
-      <g class="flow-check">
-        <circle r="17" fill="url(#ball-ivory)"/>
-        <path stroke="#be400a" fill="none" stroke-width="3.5" d="M-7 0l5 5L8-6"/>
-      </g>
-      <image x="68" y="38" width="344" height="344" href="{front}"/>
-    </svg>
-    <div class="lead-flow__output">{output}</div>
+  <table class="quality-table">
+    <caption><strong>{label}</strong> {caption}</caption>
+    <thead>
+      <tr><td></td>{names}</tr>
+    </thead>
+    <tbody>
+      {rows}
+    </tbody>
+  </table>
+  <figure class="quality-result">
+    <div class="lead-flow" aria-hidden="true">
+      <img src="{back}" width="820" height="820" alt="" loading="lazy" decoding="async">
+      <span class="lead-ball"></span>
+      <span class="lead-ball"></span>
+      <span class="lead-ball"></span>
+      <span class="flow-check"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span>
+      <img src="{front}" width="820" height="820" alt="" loading="lazy" decoding="async">
+    </div>
+    <figcaption>{result}</figcaption>
   </figure>
 </div>
+<div class="quality-closing"><p>{note}</p></div>

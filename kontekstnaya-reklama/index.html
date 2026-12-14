@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../assets/css/services-list.css?v=47cdfdc06f">
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=70d7f77a85">
-    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=98738f418a">
+    <link rel="stylesheet" href="../assets/css/service-advertising.css?v=dd84331d0c">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=786069e945">
     <link rel="stylesheet" href="../assets/css/reviews.css?v=4ebf3a3e14">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
@@ -372,50 +372,38 @@
         <section class="service-quality service-dark" data-source-section="service-quality-title" aria-labelledby="service-quality-title">
           <div class="sc-container">
             <header class="service-quality__heading">
-              <h2 class="service-content__title" id="service-quality-title">Настраиваем рекламу <em>на целевые обращения</em></h2>
-              <p>Важно, чтобы за рекламными заявками стояли люди, которым действительно нужны ваши товары и услуги.</p>
+              <h2 class="service-content__title" id="service-quality-title">Почему важна стоимость <em>целевой заявки</em></h2>
+              <div class="quality-intro">
+                <p>Две рекламные кампании с одинаковым бюджетом могут приносить совершенно разные результаты. Важно учитывать, сколько среди поступивших заявок людей, которым действительно подходят ваши товары или услуги.</p>
+                <p>Вместе с вами определяем, какие обращения считать целевыми. Например, человек интересуется услугой, которую вы оказываете, и находится в регионе, в котором вы работаете.</p>
+              </div>
             </header>
             <div class="service-quality__body">
-              <div class="service-quality__copy">
-                <p>Например, если среди поступивших заявок много обращений по услугам, которые вы не оказываете, низкая стоимость таких заявок вряд ли принесёт пользу вашему бизнесу.</p>
-                <p>Поэтому мы уделяем особое внимание аналитике и качеству обращений.</p>
-                <ol role="list">
-                  <li><h3>Настраиваем отслеживание обращений</h3><p>Подключаем Яндекс Метрику, настраиваем отслеживание заявок, звонков, сообщений и заказов. Это помогает понять, какая реклама действительно приносит результат.</p></li>
-                  <li><h3>Учитываем качество заявок</h3><p>Получаем обратную связь от ваших менеджеров или используем данные CRM. Так мы понимаем, какие обращения поступают от потенциальных покупателей, а какие не представляют интереса для компании.</p></li>
-                  <li><h3>Улучшаем результаты рекламы</h3><p>На основании полученных данных корректируем объявления и настройки кампаний, сокращаем неэффективные расходы и направляем бюджет туда, откуда приходят наиболее заинтересованные клиенты.</p></li>
-                </ol>
-                <p class="service-note">Если есть возможность получать из CRM достаточно данных о целевых заявках или продажах, используем их для настройки автоматических рекламных стратегий.</p>
-              </div>
-              <figure class="lead-flow" aria-hidden="true">
-                <div class="lead-flow__inputs"><span>Звонки</span><span>Заявки</span><span>Сообщения</span></div>
-                <svg viewBox="0 0 480 420" class="flow-scene">
-                  <defs>
-                    <radialGradient id="ball-orange" cx=".32" cy=".24" r=".8">
-                      <stop stop-color="#fff2ca"/><stop offset=".28" stop-color="#ff9b45"/><stop offset=".75" stop-color="#f35411"/><stop offset="1" stop-color="#ab3009"/>
-                    </radialGradient>
-                    <radialGradient id="ball-ivory" cx=".32" cy=".24" r=".78">
-                      <stop stop-color="white"/><stop offset=".55" stop-color="#fff6e8"/><stop offset="1" stop-color="#c3a995"/>
-                    </radialGradient>
-                    <radialGradient id="ball-violet" cx=".32" cy=".24" r=".78">
-                      <stop stop-color="#fff6ff"/><stop offset=".3" stop-color="#c1a5fa"/><stop offset="1" stop-color="#6f44b4"/>
-                    </radialGradient>
-                  </defs>
-                  <path class="flow-guides" d="M76 0V28Q76 61 137 81T196 161M240 0V158M404 0V28Q404 61 343 81T284 161M240 310V420"/>
-                  <image x="68" y="38" width="344" height="344" href="../assets/service-advertising/funnel.webp?v=264d4cb0bb"/>
-                  <g class="flow-balls">
-                    <circle class="lead-ball" r="17" fill="url(#ball-orange)"/>
-                    <circle class="lead-ball" r="16" fill="url(#ball-ivory)"/>
-                    <circle class="lead-ball" r="18" fill="url(#ball-violet)"/>
-                  </g>
-                  <g class="flow-check">
-                    <circle r="17" fill="url(#ball-ivory)"/>
-                    <path stroke="#be400a" fill="none" stroke-width="3.5" d="M-7 0l5 5L8-6"/>
-                  </g>
-                  <image x="68" y="38" width="344" height="344" href="../assets/service-advertising/funnel-front.webp?v=4242ac3e2a"/>
-                </svg>
-                <div class="lead-flow__output">Целевые обращения</div>
+              <table class="quality-table">
+                <caption><strong>Условный пример.</strong> На каждую кампанию потратили 10 000 ₽.</caption>
+                <thead>
+                  <tr><td></td><th scope="col">Кампания А</th><th scope="col">Кампания Б</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Всего заявок</th><td>20</td><td>10</td></tr>
+                  <tr><th scope="row">Стоимость заявки</th><td>500 ₽</td><td>1 000 ₽</td></tr>
+                  <tr><th scope="row">Целевые заявки</th><td>4 <span class="quality-share">(20%)</span><span class="quality-dots" aria-hidden="true"><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td>8 <span class="quality-share">(80%)</span><span class="quality-dots" aria-hidden="true"><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i class="is-qualified"></i><i></i><i></i></span></td></tr>
+                  <tr><th scope="row">Стоимость целевой заявки</th><td>2 500 ₽</td><td>1 250 ₽</td></tr>
+                </tbody>
+              </table>
+              <figure class="quality-result">
+                <div class="lead-flow" aria-hidden="true">
+                  <img src="../assets/service-advertising/funnel.webp?v=264d4cb0bb" width="820" height="820" alt="" loading="lazy" decoding="async">
+                  <span class="lead-ball"></span>
+                  <span class="lead-ball"></span>
+                  <span class="lead-ball"></span>
+                  <span class="flow-check"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span>
+                  <img src="../assets/service-advertising/funnel-front.webp?v=4242ac3e2a" width="820" height="820" alt="" loading="lazy" decoding="async">
+                </div>
+                <figcaption>При одинаковом бюджете кампания Б принесла <em>вдвое больше целевых заявок</em>, а стоимость каждой из них оказалась <em>вдвое ниже</em>.</figcaption>
               </figure>
             </div>
+            <div class="quality-closing"><p>На основе данных CRM или обратной связи от ваших менеджеров оцениваем стоимость целевых заявок по каждой рекламной кампании. Это помогает понять, какие кампании стоит развивать, а какие требуют доработки.</p></div>
           </div>
         </section>
         <section class="sc-choice service-landing" data-source-section="service-landing-title" aria-labelledby="service-landing-title">
