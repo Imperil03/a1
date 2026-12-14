@@ -1,3 +1,10 @@
+/* Вторая строка H1 в Onest занимает 14,6 em. Подбираем размер по ширине колонки. */
+.service-opening .hero-statement .type-line + .type-line {
+  color: #000;
+  font-size: min(1em, 6.7cqi);
+  letter-spacing: -.04em;
+}
+
 /* Блоки на тёмном фоне. */
 .service-content > :is(.sc-journey, .sc-implementation) {
   --choice-accent: #ff9665;
