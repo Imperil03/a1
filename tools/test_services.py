@@ -799,32 +799,36 @@ class ServiceTests(TestCase):
     def test_advertising_evolution(self):
         section = dict(services())[ADVERTISING]['evolution']
         block = read(ADVERTISING).split('data-source-section="ads-evolution-title"', 1)[1]
-        block = block.split('data-source-section="service-tasks-title"', 1)[0]
+        block = block.split('</section>', 1)[0]
         self.assertNotIn('name="direct-goal"', block)
         self.assertNotIn('мастерск', block)
-        opening = block.split('<div class="direct-timeline">', 1)[0]
-        self.assertIn(f'<strong>{escape(section["lead"])}</strong>', opening)
-        self.assertIn(escape(section['intro']), opening)
+        self.assertRegex(block, r'</h2>\s*<div class="direct-timeline">')
+        self.assertNotIn('direct-transition', block)
+        timeline, remainder = block.split('<div class="direct-context">', 1)
+        context, method = remainder.split('<div class="direct-method">', 1)
+        self.assertIn(f'<strong>{escape(section["lead"])}</strong>', context)
+        self.assertIn(escape(section['intro']), context)
         for phrase in section['highlights']:
-            self.assertIn(f'<strong>{escape(phrase)}</strong>', opening)
+            self.assertIn(f'<strong>{escape(phrase)}</strong>', context)
         statement = escape(section['takeaway'])
-        self.assertIn(statement, opening.replace('<strong>', '').replace('</strong>', ''))
+        self.assertIn(statement, context.replace('<strong>', '').replace('</strong>', ''))
         self.assertEqual(block.replace('<strong>', '').replace('</strong>', '').count(statement), 1)
-        self.assertLess(block.index('<h3>Раньше</h3>'), block.index('<h3>Сегодня</h3>'))
-        for period in section['periods']:
-            self.assertIn(escape(period['copy']), block)
-            self.assertIn(period['image'], block)
-        self.assertEqual(block.count('<details name="direct-method">'), 3)
+        self.assertEqual(re.findall(r'<h3>(.*?)</h3>', timeline), ['Раньше', 'Сегодня'])
+        periods = timeline.split('<div class="direct-period">')[1:]
+        for period, part in zip(section['periods'], periods, strict=True):
+            self.assertIn(escape(period['copy']), part)
+            self.assertIn(period['image'], part)
+        self.assertIn(f'<h3>{escape(section["subheading"])}</h3>', method)
+        self.assertEqual(method.count('<details name="direct-method">'), 3)
         closing = f'<p class="service-note">{escape(section["closing"])}</p>'
         self.assertEqual(block.count(closing), 1)
         self.assertGreater(block.index(closing), block.rindex('</details>'))
-        rows = block.split('<details name="direct-method">')[1:]
+        rows = method.split('<details name="direct-method">')[1:]
         for step, row in zip(section['items'], rows, strict=True):
             summary, body = row.split('</summary>', 1)
-            for key in ('problem', 'heading'):
-                self.assertIn(escape(step[key]), summary)
-            for key in ('copy', 'why'):
-                self.assertIn(escape(step[key]), body)
+            self.assertEqual(re.sub('<[^>]+>', '', summary).strip(), escape(step['heading']))
+            self.assertEqual(re.findall(r'<p[^>]*>(.*?)</p>', body.split('</details>', 1)[0]),
+                             [escape(step[key]) for key in ('problem', 'copy', 'why')])
 
     def test_marketing(self):
         spec = deepcopy(dict(services())[MARKETING])

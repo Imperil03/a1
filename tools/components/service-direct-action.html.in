@@ -1,11 +1,11 @@
 <details name="direct-method">
   <summary>
-    <span class="direct-problem">{problem}</span>
-    <span class="direct-response">{arrow}<span>{heading}</span></span>
+    <span>{heading}</span>
     {plus}
   </summary>
   <div class="direct-answer">
+    <p class="direct-problem">{problem}</p>
     <p>{copy}</p>
-    <p>{why}</p>
+    <p class="direct-work-copy">{why}</p>
   </div>
 </details>
