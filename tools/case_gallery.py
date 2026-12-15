@@ -20,7 +20,9 @@ def rebase(source, page):
 def section(page):
     variant = VIEWS[page]
     spec = data('components/case-gallery')
-    catalog = {p['id']: p for p in data('components/cases')['projects']}
+    collection = data('components/cases')
+    catalog = {p['id']: p for p in collection['projects']}
+    demo_filmstrip = variant == 'filmstrip' and collection.get('demo')
     root = prefix(page)
     links, labels = [], []
 
@@ -43,7 +45,9 @@ def section(page):
     for slug in spec[variant]:
         info = {**catalog.get(slug, {}), **spec['projects'][slug]}
         short, title = escape(info['short']), escape(info['title'])
-        # Проекты только из шоурила имеют пояснение вместо неподтверждённого результата.
+        # Вымышленные показатели нужны только для макета киноленты.
+        if demo_filmstrip and not info.get('result'):
+            info.update(info.get('demo_outcome', {}))
         outcome = ''
         if info.get('result'):
             outcome = (f'<div class="outcome"><strong>{escape(info["result"])}</strong>'

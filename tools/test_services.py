@@ -189,6 +189,23 @@ class ServiceTests(TestCase):
                             for field in ('title', 'result', 'caption'):
                                 self.assertIn(escape(project[field]), project_block)
 
+    def test_filmstrip_demo_outcomes(self):
+        projects = data('components/case-gallery')['projects']
+        with patch.dict(data('components/cases'), demo=True):
+            demo = case_gallery.section(HOME)
+        with patch.dict(data('components/cases'), demo=False):
+            regular = case_gallery.section(HOME)
+        for slug in ('helix', 'market', 'ski'):
+            with self.subTest(slug=slug):
+                project = projects[slug]
+                metric = project['demo_outcome']
+                result = f'<strong>{escape(metric["result"])}</strong><span>{escape(metric["caption"])}</span>'
+                focus = f'<span>{escape(project["focus"])}</span>'
+                self.assertIn(result, demo)
+                self.assertNotIn(focus, demo)
+                self.assertIn(focus, regular)
+                self.assertNotIn(result, regular)
+
     def test_filmstrip_covers(self):
         block = case_gallery.section(HOME)
         for name in data('components/case-gallery')['filmstrip']:
