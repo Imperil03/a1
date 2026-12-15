@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="../assets/css/team.css?v=942b02518d">
     <link rel="stylesheet" href="../assets/css/service.css?v=6a6b196372">
     <link rel="stylesheet" href="../assets/css/evidence-viewer.css?v=51c08416d9">
+    <link rel="stylesheet" href="../assets/css/service-ad-secrets.css?v=3e1671ccdf">
     <link rel="stylesheet" href="../assets/css/service-advertising.css?v=1c1cebc023">
     <link rel="stylesheet" href="../assets/css/service-landing.css?v=1ada339baf">
     <link rel="stylesheet" href="../assets/css/service-selection.css?v=1a023b97b6">
@@ -36,6 +37,7 @@
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=bf9a89ac60"></script>
     <script defer src="../assets/js/evidence-viewer.js?v=76431a6703"></script>
+    <script defer src="../assets/js/service-ad-secrets.js?v=139a4145bd"></script>
     <script defer src="../assets/js/service-advertising.js?v=2d45b08626"></script>
     <script defer src="../assets/js/service-landing.js?v=ee45bf308c"></script>
     <script defer src="../assets/js/service-strip.js?v=1c6da26dc9"></script>
@@ -141,7 +143,7 @@
                 <div><dt>Отчёт без воды</dt><dd>Какая реклама дала заявки</dd></div>
               </dl>
               <div class="hero-reel-slot">
-                <div class="service-listener service-listener--loudspeaker" aria-hidden="true" style="background-image: url('../assets/service-characters/loudspeaker.webp?v=ddb014446c')"><span></span></div>
+                <button type="button" class="service-listener service-listener--loudspeaker" data-service-search disabled aria-label="Узнать, что ищет пушистик с рупором" style="background-image: url('../assets/service-characters/loudspeaker.webp?v=ddb014446c')"><span aria-hidden="true"></span></button>
                 <div class="showreel-player service-reel">
                   <video aria-label="Покупатель вводит «Купить наушники», выбирает объявление в поиске Яндекса и оформляет заказ" muted loop playsinline preload="none" data-wait-for-view
                          width="960" height="1200" poster="../assets/service-advertising/hero.webp?v=402ff68ddf" src="../assets/service-advertising/hero.mp4?v=da418d8022"></video>
@@ -1059,6 +1061,102 @@
         </div>
       </section>
     </main>
+    <template id="ad-secrets" data-lines="{&quot;search&quot;: [[&quot;Где мои наушники?&quot;, &quot;На тебе.&quot;, &quot;А, точно!&quot;], [&quot;А где мои руки?&quot;, &quot;Ничего не найдено&quot;, &quot;Вот это уже проблема.&quot;]], &quot;funnel&quot;: [&quot;Наушники напрокат есть?&quot;, &quot;Мне на один заплыв!&quot;, &quot;А если купить 300 пар? На весь пруд!&quot;], &quot;chase&quot;: [[&quot;Наушники?&quot;, &quot;Я уже купил!&quot;, &quot;А чехол?&quot;], [&quot;А чехол?&quot;, &quot;И чехол!&quot;, &quot;А запасной?&quot;]]}">
+      <div class="ad-night ad-search" aria-hidden="true">
+        <div class="ad-query">
+          <div><i>Я</i><span></span></div>
+          <svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="9.5"/><path d="m20 20 8.5 8.5"/></svg>
+        </div>
+        <div class="ad-answer"></div>
+        <div class="ad-seeker"><span class="ad-fuzz" style="background-image: url('../assets/service-characters/headphones.webp?v=9fada31ff6')"><i></i></span></div>
+        <svg class="ad-pointer" viewBox="0 0 124 182" fill="none">
+          <path pathLength="1" d="M7 8C92 11 118 75 85 82C48 90 42 38 88 53C139 71 102 136 17 161M30 134L17 161 47 168"/>
+        </svg>
+        <div class="ad-bubble"></div>
+        <svg class="ad-spark" viewBox="0 0 40 40">
+          <path d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0Z"/>
+        </svg>
+        <span class="ad-question">?</span>
+      </div>
+      <div class="ad-funnel">
+        <button type="button" class="ad-funnel-button" aria-label="Проверить ещё одну заявку"></button>
+        <div class="ad-bubble" aria-hidden="true"></div>
+      </div>
+      <div class="ad-duck">
+        <svg class="ad-quacker" viewBox="0 0 220 226" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+         <radialGradient id="ad-duck-yellow" cx=".32" cy=".21" r=".78"><stop stop-color="#fff8ac"/><stop offset=".34" stop-color="#ffdc40"/><stop offset=".67" stop-color="#ffc213"/><stop offset=".92" stop-color="#ff9510"/><stop offset="1" stop-color="#f87a0e"/></radialGradient>
+         <radialGradient id="ad-duck-down" cx=".36" cy=".14" r=".9"><stop stop-color="#ffe84f"/><stop offset=".61" stop-color="#ffb21c"/><stop offset=".95" stop-color="#ec750c"/><stop offset="1" stop-color="#ffc033"/></radialGradient>
+         <radialGradient id="ad-duck-beak" cx=".33" cy=".18" r=".84"><stop stop-color="#ffbc54"/><stop offset=".55" stop-color="#ff761e"/><stop offset="1" stop-color="#e9460c"/></radialGradient>
+         <radialGradient id="ad-duck-black" cx=".25" cy=".19" r=".75"><stop stop-color="#625073"/><stop offset=".52" stop-color="#281430"/><stop offset="1" stop-color="#150d20"/></radialGradient>
+         <linearGradient id="ad-duck-purple" x1=".2" x2=".8" y1="0" y2="1"><stop stop-color="#eddbff"/><stop offset=".18" stop-color="#cb9aff"/><stop offset=".57" stop-color="#8e4bde"/><stop offset=".9" stop-color="#542281"/><stop offset="1" stop-color="#7738ce"/></linearGradient>
+         <radialGradient id="ad-duck-blush"><stop stop-color="#ff8035" stop-opacity=".7"/><stop offset="1" stop-color="#ff8035" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="duckbody">
+         <path d="M49 129Q88 110 140 131C181 153 183 116 203 121Q220 134 198 177C182 216 162 221 101 221C-3 221-8 152 49 129Z" fill="url(#ad-duck-down)"/>
+         <path d="M114 151C150 161 167 148 176 145Q174 194 129 199C87 202 73 170 86 157Q95 148 114 151Z" fill="url(#ad-duck-yellow)"/>
+         <path d="M146 161Q130 173 104 167" stroke="#fff8a8" stroke-width="4" opacity=".55" fill="none"/>
+        </g>
+        <g class="duckhead">
+         <path fill="url(#ad-duck-yellow)" d="M50 129C12 88 28 20 85 16C142 8 183 46 173 101C167 134 131 151 99 151C80 151 61 143 50 129Z"/>
+         <ellipse cx="61" cy="34" rx="17" ry="6" transform="rotate(-32 61 34)" fill="#fffce3" opacity=".62"/>
+         <ellipse cx="130" cy="99" rx="24" ry="16" fill="url(#ad-duck-blush)"/>
+         <ellipse cx="44" cy="96" rx="13" ry="13" fill="url(#ad-duck-blush)"/>
+         <g class="duckeyes" fill="url(#ad-duck-black)">
+          <ellipse cx="58" cy="76" rx="8.9" ry="12.3"/><ellipse cx="119" cy="75" rx="10.1" ry="13"/>
+          <g fill="white"><circle cx="55" cy="71" r="3.5"/><circle cx="116" cy="70" r="3.8"/></g>
+         </g>
+         <path fill="#9c2f0c" d="M39 101Q77 90 112 102Q90 123 72 122Q52 121 39 101"/>
+         <path class="lower" fill="url(#ad-duck-beak)" d="M38 102C37 117 89 143 111 102Q71 114 38 102"/>
+         <path d="M39 91C53 95 67 81 78 85C94 87 94 98 108 98C124 100 98 113 68 110C33 107 21 90 39 91Z" fill="url(#ad-duck-beak)"/>
+         <path stroke="#ffe2a8" stroke-width="3" fill="none" opacity=".68" d="M48 95q10 1 19-5"/>
+         <g class="duck-spy">
+           <g stroke="#25172d" stroke-width="6.8" fill="#ffffff" fill-opacity=".08">
+            <circle cx="56" cy="74" r="25"/><circle cx="119" cy="72" r="28"/>
+            <path d="M81 70q3-4 10 0M147 71l22-9" fill="none"/>
+           </g>
+           <path d="M80 114C65 96 54 126 36 108Q35 138 79 124Q124 141 125 111C107 127 99 98 80 114Z" fill="url(#ad-duck-black)"/>
+         </g>
+         <g class="duck-audio">
+          <path d="M24 86C22-15 183-22 184 86" stroke="#4a1b75" stroke-width="19" fill="none"/>
+          <path d="M23 83C23-17 183-19 184 79" stroke="url(#ad-duck-purple)" stroke-width="13.5" fill="none"/>
+          <rect x="10" y="63" width="26" height="57" rx="12" fill="url(#ad-duck-purple)" transform="rotate(-8 23 90)"/>
+          <rect x="155" y="54" width="45" height="68" rx="19" fill="#4d2473" transform="rotate(9 178 88)"/>
+          <rect x="162" y="52" width="40" height="65" rx="17" transform="rotate(9 182 84)" fill="url(#ad-duck-purple)"/>
+          <ellipse cx="185" cy="83" rx="11" ry="18" transform="rotate(9 185 83)" fill="#d6b4ff"/><ellipse cx="186" cy="82" rx="6.5" ry="12" fill="#83359f"/>
+         </g>
+        </g></svg>
+      </div>
+      <div class="ad-chase">
+        <button type="button" class="ad-watcher" aria-label="Показать погоню за покупателем">
+          <span class="ad-fuzz" aria-hidden="true" style="background-image: url('../assets/service-characters/headphones.webp?v=9fada31ff6')"><i></i></span>
+        </button>
+        <div class="ad-night ad-race" aria-hidden="true">
+          <div class="ad-runner"><span class="ad-fuzz" style="background-image: url('../assets/service-characters/headphones.webp?v=9fada31ff6')"><i></i></span></div>
+          <div class="ad-bubble"></div>
+          <div class="ad-follower">
+            <div class="ad-card ad-first">
+              <span class="ad-product" style="background-image: url('../assets/service-advertising/landing-catalog.webp?v=3ea2c150bc')"></span>
+              <svg class="ad-spare" viewBox="0 0 100 92"><use href="#ad-headphone-case"/></svg>
+              <span><small>Реклама</small><span></span></span>
+            </div>
+            <div class="ad-card ad-second">
+              <svg viewBox="0 0 100 92">
+                <g id="ad-headphone-case">
+                   <defs><linearGradient id="ad-case-shade" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#8a80bc"/><stop offset="1" stop-color="#292040"/></linearGradient></defs>
+                   <g transform="rotate(-16 50 45)"><path d="M37 23V16Q37 9 42 9H58Q63 9 63 16V24" stroke="#4d3b69" stroke-width="6"/>
+                   <rect x="9" y="20" width="82" height="62" rx="24" fill="#211538"/><rect x="11" y="14" width="80" height="61" rx="24" fill="url(#ad-case-shade)"/>
+                   <rect x="16" y="19" width="70" height="50" rx="20" stroke="#a593bf" stroke-dasharray="2 3" opacity=".68"/><path d="M82 63l3 11" stroke="#ff8310" stroke-width="6"/></g>
+                </g>
+              </svg>
+              <span><small>Реклама</small><span></span></span>
+            </div>
+          </div>
+          <div class="ad-speed"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="ad-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    </template>
     <footer class="onest-footer a1-footer" id="footer">
       <nav aria-labelledby="footer-services-title" class="footer-services">
         <div class="footer-width">

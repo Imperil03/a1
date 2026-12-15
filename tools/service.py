@@ -2,6 +2,7 @@
 from html import escape as esc
 from itertools import groupby, pairwise
 from textwrap import indent
+import json
 import re
 
 import reviews
@@ -17,17 +18,17 @@ def media(root, path):
     return f'{root}{path}?v={version(path)}'
 
 
-def hero_character(hero, root):
+def hero_character(hero, root, search_label=None):
     name = hero.get('character')
     if not name:
         return ''
     if not re.fullmatch('[a-z0-9-]+', name):
         raise ValueError('Проверьте имя персонажа услуги')
     src = media(root, f'assets/service-characters/{name}.webp')
-    if hero.get('lens_label') or hero.get('inspect_label'):
+    if hero.get('lens_label') or hero.get('inspect_label') or search_label:
         lens = hero.get('lens_label')
-        effect = 'lens' if lens else 'inspect'
-        label = lens or hero['inspect_label']
+        effect = 'lens' if lens else 'search' if search_label else 'inspect'
+        label = lens or search_label or hero['inspect_label']
         glass = '<canvas width="220" height="220" aria-hidden="true"></canvas>' if lens else ''
         return (f'<button type="button" class="service-listener service-listener--{name}" '
                 f'data-service-{effect} disabled aria-label="{esc(label)}" '
@@ -35,6 +36,18 @@ def hero_character(hero, root):
                 f'{glass}</button>')
     return (f'<div class="service-listener service-listener--{name}" aria-hidden="true" '
             f'style="background-image: url(\'{src}\')"><span></span></div>')
+
+
+def ad_secrets(settings, root):
+    if not settings:
+        return ''
+    scenes = component('service-ad-secrets',
+                       lines=esc(json.dumps(settings['lines'], ensure_ascii=False)),
+                       headphones=media(root, settings['headphones']),
+                       products=media(root, settings['products']),
+                       funnel_label=esc(settings['funnel_label']),
+                       chase_label=esc(settings['chase_label']))
+    return '\n' + indent(scenes, '    ')
 
 
 def hero_title(hero):
@@ -638,6 +651,8 @@ def asset_groups(spec, sections):
         groups.add('service-lens')
     if has_bug(spec):
         groups.add('service-bug')
+    if spec.get('ad_secrets'):
+        groups.add('service-ad-secrets')
     if movie.get('duration') and movie.get('controls', True):
         groups.add('service-marketing')
     for key, _, classes, renderer in sections:
@@ -788,7 +803,8 @@ def render(page, spec, *, plan, assets, shared, video_control):
                      price_link=price_link, lead=esc(hero['lead']),
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
                      poster=media(root, movie['poster']), film=media(root, movie['mp4']),
-                     listener=hero_character(hero, root),
+                     listener=hero_character(hero, root, spec.get('ad_secrets', {}).get('search_label')),
+                     secrets=ad_secrets(spec.get('ad_secrets'), root),
                      bug='\n' + indent(component('service-bug'), '    ') if has_bug(spec) else '',
                      wait_for_view=' data-wait-for-view' if movie.get('wait_for_view') else '',
                      film_width=int(movie['width']), film_height=int(movie['height']),

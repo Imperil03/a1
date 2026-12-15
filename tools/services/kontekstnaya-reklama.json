@@ -39,6 +39,28 @@
     "statement_as_h1": true,
     "price_link": "Смотреть цены"
   },
+  "ad_secrets": {
+    "search_label": "Узнать, что ищет пушистик с рупором",
+    "funnel_label": "Проверить ещё одну заявку",
+    "chase_label": "Показать погоню за покупателем",
+    "headphones": "assets/service-characters/headphones.webp",
+    "products": "assets/service-advertising/landing-catalog.webp",
+    "lines": {
+      "search": [
+        ["Где мои наушники?", "На тебе.", "А, точно!"],
+        ["А где мои руки?", "Ничего не найдено", "Вот это уже проблема."]
+      ],
+      "funnel": [
+        "Наушники напрокат есть?",
+        "Мне на один заплыв!",
+        "А если купить 300 пар? На весь пруд!"
+      ],
+      "chase": [
+        ["Наушники?", "Я уже купил!", "А чехол?"],
+        ["А чехол?", "И чехол!", "А запасной?"]
+      ]
+    }
+  },
   "order": [
     "pricing",
     "evolution",

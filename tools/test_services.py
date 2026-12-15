@@ -256,6 +256,10 @@ class ServiceTests(TestCase):
                     self.assertIn('class="service-listener service-listener--code" data-service-inspect', opening)
                     self.assertIn(f'aria-label="{pages[path]["hero"]["inspect_label"]}"', opening)
                     self.assertNotIn('data-service-lens', opening)
+                elif path == ADVERTISING:
+                    self.assertIn('class="service-listener service-listener--loudspeaker" data-service-search disabled', opening)
+                    self.assertIn(f'aria-label="{pages[path]["ad_secrets"]["search_label"]}"', opening)
+                    self.assertNotIn('headphones.webp', opening)
                 else:
                     self.assertIn(f'service-listener--{character}" aria-hidden="true"', opening)
                     self.assertNotIn('data-service-lens', opening)
@@ -265,6 +269,29 @@ class ServiceTests(TestCase):
         self.spec['hero']['character'] = '../example'
         with self.assertRaisesRegex(ValueError, 'персонажа'):
             build_service(DEVELOPMENT, self.spec)
+
+    def test_advertising_secrets(self):
+        spec = deepcopy(dict(services())[ADVERTISING])
+        settings = spec.pop('ad_secrets')
+        source = read(ADVERTISING)
+        self.assertEqual(source.count('<template id="ad-secrets"'), 1)
+        self.assertIn(escape(json.dumps(settings['lines'], ensure_ascii=False)), source)
+        for name, count in (('search', 2), ('funnel', 3), ('chase', 2)):
+            self.assertEqual(len(settings['lines'][name]), count)
+            self.assertIn(f'aria-label="{settings[name + "_label"]}"', source)
+        for name in ('headphones', 'products'):
+            path = settings[name]
+            self.assertIn(f"background-image: url('../{path}?v={version(path)}')", source)
+        for ext in ('css', 'js'):
+            self.assertEqual(source.count(f'assets/{ext}/service-ad-secrets.{ext}?'), 1)
+        for other in (HOME, DEVELOPMENT, SEO, MARKETING):
+            self.assertNotIn('service-ad-secrets.', read(other))
+        plain = build_service(ADVERTISING, spec)
+        self.assertNotIn('ad-secrets', plain)
+        self.assertNotIn('data-service-search', plain)
+        self.assertIn('service-listener--loudspeaker" aria-hidden="true"', plain)
+        self.assertIn('class="lead-flow"', plain)
+        self.assertIn('id="retargeting"', plain)
 
     def test_development_bug_controls(self):
         """Персонаж и гарантия могут использовать общий рисунок вместе или по отдельности."""
