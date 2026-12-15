@@ -8,6 +8,7 @@
   const origin = stage.querySelector('.hero-reel-slot');
   const player = origin.querySelector('.showreel-player');
   const video = player.querySelector('video');
+  const posterPreload = document.querySelector('link[rel="preload"][as="image"]');
   const title = stage.querySelector('.hero-title');
   const runway = stage.querySelector('.showreel-runway');
   const director = stage.querySelector('.hero-director');
@@ -27,6 +28,10 @@
   let previous;
   let intention = 'auto';
   let resumeAt = 0;
+  // Предзагрузка постера может завершиться до выполнения этого скрипта.
+  let posterReady = performance.getEntriesByName(video.poster, 'resource').length > 0;
+  let firstPlay = true;
+  let clapperTimer;
 
   // На широком экране персонаж выглядывает из-за видео. Сам плеер не переносим,
   // чтобы смена сетки не прерывала воспроизведение или паузу.
@@ -86,6 +91,21 @@
     paint();
   }
 
+  // Отсчитываем ожидание только после появления постера и запроса автозапуска.
+  function hideClapper() {
+    clearTimeout(clapperTimer);
+    clapperTimer = undefined;
+    delete director.dataset.clapper;
+  }
+  function cueClapper() {
+    if (!firstPlay || clapperTimer || !posterReady || video.paused ||
+        intention !== 'auto' || !automatic() || document.hidden || video.error) return;
+    clapperTimer = setTimeout(() => {
+      if (video.readyState < video.HAVE_FUTURE_DATA && !video.paused && !document.hidden) {
+        director.dataset.clapper = 'waiting';
+      }
+    }, 1200);
+  }
   function syncLabel() {
     video.setAttribute('aria-label', video.paused ? 'Воспроизвести шоурил A1' : 'Приостановить шоурил A1');
   }
@@ -96,15 +116,30 @@
     const visible = Math.min(rect.bottom, innerHeight) - Math.max(0, rect.top);
     const inView = visible > 0 && visible >= rect.height * .08;
     const auto = intention === 'auto' && automatic();
-    if (!inView || document.hidden || (!auto && intention !== 'play')) video.pause();
-    else if (video.paused) video.play().catch(syncLabel);
+    if (!inView || document.hidden || (!auto && intention !== 'play')) {
+      hideClapper();
+      video.pause();
+    } else if (video.paused) video.play().catch(syncLabel);
   }
   function toggle() {
     intention = video.paused ? 'play' : 'pause';
     playback();
   }
-  // Постер под видеослоем не даёт просвечивать фону при смене источника.
-  player.style.backgroundImage = 'url("' + video.poster + '")';
+  posterPreload?.addEventListener('load', () => {
+    posterReady = true;
+    cueClapper();
+  }, {once: true});
+  video.addEventListener('play', cueClapper);
+  video.addEventListener('playing', () => {
+    firstPlay = false;
+    clearTimeout(clapperTimer);
+    if (director.dataset.clapper === 'waiting') {
+      director.dataset.clapper = 'closing';
+      clapperTimer = setTimeout(hideClapper, 400);
+    }
+  }, {once: true});
+  for (const event of ['pause', 'emptied', 'error']) video.addEventListener(event, hideClapper, true);
+  window.addEventListener('pagehide', hideClapper);
   video.tabIndex = 0;
   video.setAttribute('role', 'button');
   video.addEventListener('play', syncLabel);
@@ -118,6 +153,8 @@
   compact.addEventListener('change', () => {
     const next = video.querySelector(compact.matches ? 'source[media]' : 'source:not([media])');
     if (video.currentSrc === next.src) return;
+    // Запасной фон нужен только при смене формата, когда видеослой очищается.
+    player.style.backgroundImage = 'url("' + video.poster + '")';
     resumeAt = resumeAt || video.currentTime;
     video.preload = resumeAt && !data?.saveData ? 'auto' : 'none';
     video.load();

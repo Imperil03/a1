@@ -121,8 +121,16 @@ class ServiceTests(TestCase):
 
     def test_home_studio_reel(self):
         opening = read(HOME).split('id="hero"', 1)[1].split('</section>', 1)[0]
+        clapper = re.findall(r'<svg class="director-clapper".*?</svg>', opening, re.S)
+        self.assertEqual(len(clapper), 1)
+        board = ElementTree.fromstring(clapper[0])
+        self.assertEqual(board.get('aria-hidden'), 'true')
+        self.assertEqual(board.get('focusable'), 'false')
+        self.assertIsNotNone(board.find('g[@class="clapper-arm"]'))
+        self.assertNotIn('href=', clapper[0])
         self.assertEqual(opening.count('<video '), 1)
         movie = opening.split('<video ', 1)[1].split('</video>', 1)[0]
+        self.assertNotIn('<img src="assets/home/studio-poster', opening)
         self.assertIn('loop muted playsinline', movie)
         self.assertNotIn('controls', movie)
         self.assertNotIn('autoplay', movie)
