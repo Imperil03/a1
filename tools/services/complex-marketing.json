@@ -16,6 +16,7 @@
       "height": 1200,
       "poster": "assets/service-marketing/hero-marketing.webp",
       "label": "Пример для мебельного салона. Покупатель находит статью в поиске, выбирает кресло, возвращается по рекламе и находит салон на карте. Он записывается на сайте. В CRM видны визит и покупка, в отчёте — весь путь покупателя.",
+      "compact_mp4": "assets/service-marketing/hero-marketing-720.mp4",
       "mp4": "assets/service-marketing/hero-marketing.mp4",
       "duration": 36
     },

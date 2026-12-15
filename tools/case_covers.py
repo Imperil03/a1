@@ -1,7 +1,7 @@
 """Подборки главной, услуг и каталога, адаптивные обложки и подписи."""
 from html import escape
 
-from assembly import component, data, version
+from assembly import ROOT, component, data, version
 
 
 def grid_keys(spec):
@@ -45,7 +45,10 @@ def scene(root, key, variant):
             sizes = ('(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, '
                      '(min-width: 1932px) 990px, 51.26vw')
         responsive = f' srcset="{", ".join(sources)}" sizes="{sizes}"'
-    return component('case-gallery-video', poster=poster, movie=asset(root, key + '.mp4'),
+    compact = key + '-640.mp4'
+    small = (f' data-case-small-src="{asset(root, compact)}"'
+             if (ROOT / 'assets/case-previews' / compact).is_file() else '')
+    return component('case-gallery-video', poster=poster, movie=asset(root, key + '.mp4'), small=small,
                      responsive=responsive, cover_class='project-cover' if grid else 'scene',
                      video_class=' class="project-cover-video"' if grid else '')
 

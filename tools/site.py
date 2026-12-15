@@ -359,7 +359,7 @@ def build_pages():
     for path in PAGES:
         source = insert(read(path), 'assets', styles_and_scripts(path))
         if path == HOME:
-            for suffix in ('.mp4', '-mobile.mp4'):
+            for suffix in ('.mp4', '-1280.mp4', '-mobile.mp4', '-mobile-640.mp4'):
                 source = stamp(source, REEL_PATH + suffix)
             source = stamp(source, REEL_POSTER, url=f'poster="{REEL_POSTER}')
             for image in ('director', 'monitor', 'notebook'):

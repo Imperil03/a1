@@ -138,12 +138,13 @@ class ServiceTests(TestCase):
         self.assertNotIn('<button', opening)
         self.assertNotIn('type="range"', opening)
         self.assertIn('media="(max-width: 759px)"', movie)
-        self.assertEqual(movie.count('<source '), 2)
+        self.assertIn('data-compact media="(max-width: 759px)"', movie)
+        self.assertEqual(movie.count('<source '), 4)
         self.assertIn('preload="none"', movie)
         for project in ('Каменного мыса', 'Сургутнефтегаз Маркет', 'Хеликса', 'ApparelBoats', 'Кожа'):
             self.assertIn(project, movie)
-        self.assert_fast_start(movie, 2)
-        for name in ('director.webp', 'studio-mobile.mp4', 'studio.mp4'):
+        self.assert_fast_start(movie, 4)
+        for name in ('director.webp', 'studio-mobile-640.mp4', 'studio-mobile.mp4', 'studio-1280.mp4', 'studio.mp4'):
             asset = 'assets/home/' + name
             self.assertEqual(opening.count(f'src="{asset}?v={version(asset)}"'), 1)
         old = read('preview/hero/index.html')
@@ -176,7 +177,9 @@ class ServiceTests(TestCase):
                 self.assertEqual(project_block.count('data-case-video-src='), 5)
                 self.assertEqual(project_block.count('muted playsinline preload="none"'), 5)
                 self.assertNotRegex(project_block, r'<video[^>]*\s(?:src=|autoplay)')
-                self.assert_fast_start(project_block, 5)
+                small = len(spec[variant]) if variant == 'filmstrip' else 0
+                self.assertEqual(project_block.count('data-case-small-src='), small)
+                self.assert_fast_start(project_block, 5 + small)
                 if data('components/cases').get('demo'):
                     count = 10 if variant == 'filmstrip' else 5
                     self.assertEqual(Page(path, project_block).anchors.count(BASE + cases.DEMO_URL), count)
@@ -807,8 +810,9 @@ class ServiceTests(TestCase):
             self.assertNotIn(' src=', cover)
 
         demo = source.split('id="demand-movie"', 1)[1].split('</video>', 1)[0]
-        self.assertEqual(re.findall(r'type="video/(\w+)"', demo), ['webm', 'mp4'])
-        self.assert_fast_start(source, len(videos))
+        self.assertEqual(re.findall(r'type="video/(\w+)"', demo), ['mp4', 'webm', 'mp4'])
+        self.assertIn('kitchen-journey-960.mp4?v=', demo)
+        self.assert_fast_start(source, 2 * len(videos))
 
     def test_advertising_media(self):
         source = read(ADVERTISING)
@@ -821,9 +825,41 @@ class ServiceTests(TestCase):
         for cover in covers:
             self.assertIn('data-case-video-src=', cover)
             self.assertNotIn(' src=', cover)
-        self.assert_fast_start(source, 1 + len(covers))
+        self.assert_fast_start(source, 2 * (1 + len(covers)))
         self.assertLess(source.index('assets/js/service-variants.js?'), source.index('assets/js/service.js?'))
         self.assertEqual(source.count('assets/service-advertising/hero.mp4?'), 1)
+
+    def test_responsive_video_variants(self):
+        pairs = [('assets/home/studio-1280.mp4', 'assets/home/studio.mp4'),
+                 ('assets/home/studio-mobile-640.mp4', 'assets/home/studio-mobile.mp4')]
+        for path, spec in services():
+            opening = read(path).split('<video ', 1)[1].split('</video>', 1)[0]
+            movie = spec['hero']['video']
+            self.assertIn('preload="none"', opening)
+            self.assertNotIn(' src=', opening.split('>', 1)[0])
+            self.assertEqual(re.findall(r'<source [^>]*?src="(?:\.\./)*(assets/[^?]+)', opening),
+                             [movie['compact_mp4'], movie['mp4']])
+            self.assertIn('<source media=', opening)
+            pairs.append((movie['compact_mp4'], movie['mp4']))
+        example = data('services/razrabotka-sajtov')['approach']['video']
+        pairs.append((example['compact_mp4'], example['webm']))
+        for project in case_covers.grid_keys(data('components/case-gallery')):
+            prefix = 'assets/case-previews/' + project
+            pairs.append((prefix + '-640.mp4', prefix + '.mp4'))
+        for compact, full in pairs:
+            with self.subTest(compact=compact):
+                self.assertLess((ROOT / compact).stat().st_size, (ROOT / full).stat().st_size)
+
+    def test_video_loading_across_pages(self):
+        for path in PAGES:
+            source = read(path)
+            for video in re.findall(r'<video\b[^>]*>', source):
+                with self.subTest(path=path):
+                    self.assertIn('preload="none"', video)
+                    self.assertNotIn('autoplay', video)
+                    if 'data-case-video-src=' in video:
+                        self.assertNotIn(' src=', video)
+            self.assertNotIn('rel="preload" as="video"', source)
 
     def assert_fast_start(self, source, expected):
         # Для быстрого старта браузеру нужны данные о дорожках до первого кадра.
@@ -1986,14 +2022,15 @@ class ServiceTests(TestCase):
                 self.assertNotIn('case-gallery', block)
                 self.assertEqual(block.count('muted playsinline preload="none"'), len(keys))
                 self.assertNotRegex(block, r'<video[^>]*\s(?:src=|autoplay)')
-                self.assert_fast_start(block, len(keys))
+                self.assertEqual(block.count('data-case-small-src='), len(keys))
+                self.assert_fast_start(block, 2 * len(keys))
                 for key, (title, result) in zip(keys, credits):
                     card = block.split(f'data-key="{key}"', 1)[1].split('</a>', 1)[0]
                     self.assertIn(f'<h3>{title}</h3>', card)
                     self.assertIn(f'<div class="case-result">{result}</div>', card)
                     self.assertIn('loading="lazy"', card)
                     self.assertIn('sizes="auto,', card)
-                    for suffix in ('.mp4', '.webp', '-480.webp', '-800.webp'):
+                    for suffix in ('.mp4', '-640.mp4', '.webp', '-480.webp', '-800.webp'):
                         asset = f'assets/case-previews/{key}{suffix}'
                         self.assertIn(f'{asset}?v={version(asset)}', card)
                     for tag in ('<button', '<a ', '<h2'):

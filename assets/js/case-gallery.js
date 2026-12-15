@@ -4,6 +4,7 @@ const initCaseGallery = (stage, items, labels, delay, render) => {
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
+  const reel = document.getElementById('a1-reel');
   const videos = items.map(item => item.querySelector('video'));
   let current = Math.max(0, items.findIndex(item => item.classList.contains('open')));
   let visible = false;
@@ -11,7 +12,8 @@ const initCaseGallery = (stage, items, labels, delay, render) => {
   let timer;
 
   function canPlay() {
-    return visible && !document.hidden && !reduced.matches && !connection?.saveData;
+    return visible && !document.hidden && !reduced.matches && !connection?.saveData &&
+      (!reel || reel.paused || reel.ended || !!reel.error);
   }
 
   function stop() {
@@ -27,8 +29,12 @@ const initCaseGallery = (stage, items, labels, delay, render) => {
     // При быстром перемещении указателя пропускаем промежуточные ролики.
     timer = setTimeout(() => {
       if (!canPlay() || video !== videos[current]) return;
-      if (!video.hasAttribute('src')) video.src = video.dataset.caseVideoSrc;
-      else if (restart || video.ended) video.currentTime = 0;
+      if (!video.hasAttribute('src')) {
+        // Во время раскрытия панели ширина ещё меняется, высота уже известна.
+        const width = Math.max(video.clientWidth, video.clientHeight * 16 / 9);
+        const small = width * Math.min(1.8, devicePixelRatio || 1) <= 640;
+        video.src = (small && video.dataset.caseSmallSrc) || video.dataset.caseVideoSrc;
+      } else if (restart || video.ended) video.currentTime = 0;
       restart = false;
       video.play().catch(() => video.parentElement.classList.remove('playing'));
     }, delay);
@@ -69,6 +75,10 @@ const initCaseGallery = (stage, items, labels, delay, render) => {
   });
 
   select(current);
+  // На границе блоков не декодируем шоурил и видео кейса одновременно.
+  for (const event of ['play', 'pause', 'ended', 'error', 'emptied']) {
+    reel?.addEventListener(event, syncPlayback);
+  }
   reduced.addEventListener('change', syncPlayback);
   connection?.addEventListener?.('change', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);

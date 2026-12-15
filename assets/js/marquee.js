@@ -9,6 +9,14 @@
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const entry of entries) controls.get(entry.target).visible(entry.isIntersecting);
   });
+  // Копии запрашивают все логотипы сразу. Собираем их лишь на подходе к ленте.
+  const prepare = observer && new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      prepare.unobserve(target);
+      controls.get(target).prepare();
+    }
+  }, {rootMargin: '500px 0px'});
 
   function mount(row) {
     const viewport = row.querySelector('[data-strip-viewport]');
@@ -17,6 +25,7 @@
     const focusableWithoutMotion = viewport.hasAttribute('tabindex');
     const reverse = row.dataset.strip === 'reverse';
     let visible = !observer;
+    let ready = !prepare;
     let hover = false;
     let animation;
     let distance = 0;
@@ -58,7 +67,7 @@
     }
 
     function measure() {
-      if (motion.matches) return;
+      if (motion.matches || !ready) return;
       const size = original.getBoundingClientRect().width;
       if (!size || (animation && size === distance && width === viewport.clientWidth)) return;
       const progress = animation && distance ? (offset() % distance) / distance : 0;
@@ -107,12 +116,17 @@
       changes.observe(original);
     } else window.addEventListener('resize', measure, { passive:true });
     configure();
-    return { configure, sync, visible(value) { visible = value; sync(); } };
+    return {
+      configure, sync,
+      prepare() { ready = true; measure(); },
+      visible(value) { visible = value; sync(); }
+    };
   }
 
   for (const row of rows) {
     controls.set(row, mount(row));
     if (observer) observer.observe(row);
+    if (prepare) prepare.observe(row);
   }
   document.addEventListener('visibilitychange', () => controls.forEach(row => row.sync()));
   motion.addEventListener('change', () => controls.forEach(row => row.configure()));

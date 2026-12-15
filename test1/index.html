@@ -28,14 +28,14 @@
     <script defer src="../assets/js/navigation.js?v=d13c5c8c9f"></script>
     <script defer src="../assets/js/anchor-scroll.js?v=05da29e262"></script>
     <script defer src="../assets/js/heading-reveal.js?v=60763d2d19"></script>
-    <script defer src="../assets/js/home.js?v=31f06b4734"></script>
-    <script defer src="../assets/js/case-gallery.js?v=badfe51e52"></script>
+    <script defer src="../assets/js/home.js?v=c51b51e029"></script>
+    <script defer src="../assets/js/case-gallery.js?v=ed1643c4a4"></script>
     <script defer src="../assets/js/case-filmstrip.js?v=79496fd859"></script>
     <script defer src="../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/home-journey.js?v=477d9a5de1"></script>
     <script defer src="../assets/js/home-process.js?v=18a2bb9651"></script>
-    <script defer src="../assets/js/marquee.js?v=b2c537a209"></script>
+    <script defer src="../assets/js/marquee.js?v=16bb4c1183"></script>
     <script defer src="../assets/js/galleries.js?v=d1d9c3e961"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
     <script defer src="../assets/js/cta-motion.js?v=dfec27fa1e"></script>
@@ -163,7 +163,9 @@
                        aria-description="Спуск на лыжах, техника, стеклянная спираль, катер и портрет становятся частью макетов сайтов «Каменного мыса», «Сургутнефтегаз Маркет», Хеликса в Сургуте и Тюмени, ApparelBoats и клиники «Кожа». Поисковый трафик клиники вырос в 2,8 раза."
                        loop muted playsinline disablepictureinpicture preload="none" width="1920" height="1080"
                        poster="../assets/home/studio-poster.webp?v=3be6cfdc4c">
-                  <source media="(max-width: 759px)" src="../assets/home/studio-mobile.mp4?v=c4ede1fb37" type="video/mp4">
+                  <source media="(max-width: 420px) and (max-resolution: 2dppx)" src="../assets/home/studio-mobile-640.mp4?v=83280b12fc" type="video/mp4">
+                  <source data-compact media="(max-width: 759px)" src="../assets/home/studio-mobile.mp4?v=c4ede1fb37" type="video/mp4">
+                  <source media="(max-width: 1373px) and (max-resolution: 1.5dppx)" src="../assets/home/studio-1280.mp4?v=1727975cfb" type="video/mp4">
                   <source src="../assets/home/studio.mp4?v=781ce3a341" type="video/mp4">
                 </video>
               </div>
@@ -190,7 +192,7 @@
                  <a class="strip" data-key="apparelboats" href="../cases/demo/" aria-label="ApparelBoats — производитель катеров">
                    <span class="scene" aria-hidden="true">
                      <img src="../assets/case-previews/apparelboats.webp?v=49f1310040" srcset="../assets/case-previews/apparelboats-480.webp?v=45ffe26943 480w, ../assets/case-previews/apparelboats-800.webp?v=334b426933 800w, ../assets/case-previews/apparelboats.webp?v=49f1310040 1280w" sizes="(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, (min-width: 1932px) 990px, 51.26vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                     <video data-case-video-src="../assets/case-previews/apparelboats.mp4?v=2a67129c62" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                     <video data-case-video-src="../assets/case-previews/apparelboats.mp4?v=2a67129c62" data-case-small-src="../assets/case-previews/apparelboats-640.mp4?v=0762b430c5" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                    </span>
                    <span class="spine">ApparelBoats</span>
                    <span class="strip-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
@@ -198,7 +200,7 @@
                  <a class="strip" data-key="kozha" href="../cases/demo/" aria-label="Клиника косметологии «Кожа»">
                    <span class="scene" aria-hidden="true">
                      <img src="../assets/case-previews/kozha.webp?v=53a292d4e2" srcset="../assets/case-previews/kozha-480.webp?v=50001726b3 480w, ../assets/case-previews/kozha-800.webp?v=7188882159 800w, ../assets/case-previews/kozha.webp?v=53a292d4e2 1280w" sizes="(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, (min-width: 1932px) 990px, 51.26vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                     <video data-case-video-src="../assets/case-previews/kozha.mp4?v=9aaf92eb8f" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                     <video data-case-video-src="../assets/case-previews/kozha.mp4?v=9aaf92eb8f" data-case-small-src="../assets/case-previews/kozha-640.mp4?v=f361c3a0e4" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                    </span>
                    <span class="spine">Кожа</span>
                    <span class="strip-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
@@ -206,7 +208,7 @@
                  <a class="strip open" data-key="helix" href="../cases/demo/" aria-label="Лабораторная служба «Хеликс»">
                    <span class="scene" aria-hidden="true">
                      <img src="../assets/case-previews/helix.webp?v=e2b0a55e6a" srcset="../assets/case-previews/helix-480.webp?v=c384a6da76 480w, ../assets/case-previews/helix-800.webp?v=0de9b30af5 800w, ../assets/case-previews/helix.webp?v=e2b0a55e6a 1280w" sizes="(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, (min-width: 1932px) 990px, 51.26vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                     <video data-case-video-src="../assets/case-previews/helix.mp4?v=c6b0c6a364" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                     <video data-case-video-src="../assets/case-previews/helix.mp4?v=c6b0c6a364" data-case-small-src="../assets/case-previews/helix-640.mp4?v=56d8908d2f" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                    </span>
                    <span class="spine">Хеликс</span>
                    <span class="strip-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
@@ -214,7 +216,7 @@
                  <a class="strip" data-key="market" href="../cases/demo/" aria-label="Сургутнефтегаз Маркет">
                    <span class="scene" aria-hidden="true">
                      <img src="../assets/case-previews/market.webp?v=8315a9c7e0" srcset="../assets/case-previews/market-480.webp?v=30569d15b8 480w, ../assets/case-previews/market-800.webp?v=5d0bc9d992 800w, ../assets/case-previews/market.webp?v=8315a9c7e0 1280w" sizes="(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, (min-width: 1932px) 990px, 51.26vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                     <video data-case-video-src="../assets/case-previews/market.mp4?v=856d89c263" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                     <video data-case-video-src="../assets/case-previews/market.mp4?v=856d89c263" data-case-small-src="../assets/case-previews/market-640.mp4?v=b4ddd0f8fb" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                    </span>
                    <span class="spine">Сургутнефтегаз Маркет</span>
                    <span class="strip-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
@@ -222,7 +224,7 @@
                  <a class="strip" data-key="ski" href="../cases/demo/" aria-label="Горнолыжный комплекс «Каменный мыс»">
                    <span class="scene" aria-hidden="true">
                      <img src="../assets/case-previews/ski.webp?v=aee6f46908" srcset="../assets/case-previews/ski-480.webp?v=0ffbdd2822 480w, ../assets/case-previews/ski-800.webp?v=4dd8f232ae 800w, ../assets/case-previews/ski.webp?v=aee6f46908 1280w" sizes="(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, (min-width: 1932px) 990px, 51.26vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                     <video data-case-video-src="../assets/case-previews/ski.mp4?v=0699e3b98c" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                     <video data-case-video-src="../assets/case-previews/ski.mp4?v=0699e3b98c" data-case-small-src="../assets/case-previews/ski-640.mp4?v=ca0d5bf7b8" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
                    </span>
                    <span class="spine">Каменный мыс</span>
                    <span class="strip-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
@@ -1134,7 +1136,7 @@
           </div>
         </div>
       </nav>
-      <div class="footer-critters" data-critter-host="" data-critter-src="../assets/footer-critter/scene.js?v=99f3026ec5" data-critter-fallback="true" id="footer-critters">
+      <div class="footer-critters" data-critter-host="" data-critter-src="../assets/footer-critter/scene.js?v=9c50694e92" data-critter-fallback="true" id="footer-critters">
         <div aria-hidden="true" data-critter-mount=""></div>
         <div class="footer-directory">
           <div class="footer-width footer-overview">

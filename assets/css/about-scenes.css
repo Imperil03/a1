@@ -385,7 +385,7 @@
   overflow: hidden;
   background: var(--surface-strong);
 }
-.about-person-card__media--placeholder { background: #ddd7cf center / 35% auto no-repeat url("../a1-test-mark.svg"); }
+.about-person-card__media--placeholder { background: #ddd7cf center / 35% auto no-repeat url("../a1-mark-div4.svg"); }
 .about-person-card h3 { margin-top: .8em; }
 .about-person-card__role { margin-top: .35em; color: var(--muted); line-height: 1.35; }
 .about-person-card__phrase { margin-top: 1em; color: var(--text-body); }
@@ -799,7 +799,7 @@
 
 .about-life > .container { display: grid; grid-template-columns: 53fr 43fr; gap: 4%; align-items: center; }
 .about-life__gallery { position: relative; isolation: isolate; aspect-ratio: 4 / 3; }
-.instant-frame { background: center / 80% auto no-repeat url("../a1-test-mark.svg"); }
+.instant-frame { background: center / 80% auto no-repeat url("../a1-mark-div4.svg"); }
 .instant-frame.is-ready { background: none; }
 .team-mark { width: 100%; height: auto; display: block; }
 .has-camera .instant-print {

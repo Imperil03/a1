@@ -24,7 +24,8 @@ FOLDERS.update(page.split('/')[0] for page in case_gallery.PREVIEWS)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
-MEDIA = {'src', 'poster', 'data-wave-src', 'data-cube', 'data-triangle', 'data-case-video-src', 'data-critter-src'}
+MEDIA = {'src', 'poster', 'data-wave-src', 'data-cube', 'data-triangle', 'data-case-video-src',
+         'data-case-small-src', 'data-critter-src'}
 
 
 class Page(HTMLParser):

@@ -6,12 +6,10 @@
   if (!section || section.dataset.resonanceCases || !('IntersectionObserver' in window)) return;
   section.dataset.resonanceCases = 'ready';
 
-  const home = Boolean(document.querySelector('.showreel-runway'));
   const hunt = document.getElementById('case-hunt');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  // Фоновые WebP не поддерживают loading="lazy". Подгружаем их за 640 px
-  // до появления карточки в подборке на главной и в услугах.
-  if (section.classList.contains('cases-section')) {
+  // У старых составных обложек отдельно загружается фон.
+  if (section.querySelector('.project-cover--inset')) {
     const backgrounds = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
@@ -44,23 +42,23 @@
     const videos = section.querySelectorAll('video[data-case-video-src]');
     if (!videos.length) return;
 
-    const reel = home ? null : document.querySelector('.showreel-player video');
-    const threshold = home ? .52 : .65;
+    const reels = document.querySelectorAll('.showreel-player video, .demand-film video');
+    const threshold = .65;
     const connection = navigator.connection;
     const covers = new Map();
-    let reelInView = Boolean(reel);
     const grid = section.querySelector('.case-grid, #cases-list');
     const initial = grid?.querySelector('[data-initial] .project-cover');
     let selected;
 
-    function load(video, preload = false) {
+    function load(video) {
       if (video.hasAttribute('src')) return;
-      if (preload) video.preload = 'auto';
-      video.src = video.dataset.caseVideoSrc;
+      const small = video.clientWidth * Math.min(1.8, devicePixelRatio || 1) <= 640;
+      video.src = (small && video.dataset.caseSmallSrc) || video.dataset.caseVideoSrc;
     }
 
     function sync() {
       const still = reduced.matches || connection?.saveData;
+      const busy = [...reels].some(reel => !reel.paused && !reel.ended && !reel.error);
       // В сетке одновременно видны несколько обложек. Загружаем только выбранную.
       if (grid && !selected?.visible) {
         const first = [...covers.values()].find(state => state.visible);
@@ -72,10 +70,9 @@
       }
       for (const state of covers.values()) {
         const {video, visible, finished} = state;
-        if (state.near && !still && !document.hidden) load(video, true);
         clearTimeout(state.timer);
         const inactive = grid && selected !== state;
-        if (still || !visible || inactive || document.hidden || reelInView || hunt?.open) {
+        if (still || !visible || inactive || document.hidden || busy || hunt?.open) {
           video.pause();
           if (still || inactive) video.classList.remove('is-ready');
         } else if (!finished && video.paused && !video.error) {
@@ -83,31 +80,22 @@
           state.timer = setTimeout(() => {
             load(video);
             video.play().catch(() => video.classList.remove('is-ready'));
-          }, state.chosen ? 150 : home ? 90 : 480);
+          }, state.chosen ? 150 : 480);
         }
       }
     }
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.target === reel) {
-          reelInView = entry.isIntersecting;
-        } else {
-          const state = covers.get(entry.target);
-          state.visible = entry.intersectionRatio >= threshold;
-          if (!entry.isIntersecting) state.finished = false;
-        }
+        const state = covers.get(entry.target);
+        state.visible = entry.intersectionRatio >= threshold;
+        if (!entry.isIntersecting) state.finished = false;
       }
       sync();
     }, {threshold: [0, threshold]});
 
-    const preload = home ? new IntersectionObserver(entries => {
-      for (const entry of entries) covers.get(entry.target).near = entry.isIntersecting;
-      sync();
-    }, {rootMargin: '0px 0px 240px'}) : null;
-
     for (const video of videos) {
-      const state = {video, visible: false, near: false, finished: false, chosen: false, timer: 0};
+      const state = {video, visible: false, finished: false, chosen: false, timer: 0};
       covers.set(video.parentElement, state);
       if (grid) {
         const card = video.closest('a.project-case, a.work');
@@ -132,10 +120,12 @@
         video.classList.remove('is-ready');
       });
       video.addEventListener('error', () => video.classList.remove('is-ready'));
-      preload?.observe(video.parentElement);
       observer.observe(video.parentElement);
     }
-    if (reel) observer.observe(reel);
+    // На стыке разделов приоритет у основного ролика и примера услуги.
+    for (const reel of reels) {
+      for (const event of ['play', 'pause', 'ended', 'error', 'emptied']) reel.addEventListener(event, sync);
+    }
     connection?.addEventListener?.('change', sync);
     window.addEventListener('pageshow', sync);
 
@@ -155,7 +145,6 @@
 
     // Маска входа уменьшает видимую площадь видео. Оставляем переход от постера к ролику.
     const records = [...section.querySelectorAll('.project-case')]
-      .filter(card => !home || !card.querySelector('[data-case-video-src]'))
       .map(card => {
         const cover = card.querySelector('.project-cover');
         return { card, cover, image: cover?.querySelector('img'), target: soft ? card : cover, done: false };

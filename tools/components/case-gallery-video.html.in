@@ -1,4 +1,4 @@
 <span class="{cover_class}" aria-hidden="true">
   <img src="{poster}"{responsive} alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-  <video{video_class} data-case-video-src="{movie}" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+  <video{video_class} data-case-video-src="{movie}"{small} muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
 </span>

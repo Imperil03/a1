@@ -18,6 +18,7 @@
       "height": 1200,
       "poster": "assets/service-advertising/hero.webp",
       "label": "Покупатель вводит «Купить наушники», выбирает объявление в поиске Яндекса и оформляет заказ",
+      "compact_mp4": "assets/service-advertising/hero-720.mp4",
       "mp4": "assets/service-advertising/hero.mp4",
       "controls": false,
       "wait_for_view": true

@@ -19,6 +19,7 @@
       "height": 1200,
       "poster": "assets/service-development/hero-development.webp",
       "label": "Из кода собирается форма, которая передаёт заявку в CRM и аналитику",
+      "compact_mp4": "assets/service-development/hero-development-720.mp4",
       "mp4": "assets/service-development/hero-development.mp4"
     },
     "facts": [
@@ -103,6 +104,7 @@
       "height": 1080,
       "poster": "assets/service-development/kitchen-journey.webp",
       "title": "От поискового запроса до заявки",
+      "compact_mp4": "assets/service-development/kitchen-journey-960.mp4",
       "webm": "assets/service-development/kitchen-journey.webm",
       "mp4": "assets/service-development/kitchen-journey.mp4",
       "summary_start": 22.45

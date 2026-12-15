@@ -18,6 +18,20 @@ def media(root, path):
     return f'{root}{path}?v={version(path)}'
 
 
+def film_sources(root, movie, *, example=False):
+    """Браузер запрашивает только первый подходящий файл при запуске плеера."""
+    sources = []
+    if movie.get('compact_mp4'):
+        # На узком экране ширина портретного плеера ограничена 420 px.
+        condition = ('(max-width: 560px), (max-width: 1600px) and (max-resolution: 1dppx)' if example
+                     else '(max-width: 999px), (max-resolution: 1dppx)')
+        sources.append(f'<source media="{condition}" src="{media(root, movie["compact_mp4"])}" type="video/mp4">')
+    for ext in ('webm', 'mp4'):
+        if movie.get(ext):
+            sources.append(f'<source src="{media(root, movie[ext])}" type="video/{ext}">')
+    return '\n'.join(sources)
+
+
 def hero_character(hero, root, search_label=None):
     name = hero.get('character')
     if not name:
@@ -126,8 +140,6 @@ def formats(section, heading_id, root):
 def approach(section, heading_id, root):
     movie = section['video']
     title = movie['title']
-    sources = [f'<source src="{media(root, movie[ext])}" type="video/{ext}">'
-               for ext in ('webm', 'mp4') if ext in movie]
     summary = (f' data-summary-start="{float(movie["summary_start"])}"'
                if 'summary_start' in movie else '')
     points = [f'''<div class="demand-decision">
@@ -138,7 +150,8 @@ def approach(section, heading_id, root):
                      points='\n'.join(points),
                      label=esc(f'ролик «{title}»'), caption=esc(movie.get('caption', title[:1].lower() + title[1:])),
                      width=int(movie['width']), height=int(movie['height']), summary=summary,
-                     mp4=media(root, movie['mp4']), poster=media(root, movie['poster']), sources='\n'.join(sources))
+                     mp4=media(root, movie['mp4']), poster=media(root, movie['poster']),
+                     sources=film_sources(root, movie, example=True))
 
 
 def process_rows(section, heading_id, root):
@@ -805,7 +818,7 @@ def render(page, spec, *, plan, assets, shared, video_control):
                      controls=' controls' if controls else '',
                      price_link=price_link, lead=esc(hero['lead']),
                      action=component('service-action', action=esc(hero['action'])), film_label=esc(movie['label']),
-                     poster=media(root, movie['poster']), film=media(root, movie['mp4']),
+                     poster=media(root, movie['poster']), film_sources=film_sources(root, movie),
                      listener=hero_character(hero, root, spec.get('ad_secrets', {}).get('search_label')),
                      secrets=ad_secrets(spec.get('ad_secrets'), root),
                      bug='\n' + indent(component('service-bug'), '    ') if has_bug(spec) else '',

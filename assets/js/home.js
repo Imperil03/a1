@@ -14,7 +14,7 @@
   const director = stage.querySelector('.hero-director');
   const eyes = director.querySelector('.director-eyes');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = matchMedia(video.querySelector('source[media]').media);
+  const compact = matchMedia(video.querySelector('source[data-compact]').media);
   const desktop = matchMedia('(min-width: 1000px)');
   const gaze = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
   const data = navigator.connection;
@@ -151,7 +151,8 @@
     if (!event.repeat) toggle();
   });
   compact.addEventListener('change', () => {
-    const next = video.querySelector(compact.matches ? 'source[media]' : 'source:not([media])');
+    // Перезагружаем шоурил только при смене монтажа 4:3 ↔ 16:9.
+    const next = [...video.querySelectorAll('source')].find(s => !s.media || matchMedia(s.media).matches);
     if (video.currentSrc === next.src) return;
     // Запасной фон нужен только при смене формата, когда видеослой очищается.
     player.style.backgroundImage = 'url("' + video.poster + '")';

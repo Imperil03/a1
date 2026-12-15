@@ -24,6 +24,7 @@
   let step = 1;
   let progress = 0;
   let frame = 0;
+  let paintTimer = 0;
   let lastPaint = -Infinity;
   let lastY = -1;
 
@@ -35,6 +36,20 @@
   const shades = ['#301621', '#4d1c22', '#6e221d', '#902b18', '#b73212', '#dc3e0d',
     '#ff4d0b', '#ff6317', '#ff7e31', '#ffa35d', '#ffca89', '#fff0c9'];
   const dots = shades.map(() => []);
+  // Поперечный профиль ленты неизменен. На кадре меняется только угол каждого столбца.
+  function ribbonRows(count) {
+    return Array.from({length: count}, (_, j) => {
+      const v = j / (count - 1);
+      return {
+        x: .043 * v, turnCos: Math.cos(3.4 * v), turnSin: Math.sin(3.4 * v),
+        bendCos: .022 * Math.cos(5 * v), bendSin: .022 * Math.sin(5 * v),
+        edge: .86 + .14 * Math.cos(v * 19), accent: j % 13 === 0 ? .35 : 0
+      };
+    });
+  }
+  const compactRows = ribbonRows(25);
+  const fullRows = ribbonRows(42);
+  let grid;
   let width = 0;
   let height = 0;
   let mast = 0;
@@ -48,6 +63,13 @@
     if (signal.width !== w) signal.width = w;
     if (signal.height !== h) signal.height = h;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const pitch = width < 760 ? 18 : 26;
+    grid = new Path2D();
+    for (let x = (width / 2) % pitch; x < width; x += pitch) {
+      for (let y = (height / 2) % pitch; y < height; y += pitch) {
+        grid.rect(Math.floor(x), Math.floor(y), 1.25, 1.25);
+      }
+    }
   }
 
   function paintSignal(time, exit) {
@@ -56,15 +78,12 @@
     const {sin, cos, floor} = Math;
     const small = width < 760;
     const h = height - mast;
-    const pitch = small ? 18 : 26;
     const columns = Math.min(260, Math.ceil(width / (small ? 4 : 7)));
-    const rows = small ? 25 : 42;
+    const rows = small ? compactRows : fullRows;
     const unit = Math.max(1.6, Math.min(4.8, width / (small ? 185 : 430)));
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#ffffff25';
-    for (let x = (width / 2) % pitch; x < width; x += pitch) {
-      for (let y = (height / 2) % pitch; y < height; y += pitch) ctx.fillRect(floor(x), floor(y), 1.25, 1.25);
-    }
+    ctx.fill(grid);
 
     dots.forEach(list => { list.length = 0; });
     for (let side = 0; side < 2; side++) {
@@ -75,21 +94,21 @@
         const cy = (small ? .69 : .585) + .57 * u + .046 * sin(u * 10 - t * .65);
         const theta = u * 9.8 + t + 1.2;
         const gleam = .79 + .21 * sin(12 * u - t * 2.1);
-        for (let j = 0; j < rows; j++) {
-          const v = j / (rows - 1);
-          const angle = theta + 3.4 * v;
-          const depth = cos(angle);
-          const offset = sin(angle);
-          const bend = .022 * sin(u * 21 + t * 1.4 + v * 5);
-          const x = cx + depth * .064 + .043 * v + pointer.x * .04 * depth + exit * .07;
+        const a = cos(theta), b = sin(theta);
+        const phase = u * 21 + t * 1.4;
+        const bendA = sin(phase), bendB = cos(phase);
+        for (const row of rows) {
+          const depth = a * row.turnCos - b * row.turnSin;
+          const offset = b * row.turnCos + a * row.turnSin;
+          const bend = bendA * row.bendCos + bendB * row.bendSin;
+          const x = cx + depth * .064 + row.x + pointer.x * .04 * depth + exit * .07;
           const y = cy + (small ? .105 : .142) * offset + bend + pointer.y * .036 * depth - exit * .08;
           if (x < 0 || x > 1 || y > 1 || y < 0) continue;
           const margin = small ? .7 : .653;
           const clearNavigation = side ? range(188, 245, (1 - x) * width) : 1;
           const fade = clearNavigation * clamp((y - margin + .12 * (1 - range(0, .14, x))) * 8);
           if (fade === 0) continue;
-          const edge = .86 + .14 * cos(v * 19);
-          const intensity = ((.67 + .3 * depth) * gleam * edge + .35 * (j % 13 === 0)) * fade;
+          const intensity = ((.67 + .3 * depth) * gleam * row.edge + row.accent) * fade;
           const px = (side ? 1 - x : x) * width;
           const py = mast + (side ? 1 - y : y) * h;
           const size = unit * (.48 + .7 * intensity + .12 * depth);
@@ -262,7 +281,7 @@
     if (particles.length) mark.parentElement.classList.add('is-ready');
     paintMark();
   };
-  logo.src = new URL('../assets/a1-test-mark.svg', document.baseURI).href;
+  logo.src = new URL('../assets/a1-mark-div4.svg', document.baseURI).href;
 
   // Неподвижная панорама. Мелкие детали рисуются на координатной сетке
   // иллюстрации независимо от её ширины и частоты обновления дисплея.
@@ -489,8 +508,14 @@
   function requestPaint() {
     if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
   }
+  // События прокрутки рисуем в ближайшем кадре. В покое ждём следующего шага сцены.
+  function nextPaint(at) {
+    clearTimeout(paintTimer);
+    paintTimer = setTimeout(requestPaint, Math.max(0, at - performance.now() - 6));
+  }
   function paint(now) {
     frame = 0;
+    clearTimeout(paintTimer);
     if (document.hidden) return;
     // На широком экране панорама попадает в область наблюдения ещё под первым кадром.
     if (visible.has(river) && (!enhanced || scrollY >= step * .46) && !reduced.matches && riverContext) {
@@ -498,7 +523,7 @@
         paintRiver(now / 1000);
         previousRiver = now;
       }
-      requestPaint();
+      nextPaint(previousRiver + 65);
     }
     if (lastY !== scrollY) {
       updateActions();
@@ -520,7 +545,7 @@
         paintSignal(now / 1000, progress);
         lastPaint = now;
       }
-      requestPaint();
+      nextPaint(lastPaint + 1000 / 32);
     }
   }
 
@@ -651,6 +676,7 @@
     cancelSettle();
     if (document.hidden) {
       cancelAnimationFrame(frame);
+      clearTimeout(paintTimer);
       frame = 0;
     } else {
       lastY = -1;

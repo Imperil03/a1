@@ -32,7 +32,7 @@
     <script defer src="../assets/js/navigation.js?v=d13c5c8c9f"></script>
     <script defer src="../assets/js/anchor-scroll.js?v=05da29e262"></script>
     <script defer src="../assets/js/heading-reveal.js?v=60763d2d19"></script>
-    <script defer src="../assets/js/home-cases.js?v=c24b985794"></script>
+    <script defer src="../assets/js/home-cases.js?v=9478f73ce0"></script>
     <script defer src="../assets/js/offer-stack.js?v=6aa4bce83e"></script>
     <script defer src="../assets/js/team-entrance.js?v=aab832dd3c"></script>
     <script defer src="../assets/js/service.js?v=bf9a89ac60"></script>
@@ -146,7 +146,10 @@
                 <button type="button" class="service-listener service-listener--code" data-service-inspect disabled aria-label="Включить режим разработчика" style="background-image: url('../assets/service-characters/code.webp?v=53cc54c51e')"><span aria-hidden="true"></span></button>
                 <div class="showreel-player service-reel">
                   <video aria-label="Из кода собирается форма, которая передаёт заявку в CRM и аналитику" controls muted loop playsinline preload="none"
-                         width="960" height="1200" poster="../assets/service-development/hero-development.webp?v=41361e3a85" src="../assets/service-development/hero-development.mp4?v=b261de8a5c"></video>
+                         width="960" height="1200" poster="../assets/service-development/hero-development.webp?v=41361e3a85">
+                    <source media="(max-width: 999px), (max-resolution: 1dppx)" src="../assets/service-development/hero-development-720.mp4?v=a24c21b14b" type="video/mp4">
+                    <source src="../assets/service-development/hero-development.mp4?v=b261de8a5c" type="video/mp4">
+                  </video>
                   <button class="showreel-control" type="button" hidden aria-label="Воспроизвести видео" title="Воспроизвести видео">
                     <svg aria-hidden="true" viewBox="0 0 24 24"><path class="reel-pause" d="M8 5v14m8-14v14"/><path class="reel-play" d="m8 5 11 7-11 7z"/></svg>
                   </button>
@@ -238,6 +241,7 @@
                 <a class="demand-film" href="../assets/service-development/kitchen-journey.mp4?v=b5a9fc044c" aria-label="Посмотреть ролик «От поискового запроса до заявки»" aria-details="demand-decisions" data-film-label="ролик «От поискового запроса до заявки»">
                   <video id="demand-movie" muted playsinline loading="lazy" preload="none" width="1920" height="1080" aria-hidden="true"
                          poster="../assets/service-development/kitchen-journey.webp?v=cc2d524b55" data-summary-start="22.45">
+                    <source media="(max-width: 560px), (max-width: 1600px) and (max-resolution: 1dppx)" src="../assets/service-development/kitchen-journey-960.mp4?v=d97ae792cf" type="video/mp4">
                     <source src="../assets/service-development/kitchen-journey.webm?v=b6992df7fc" type="video/webm">
                     <source src="../assets/service-development/kitchen-journey.mp4?v=b5a9fc044c" type="video/mp4">
                     Посмотреть ролик «От поискового запроса до заявки»
@@ -273,7 +277,7 @@
             <a class="project-case" data-key="apparelboats" href="../cases/demo/">
               <span class="project-cover" aria-hidden="true">
                 <img src="../assets/case-previews/apparelboats.webp?v=49f1310040" srcset="../assets/case-previews/apparelboats-480.webp?v=45ffe26943 480w, ../assets/case-previews/apparelboats-800.webp?v=334b426933 800w, ../assets/case-previews/apparelboats.webp?v=49f1310040 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                <video class="project-cover-video" data-case-video-src="../assets/case-previews/apparelboats.mp4?v=2a67129c62" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/apparelboats.mp4?v=2a67129c62" data-case-small-src="../assets/case-previews/apparelboats-640.mp4?v=0762b430c5" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               </span>
               <div class="project-case-body">
                 <h3>ApparelBoats — производитель катеров</h3>
@@ -283,7 +287,7 @@
             <a class="project-case" data-key="kozha" href="../cases/demo/">
               <span class="project-cover" aria-hidden="true">
                 <img src="../assets/case-previews/kozha.webp?v=53a292d4e2" srcset="../assets/case-previews/kozha-480.webp?v=50001726b3 480w, ../assets/case-previews/kozha-800.webp?v=7188882159 800w, ../assets/case-previews/kozha.webp?v=53a292d4e2 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                <video class="project-cover-video" data-case-video-src="../assets/case-previews/kozha.mp4?v=9aaf92eb8f" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/kozha.mp4?v=9aaf92eb8f" data-case-small-src="../assets/case-previews/kozha-640.mp4?v=f361c3a0e4" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               </span>
               <div class="project-case-body">
                 <h3>Клиника косметологии «Кожа»</h3>
@@ -293,7 +297,7 @@
             <a class="project-case" data-key="helix" data-initial href="../cases/demo/">
               <span class="project-cover" aria-hidden="true">
                 <img src="../assets/case-previews/helix.webp?v=e2b0a55e6a" srcset="../assets/case-previews/helix-480.webp?v=c384a6da76 480w, ../assets/case-previews/helix-800.webp?v=0de9b30af5 800w, ../assets/case-previews/helix.webp?v=e2b0a55e6a 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                <video class="project-cover-video" data-case-video-src="../assets/case-previews/helix.mp4?v=c6b0c6a364" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/helix.mp4?v=c6b0c6a364" data-case-small-src="../assets/case-previews/helix-640.mp4?v=56d8908d2f" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               </span>
               <div class="project-case-body">
                 <h3>Лабораторная служба «Хеликс»</h3>
@@ -303,7 +307,7 @@
             <a class="project-case" data-key="market" href="../cases/demo/">
               <span class="project-cover" aria-hidden="true">
                 <img src="../assets/case-previews/market.webp?v=8315a9c7e0" srcset="../assets/case-previews/market-480.webp?v=30569d15b8 480w, ../assets/case-previews/market-800.webp?v=5d0bc9d992 800w, ../assets/case-previews/market.webp?v=8315a9c7e0 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                <video class="project-cover-video" data-case-video-src="../assets/case-previews/market.mp4?v=856d89c263" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/market.mp4?v=856d89c263" data-case-small-src="../assets/case-previews/market-640.mp4?v=b4ddd0f8fb" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               </span>
               <div class="project-case-body">
                 <h3>Сургутнефтегаз Маркет</h3>
@@ -313,7 +317,7 @@
             <a class="project-case" data-key="ski" href="../cases/demo/">
               <span class="project-cover" aria-hidden="true">
                 <img src="../assets/case-previews/ski.webp?v=aee6f46908" srcset="../assets/case-previews/ski-480.webp?v=0ffbdd2822 480w, ../assets/case-previews/ski-800.webp?v=4dd8f232ae 800w, ../assets/case-previews/ski.webp?v=aee6f46908 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                <video class="project-cover-video" data-case-video-src="../assets/case-previews/ski.mp4?v=0699e3b98c" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/ski.mp4?v=0699e3b98c" data-case-small-src="../assets/case-previews/ski-640.mp4?v=ca0d5bf7b8" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               </span>
               <div class="project-case-body">
                 <h3>Горнолыжный комплекс «Каменный мыс»</h3>
@@ -323,7 +327,7 @@
             <a class="project-case" data-key="nadja" href="../cases/demo/">
               <span class="project-cover" aria-hidden="true">
                 <img src="../assets/case-previews/nadja.webp?v=8a2fff4082" srcset="../assets/case-previews/nadja-480.webp?v=8b95ae7ad3 480w, ../assets/case-previews/nadja-800.webp?v=4f752b952c 800w, ../assets/case-previews/nadja.webp?v=8a2fff4082 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
-                <video class="project-cover-video" data-case-video-src="../assets/case-previews/nadja.mp4?v=9947784dbc" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/nadja.mp4?v=9947784dbc" data-case-small-src="../assets/case-previews/nadja-640.mp4?v=40cef4bf07" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               </span>
               <div class="project-case-body">
                 <h3>Медицинский центр «Наджа»</h3>
@@ -1003,7 +1007,7 @@
           </div>
         </div>
       </nav>
-      <div class="footer-critters" data-critter-host="" data-critter-src="../assets/footer-critter/scene.js?v=99f3026ec5" data-critter-fallback="true" id="footer-critters">
+      <div class="footer-critters" data-critter-host="" data-critter-src="../assets/footer-critter/scene.js?v=9c50694e92" data-critter-fallback="true" id="footer-critters">
         <div aria-hidden="true" data-critter-mount=""></div>
         <div class="footer-directory">
           <div class="footer-width footer-overview">
