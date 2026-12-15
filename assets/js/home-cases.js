@@ -1,4 +1,4 @@
-/* Один блок обложек на главной, в услугах, каталоге и на странице проекта. */
+/* Видеообложки в услугах, каталоге и на странице проекта. */
 (() => {
   'use strict';
 
@@ -49,6 +49,9 @@
     const connection = navigator.connection;
     const covers = new Map();
     let reelInView = Boolean(reel);
+    const grid = section.querySelector('.case-grid');
+    const initial = grid?.querySelector('[data-initial] .project-cover');
+    let selected;
 
     function load(video, preload = false) {
       if (video.hasAttribute('src')) return;
@@ -58,19 +61,29 @@
 
     function sync() {
       const still = reduced.matches || connection?.saveData;
+      // В сетке одновременно видны несколько обложек. Загружаем только выбранную.
+      if (grid && !selected?.visible) {
+        const first = [...covers.values()].find(state => state.visible);
+        // На телефоне и планшете не пропускаем верхний ряд ради «Хеликса».
+        const featured = covers.get(initial);
+        const sameRow = featured?.visible &&
+          initial.getBoundingClientRect().top === first.video.parentElement.getBoundingClientRect().top;
+        selected = sameRow ? featured : first;
+      }
       for (const state of covers.values()) {
         const {video, visible, finished} = state;
         if (state.near && !still && !document.hidden) load(video, true);
         clearTimeout(state.timer);
-        if (still || !visible || document.hidden || reelInView || hunt?.open) {
+        const inactive = grid && selected !== state;
+        if (still || !visible || inactive || document.hidden || reelInView || hunt?.open) {
           video.pause();
-          if (still) video.classList.remove('is-ready');
+          if (still || inactive) video.classList.remove('is-ready');
         } else if (!finished && video.paused && !video.error) {
           // При быстром пролистывании достаточно постера.
           state.timer = setTimeout(() => {
             load(video);
             video.play().catch(() => video.classList.remove('is-ready'));
-          }, home ? 90 : 480);
+          }, state.chosen ? 150 : home ? 90 : 480);
         }
       }
     }
@@ -94,8 +107,24 @@
     }, {rootMargin: '0px 0px 240px'}) : null;
 
     for (const video of videos) {
-      const state = {video, visible: false, near: false, finished: false, timer: 0};
+      const state = {video, visible: false, near: false, finished: false, chosen: false, timer: 0};
       covers.set(video.parentElement, state);
+      if (grid) {
+        const card = video.closest('.project-case');
+        const select = () => {
+          if (!state.visible || (selected === state && state.chosen)) return;
+          selected = state;
+          state.chosen = true;
+          state.finished = false;
+          sync();
+        };
+        card.addEventListener('pointermove', event => {
+          if (event.pointerType === 'mouse') select();
+        });
+        card.addEventListener('pointerleave', () => { state.chosen = false; });
+        card.addEventListener('focus', select);
+        card.addEventListener('blur', () => { state.chosen = false; });
+      }
       video.muted = true;
       video.addEventListener('playing', () => video.classList.add('is-ready'));
       video.addEventListener('ended', () => {

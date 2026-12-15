@@ -216,7 +216,7 @@ def layout(page, name, spec=None, *, full_menu=FULL_SERVICE_MENU):
     if name == 'cases':
         anchor = service.CASES_HEADING if spec is not None else ''
         slots.update(
-            cards=indent(cases.render_projects(page), '      ').lstrip(),
+            cards=indent(case_gallery.grid(page), '      ').lstrip(),
             case_section=f' aria-labelledby="{anchor}" data-source-section="{anchor}"' if anchor else '',
             case_heading=f' id="{anchor}"' if anchor else '')
     html = read(f'tools/components/{name}.html.in').strip().format(**slots)

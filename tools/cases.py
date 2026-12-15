@@ -1,4 +1,4 @@
-"""Одна подборка проектов для главной, страниц услуг и каталога."""
+"""Каталог, отдельные проекты и общие адреса кейсов."""
 from html import escape
 from textwrap import indent
 import re
@@ -6,8 +6,6 @@ import re
 from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW, ROOT,
                       MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, service_link, version)
 
-# Сетка на страницах услуг сохраняет согласованный объём. У главной своя кинолента.
-FEATURED_LIMIT = 6
 DEMO_URL = CASES_URL + 'demo/'
 DEMO_PAGE = DEMO_URL + 'index.html'
 TOPICS = {
@@ -74,29 +72,21 @@ def media(project, page):
 <span id="{project['id']}-film-description" hidden>{escape(project['transcript'])}</span>'''
 
 
-def render_projects(page):
-    catalog = page == CASES
-    template = read('tools/components/case-project.html.in' if catalog else
-                    'tools/components/case-card.html.in').strip()
+def catalog_cards():
+    template = read('tools/components/case-project.html.in').strip()
     items = []
     projects = data('components/cases')['projects']
-    if not catalog:
-        projects = projects[:FEATURED_LIMIT]
     for index, project in enumerate(projects):
         slug = project['id']
         fields = {name: escape(project[name]) for name in ('title', 'result', 'caption')}
-        cover = media(project, page)
+        cover = media(project, CASES)
         fields['film'] = f' aria-describedby="{slug}-film-description"' if 'video' in project else ''
-        fields['href'], fields['target'] = destination(project, page)
-        if catalog:
-            action = f'<span class="work-link">Смотреть проект{LINK_ARROW}</span>' if project.get('url') else ''
-            card = template.format(**fields, id=slug,
-                                   categories=' '.join(project['categories']),
-                                   action=action, cover=nested(cover, 4),
-                                   lead=' data-lead' if index == 0 and len(projects) >= 3 else '')
-        else:
-            card = template.format(**fields, cover=nested(cover, 2),
-                                   heading_id=' id="case-growth-title"' if slug == 'svarsib' else '')
+        fields['href'], fields['target'] = destination(project, CASES)
+        action = f'<span class="work-link">Смотреть проект{LINK_ARROW}</span>' if project.get('url') else ''
+        card = template.format(**fields, id=slug,
+                               categories=' '.join(project['categories']),
+                               action=action, cover=nested(cover, 4),
+                               lead=' data-lead' if index == 0 and len(projects) >= 3 else '')
         items.append(card)
     return '\n'.join(items)
 
@@ -176,7 +166,7 @@ def render_catalog(assets, shared):
         f'aria-controls="cases-list">{escape(label)}</button>' for key, label in categories.items())
     source = component(
         'cases-page', breadcrumbs=breadcrumbs(CASES, 'Кейсы'), assets=assets,
-        count=len(collection['projects']), projects=render_projects(CASES),
+        count=len(collection['projects']), projects=catalog_cards(),
         audit_url=escape(data('components/offices')['max']),
         filters=filters, header=shared['header'], contact=shared['contact'], footer=shared['footer'])
     return '\n'.join(line for line in source.splitlines() if line.strip()) + '\n'

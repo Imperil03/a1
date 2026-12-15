@@ -1,7 +1,7 @@
-<a class="project-case" href="{href}"{target}{film}>
+<a class="project-case" data-key="{key}"{initial} href="{href}"{target}>
   {cover}
   <div class="project-case-body">
-    <h3{heading_id}>{title}</h3>
-    <div class="case-result"><strong>{result}</strong><span>{caption}</span>
-    </div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg>
+    <h3>{title}</h3>
+    <div class="case-result">{result}<span>{caption}</span></div>
+    {arrow}
   </div></a>

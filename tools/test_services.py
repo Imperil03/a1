@@ -201,18 +201,21 @@ class ServiceTests(TestCase):
         projects = data('components/case-gallery')['projects']
         with patch.dict(data('components/cases'), demo=True):
             demo = case_gallery.section(HOME)
+            demo_grid = case_gallery.grid(DEVELOPMENT)
         with patch.dict(data('components/cases'), demo=False):
             regular = case_gallery.section(HOME)
+            regular_grid = case_gallery.grid(DEVELOPMENT)
         for slug in ('helix', 'market', 'ski'):
             with self.subTest(slug=slug):
                 project = projects[slug]
                 metric = project['demo_outcome']
                 result = f'<strong>{escape(metric["result"])}</strong><span>{escape(metric["caption"])}</span>'
                 focus = f'<span>{escape(project["focus"])}</span>'
-                self.assertIn(result, demo)
-                self.assertNotIn(focus, demo)
-                self.assertIn(focus, regular)
-                self.assertNotIn(result, regular)
+                for sample, live in ((demo, regular), (demo_grid, regular_grid)):
+                    self.assertIn(result, sample)
+                    self.assertNotIn(focus, sample)
+                    self.assertIn(focus, live)
+                    self.assertNotIn(result, live)
 
     def test_filmstrip_covers(self):
         block = case_gallery.section(HOME)
@@ -753,28 +756,31 @@ class ServiceTests(TestCase):
     def test_development_media(self):
         source = read(DEVELOPMENT)
         videos = re.findall(r'<video\b[^>]*>', source)
-        self.assertEqual(len(videos), 3)
+        self.assertEqual(len(videos), 2 + len(data('components/case-gallery')['filmstrip']))
         for tag in videos:
             self.assertIn('preload="none"', tag)
             self.assertNotIn('autoplay', tag)
         self.assertIn('loading="lazy"', videos[1])
-        self.assertIn('data-case-video-src=', videos[2])
-        self.assertNotIn(' src=', videos[2])
+        for cover in videos[2:]:
+            self.assertIn('data-case-video-src=', cover)
+            self.assertNotIn(' src=', cover)
 
         demo = source.split('id="demand-movie"', 1)[1].split('</video>', 1)[0]
         self.assertEqual(re.findall(r'type="video/(\w+)"', demo), ['webm', 'mp4'])
-        self.assert_fast_start(source, 3)
+        self.assert_fast_start(source, len(videos))
 
     def test_advertising_media(self):
         source = read(ADVERTISING)
-        hero, cover = re.findall(r'<video\b[^>]*>', source)
-        for tag in (hero, cover):
+        hero, *covers = re.findall(r'<video\b[^>]*>', source)
+        self.assertEqual(len(covers), len(data('components/case-gallery')['filmstrip']))
+        for tag in (hero, *covers):
             self.assertIn('preload="none"', tag)
             self.assertNotIn('autoplay', tag)
         self.assertIn('data-wait-for-view', hero)
-        self.assertIn('data-case-video-src=', cover)
-        self.assertNotIn(' src=', cover)
-        self.assert_fast_start(source, 2)
+        for cover in covers:
+            self.assertIn('data-case-video-src=', cover)
+            self.assertNotIn(' src=', cover)
+        self.assert_fast_start(source, 1 + len(covers))
         self.assertLess(source.index('assets/js/service-variants.js?'), source.index('assets/js/service.js?'))
         self.assertEqual(source.count('assets/service-advertising/hero.mp4?'), 1)
 
@@ -1358,8 +1364,9 @@ class ServiceTests(TestCase):
         journey = dict(services())[SEO]['journey']
         self.assertIn('с 12-го места на 1-е', opening)
         self.assertIn('preload="none" data-wait-for-view', opening)
-        self.assertEqual(source.count('<video '), 2)
-        self.assertEqual(source.count('data-case-video-src='), 1)
+        covers = len(data('components/case-gallery')['filmstrip'])
+        self.assertEqual(source.count('<video '), 1 + covers)
+        self.assertEqual(source.count('data-case-video-src='), covers)
         self.assertNotIn('assets/js/service-advertising.js', source)
         self.assertNotIn('assets/css/service-advertising.css', source)
         self.assertIn('угловые кухни на заказ', opening)
@@ -1915,6 +1922,36 @@ class ServiceTests(TestCase):
                 for slug in info['offices']:
                     self.assertIn(BASE + CONTACTS_URL + '#map-' + slug, links)
 
+    def test_service_case_grid_matches_home(self):
+        gallery = data('components/case-gallery')
+        keys = gallery['filmstrip']
+        home = case_gallery.section(HOME)
+        credits = re.findall(r'<h3>(.*?)</h3><div class="outcome[^"]*">(.*?)</div>', home)
+        self.assertEqual(len(credits), len(keys))
+        for path in SERVICES:
+            with self.subTest(path=path):
+                block = read(path).split('id="cases"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(re.findall(r'data-key="([^"]+)"', block), keys)
+                self.assertEqual(block.count('class="project-case"'), len(keys))
+                self.assertEqual(block.count(' data-initial'), 1)
+                self.assertIn(f'data-key="{gallery["initial"]}" data-initial', block)
+                self.assertNotIn('assets/project-led/', block)
+                self.assertNotIn('case-gallery', block)
+                self.assertEqual(block.count('muted playsinline preload="none"'), len(keys))
+                self.assertNotRegex(block, r'<video[^>]*\s(?:src=|autoplay)')
+                self.assert_fast_start(block, len(keys))
+                for key, (title, result) in zip(keys, credits):
+                    card = block.split(f'data-key="{key}"', 1)[1].split('</a>', 1)[0]
+                    self.assertIn(f'<h3>{title}</h3>', card)
+                    self.assertIn(f'<div class="case-result">{result}</div>', card)
+                    self.assertIn('loading="lazy"', card)
+                    self.assertIn('sizes="auto,', card)
+                    for suffix in ('.mp4', '.webp', '-480.webp', '-800.webp'):
+                        asset = f'assets/case-previews/{key}{suffix}'
+                        self.assertIn(f'{asset}?v={version(asset)}', card)
+                    for tag in ('<button', '<a ', '<h2'):
+                        self.assertNotIn(tag, card)
+
     def test_shared_cases(self):
         collection = data('components/cases')
         projects = collection['projects']
@@ -1959,17 +1996,23 @@ class ServiceTests(TestCase):
                 self.assertEqual('assets/js/case-hunt.js?' in source, path == CASES)
                 self.assertEqual('assets/css/case-hunt.css?' in source, path == CASES)
                 self.assertEqual('assets/css/showcase.css?' in source, path != CASES)
+                self.assertNotIn('showreel-control', block)
+                self.assertNotIn('case-film-controls', block)
+                self.assertIn('muted playsinline preload="none"', block)
+                self.assertEqual(block.count('class="case-more"'), int(path != CASES))
+                expected_count = len(projects) if path == CASES else len(data('components/case-gallery')['filmstrip'])
+                self.assertEqual(block.count('class="case-result"'), expected_count)
+                if collection.get('demo'):
+                    self.assertEqual(Page(path, block).anchors.count(BASE + cases.DEMO_URL), expected_count)
+                    self.assertNotRegex(block, r'<a class="(?:work|project-case)"[^>]*target=')
                 if path != CASES:
                     self.assertIn('>Наши кейсы</h2>', block)
                     self.assertNotIn('class="case-description"', block)
+                    self.assertEqual('showreel-control' in source, SERVICES[path]['hero']['video'].get('controls', True))
+                    continue
                 page = Page(path)
                 order = []
-                selected = projects if path == CASES else projects[:6]
-                self.assertEqual(block.count('class="case-result"'), len(selected))
-                if collection.get('demo'):
-                    self.assertEqual(Page(path, block).anchors.count(BASE + cases.DEMO_URL), len(selected))
-                    self.assertNotRegex(block, r'<a class="(?:work|project-case)"[^>]*target=')
-                for project in selected:
+                for project in projects:
                     target = BASE + cases.DEMO_URL if collection.get('demo') else (
                         project.get('url') or BASE + CASES_URL + project['id'] + '/')
                     for field in ('title', 'result', 'caption'):
@@ -1981,25 +2024,18 @@ class ServiceTests(TestCase):
                         self.assertIn(escape(project['transcript']), block)
                     order.append(block.index(escape(project['title'])))
                     self.assertIn(target, page.links)
-                    if path == CASES:
-                        self.assertIn(project['id'], page.ids)
-                        card = block.split(f'<a class="work" id="{project["id"]}"', 1)[1].split('</a>', 1)[0]
-                        self.assertNotIn('<a ', card)
-                        self.assertNotIn('<button', card)
-                        self.assertNotIn('tabindex="-1"', card)
-                        self.assertIn('class="project-case work-media"', card)
-                        self.assertEqual(Page(path, '<a ' + card + '</a>').anchors, [target])
-                        self.assertIn(escape(project['title']), card)
-                        self.assertIn(escape(project['result']), card)
+                    self.assertIn(project['id'], page.ids)
+                    card = block.split(f'<a class="work" id="{project["id"]}"', 1)[1].split('</a>', 1)[0]
+                    self.assertNotIn('<a ', card)
+                    self.assertNotIn('<button', card)
+                    self.assertNotIn('tabindex="-1"', card)
+                    self.assertIn('class="project-case work-media"', card)
+                    self.assertEqual(Page(path, '<a ' + card + '</a>').anchors, [target])
+                    self.assertIn(escape(project['title']), card)
+                    self.assertIn(escape(project['result']), card)
                 self.assertEqual(order, sorted(order))
-                self.assertEqual(block.count('data-case-video-src='), sum('video' in p for p in selected))
-                self.assertNotIn('showreel-control', block)
-                self.assertNotIn('case-film-controls', block)
+                self.assertEqual(block.count('data-case-video-src='), sum('video' in p for p in projects))
                 self.assertIn('aria-describedby="kozha-film-description"', block)
-                self.assertIn('muted playsinline preload="none"', block)
-                if path in SERVICES:
-                    self.assertEqual('showreel-control' in source, SERVICES[path]['hero']['video'].get('controls', True))
-                self.assertEqual(block.count('class="case-more"'), int(path != CASES))
         for path in DESIGNED:
             for component in ('header', 'footer'):
                 with self.subTest(path=path, component=component):
@@ -2081,21 +2117,16 @@ class ServiceTests(TestCase):
             self.assertEqual(source.count(f'assets/css/{module}.css?'), 1)
 
     def test_switch_case_destinations(self):
-        collection = deepcopy(data('components/cases'))
-        with patch.object(cases, 'data', return_value=collection):
-            for path in (CASES, DEVELOPMENT):
-                projects = collection['projects']
-                if path != CASES:
-                    projects = projects[:cases.FEATURED_LIMIT]
-                collection['demo'] = True
-                cards = cases.render_projects(path)
-                self.assertEqual(Page(path, cards).anchors, [BASE + 'cases/demo/'] * len(projects))
-                self.assertNotIn('target="_blank"', cards)
-                collection['demo'] = False
-                cards = cases.render_projects(path)
-                self.assertEqual(Page(path, cards).anchors, [
-                    row.get('url') or BASE + CASES_URL + row['id'] + '/' for row in projects
-                ])
+        collection = data('components/cases')
+        with patch.dict(collection, demo=True):
+            projects = collection['projects']
+            cards = cases.catalog_cards()
+            self.assertEqual(Page(CASES, cards).anchors, [BASE + 'cases/demo/'] * len(projects))
+            self.assertNotIn('target="_blank"', cards)
+            collection['demo'] = False
+            self.assertEqual(Page(CASES, cases.catalog_cards()).anchors, [
+                row.get('url') or BASE + CASES_URL + row['id'] + '/' for row in projects
+            ])
             catalog = {row['id']: row for row in collection['projects']}
             for demo in (True, False):
                 collection['demo'] = demo
@@ -2109,19 +2140,21 @@ class ServiceTests(TestCase):
                     else:
                         expected.append(BASE + CASES_URL)
                 self.assertEqual(links, [BASE + CASES_URL, *expected, *expected])
+                for path in SERVICES:
+                    self.assertEqual(Page(path, case_gallery.grid(path)).anchors, expected)
 
     def test_cases_catalog_growth(self):
         collection = deepcopy(data('components/cases'))
         projects = collection['projects'][:6]
         collection['projects'] = projects
-        featured = cases.render_projects(DEVELOPMENT)
-        with patch.object(cases, 'data', return_value=collection):
+        featured = case_gallery.grid(DEVELOPMENT)
+        with patch.dict(data('components/cases'), collection):
             for count in (7, 8, 10, 11, 21):
                 with self.subTest(count=count):
                     while len(projects) < count:
                         projects.append(dict(projects[1], id=f'test-{len(projects) + 1}',
                                              cover='assets/project-led/case-estee-poster.webp'))
-                    cards = cases.render_projects(CASES)
+                    cards = cases.catalog_cards()
                     self.assertEqual(cards.count('<a class="work"'), count)
                     self.assertEqual(cards.count(' data-lead '), 1)
                     if collection.get('demo'):
@@ -2130,8 +2163,8 @@ class ServiceTests(TestCase):
                         self.assertIn(f'href="../cases/test-{count}/"', cards)
                     self.assertNotRegex(cards, r'<a class="work"[^>]*\bhidden\b')
                     self.assertEqual(cards.count('src="../assets/project-led/case-estee-poster.webp"'), count - 6)
-                    self.assertEqual(cases.render_projects(DEVELOPMENT), featured)
-                    self.assertNotIn('test-7', cases.render_projects(DEVELOPMENT))
+                    self.assertEqual(case_gallery.grid(DEVELOPMENT), featured)
+                    self.assertNotIn('test-7', case_gallery.grid(DEVELOPMENT))
 
     def test_careers(self):
         source = read(CAREERS)
