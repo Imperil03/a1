@@ -111,8 +111,12 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     if len(set(css)) != len(css) or len(set(js)) != len(js):
         raise ValueError(f'Повторный ресурс на странице {page}')
 
-    result = [f'<link rel="icon" href="{root}assets/favicon.svg">',
-              f'<link rel="preload" href="{root}assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>']
+    result = [
+        f'<link rel="icon" href="{service.media(root, "assets/favicon.ico")}" sizes="16x16 32x32 48x48">',
+        f'<link rel="icon" href="{service.media(root, "assets/favicon.svg")}" type="image/svg+xml" sizes="any">',
+        f'<link rel="apple-touch-icon" href="{service.media(root, "assets/apple-touch-icon.png")}" sizes="180x180">',
+        f'<link rel="preload" href="{root}assets/onest-variable.woff2" as="font" type="font/woff2" crossorigin>',
+    ]
     for name in css:
         path = f'assets/css/{name}.css'
         media = ' media="(max-width: 759px)"' if name == 'mobile-menu' else ''

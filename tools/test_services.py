@@ -733,6 +733,26 @@ class ServiceTests(TestCase):
                 self.assertEqual(re.findall(r'href="([^"]+)"', contact),
                                  [info['max'], info['telegram'], 'tel:' + info['phone']])
 
+    def test_site_icons(self):
+        assets = ('assets/favicon.ico', 'assets/favicon.svg', 'assets/apple-touch-icon.png')
+        for path in DESIGNED:
+            with self.subTest(path=path):
+                page = Page(path)
+                for asset in assets:
+                    self.assertEqual(page.links.count(f'{BASE}{asset}?v={version(asset)}'), 1)
+                source = read(path)
+                self.assertIn('type="image/svg+xml" sizes="any"', source)
+                self.assertEqual(source.count('rel="apple-touch-icon"'), 1)
+
+        ico = (ROOT / assets[0]).read_bytes()
+        self.assertEqual(ico[:6], bytes((0, 0, 1, 0, 3, 0)))
+        for i, size in enumerate((16, 32, 48)):
+            entry = 6 + i * 16
+            self.assertEqual(ico[entry:entry + 2], bytes((size, size)))
+            offset = int.from_bytes(ico[entry + 12:entry + 16], 'little')
+            self.assertEqual(ico[offset + 16:offset + 24], size.to_bytes(4, 'big') * 2)
+        self.assertEqual((ROOT / assets[2]).read_bytes()[16:24], (180).to_bytes(4, 'big') * 2)
+
     def test_home_assets(self):
         """Вне общего блока ресурсов у главной нет дополнительных подключений."""
         source = read(HOME)

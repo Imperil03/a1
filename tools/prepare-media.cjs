@@ -51,6 +51,43 @@ async function logo(name) {
   }
 }
 
+async function icons() {
+  const svg = fs.readFileSync(path.join(assets, 'favicon.svg'), 'utf8');
+  const render = (source, size) => sharp(Buffer.from(source)).resize(size, size);
+  // У растровых значков нет смены темы. Светлый знак на сливовом фоне виден на обеих панелях.
+  const background = '#291537';
+  const light = svg.replace('fill="#291537"', 'fill="#fcfbf9"').replace('fill="#ff5a00"', 'fill="#ff701e"');
+  const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+    <rect width="64" height="64" rx="14" fill="${background}"/>
+    <g transform="translate(4 4) scale(.875)">${light}</g>
+  </svg>`;
+
+  // ICO хранит три независимых PNG. Сразу рисуем каждый из вектора в нужном размере.
+  const sizes = [16, 32, 48];
+  const directory = Buffer.alloc(6 + 16 * sizes.length);
+  directory.writeUInt16LE(1, 2);
+  directory.writeUInt16LE(sizes.length, 4);
+  const parts = [directory];
+  let offset = directory.length;
+  for (const [i, size] of sizes.entries()) {
+    const png = await render(badge, size).png().toBuffer();
+    const entry = 6 + 16 * i;
+    directory[entry] = directory[entry + 1] = size;
+    directory.writeUInt16LE(1, entry + 4);
+    directory.writeUInt16LE(32, entry + 6);
+    directory.writeUInt32LE(png.length, entry + 8);
+    directory.writeUInt32LE(offset, entry + 12);
+    parts.push(png);
+    offset += png.length;
+  }
+  fs.writeFileSync(path.join(assets, 'favicon.ico'), Buffer.concat(parts));
+
+  // На домашнем экране оставляем запас под системное скругление углов.
+  await render(light, 144).flatten({background})
+    .extend({top: 18, bottom: 18, left: 18, right: 18, background})
+    .png({compressionLevel: 9}).toFile(path.join(assets, 'apple-touch-icon.png'));
+}
+
 async function filmstrip() {
   const dir = path.join(assets, 'case-previews');
   const {filmstrip: projects} = require('./components/case-gallery.json');
@@ -64,6 +101,7 @@ async function filmstrip() {
 }
 
 async function main() {
+  if (process.argv.includes('--icons-only')) return icons();
   if (process.argv.includes('--filmstrip-only')) return filmstrip();
   // В карточке на главной персонаж занимает не более 116 CSS-пикселей.
   // Полноразмерные иллюстрации остаются у первого экрана услуг.
@@ -76,6 +114,7 @@ async function main() {
   }
   if (process.argv.includes('--characters-only')) return;
 
+  await icons();
   await filmstrip();
   await logo('lockup');
   await logo('mark');

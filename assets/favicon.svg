@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#242423"/><path d="m10 46 10-28h8l10 28h-8l-2-7H18l-2 7Zm10-14h6l-3-10Zm20-14h11v28h-8V25h-3Z" fill="#f6f5f1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16">
+  <title>A1</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .letter { fill: #fcfbf9 }
+      .accent { fill: #ff701e }
+    }
+  </style>
+  <path class="letter" fill="#291537" d="M2 10 5.4 2H8.25L12.25 14H9.4L8.67 12H5L5.86 9.7H7.89L6.7 6 4.2 12H2Z"/>
+  <path class="accent" fill="#ff5a00" d="M10.6 4.1 13.65 2H16V14H13V5.86L10.6 7.44ZM0 12H2V14H0ZM2 10H4V12H2Z"/>
+</svg>
