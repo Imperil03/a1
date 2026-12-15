@@ -430,7 +430,7 @@ export default function FuzzyCritterScene({ prepared, onUnavailable }: {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let gl: THREE.WebGLRenderer
     try {
-      gl = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+      gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" })
     } catch {
       onUnavailable()
       return
@@ -605,14 +605,11 @@ export default function FuzzyCritterScene({ prepared, onUnavailable }: {
     const leaving = bodies.map(() => 0)
     let dropped = false
     const watch = () => {
-      if (dropped || document.hidden) return
+      if (dropped) return
       const r = landing.getBoundingClientRect()
       if (r.top <= window.innerHeight * 0.96 && r.bottom > 0) {
         dropped = true
         drop()
-        window.removeEventListener("scroll", watch)
-        window.removeEventListener("resize", watch)
-        startFrames()
       }
     }
     window.addEventListener("scroll", watch, { passive: true })
@@ -704,25 +701,11 @@ export default function FuzzyCritterScene({ prepared, onUnavailable }: {
     // ---- frame loop, paused off screen ----
     let onScreen = false, raf = 0, last = performance.now(), time = 0, nextHop = 4
     let hasRendered = false
-    let nextDraw = 0, previousRate = 0
     const handLocal = new THREE.Vector3()
     const frame = (now: number) => {
       raf = 0
       if (!onScreen || document.hidden) return
-      // Шерсть и тени рисуем до 60 раз/с при движении и до 30 в покое.
-      // На мониторах 120–165 Гц сохраняем фазу между соседними кадрами.
-      const busy = held >= 0 || now - lastMove < 500 || !hasRendered ||
-        bodies.some(b => b.live && (!b.onFloor || Math.abs(b.vx) > 20 || Math.abs(b.vy) > 20))
-      const rate = busy ? 60 : 30
-      const interval = 1000 / rate
-      if (rate === previousRate && now + 1 < nextDraw) {
-        raf = requestAnimationFrame(frame)
-        return
-      }
-      if (rate !== previousRate || now - nextDraw > interval) nextDraw = now
-      nextDraw += interval
-      previousRate = rate
-      const dt = Math.min(busy ? 0.033 : 0.05, Math.max(0, now - last) / 1000)
+      const dt = Math.min(0.033, (now - last) / 1000)
       last = now
       time += dt
       clock.value = time
@@ -836,25 +819,24 @@ export default function FuzzyCritterScene({ prepared, onUnavailable }: {
       }
       raf = requestAnimationFrame(frame)
     }
-    function startFrames() {
-      if (!onScreen || document.hidden || raf || !dropped) return
-      last = performance.now()
-      nextDraw = last
-      raf = requestAnimationFrame(frame)
-    }
+    const io = new IntersectionObserver(([en]) => {
+      onScreen = en.isIntersecting
+      if (onScreen) watch()
+      if (onScreen && !document.hidden && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(frame)
+      }
+    }, { threshold: [0, 0.2, 0.4] })
+    io.observe(root)
     const syncVisibility = () => {
-      if (document.hidden || !onScreen) {
+      if (document.hidden) {
         cancelAnimationFrame(raf)
         raf = 0
-      } else if (!dropped) watch()
-      else startFrames()
+      } else if (onScreen && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(frame)
+      }
     }
-    // Холст покрывает ещё и контакты. Пока видны только они, WebGL не нужен.
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting
-      syncVisibility()
-    })
-    io.observe(landing)
     document.addEventListener("visibilitychange", syncVisibility)
 
     return () => {
