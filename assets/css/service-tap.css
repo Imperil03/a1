@@ -31,7 +31,8 @@
 .ad-watcher .tap-hint { rotate: 5deg; top: 33%; right: calc(100% - 6px); }
 
 /* На цветных иллюстрациях под пальцем остаётся белый фон. */
-:is(.ad-funnel-button, .sc-flow__sources button, [data-warranty-bug]) .tap-hint {
+:is(.ad-funnel-button, .sc-flow__sources button, [data-warranty-bug]) .tap-hint,
+:is(.studio-switch, .instant-camera) .tap-hint {
   right: 0;
   width: clamp(30px, 2.6vw, 41px);
   height: auto;
@@ -40,7 +41,8 @@
   background: white;
   box-shadow: 0 3px 12px #230a3030;
 }
-:is(.ad-funnel-button, .sc-flow__sources button, [data-warranty-bug]) .tap-hint svg {
+:is(.ad-funnel-button, .sc-flow__sources button, [data-warranty-bug]) .tap-hint svg,
+:is(.studio-switch, .instant-camera) .tap-hint svg {
   width: 74%;
   height: 74%;
 }
@@ -48,6 +50,10 @@
 [data-warranty-bug] .tap-hint { top: 85%; right: -5%; }
 .sc-flow__sources button .tap-hint { top: 79%; right: -21px; width: clamp(26px, 2.5vw, 36px); }
 .sc-flow__sources button:first-child .tap-hint { right: auto; left: -21px; }
+.studio-switch .tap-hint { top: 79%; right: auto; left: 71%; rotate: -14deg; }
+.instant-camera .tap-hint { top: 72%; right: auto; left: 26%; translate: -50% -50%; rotate: 6deg; }
+.hunt-trigger .tap-hint { top: 76%; right: auto; left: 80%; width: 34px; height: 34px; rotate: -18deg; }
+.hunt-trigger .tap-hint svg { width: 82%; height: 82%; }
 
 @media (max-width: 999px) {
   .ad-funnel-button .tap-hint { right: -2%; }

@@ -10,7 +10,7 @@
   place-items: center;
 }
 
-.cases-count:has(.hunt-trigger:is(.is-peeking, :focus-visible)) { --show-face: 1; }
+.cases-count:has(.hunt-trigger:focus-visible) { --show-face: 1; }
 @media (hover: hover) and (pointer: fine) {
   .cases-count:has(.hunt-trigger:hover) { --show-face: 1; }
 }
@@ -33,14 +33,19 @@
   .cases-count [data-case-count] {
     transition: opacity 80ms ease-out calc(95ms * var(--show-count));
   }
-  .hunt-trigger svg {
+  .hunt-trigger .hunt-face {
     transform: scale(calc(.78 + .22 * var(--show-face)));
     transition: opacity 115ms ease-out, transform 220ms var(--case-motion-ease);
     transition-delay: calc(70ms * var(--show-face));
   }
-  .hunt-trigger.is-peeking g {
+  /* Лицо выглядывает на секунду вместе со значком. Затем снова виден счётчик. */
+  .cases-count:has(.tap-hint) { animation: hunt-peek 1s .2s; }
+  @keyframes hunt-peek {
+    from, to { --show-face: 1; }
+  }
+  .hunt-trigger:has(.tap-hint) .hunt-face g {
     transform-origin: center;
-    animation: hunt-blink 210ms 420ms ease-in-out;
+    animation: hunt-blink 210ms 620ms ease-in-out;
   }
 }
 

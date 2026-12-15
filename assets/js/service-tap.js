@@ -34,6 +34,7 @@
   function finish(group) {
     hide(group);
     remember(group, times.length);
+    group.changes?.disconnect();
     observer.unobserve(group.target);
     groups.delete(group.target);
   }
@@ -84,6 +85,7 @@
       button.addEventListener('click', () => finish(group), {capture: true, once: true});
     }
     observer.observe(target);
+    return group;
   }
 
   watch('search', '[data-service-search]');
@@ -93,6 +95,24 @@
   watch('engines', '.sc-flow__sources');
   watch('inspect', '[data-service-inspect]');
   watch('seal', '[data-warranty-bug]');
+  watch('sky', '.studio-switch');
+
+  // Ждём загрузки фотографа. Первый снимок можно получить и нажатием на отпечаток.
+  function watchCamera() {
+    const camera = watch('camera', '.has-camera .instant-camera');
+    if (!camera) return;
+    document.querySelector('.instant-open')?.addEventListener('click', () => finish(camera), {once: true});
+  }
+  const portrait = document.querySelector('.instant-camera img');
+  if (portrait?.naturalWidth) watchCamera();
+  else portrait?.addEventListener('load', watchCamera, {once: true});
+
+  // После смены фильтра сначала оставляем видимым новое число кейсов.
+  const hunt = watch('hunt', '.hunt-trigger:not([hidden])');
+  if (hunt) {
+    hunt.changes = new MutationObserver(() => sync(hunt));
+    hunt.changes.observe(document.querySelector('[data-case-count]'), {childList: true});
+  }
 
   document.addEventListener('visibilitychange', () => groups.forEach(sync));
   document.addEventListener('keydown', event => {

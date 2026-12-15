@@ -220,19 +220,6 @@
 }
 .studio-switch:focus-visible { outline-color: var(--ink); }
 .studio-switch[aria-pressed="true"]:focus-visible { outline-color: white; }
-.scene-pointer {
-  position: absolute;
-  width: clamp(24px, 2.5vw, 42px);
-  height: auto;
-  stroke: none;
-  shape-rendering: crispEdges;
-  pointer-events: none;
-  transition: translate .22s var(--ease-out);
-}
-.studio-switch .scene-pointer { left: 72%; top: 68%; }
-.studio-switch[aria-pressed="true"] .scene-pointer { opacity: 0; }
-.studio-switch:is(:hover, :focus-visible) .scene-pointer { opacity: 1; }
-.instant-camera:is(:hover, :focus-visible) .scene-pointer { translate: -14% -16%; }
 .studio-story {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -873,7 +860,6 @@
   height: auto;
   filter: drop-shadow(0 12px 8px #29153724);
 }
-.instant-camera .scene-pointer { width: 13%; left: 28%; top: 57%; }
 .camera-eyes {
   position: absolute;
   top: 29%;

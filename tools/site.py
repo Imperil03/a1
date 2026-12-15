@@ -76,8 +76,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
         css.append('proof')
         js.append('marquee')
     if page == ABOUT:
-        css += ['about-scenes']
-        js += ['about-scenes']
+        css += ['about-scenes', 'service-tap']
+        js += ['about-scenes', 'service-tap']
     if page.startswith(BLOG_URL):
         css.append('blog')
         js.append('blog')
@@ -89,8 +89,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     elif is_case:
         css.append('cases')
         if page == CASES:
-            css += ['case-catalog', 'case-hunt']
-            js += ['cases', 'case-hunt']
+            css += ['case-catalog', 'case-hunt', 'service-tap']
+            js += ['cases', 'case-hunt', 'service-tap']
         else:
             css.append('case-detail')
             if page == cases.DEMO_PAGE:

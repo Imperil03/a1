@@ -194,11 +194,7 @@
     game.dataset.stage = 'ready';
   });
 
-  let stopHint = initHint();
-
   function start() {
-    stopHint?.();
-    stopHint = null;
     returnY = window.scrollY;
     // На поле временно переносим сами обложки. Ссылки, фильтр и пагинация остаются в каталоге.
     for (const {scene, cover} of scenes) scene.prepend(cover);
@@ -230,41 +226,4 @@
   window.addEventListener('pagehide', exit);
   trigger.addEventListener('click', start);
   trigger.hidden = false;
-
-  // Подсказка живёт до первого открытия игры. После этого наблюдатели ей не нужны.
-  function initHint() {
-    if (!('IntersectionObserver' in window)) return;
-    let inView = false;
-    let hintTimer;
-
-    function peek() {
-      const showing = trigger.classList.toggle('is-peeking');
-      hintTimer = setTimeout(peek, showing ? 1000 : 2000);
-    }
-
-    function syncHint() {
-      clearTimeout(hintTimer);
-      trigger.classList.remove('is-peeking');
-      if (inView && !document.hidden && !reduced.matches) hintTimer = setTimeout(peek, 2000);
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .75;
-      syncHint();
-    }, {threshold: .75});
-    observer.observe(trigger);
-    // При смене фильтра сначала даём прочитать новое число.
-    const counts = new MutationObserver(syncHint);
-    counts.observe(document.querySelector('[data-case-count]'), {childList: true});
-    document.addEventListener('visibilitychange', syncHint);
-    reduced.addEventListener('change', syncHint);
-    return () => {
-      observer.disconnect();
-      counts.disconnect();
-      document.removeEventListener('visibilitychange', syncHint);
-      reduced.removeEventListener('change', syncHint);
-      inView = false;
-      syncHint();
-    };
-  }
 })();

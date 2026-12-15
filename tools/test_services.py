@@ -281,14 +281,16 @@ class ServiceTests(TestCase):
         with self.assertRaisesRegex(ValueError, 'персонажа'):
             build_service(DEVELOPMENT, self.spec)
 
-    def test_service_tap_hints(self):
+    def test_tap_hints(self):
         # Подсказки должны видеть уже созданные и включённые кнопки.
         controls = {
             DEVELOPMENT: ('service-bug',),
             SEO: ('service-lens', 'service-selection'),
             ADVERTISING: ('service-ad-secrets',),
+            ABOUT: ('about-scenes',),
+            CASES: ('case-hunt',),
         }
-        for page in (HOME, *dict(services())):
+        for page in (HOME, ABOUT, CASES, cases.DEMO_PAGE, *dict(services())):
             with self.subTest(page=page):
                 source = read(page)
                 for ext in ('js', 'css'):
@@ -1774,6 +1776,7 @@ class ServiceTests(TestCase):
             self.assertEqual(page.links.count(f'{BASE}{asset}?v={version(asset)}'), 1)
         self.assertIn('class="studio-switch"', source)
         self.assertIn('class="instant-camera"', source)
+        self.assertNotIn('class="scene-pointer"', source)
         self.assertIn('class="team-mark"', source)
         self.assertEqual(source.count('class="principle-art '), 5)
         self.assertEqual(source.count('class="office-shot"'), 8)

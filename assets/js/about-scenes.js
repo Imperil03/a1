@@ -163,6 +163,7 @@
   function renderScenes(p) {
     // Подгружаем вторую панораму, когда начинается переход к мосту.
     if (p > 0 && nightImage.hidden) nightImage.hidden = false;
+    syncSkyButton();
     const out = smooth(range(.014, .46, p));
     const reading = p >= .46;
     hero.style.visibility = reading ? 'hidden' : 'visible';
@@ -272,11 +273,12 @@
   let nightStart = 0;
   let skyTransition;
   let previousRiver = -Infinity;
-  function enableSky() {
-    if (nightImage.naturalWidth) sky.hidden = false;
+  function syncSkyButton() {
+    // Пока панораму закрывает первый экран, не запускаем подсказку под ним.
+    const hidden = !nightImage.naturalWidth || (enhanced && progress < .46);
+    if (sky.hidden !== hidden) sky.hidden = hidden;
   }
-  if (nightImage.complete) enableSky();
-  else nightImage.addEventListener('load', enableSky, {once: true});
+  nightImage.addEventListener('load', syncSkyButton, {once: true});
   function switchTime() {
     night = !night;
     nightStart = performance.now() / 1000;
@@ -623,6 +625,7 @@
       if (progress < .46) paintSignal(0, 0);
     } else {
       nightImage.hidden = false;
+      syncSkyButton();
       for (const el of [hero, signal, title, ...title.children, story, pin, cut, crumbs]) {
         el.removeAttribute('style');
       }
