@@ -689,6 +689,9 @@ def asset_groups(spec, sections):
             groups.add('service-selection.js')
     if hero.get('compact') and 'service-marketing' not in groups:
         groups.add('service-marketing.css')
+    # Подсказки подключаются после модулей, которые активируют кнопки пасхалок.
+    if groups & {'service-lens', 'service-bug', 'service-ad-secrets'} or 'journey' in spec:
+        groups.add('service-tap')
     return groups
 
 

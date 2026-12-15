@@ -281,6 +281,24 @@ class ServiceTests(TestCase):
         with self.assertRaisesRegex(ValueError, 'персонажа'):
             build_service(DEVELOPMENT, self.spec)
 
+    def test_service_tap_hints(self):
+        # Подсказки должны видеть уже созданные и включённые кнопки.
+        controls = {
+            DEVELOPMENT: ('service-bug',),
+            SEO: ('service-lens', 'service-selection'),
+            ADVERTISING: ('service-ad-secrets',),
+        }
+        for page in (HOME, *dict(services())):
+            with self.subTest(page=page):
+                source = read(page)
+                for ext in ('js', 'css'):
+                    path = f'assets/{ext}/service-tap.{ext}'
+                    self.assertEqual(source.count(f'{path}?v={version(path)}'), int(page in controls))
+                for module in controls.get(page, ()):
+                    self.assertLess(source.index(f'js/{module}.js?'), source.index('js/service-tap.js?'))
+                self.assertNotIn('Псс… я кнопка!', source)
+                self.assertNotIn('Ещё раз?', source)
+
     def test_advertising_secrets(self):
         spec = deepcopy(dict(services())[ADVERTISING])
         settings = spec.pop('ad_secrets')
