@@ -7,6 +7,7 @@
   const duration = 2000;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const groups = new Map();
+  const discoveries = new WeakSet();
   const icon = document.createElement('i');
   icon.className = 'tap-hint';
   icon.setAttribute('aria-hidden', 'true');
@@ -76,6 +77,8 @@
     // У Яндекса и Google одна механика и общий счётчик.
     const buttons = target.matches('button') ? [target] : [...target.querySelectorAll('button')];
     if (!buttons.length || buttons.some(button => button.disabled)) return;
+    // Пасхалку можно найти и после того, как все три подсказки уже показаны.
+    for (const button of buttons) discoveries.add(button);
     const key = 'a1.tap.' + id;
     const count = previous(key);
     if (count >= times.length) return;
@@ -100,8 +103,10 @@
   // Ждём загрузки фотографа. Первый снимок можно получить и нажатием на отпечаток.
   function watchCamera() {
     const camera = watch('camera', '.has-camera .instant-camera');
-    if (!camera) return;
-    document.querySelector('.instant-open')?.addEventListener('click', () => finish(camera), {once: true});
+    const print = document.querySelector('.instant-open');
+    if (!print) return;
+    discoveries.add(print);
+    if (camera) print.addEventListener('click', () => finish(camera), {once: true});
   }
   const portrait = document.querySelector('.instant-camera img');
   if (portrait?.naturalWidth) watchCamera();
@@ -114,14 +119,75 @@
     hunt.changes.observe(document.querySelector('[data-case-count]'), {childList: true});
   }
 
-  document.addEventListener('visibilitychange', () => groups.forEach(sync));
+  // При первом открытии пасхалки фиолетовый персонаж на мгновение заменяет весь знак A1.
+  // Оба кадра встроены, чтобы моргание не зависело от скорости сети.
+  function face(closed) {
+    const eyes = closed
+      ? '<rect x="3.85" y="7.91" width="3.20" height="1.07" rx="0.54"/><rect x="8.88" y="7.91" width="3.20" height="1.07" rx="0.54"/>'
+      : '<rect x="4.02" y="5.39" width="2.86" height="6.11" rx="1.43"/><rect x="9.05" y="5.39" width="2.86" height="6.11" rx="1.43"/>';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16">
+      <path fill="#8833c2" d="M1 9.2Q.38 7.3 1.5 5.25L1.57 6Q2.3 3.42 4.96 2.28L4.52 1.12Q6 .98 7.13 1.84Q8.62.47 10.03.55L9.31 1.96C12.2 2.36 14.13 4.85 14.55 7L15 6.18Q15.65 8 14.95 9.92C14.44 13.02 11.58 15.1 8 15.1C4.65 15.1 1.75 13.49 1.16 10.51L.59 11.13Q.28 10.16 1 9.2Z"/>
+      <g fill="white">${eyes}</g></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  const blinkKey = 'a1.favicon.blinked';
+  let stopBlink;
+  function blink() {
+    if (stopBlink || reduced.matches || document.hidden || !document.hasFocus()) return;
+    // Один показ на все страницы вкладки, включая возврат из истории.
+    try { if (sessionStorage.getItem(blinkKey)) return; }
+    catch { return; }
+    const links = [...document.querySelectorAll('link[rel="icon"]')];
+    if (!links.length) return;
+    const urls = links.map(link => link.getAttribute('href'));
+    const open = face(false);
+    const frames = [open, face(true), open];
+    const durations = [395, 100, 415];
+    let index = 0;
+    let timer;
+    stopBlink = () => {
+      clearTimeout(timer);
+      if (index) links.forEach((link, i) => link.setAttribute('href', urls[i]));
+      stopBlink = null;
+    };
+    function advance() {
+      if (index === frames.length || document.hidden || !document.hasFocus()) return stopBlink();
+      if (!index) {
+        // Если хранилище закрыто, не повторяем эффект при каждом переходе.
+        try { sessionStorage.setItem(blinkKey, '1'); }
+        catch { return stopBlink(); }
+      }
+      for (const link of links) link.href = frames[index];
+      timer = setTimeout(advance, durations[index++]);
+    }
+    timer = setTimeout(advance, 450);
+  }
+  document.addEventListener('click', event => {
+    if (!event.isTrusted) return;
+    const button = event.target.closest('button');
+    if (!discoveries.has(button)) return;
+    // После первого снимка отпечаток открывает обычную галерею.
+    if (button.matches('.instant-open[aria-haspopup]')) return;
+    blink();
+  }, true);
+  document.addEventListener('a1:stamp', blink);
+  window.addEventListener('blur', () => stopBlink?.());
+  document.addEventListener('visibilitychange', () => {
+    stopBlink?.();
+    groups.forEach(sync);
+  });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
+    stopBlink?.();
     for (const group of groups.values()) {
       if (group.visible) finish(group);
     }
   });
-  window.addEventListener('pagehide', () => groups.forEach(hide));
+  window.addEventListener('pagehide', () => {
+    stopBlink?.();
+    groups.forEach(hide);
+  });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     for (const group of groups.values()) {
@@ -129,5 +195,8 @@
       sync(group);
     }
   });
-  reduced.addEventListener('change', () => groups.forEach(sync));
+  reduced.addEventListener('change', () => {
+    stopBlink?.();
+    groups.forEach(sync);
+  });
 })();
