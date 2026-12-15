@@ -116,7 +116,7 @@
       cliche.hidden = true;
       cliche.classList.remove('is-stamped');
     }
-    function edit(event) {
+    function edit() {
       if (!draft.hidden) {
         if (scene.classList.contains('editing')) return settle();
         scene.classList.add('editing');
@@ -131,7 +131,6 @@
         const stamped = cliche.dataset.stamp && ++returns % 3 === 0;
         cliche.classList.toggle('is-stamped', !!stamped);
         cliche.hidden = false;
-        if (stamped && event?.isTrusted) document.dispatchEvent(new Event('a1:stamp'));
         if (motion()) {
           timer = cliche.animate([], stamped ? 2350 : 1650);
           timer.onfinish = settle;

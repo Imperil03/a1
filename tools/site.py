@@ -107,7 +107,7 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     css += ['cta-motion', 'heading-reveal', 'mobile-menu']
     if with_contact:
         js.append('contact-stroke')
-    js.append('cta-motion')
+    js += ['cta-motion', 'favicon-blink']
     if len(set(css)) != len(css) or len(set(js)) != len(js):
         raise ValueError(f'Повторный ресурс на странице {page}')
 

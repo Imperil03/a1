@@ -746,6 +746,8 @@ class ServiceTests(TestCase):
                 source = read(path)
                 self.assertIn('type="image/svg+xml" sizes="any"', source)
                 self.assertEqual(source.count('rel="apple-touch-icon"'), 1)
+                script = 'assets/js/favicon-blink.js'
+                self.assertEqual(page.links.count(f'{BASE}{script}?v={version(script)}'), 1)
 
         ico = (ROOT / assets[0]).read_bytes()
         self.assertEqual(ico[:6], bytes((0, 0, 1, 0, 3, 0)))
@@ -959,7 +961,7 @@ class ServiceTests(TestCase):
         resources = (
             'css/base.css', 'css/mobile-menu.css', 'css/contact.css', 'css/prices.css', 'css/cta-motion.css',
             'css/heading-reveal.css', 'js/navigation.js', 'js/anchor-scroll.js', 'js/heading-reveal.js',
-            'js/prices.js', 'js/contact-stroke.js', 'js/cta-motion.js', 'footer-critter/load.js',
+            'js/prices.js', 'js/contact-stroke.js', 'js/cta-motion.js', 'js/favicon-blink.js', 'footer-critter/load.js',
         )
         root = urlsplit(BASE).path + 'assets/'
         self.assertCountEqual(page.resources.elements(), [root + asset for asset in resources])
