@@ -49,7 +49,7 @@
     const connection = navigator.connection;
     const covers = new Map();
     let reelInView = Boolean(reel);
-    const grid = section.querySelector('.case-grid');
+    const grid = section.querySelector('.case-grid, #cases-list');
     const initial = grid?.querySelector('[data-initial] .project-cover');
     let selected;
 
@@ -110,7 +110,7 @@
       const state = {video, visible: false, near: false, finished: false, chosen: false, timer: 0};
       covers.set(video.parentElement, state);
       if (grid) {
-        const card = video.closest('.project-case');
+        const card = video.closest('a.project-case, a.work');
         const select = () => {
           if (!state.visible || (selected === state && state.chosen)) return;
           selected = state;

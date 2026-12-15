@@ -102,6 +102,8 @@ def styles_and_scripts(page, *, service_groups=None, case_video=False, hero_post
     elif page not in (PRICES, CONTACTS, CAREERS):
         css.append('reviews')
         js.append('galleries')
+    if is_service or page == CASES:
+        css.append('case-grid')
     css += ['cta-motion', 'heading-reveal', 'mobile-menu']
     if with_contact:
         js.append('contact-stroke')

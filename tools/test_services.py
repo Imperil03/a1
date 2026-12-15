@@ -14,6 +14,7 @@ import zlib
 import blog
 import cases
 import case_gallery
+import case_covers
 import prototype
 import reviews
 from assembly import (ABOUT, ADVERTISING, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_URL, CASES, CASES_URL,
@@ -776,7 +777,7 @@ class ServiceTests(TestCase):
     def test_development_media(self):
         source = read(DEVELOPMENT)
         videos = re.findall(r'<video\b[^>]*>', source)
-        self.assertEqual(len(videos), 2 + len(data('components/case-gallery')['filmstrip']))
+        self.assertEqual(len(videos), 2 + len(case_covers.grid_keys(data('components/case-gallery'))))
         for tag in videos:
             self.assertIn('preload="none"', tag)
             self.assertNotIn('autoplay', tag)
@@ -792,7 +793,7 @@ class ServiceTests(TestCase):
     def test_advertising_media(self):
         source = read(ADVERTISING)
         hero, *covers = re.findall(r'<video\b[^>]*>', source)
-        self.assertEqual(len(covers), len(data('components/case-gallery')['filmstrip']))
+        self.assertEqual(len(covers), len(case_covers.grid_keys(data('components/case-gallery'))))
         for tag in (hero, *covers):
             self.assertIn('preload="none"', tag)
             self.assertNotIn('autoplay', tag)
@@ -1384,7 +1385,7 @@ class ServiceTests(TestCase):
         journey = dict(services())[SEO]['journey']
         self.assertIn('с 12-го места на 1-е', opening)
         self.assertIn('preload="none" data-wait-for-view', opening)
-        covers = len(data('components/case-gallery')['filmstrip'])
+        covers = len(case_covers.grid_keys(data('components/case-gallery')))
         self.assertEqual(source.count('<video '), 1 + covers)
         self.assertEqual(source.count('data-case-video-src='), covers)
         self.assertNotIn('assets/js/service-advertising.js', source)
@@ -1945,10 +1946,15 @@ class ServiceTests(TestCase):
 
     def test_service_case_grid_matches_home(self):
         gallery = data('components/case-gallery')
-        keys = gallery['filmstrip']
+        keys = case_covers.grid_keys(gallery)
+        self.assertEqual(keys, ['apparelboats', 'kozha', 'helix', 'market', 'ski', 'nadja'])
+        self.assertEqual(gallery['filmstrip'], keys[:5])
         home = case_gallery.section(HOME)
+        self.assertNotIn('nadja', home)
         credits = re.findall(r'<h3>(.*?)</h3><div class="outcome[^"]*">(.*?)</div>', home)
-        self.assertEqual(len(credits), len(keys))
+        self.assertEqual(len(credits), len(gallery['filmstrip']))
+        nadja = next(p for p in data('components/cases')['projects'] if p['id'] == 'nadja')
+        credits.append((escape(nadja['title']), case_covers.metric(nadja)))
         for path in SERVICES:
             with self.subTest(path=path):
                 block = read(path).split('id="cases"', 1)[1].split('</section>', 1)[0]
@@ -1975,13 +1981,17 @@ class ServiceTests(TestCase):
 
     def test_shared_cases(self):
         collection = data('components/cases')
-        projects = collection['projects']
+        projects = list(cases.catalog_projects())
         catalog = read(CASES)
         self.assertEqual(catalog.count('class="work"'), len(projects))
         self.assertEqual(catalog.count('<a class="work"'), len(projects))
         self.assertNotIn('work-permalink', catalog)
         self.assertNotIn('clipboard', read('assets/js/cases.js'))
-        self.assertEqual(catalog.count('data-filter="'), len(collection['categories']) + 1)
+        expected_filters = {'all', *(k for _, p, _ in projects for k in p['categories'])}
+        self.assertEqual(set(re.findall(r'data-filter="(.*?)"', catalog)), expected_filters)
+        for record in collection['projects']:
+            if record.get('archived'):
+                self.assertNotIn(f'id="{record["id"]}"', catalog)
         self.assertEqual(catalog.count('href="../cases/" aria-current="page"'), 2)
         self.assertIn('class="cases-pages" aria-label="Страницы кейсов" hidden', catalog)
         self.assertIn('class="hunt-trigger" type="button" hidden', catalog)
@@ -2021,7 +2031,8 @@ class ServiceTests(TestCase):
                 self.assertNotIn('case-film-controls', block)
                 self.assertIn('muted playsinline preload="none"', block)
                 self.assertEqual(block.count('class="case-more"'), int(path != CASES))
-                expected_count = len(projects) if path == CASES else len(data('components/case-gallery')['filmstrip'])
+                self.assertEqual(source.count('assets/css/case-grid.css?'), 1)
+                expected_count = len(projects) if path == CASES else len(case_covers.grid_keys(data('components/case-gallery')))
                 self.assertEqual(block.count('class="case-result"'), expected_count)
                 if collection.get('demo'):
                     self.assertEqual(Page(path, block).anchors.count(BASE + cases.DEMO_URL), expected_count)
@@ -2031,32 +2042,24 @@ class ServiceTests(TestCase):
                     self.assertNotIn('class="case-description"', block)
                     self.assertEqual('showreel-control' in source, SERVICES[path]['hero']['video'].get('controls', True))
                     continue
-                page = Page(path)
-                order = []
-                for project in projects:
-                    target = BASE + cases.DEMO_URL if collection.get('demo') else (
-                        project.get('url') or BASE + CASES_URL + project['id'] + '/')
-                    for field in ('title', 'result', 'caption'):
-                        self.assertIn(escape(project[field]), block)
-                    self.assertNotIn(escape(project['description']), block)
-                    if 'video' in project:
-                        video = f"assets/project-led/case-{project['video']}.mp4"
-                        self.assertIn(f'{video}?v={version(video)}"', block)
-                        self.assertIn(escape(project['transcript']), block)
-                    order.append(block.index(escape(project['title'])))
-                    self.assertIn(target, page.links)
-                    self.assertIn(project['id'], page.ids)
-                    card = block.split(f'<a class="work" id="{project["id"]}"', 1)[1].split('</a>', 1)[0]
+                self.assertEqual(re.findall(r'<a class="work" id="(.*?)"', block), [k for k, _, _ in projects])
+                self.assertEqual(block.count('data-case-video-src='),
+                                 sum(featured or 'video' in p for _, p, featured in projects))
+                for key, item, featured in projects:
+                    card = block.split(f'<a class="work" id="{key}"', 1)[1].split('</a>', 1)[0]
                     self.assertNotIn('<a ', card)
                     self.assertNotIn('<button', card)
-                    self.assertNotIn('tabindex="-1"', card)
                     self.assertIn('class="project-case work-media"', card)
-                    self.assertEqual(Page(path, '<a ' + card + '</a>').anchors, [target])
-                    self.assertIn(escape(project['title']), card)
-                    self.assertIn(escape(project['result']), card)
-                self.assertEqual(order, sorted(order))
-                self.assertEqual(block.count('data-case-video-src='), sum('video' in p for p in projects))
-                self.assertIn('aria-describedby="kozha-film-description"', block)
+                    self.assertIn(escape(item['title']), card)
+                    self.assertIn(case_covers.metric(item), card)
+                    self.assertIn(f'data-categories="{" ".join(item["categories"])}"', card)
+                    if featured:
+                        self.assertIn(f'assets/case-previews/{key}.mp4?v=', card)
+                        self.assertIn(f'assets/case-previews/{key}.webp?v=', card)
+                        self.assertNotIn('assets/project-led/', card)
+                        self.assertNotRegex(card, r'<video[^>]*\s(?:src=|autoplay)')
+                    if 'description' in item:
+                        self.assertNotIn(escape(item['description']), card)
         for path in DESIGNED:
             for component in ('header', 'footer'):
                 with self.subTest(path=path, component=component):
@@ -2101,7 +2104,8 @@ class ServiceTests(TestCase):
                 self.assertIn(f'<h1 id="project-title">{escape(project["title"])}</h1>', source)
                 for key in ('description', 'result', 'caption'):
                     self.assertIn(escape(project[key]), source)
-                self.assertIn(BASE + CASES_URL + '#' + project['id'], page.links)
+                fragment = '' if project.get('archived') else '#' + project['id']
+                self.assertIn(BASE + CASES_URL + fragment, page.links)
                 if len(projects) > 1:
                     target = BASE + cases.DEMO_URL if data('components/cases').get('demo') else (
                         following.get('url') or BASE + CASES_URL + following['id'] + '/')
@@ -2139,45 +2143,48 @@ class ServiceTests(TestCase):
 
     def test_switch_case_destinations(self):
         collection = data('components/cases')
-        with patch.dict(collection, demo=True):
-            projects = collection['projects']
-            cards = cases.catalog_cards()
-            self.assertEqual(Page(CASES, cards).anchors, [BASE + 'cases/demo/'] * len(projects))
-            self.assertNotIn('target="_blank"', cards)
-            collection['demo'] = False
-            self.assertEqual(Page(CASES, cases.catalog_cards()).anchors, [
-                row.get('url') or BASE + CASES_URL + row['id'] + '/' for row in projects
-            ])
-            catalog = {row['id']: row for row in collection['projects']}
-            for demo in (True, False):
-                collection['demo'] = demo
-                links = Page(HOME, case_gallery.section(HOME)).anchors
+        gallery = data('components/case-gallery')
+        catalog = {row['id']: row for row in collection['projects']}
+        for demo in (True, False):
+            with patch.dict(collection, demo=demo):
                 expected = []
-                for slug in data('components/case-gallery')['filmstrip']:
+                for slug in case_covers.grid_keys(gallery):
                     if demo:
                         expected.append(BASE + cases.DEMO_URL)
                     elif slug in catalog:
                         expected.append(catalog[slug].get('url') or BASE + CASES_URL + slug + '/')
                     else:
                         expected.append(BASE + CASES_URL)
-                self.assertEqual(links, [BASE + CASES_URL, *expected, *expected])
+                subset = expected[:len(gallery['filmstrip'])]
+                self.assertEqual(Page(HOME, case_gallery.section(HOME)).anchors,
+                                 [BASE + CASES_URL, *subset, *subset])
                 for path in SERVICES:
                     self.assertEqual(Page(path, case_gallery.grid(path)).anchors, expected)
+                cards = cases.catalog_cards(list(cases.catalog_projects()))
+                self.assertEqual(Page(CASES, cards).anchors[:len(expected)], expected)
+                if demo:
+                    self.assertNotIn('target="_blank"', cards)
+                else:
+                    self.assertNotIn('записей на анализы через сайт', cards)
+                    self.assertIn('Сургут и Тюмень', cards)
 
     def test_cases_catalog_growth(self):
         collection = deepcopy(data('components/cases'))
-        projects = collection['projects'][:6]
-        collection['projects'] = projects
+        projects = collection['projects']
+        sample = next(p for p in projects if p['id'] == 'apparelboats')
         featured = case_gallery.grid(DEVELOPMENT)
         with patch.dict(data('components/cases'), collection):
+            size = len(list(cases.catalog_projects()))
+            self.assertEqual(size, 6)
             for count in (7, 8, 10, 11, 21):
                 with self.subTest(count=count):
-                    while len(projects) < count:
-                        projects.append(dict(projects[1], id=f'test-{len(projects) + 1}',
+                    while size < count:
+                        size += 1
+                        projects.append(dict(sample, id=f'test-{size}',
                                              cover='assets/project-led/case-estee-poster.webp'))
-                    cards = cases.catalog_cards()
+                    cards = cases.catalog_cards(list(cases.catalog_projects()))
                     self.assertEqual(cards.count('<a class="work"'), count)
-                    self.assertEqual(cards.count(' data-lead '), 1)
+                    self.assertEqual(cards.count(' data-initial '), 1)
                     if collection.get('demo'):
                         self.assertEqual(Page(CASES, cards).anchors, [BASE + cases.DEMO_URL] * count)
                     else:

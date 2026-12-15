@@ -2,6 +2,6 @@
   {cover}
   <div class="project-case-body">
     <h3>{title}</h3>
-    <div class="case-result">{result}<span>{caption}</span></div>
+    <div class="case-result">{metric}</div>
     {arrow}
   </div></a>

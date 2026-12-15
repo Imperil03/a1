@@ -3,7 +3,8 @@ from html import escape
 import re
 
 import cases
-from assembly import CASES_URL, HOME, LINK_ARROW, component, data, prefix, version
+from assembly import CASES_URL, HOME, LINK_ARROW, component, data, prefix
+from case_covers import asset, metric, projects, scene
 
 PREVIEWS = {'test1/index.html': 'filmstrip', 'test2/index.html': 'screens'}
 VIEWS = {HOME: 'filmstrip', **PREVIEWS}
@@ -17,53 +18,15 @@ def rebase(source, page):
     return re.sub(r'(\bhref=")(?=[\w-]+/)', lambda m: m[1] + root, source)
 
 
-def projects(spec, variant='filmstrip'):
-    """Порядок и обложки задаёт шоурил, подтверждённые результаты — каталог."""
-    collection = data('components/cases')
-    catalog = {p['id']: p for p in collection['projects']}
-    for slug in spec[variant]:
-        info = {**catalog.get(slug, {}), **spec['projects'][slug]}
-        if variant == 'filmstrip' and collection.get('demo') and not info.get('result'):
-            info.update(info.get('demo_outcome', {}))
-        yield slug, info
-
-
-def asset(root, name):
-    path = 'assets/case-previews/' + name
-    return f'{root}{path}?v={version(path)}'
-
-
-def scene(root, key, variant):
-    poster = asset(root, key + '.webp')
-    responsive = ''
-    grid = variant == 'grid'
-    if variant in ('filmstrip', 'grid'):
-        sources = [f'{asset(root, f"{key}-{w}.webp")} {w}w' for w in (480, 800)]
-        sources.append(f'{poster} 1280w')
-        if grid:
-            sizes = ('auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, '
-                     '(max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw')
-        else:
-            # Даже узкая панель может раскрыться до ширины кадра без второго запроса.
-            sizes = ('(max-width: 647px) calc(100vw - 44px), (max-width: 900px) 93.2vw, '
-                     '(min-width: 1932px) 990px, 51.26vw')
-        responsive = f' srcset="{", ".join(sources)}" sizes="{sizes}"'
-    return component('case-gallery-video', poster=poster, movie=asset(root, key + '.mp4'),
-                     responsive=responsive, cover_class='project-cover' if grid else 'scene',
-                     video_class=' class="project-cover-video"' if grid else '')
-
-
 def grid(page):
     spec = data('components/case-gallery')
     cards = []
-    for slug, info in projects(spec):
+    for slug, info in projects(spec, 'grid'):
         href, target = cases.destination(info, page)
-        result = f'<strong>{escape(info["result"])}</strong>' if info.get('result') else ''
-        caption = info['caption'] if result else info['focus']
         cards.append(component('case-card', href=href, target=target, key=slug, arrow=LINK_ARROW,
                                initial=' data-initial' if slug == spec['initial'] else '',
                                cover=scene(prefix(page), slug, 'grid'), title=escape(info['title']),
-                               result=result, caption=escape(caption)))
+                               metric=metric(info)))
     return '\n'.join(cards)
 
 
@@ -76,14 +39,13 @@ def section(page):
         short, title = escape(info['short']), escape(info['title'])
         outcome = ''
         if info.get('result'):
-            outcome = (f'<div class="outcome"><strong>{escape(info["result"])}</strong>'
-                       f'<span>{escape(info["caption"])}</span></div>')
+            outcome = f'<div class="outcome">{metric(info)}</div>'
         href, target = cases.destination(info, page)
         common = dict(key=slug, href=href, target=target, title=title, short=short, arrow=LINK_ARROW)
         if variant == 'filmstrip':
             active = ' open' if slug == spec['initial'] else ''
             if not outcome:
-                outcome = f'<div class="outcome focus-copy"><span>{escape(info["focus"])}</span></div>'
+                outcome = f'<div class="outcome focus-copy">{metric(info)}</div>'
             links.append(component('case-gallery-strip', **common, active=active, scene=scene(root, slug, variant)))
             labels.append(f'<a href="{href}"{target} class="panel-caption{active}">'
                           f'<div class="credit"><h3>{title}</h3>{outcome}'

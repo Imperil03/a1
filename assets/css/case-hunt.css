@@ -135,7 +135,7 @@
 }
 
 .hunt-scene { position: relative; isolation: isolate; container-type: inline-size; }
-.hunt-scene .project-cover { aspect-ratio: 16/9; animation: none; }
+.hunt-scene .project-cover { display: block; aspect-ratio: 16/9; animation: none; }
 .hunt-scene .project-cover-video { display: none; }
 .hunt-runner, .hunt-trace {
   --face-size: clamp(29px, 3.5vw, 48px);

@@ -22,6 +22,7 @@
     },
     {
       "id": "svarsib",
+      "archived": true,
       "categories": [
         "seo"
       ],
@@ -52,6 +53,7 @@
     },
     {
       "id": "algoritmika",
+      "archived": true,
       "categories": [
         "ads"
       ],
@@ -62,6 +64,7 @@
     },
     {
       "id": "koreamarket",
+      "archived": true,
       "categories": [
         "seo",
         "ads"

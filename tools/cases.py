@@ -1,10 +1,11 @@
 """Каталог, отдельные проекты и общие адреса кейсов."""
 from html import escape
-from textwrap import indent
 import re
 
+import case_covers
+
 from assembly import (ADVERTISING_URL, CASES, CASES_URL, DEVELOPMENT_URL, LINK_ARROW, ROOT,
-                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, read, service_link, version)
+                      MARKETING_URL, SEO_URL, breadcrumbs, component, data, prefix, service_link, version)
 
 DEMO_URL = CASES_URL + 'demo/'
 DEMO_PAGE = DEMO_URL + 'index.html'
@@ -30,10 +31,6 @@ def destination(project, page):
         # Проекты только из шоурила пока не имеют отдельных страниц в каталоге.
         return prefix(page) + CASES_URL, ''
     return prefix(page) + detail_url(project), ''
-
-
-def nested(fragment, spaces):
-    return indent(fragment, ' ' * spaces).lstrip()
 
 
 def media(project, page):
@@ -72,22 +69,33 @@ def media(project, page):
 <span id="{project['id']}-film-description" hidden>{escape(project['transcript'])}</span>'''
 
 
-def catalog_cards():
-    template = read('tools/components/case-project.html.in').strip()
+def catalog_projects():
+    """В начале каталога та же сетка, что в услугах. Затем остальные опубликованные кейсы."""
+    spec = data('components/case-gallery')
+    featured = dict(case_covers.projects(spec, 'grid'))
+    for slug, project in featured.items():
+        yield slug, project, True
+    for project in data('components/cases')['projects']:
+        if not project.get('archived') and project['id'] not in featured:
+            yield project['id'], project, False
+
+
+def catalog_cards(entries):
+    initial = data('components/case-gallery')['initial']
     items = []
-    projects = data('components/cases')['projects']
-    for index, project in enumerate(projects):
-        slug = project['id']
-        fields = {name: escape(project[name]) for name in ('title', 'result', 'caption')}
-        cover = media(project, CASES)
-        fields['film'] = f' aria-describedby="{slug}-film-description"' if 'video' in project else ''
-        fields['href'], fields['target'] = destination(project, CASES)
-        action = f'<span class="work-link">Смотреть проект{LINK_ARROW}</span>' if project.get('url') else ''
-        card = template.format(**fields, id=slug,
-                               categories=' '.join(project['categories']),
-                               action=action, cover=nested(cover, 4),
-                               lead=' data-lead' if index == 0 and len(projects) >= 3 else '')
-        items.append(card)
+    for slug, project, featured in entries:
+        href, target = destination(project, CASES)
+        film = ''
+        if featured:
+            cover = case_covers.scene(prefix(CASES), slug, 'grid')
+        else:
+            cover = media(project, CASES)
+            if 'video' in project:
+                film = f' aria-describedby="{slug}-film-description"'
+        items.append(component('case-project', id=slug, href=href, target=target, film=film,
+                               categories=' '.join(project['categories']), title=escape(project['title']),
+                               metric=case_covers.metric(project), cover=cover, arrow=LINK_ARROW,
+                               initial=' data-initial' if slug == initial else ''))
     return '\n'.join(items)
 
 
@@ -143,30 +151,33 @@ def render_detail(page, project, following, assets, shared):
             if 'video' in project else '')
     return render_page(page, assets, shared, project=project, headline=title,
                        intro=project['description'], metric=metric, film=film, cover=media(project, page),
-                       back=prefix(page) + CASES_URL + '#' + project['id'], next_link=next_link)
+                       back=prefix(page) + CASES_URL + ('' if project.get('archived') else '#' + project['id']),
+                       next_link=next_link)
 
 
 def render_catalog(assets, shared):
     collection = data('components/cases')
     ids = [item['id'] for item in collection['projects']]
-    if 'demo' in ids:
+    entries = list(catalog_projects())
+    slugs = {key for key, _, _ in entries}
+    if 'demo' in ids or 'demo' in slugs:
         raise ValueError('Адрес cases/demo/ занят образцом страницы проекта')
     if not ids or len(set(ids)) != len(ids) or not all(re.fullmatch(r'[a-z][a-z0-9-]*', key)
-                                                       for key in (*ids, *collection['categories'])):
+                                                       for key in (*ids, *slugs, *collection['categories'])):
         raise ValueError('Проверьте идентификаторы кейсов и направлений')
-    used = {category for project in collection['projects'] for category in project['categories']}
-    if used != set(collection['categories']) or 'all' in used:
+    used = {category for _, project, _ in entries for category in project['categories']}
+    if not used.issubset(collection['categories']) or 'all' in used:
         raise ValueError('Направления кейсов должны совпадать с фильтрами каталога')
     for project in collection['projects']:
         if 'cover' in project and 'video' in project:
             raise ValueError('Выберите обложку или видео для проекта ' + project['id'])
-    categories = {'all': 'Все', **collection['categories']}
+    categories = {'all': 'Все', **{key: label for key, label in collection['categories'].items() if key in used}}
     filters = '\n'.join(
         f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}" '
         f'aria-controls="cases-list">{escape(label)}</button>' for key, label in categories.items())
     source = component(
         'cases-page', breadcrumbs=breadcrumbs(CASES, 'Кейсы'), assets=assets,
-        count=len(collection['projects']), projects=catalog_cards(),
+        count=len(entries), projects=catalog_cards(entries),
         audit_url=escape(data('components/offices')['max']),
         filters=filters, header=shared['header'], contact=shared['contact'], footer=shared['footer'])
     return '\n'.join(line for line in source.splitlines() if line.strip()) + '\n'

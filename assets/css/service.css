@@ -367,51 +367,7 @@
   .service-index, .service-opening .hero-reel-slot { display: none; }
 }
 
-/* Две дорожки на карточку, чтобы центрировать неполный ряд без изменения размера обложек. */
-@media (min-width: 761px) {
-  .service-page .case-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .service-page .case-grid > .project-case { grid-column: span 2; }
-}
-@media (min-width: 761px) and (max-width: 1259px) {
-  .service-page .case-grid > .project-case:last-child:nth-child(odd) { grid-column: 2 / span 2; }
-}
-@media (min-width: 1260px) {
-  .service-page .case-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .service-page .case-grid > .project-case:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
-  .service-page .case-grid > .project-case:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
-}
 
-.service-page .project-case-body {
-  --case-arrow: clamp(38px, 2.95 * var(--layout-vw), 52px);
-}
-.service-page .cases-section .project-case h3 {
-  padding-inline-end: calc(var(--case-arrow) + 12px);
-  font-weight: 500;
-  letter-spacing: -.03em;
-}
-.service-page .project-case-body > svg {
-  top: var(--case-caption-top);
-  width: var(--case-arrow);
-  height: var(--case-arrow);
-  padding: calc(var(--case-arrow) * .24);
-  border: 1px solid var(--surface-line);
-  border-radius: 50%;
-  color: var(--ink);
-}
-.service-page .project-case:is(:hover, :focus-visible) .project-case-body > svg {
-  background-color: var(--action);
-  border-color: var(--action);
-  color: white;
-}
-.service-page .case-result {
-  align-items: center;
-  color: #c64007;
-}
-.service-page .case-result strong {
-  font-size: clamp(32px, 2.38 * var(--layout-vw), 44px);
-  font-weight: 540;
-  letter-spacing: -.04em;
-}
 
 /* Обложки имеют заданные пропорции. До приближения к кейсам их не нужно рисовать. */
 @media screen {

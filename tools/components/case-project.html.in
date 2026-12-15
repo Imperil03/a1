@@ -1,10 +1,10 @@
-<a class="work" id="{id}" href="{href}"{target} aria-labelledby="{id}-title"{film}{lead} data-categories="{categories}">
+<a class="work" id="{id}" href="{href}"{target} aria-labelledby="{id}-title"{film}{initial} data-categories="{categories}">
   <div class="project-case work-media" style="view-transition-name: cover-{id}">
     {cover}
   </div>
   <div class="work-details">
     <h2 class="work-title" id="{id}-title">{title}</h2>
-    <p class="case-result"><strong>{result}</strong><span>{caption}</span></p>
-    {action}
+    <p class="case-result">{metric}</p>
+    {arrow}
   </div>
 </a>

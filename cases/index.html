@@ -13,17 +13,18 @@
     <link rel="stylesheet" href="../assets/css/contact.css?v=c3cea29b48">
     <link rel="stylesheet" href="../assets/css/project-cover.css?v=0c12abff09">
     <link rel="stylesheet" href="../assets/css/cases.css?v=7b8e7ecc3d">
-    <link rel="stylesheet" href="../assets/css/case-catalog.css?v=9708600616">
-    <link rel="stylesheet" href="../assets/css/case-hunt.css?v=bc3347ea54">
+    <link rel="stylesheet" href="../assets/css/case-catalog.css?v=78620d27b7">
+    <link rel="stylesheet" href="../assets/css/case-hunt.css?v=cfce63491e">
     <link rel="stylesheet" href="../assets/css/service-tap.css?v=f077d286de">
+    <link rel="stylesheet" href="../assets/css/case-grid.css?v=01a30ab24e">
     <link rel="stylesheet" href="../assets/css/cta-motion.css?v=555e5899a8">
     <link rel="stylesheet" href="../assets/css/heading-reveal.css?v=7f6dc65512">
     <link rel="stylesheet" href="../assets/css/mobile-menu.css?v=98deb3fc49" media="(max-width: 759px)">
     <script defer src="../assets/js/navigation.js?v=d13c5c8c9f"></script>
     <script defer src="../assets/js/anchor-scroll.js?v=05da29e262"></script>
     <script defer src="../assets/js/heading-reveal.js?v=60763d2d19"></script>
-    <script defer src="../assets/js/home-cases.js?v=2436ead927"></script>
-    <script defer src="../assets/js/cases.js?v=fee372cc0e"></script>
+    <script defer src="../assets/js/home-cases.js?v=c24b985794"></script>
+    <script defer src="../assets/js/cases.js?v=c227bcbfeb"></script>
     <script defer src="../assets/js/case-hunt.js?v=fa0552d7e5"></script>
     <script defer src="../assets/js/service-tap.js?v=faafea2d02"></script>
     <script defer src="../assets/js/contact-stroke.js?v=653d3a32f6"></script>
@@ -124,7 +125,6 @@
             <button type="button" data-filter="all" aria-pressed="true" aria-controls="cases-list">Все</button>
             <button type="button" data-filter="seo" aria-pressed="false" aria-controls="cases-list">SEO</button>
             <button type="button" data-filter="development" aria-pressed="false" aria-controls="cases-list">Разработка</button>
-            <button type="button" data-filter="ads" aria-pressed="false" aria-controls="cases-list">Реклама</button>
             <button type="button" data-filter="complex" aria-pressed="false" aria-controls="cases-list">Комплексный маркетинг</button>
           </div>
           <label class="cases-select" hidden>
@@ -175,67 +175,82 @@
         </dialog>
         <p class="cases-status" role="status"></p>
         <div class="works" id="cases-list">
-          <a class="work" id="kozha" href="../cases/demo/" aria-labelledby="kozha-title" aria-describedby="kozha-film-description" data-lead data-categories="seo">
-            <div class="project-case work-media" style="view-transition-name: cover-kozha">
-              <div aria-hidden="true" class="project-cover"><img alt="" decoding="async" height="720" fetchpriority="high" src="../assets/project-led/case-estee-poster.webp?v=9699f36e02" width="1080"/>
-                <video class="project-cover-video" data-case-video-src="../assets/project-led/case-estee.mp4?v=6aae7010ca" height="720" muted playsinline preload="none" width="1080"></video>
-              </div>
-              <span id="kozha-film-description" hidden>На сайте клиники посетитель выбирает услугу и отправляет заявку. Поисковый трафик вырос в 2,8 раза, с 420 до 1 161 визита в месяц. За май–июль 2026 года клиника получила 142 обращения из поиска.</span>
-            </div>
-            <div class="work-details">
-              <h2 class="work-title" id="kozha-title">Клиника косметологии «Кожа»</h2>
-              <p class="case-result"><strong>2,8×</strong><span>рост поискового трафика</span></p>
-              <span class="work-link">Смотреть проект<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-            </div>
-          </a>
-          <a class="work" id="svarsib" href="../cases/demo/" aria-labelledby="svarsib-title" data-categories="seo">
-            <div class="project-case work-media" style="view-transition-name: cover-svarsib">
-              <div aria-hidden="true" class="project-cover project-cover--inset project-cover--svarsib"><img alt="" decoding="async" width="1080" height="720" loading="lazy" fetchpriority="low" srcset="../assets/project-led/case-svarsib-inset-270.webp?v=a3db220014 270w, ../assets/project-led/case-svarsib-inset.webp 1080w" sizes="auto, 100vw" src="../assets/project-led/case-svarsib-inset.webp">
-              </div>
-            </div>
-            <div class="work-details">
-              <h2 class="work-title" id="svarsib-title">Завод металлоконструкций «Сварсиб»</h2>
-              <p class="case-result"><strong>11×</strong><span>рост поискового трафика за 6 месяцев</span></p>
-            </div>
-          </a>
           <a class="work" id="apparelboats" href="../cases/demo/" aria-labelledby="apparelboats-title" data-categories="development">
             <div class="project-case work-media" style="view-transition-name: cover-apparelboats">
-              <div aria-hidden="true" class="project-cover project-cover--inset project-cover--apparelboats"><img alt="" decoding="async" width="1080" height="720" loading="lazy" fetchpriority="low" srcset="../assets/project-led/case-apparelboats-inset-270.webp?v=b67cb6c996 270w, ../assets/project-led/case-apparelboats-inset.webp 1080w" sizes="auto, 100vw" src="../assets/project-led/case-apparelboats-inset.webp">
-              </div>
+              <span class="project-cover" aria-hidden="true">
+                <img src="../assets/case-previews/apparelboats.webp?v=49f1310040" srcset="../assets/case-previews/apparelboats-480.webp?v=45ffe26943 480w, ../assets/case-previews/apparelboats-800.webp?v=334b426933 800w, ../assets/case-previews/apparelboats.webp?v=49f1310040 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/apparelboats.mp4?v=2a67129c62" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              </span>
             </div>
             <div class="work-details">
               <h2 class="work-title" id="apparelboats-title">ApparelBoats — производитель катеров</h2>
               <p class="case-result"><strong>+62%</strong><span>рост количества обращений</span></p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </div>
+          </a>
+          <a class="work" id="kozha" href="../cases/demo/" aria-labelledby="kozha-title" data-categories="seo">
+            <div class="project-case work-media" style="view-transition-name: cover-kozha">
+              <span class="project-cover" aria-hidden="true">
+                <img src="../assets/case-previews/kozha.webp?v=53a292d4e2" srcset="../assets/case-previews/kozha-480.webp?v=50001726b3 480w, ../assets/case-previews/kozha-800.webp?v=7188882159 800w, ../assets/case-previews/kozha.webp?v=53a292d4e2 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/kozha.mp4?v=9aaf92eb8f" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              </span>
+            </div>
+            <div class="work-details">
+              <h2 class="work-title" id="kozha-title">Клиника косметологии «Кожа»</h2>
+              <p class="case-result"><strong>2,8×</strong><span>рост поискового трафика</span></p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </div>
+          </a>
+          <a class="work" id="helix" href="../cases/demo/" aria-labelledby="helix-title" data-initial data-categories="development">
+            <div class="project-case work-media" style="view-transition-name: cover-helix">
+              <span class="project-cover" aria-hidden="true">
+                <img src="../assets/case-previews/helix.webp?v=e2b0a55e6a" srcset="../assets/case-previews/helix-480.webp?v=c384a6da76 480w, ../assets/case-previews/helix-800.webp?v=0de9b30af5 800w, ../assets/case-previews/helix.webp?v=e2b0a55e6a 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/helix.mp4?v=c6b0c6a364" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              </span>
+            </div>
+            <div class="work-details">
+              <h2 class="work-title" id="helix-title">Лабораторная служба «Хеликс»</h2>
+              <p class="case-result"><strong>+38%</strong><span>записей на анализы через сайт</span></p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </div>
+          </a>
+          <a class="work" id="market" href="../cases/demo/" aria-labelledby="market-title" data-categories="development">
+            <div class="project-case work-media" style="view-transition-name: cover-market">
+              <span class="project-cover" aria-hidden="true">
+                <img src="../assets/case-previews/market.webp?v=8315a9c7e0" srcset="../assets/case-previews/market-480.webp?v=30569d15b8 480w, ../assets/case-previews/market-800.webp?v=5d0bc9d992 800w, ../assets/case-previews/market.webp?v=8315a9c7e0 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/market.mp4?v=856d89c263" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              </span>
+            </div>
+            <div class="work-details">
+              <h2 class="work-title" id="market-title">Сургутнефтегаз Маркет</h2>
+              <p class="case-result"><strong>86</strong><span>заявок из каталога за месяц</span></p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </div>
+          </a>
+          <a class="work" id="ski" href="../cases/demo/" aria-labelledby="ski-title" data-categories="development">
+            <div class="project-case work-media" style="view-transition-name: cover-ski">
+              <span class="project-cover" aria-hidden="true">
+                <img src="../assets/case-previews/ski.webp?v=aee6f46908" srcset="../assets/case-previews/ski-480.webp?v=0ffbdd2822 480w, ../assets/case-previews/ski-800.webp?v=4dd8f232ae 800w, ../assets/case-previews/ski.webp?v=aee6f46908 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/ski.mp4?v=0699e3b98c" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              </span>
+            </div>
+            <div class="work-details">
+              <h2 class="work-title" id="ski-title">Горнолыжный комплекс «Каменный мыс»</h2>
+              <p class="case-result"><strong>+47%</strong><span>продаж ски‑пассов онлайн</span></p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
             </div>
           </a>
           <a class="work" id="nadja" href="../cases/demo/" aria-labelledby="nadja-title" data-categories="complex">
             <div class="project-case work-media" style="view-transition-name: cover-nadja">
-              <div aria-hidden="true" class="project-cover project-cover--inset project-cover--nadja"><img alt="" decoding="async" width="1080" height="720" loading="lazy" fetchpriority="low" srcset="../assets/project-led/case-nadja-inset-270.webp?v=23aa0bafbf 270w, ../assets/project-led/case-nadja-inset.webp 1080w" sizes="auto, 100vw" src="../assets/project-led/case-nadja-inset.webp">
-              </div>
+              <span class="project-cover" aria-hidden="true">
+                <img src="../assets/case-previews/nadja.webp?v=8a2fff4082" srcset="../assets/case-previews/nadja-480.webp?v=8b95ae7ad3 480w, ../assets/case-previews/nadja-800.webp?v=4f752b952c 800w, ../assets/case-previews/nadja.webp?v=8a2fff4082 1280w" sizes="auto, (max-width: 647px) calc(100vw - 44px), (max-width: 760px) 93.2vw, (max-width: 1259px) 46vw, (min-width: 1932px) 580px, 30vw" alt="" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
+                <video class="project-cover-video" data-case-video-src="../assets/case-previews/nadja.mp4?v=9947784dbc" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              </span>
             </div>
             <div class="work-details">
               <h2 class="work-title" id="nadja-title">Медицинский центр «Наджа»</h2>
               <p class="case-result"><strong>120+</strong><span>обращений в месяц</span></p>
-            </div>
-          </a>
-          <a class="work" id="algoritmika" href="../cases/demo/" aria-labelledby="algoritmika-title" data-categories="ads">
-            <div class="project-case work-media" style="view-transition-name: cover-algoritmika">
-              <div aria-hidden="true" class="project-cover project-cover--inset project-cover--algoritmika"><img alt="" decoding="async" width="1080" height="720" loading="lazy" fetchpriority="low" srcset="../assets/project-led/case-algoritmika-inset-270.webp?v=cd36efe9a9 270w, ../assets/project-led/case-algoritmika-inset.webp 1080w" sizes="auto, 100vw" src="../assets/project-led/case-algoritmika-inset.webp">
-              </div>
-            </div>
-            <div class="work-details">
-              <h2 class="work-title" id="algoritmika-title">Школа программирования «Алгоритмика»</h2>
-              <p class="case-result"><strong>−35%</strong><span>стоимость заявки</span></p>
-            </div>
-          </a>
-          <a class="work" id="koreamarket" href="../cases/demo/" aria-labelledby="koreamarket-title" data-categories="seo ads">
-            <div class="project-case work-media" style="view-transition-name: cover-koreamarket">
-              <div aria-hidden="true" class="project-cover project-cover--inset project-cover--koreamarket"><img alt="" decoding="async" width="1080" height="720" loading="lazy" fetchpriority="low" srcset="../assets/project-led/case-koreamarket-inset-270.webp?v=13afa5b00c 270w, ../assets/project-led/case-koreamarket-inset.webp 1080w" sizes="auto, 100vw" src="../assets/project-led/case-koreamarket-inset.webp">
-              </div>
-            </div>
-            <div class="work-details">
-              <h2 class="work-title" id="koreamarket-title">Автосервис «Корея Маркет»</h2>
-              <p class="case-result"><strong>200+</strong><span>обращений в месяц</span></p>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
             </div>
           </a>
         </div>

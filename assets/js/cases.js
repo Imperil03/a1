@@ -108,7 +108,6 @@
     for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === category);
     for (const button of views) button.setAttribute('aria-pressed', button.dataset.view === view);
     list.dataset.view = view;
-    cards[0].toggleAttribute('data-lead', category === 'all' && page === 1 && visible.size >= 3);
     for (const card of cards) card.hidden = !visible.has(card);
     count.textContent = results.length;
     status.textContent = starts.length === 1 ? 'Показано проектов — ' + results.length :
