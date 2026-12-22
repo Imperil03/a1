@@ -11,7 +11,6 @@ import cases
 import case_demo
 import case_gallery
 import prices
-import prototype
 import reviews
 import service
 import team
@@ -20,7 +19,7 @@ from assembly import (ABOUT, ADVERTISING_URL, BLOG, BLOG_URL, CAREERS, CAREERS_U
                       REVIEWS, REVIEWS_URL, ROOT, SEO, SEO_URL, breadcrumbs, component, data, office_data, prefix, read, replace,
                       run, service_link, service_menu_links, services, stamp, version)
 
-# Страницы с готовым дизайном. Разделы прототипа обслуживаются отдельно.
+# Архив в prototype/ живёт отдельно и при сборке сайта не изменяется.
 PAGES = (HOME, ABOUT)
 COMMON = ('header', 'contact', 'footer')
 REEL_PATH = 'assets/home/studio'
@@ -395,33 +394,20 @@ def build_pages():
     for path in blog.pages():
         result[path] = blog.render(path, assets=styles_and_scripts(path),
                                    **{name: layout(path, name) for name in COMMON})
-    for path, title in ((BLOG, 'Блог'),
-                        (blog.article_path('neyroseti-v-seo'), 'Нейросети в SEO')):
-        old = 'prototype/' + path
-        result[old] = redirect(old, path.removesuffix('index.html'), title, title)
-    # Старые закладки на демонстрационный профиль ведут в общий каталог.
-    for root in ('', 'prototype/'):
-        old = root + blog.author_path('anna-ivanova')
-        result[old] = redirect(old, BLOG_URL, 'Блог', 'Все материалы блога')
+    old = blog.author_path('anna-ivanova')
+    result[old] = redirect(old, BLOG_URL, 'Блог', 'Все материалы блога')
     for path, spec in services():
         result[path] = build_service(path, spec)
     # Сохраняем старые закладки на четыре ранее опубликованные услуги.
     for url in (DEVELOPMENT_URL, SEO_URL, ADVERTISING_URL, MARKETING_URL):
         old = 'preview/' + url + 'index.html'
         result[old] = redirect(old, url, 'Услуги A1-Интернет Эксперт', 'Перейти на страницу услуги')
-    for old in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
-        result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
+    old = 'preview/company/about/index.html'
+    result[old] = redirect(old, 'about_us/', 'О компании A1-Интернет Эксперт', 'О компании')
     old_process = 'preview/process/index.html'
     result[old_process] = redirect(old_process, '#process', 'Как проходит работа над проектом', 'Этапы работы')
-    for old_home in ('prototype/index.html', 'preview/hero/index.html'):
-        result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
-    old_prices = 'prototype/prices/index.html'
-    result[old_prices] = redirect(old_prices, PRICES_URL, 'Цены на услуги', 'Цены')
-    old_careers = 'prototype/company/careers/index.html'
-    result[old_careers] = redirect(old_careers, CAREERS_URL, 'Вакансии — A1-Интернет Эксперт', 'Вакансии')
-    old_reviews = 'prototype/company/reviews/index.html'
-    result[old_reviews] = redirect(old_reviews, REVIEWS_URL, 'Отзывы клиентов — A1-Интернет Эксперт', 'Отзывы')
-    result.update(prototype.pages(exclude=result))
+    old_home = 'preview/hero/index.html'
+    result[old_home] = redirect(old_home, '', 'A1-Интернет Эксперт', 'Перейти на главную A1-Интернет Эксперт')
     return result
 
 

@@ -1,138 +1,74 @@
-"""Общая навигация прежнего шаблона с актуальными контактами агентства."""
-from functools import lru_cache
-from textwrap import indent
+"""Сверить архивный прототип с коммитом до дизайна или восстановить через --restore."""
+
+import argparse
+from hashlib import sha256
+from io import BytesIO
 import re
+from subprocess import check_output
+from zipfile import ZipFile
 
-from assembly import (ADVERTISING_URL, BLOG_URL, CAREERS_URL, CASES_URL, CONTACTS_URL, DEVELOPMENT_URL,
-                      FULL_SERVICE_MENU, MARKETING_URL, PENDING_SERVICE, PRICES_URL, REVIEWS_URL, ROOT, SEO_URL,
-                      component, office_data, read, replace, service_link, service_menu_links, services, stamp)
+from assembly import ROOT
 
-PANEL = {'kontekstnaya-reklama/': 'ads', 'seo/': 'seo', 'complex-marketing/': 'complex'}
-SCRIPTS = {
-    'data-contact-maps': 'contact-maps',
-    'data-team-track': 'sliders',
-    'data-reviews-track': 'sliders',
-}
+REVISION = '4c852b69f091536932962a528a104f84ead948d6'
+# В исходном макете это были примеры контактных данных. Текст оставляем как в макете.
+PLACEHOLDERS = {'tel:+73462000000', 'tel:+73452000000', 'mailto:hello@a1-reklama.ru', 'https://t.me/a1reklama'}
 
 
-@lru_cache(maxsize=None)
-def available(target):
-    if target in ('../' + PRICES_URL, '../' + CAREERS_URL, '../' + CASES_URL,
-                  '../' + CONTACTS_URL, '../' + BLOG_URL, '../' + REVIEWS_URL):
-        return True
-    # В первой сборке HTML услуги ещё не записан, но её маршрут уже известен.
-    if target.startswith('../') and any(page == target[3:] + 'index.html' for page, _ in services()):
-        return True
-    return (ROOT / 'prototype' / target / 'index.html').is_file()
-
-
-def planned_link(match):
-    target = match[1]
-    if available(target) and not target.startswith('otraslevaya-ekspertiza/'):
-        return f'href="{target}"'
-    attrs = 'aria-disabled="true"' if target == 'akcii/' else PENDING_SERVICE
-    return f'data-planned-href="{target}" {attrs}'
-
-
-def navigation(page, name, *, full_menu=FULL_SERVICE_MENU):
-    route = page.removeprefix('prototype/').removesuffix('index.html')
-    if route.startswith(('blog/', 'cases/')):
-        route = route.split('/')[0] + '/'
-    motion = route == 'razrabotka-sajtov/'
-    label = '<span class="cta-motion__label">{}</span>' if motion else '{}'
-    fields = dict(
-        **office_data(), contacts='../' + CONTACTS_URL, careers='../' + CAREERS_URL,
-        reviews='../' + REVIEWS_URL,
-        marketing_link=service_link('../', MARKETING_URL), pending_service=PENDING_SERVICE,
-        seo='../' + SEO_URL,
-        development='../' + DEVELOPMENT_URL, advertising='../' + ADVERTISING_URL, prices='../' + PRICES_URL,
-        cases_url='../' + CASES_URL, blog_url='../' + BLOG_URL,
-        company=' class="is-current"' if route.startswith('company/') else '',
-        motion=' cta-motion' if motion else '', discuss=label.format('Обсудить проект'),
-        consult=label.format('Получить консультацию'),
-        arrow_start='<span class="cta-motion__arrow" aria-hidden="true">' if motion else '',
-        arrow_end='</span>' if motion else '')
-    if name == 'header':
-        fields.update(compact_wrap='', compact_catalog='', desktop_catalog='')
-        if full_menu:
-            fields['desktop_catalog'] = component('prototype-services-full', **fields)
-            fields['mobile_catalog'] = component('prototype-mobile-services-full', **fields)
-        else:
-            fields.update(
-                compact_wrap=' company-trigger-wrap',
-                compact_catalog=component('prototype-services-compact', links=service_menu_links('../', page)),
-                mobile_catalog=component('prototype-mobile-services-compact',
-                                         links=service_menu_links('../', page, list_items=True)))
-    html = '\n'.join(line.rstrip() for line in component(f'prototype-{name}', **fields).splitlines())
+def snapshot():
+    # Отдельная команда. Сборка основного сайта не требует истории Git.
+    archive = check_output(['git', '-c', 'core.autocrlf=false', 'archive', '--format=zip',
+                            REVISION, 'prototype'], cwd=ROOT)
+    with ZipFile(BytesIO(archive)) as source:
+        files = {}
+        for name in source.namelist():
+            if name.endswith('/') or name.startswith(('prototype/_next/', 'prototype/test/', 'prototype/team/team-')):
+                continue
+            if name in ('prototype/apple-icon', 'prototype/index.txt', 'prototype/assets/a1-rekvizity.txt'):
+                continue
+            content = source.read(name)
+            if name.endswith(('.css', '.js', '.html', '.svg')):
+                content = content.replace(b'\r\n', b'\n').rstrip() + b'\n'
+                content = re.sub(rb'[ \t]+(?=\n)', b'', content)
+            files[name] = content
 
     def link(match):
         target = match[1]
-        # Пока дочерней страницы нет, в меню открываем её описание в услуге.
-        if target.startswith('kontekstnaya-reklama/') and not available(target):
-            anchor = target.rstrip('/').split('/')[-1]
-            return f'href="../{ADVERTISING_URL}#{anchor}" data-planned-href="{target}"'
-        if target == route or (route == 'cases/' and target == '../' + CASES_URL):
-            return match[0] + ' aria-current="page"'
-        return planned_link(match)
+        # У внутренних страниц есть <base>, у главной относительные ссылки от prototype/.
+        section = target.endswith('/') and not target.startswith(('.', '/')) and '://' not in target
+        if target in PLACEHOLDERS or (section and 'prototype/' + target + 'index.html' not in files):
+            return f'data-planned-href="{target}" aria-disabled="true" tabindex="-1"'
+        return match[0]
 
-    html = re.sub(r'href="([\w./-]+/)"', link, html)
-    if full_menu and route in PANEL:
-        html = html.replace('data-service-panel="web-development">', 'data-service-panel="web-development" hidden>')
-        panel = f'data-service-panel="{PANEL[route]}"'
-        html = html.replace(panel + ' hidden>', panel + '>')
-        if PANEL[route] in ('seo', 'ads'):
-            title = 'SEO-продвижение' if PANEL[route] == 'seo' else 'Контекстная реклама'
-            html = html.replace(f'<details>\n            <summary>{title}', f'<details open>\n            <summary>{title}')
-    return indent(html, '    ').lstrip()
+    def versioned(match):
+        asset = files['prototype/' + match[2]]
+        return f'{match[1]}="{match[2]}?v={sha256(asset).hexdigest()[:10]}"'
 
-
-def shared_text_styles():
-    """Копируем только роли цветов из основной темы, без её сетки, шрифтов и сбросов."""
-    start, end = '/* shared:text-colors */', '/* /shared:text-colors */'
-    base = read('assets/css/base.css')
-    palette = base[base.index(start):base.index(end) + len(end)]
-    return replace(read('prototype/styles.css'), start, end, palette)
-
-
-def pages(*, exclude=()):
-    styles = shared_text_styles()
-    contacts = office_data()
-    yield 'prototype/styles.css', styles
-    for file in sorted((ROOT / 'prototype').rglob('index.html')):
-        page = file.relative_to(ROOT).as_posix()
-        if page in exclude:  # Переехавшие страницы уже собраны как перенаправления.
+    for path, content in files.items():
+        if not path.endswith('.html'):
             continue
-        html = read(page)
-        if '<!-- prototype:scripts -->' not in html:
-            continue
-        for name, start, end in (
-            ('header', '<header class="site-header" data-header>', '</aside>'),
-            ('footer', '<footer class="site-footer">', '</footer>'),
-        ):
-            start_pos = html.index(start)
-            end_pos = html.index(end, start_pos) + len(end)
-            html = html[:start_pos] + navigation(page, name) + html[end_pos:]
-        # Собственные кнопки старых страниц используют тот же справочник, что и прайс.
-        html = re.sub(r'(data-a1-messenger="(max|telegram)" href=")[^"]*"',
-                      lambda m: f'{m[1]}{contacts[m[2]]}"', html)
-        html = re.sub(r'<a data-a1-call href="tel:[^"]+" aria-label="[^"]+">',
-                      f'<a data-a1-call href="tel:{contacts["phone"]}" aria-label="Позвонить: {contacts["phone_label"]}">',
-                      html)
-        # Вне шапки и подвала остались мобильные ссылки «Обсудить проект».
-        html = html.replace('href="kontakty/"', f'href="../{CONTACTS_URL}#channels"')
-        # В карточках услуг тоже есть ссылки на те же планируемые подразделы.
-        html = re.sub(r'data-planned-href="([\w./-]+/)" (?:href="#" )?aria-disabled="true"(?: tabindex="-1")?',
-                      planned_link, html)
-        # Карточки и хлебные крошки прежней темы. Ссылки на Niko M остаются на месте.
-        html = html.replace('href="cases/"', f'href="../{CASES_URL}"')
-        scripts = ['script', *dict.fromkeys(name for attr, name in SCRIPTS.items() if attr in html)]
-        tags = '\n    '.join(f'<script src="{name}.js" defer></script>' for name in scripts)
-        html = replace(html, '<!-- prototype:scripts -->', '<!-- /prototype:scripts -->',
-                       f'<!-- prototype:scripts -->\n    {tags}\n    <!-- /prototype:scripts -->')
-        # Старые страницы разрешают локальные адреса относительно каталога prototype/.
-        for asset in re.findall(r'<link rel="stylesheet" href="([\w-]+\.css)(?:\?v=[\w-]+)?"', html):
-            html = stamp(html, 'prototype/' + asset, url=asset,
-                         source=styles if asset == 'styles.css' else None)
-        for asset in (name + '.js' for name in scripts):
-            html = stamp(html, 'prototype/' + asset, url=asset)
-        yield page, html
+        html = content.decode('utf-8').replace('<meta charset="utf-8">',
+            '<meta charset="utf-8">\n    <meta name="robots" content="noindex, nofollow">', 1)
+        html = re.sub(r'\bhref="([^"]+)"', link, html)
+        html = re.sub(r'(href|src)="([\w-]+\.(?:css|js))(?:\?v=[\w-]+)?"', versioned, html)
+        files[path] = html.encode('utf-8')
+    return files
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--restore', action='store_true', help='Восстановить файлы в prototype/')
+    args = parser.parse_args()
+    changes = []
+    for name, content in snapshot().items():
+        path = ROOT / name
+        current = path.read_bytes() if path.is_file() else None
+        if current and name.endswith(('.css', '.js', '.svg', '.html')):
+            current = current.replace(b'\r\n', b'\n')
+        if current != content:
+            changes.append(name)
+            if args.restore:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+    if changes and not args.restore:
+        raise SystemExit('Отличия от исходного прототипа:\n' + '\n'.join(changes))
+    print(f'Архивный прототип {REVISION[:7]}. Восстановлено файлов: {len(changes)}.')

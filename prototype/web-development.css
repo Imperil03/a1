@@ -104,7 +104,7 @@
   max-width: none;
   margin: 0;
   padding: 0;
-  color: var(--text-body);
+  color: var(--ink-700);
   font-size: 16px;
   line-height: 1.67;
 }
@@ -116,7 +116,7 @@
 .web-process-step__lead {
   max-width: 68ch;
   margin-bottom: 20px;
-  color: var(--text-body);
+  color: var(--ink-800);
   font-size: 17px;
   line-height: 1.62;
 }

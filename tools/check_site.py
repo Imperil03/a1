@@ -24,6 +24,7 @@ FOLDERS.update(page.split('/')[0] for page in case_gallery.PREVIEWS)
 FILES = {HOME} | {p.relative_to(ROOT).as_posix() for folder in FOLDERS
                   for p in (ROOT / folder).rglob('*') if p.is_file()}
 PAGES = {file for file in FILES if file.endswith('.html')}
+PROTOTYPE = {file for file in PAGES if file.startswith('prototype/')}
 MEDIA = {'src', 'poster', 'data-wave-src', 'data-cube', 'data-triangle', 'data-case-video-src',
          'data-case-small-src', 'data-critter-src'}
 
@@ -203,26 +204,12 @@ def inspect(pages):
             yield f'{name} — внутренняя страница открывается в новой вкладке {path}'
         elif path.startswith('preview/') and path.removeprefix('preview/') in SERVICES:
             yield f'{name} — ссылка на старый адрес услуги {path}'
-        elif path.startswith('prototype/blog/'):
-            yield f'{name} — ссылка на прежнюю версию блога'
-        elif path == 'prototype/complex-marketing/index.html':
-            yield f'{name} — ссылка на прежнюю версию комплексного маркетинга'
-        elif path == 'prototype/razrabotka-sajtov/index.html':
-            yield f'{name} — ссылка на прежнюю версию разработки сайтов'
-        elif path == 'prototype/prices/index.html':
-            yield f'{name} — ссылка на прежнюю версию цен'
-        elif path == 'prototype/seo/index.html':
-            yield f'{name} — ссылка на прежнюю версию SEO-продвижения'
-        elif path == 'prototype/kontekstnaya-reklama/index.html':
-            yield f'{name} — ссылка на прежнюю версию контекстной рекламы'
-        elif path == 'prototype/kontakty/index.html' and name != path:
-            yield f'{name} — ссылка на прежнюю версию контактов'
-        elif path == 'prototype/company/careers/index.html':
-            yield f'{name} — ссылка на прежнюю версию вакансий'
-        elif path == 'prototype/company/reviews/index.html':
-            yield f'{name} — ссылка на прежнюю версию отзывов'
-        elif path in ('preview/company/about/index.html', 'prototype/company/about/index.html'):
+        elif path == 'preview/company/about/index.html':
             yield f'{name} — ссылка на прежний адрес компании'
+        elif path in pages and (path in PROTOTYPE) != (name in PROTOTYPE):
+            yield f'{name} — переход между прототипом и готовым сайтом: {path}'
+        elif name in PROTOTYPE and not path.startswith('prototype/'):
+            yield f'{name} — архив зависит от ресурса готового сайта: {path}'
 
 
 def duplicates():
@@ -237,9 +224,11 @@ def duplicates():
         by_hash = {}
         for path in sorted(group):
             digest = sha256((ROOT / path).read_bytes()).digest()
-            if digest in by_hash:
-                yield f'Одинаковые файлы {path} и {by_hash[digest]}'
-            by_hash[digest] = path
+            # У архива независимые копии портретов и знаков, даже если сейчас они совпадают.
+            key = (path.startswith('prototype/'), digest)
+            if key in by_hash:
+                yield f'Одинаковые файлы {path} и {by_hash[key]}'
+            by_hash[key] = path
 
 
 if __name__ == '__main__':
